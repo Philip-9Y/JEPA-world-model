@@ -1,0 +1,162 @@
+{
+  "protocol_version": "M1.0 v1.0 (frozen 2026-12-25)",
+  "generated_at": "2026-12-25T21:46:03+08:00",
+  "config": {
+    "grid_size": 8,
+    "cell_pixels": 4,
+    "trajectory_length": 12,
+    "train_trajectories": 1024,
+    "val_trajectories": 256,
+    "train_seed_start": 1000,
+    "val_seed_start": 9000,
+    "image_size": 32,
+    "num_actions": 4,
+    "action_names": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "action_deltas_row_col": [
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "splits": {
+    "train": {
+      "n_trajectories": 1024,
+      "frames_per_trajectory": 13,
+      "transitions_per_trajectory": 12,
+      "total_transitions": 12288,
+      "observations_shape": [
+        1024,
+        13,
+        32,
+        32
+      ],
+      "observations_dtype": "uint8",
+      "observations_values": [
+        0,
+        255
+      ],
+      "nonzero_pixels_per_frame_all_equal_expected": true,
+      "actions_shape": [
+        1024,
+        12
+      ],
+      "actions_dtype": "int8",
+      "action_counts": [
+        3057,
+        3067,
+        3003,
+        3161
+      ],
+      "positions_shape": [
+        1024,
+        13,
+        2
+      ],
+      "positions_dtype": "int8",
+      "position_min": [
+        0,
+        0
+      ],
+      "position_max": [
+        7,
+        7
+      ],
+      "unique_start_positions": 64,
+      "unique_positions_visited": 64,
+      "no_movement_fraction": 0.12874348958333334,
+      "seeds_first_last": [
+        1000,
+        2023
+      ],
+      "content_sha256": "d5e5d522c9635127326200b76bb1f54be515802082c1b5049f146ce78c091716"
+    },
+    "validation": {
+      "n_trajectories": 256,
+      "frames_per_trajectory": 13,
+      "transitions_per_trajectory": 12,
+      "total_transitions": 3072,
+      "observations_shape": [
+        256,
+        13,
+        32,
+        32
+      ],
+      "observations_dtype": "uint8",
+      "observations_values": [
+        0,
+        255
+      ],
+      "nonzero_pixels_per_frame_all_equal_expected": true,
+      "actions_shape": [
+        256,
+        12
+      ],
+      "actions_dtype": "int8",
+      "action_counts": [
+        796,
+        731,
+        760,
+        785
+      ],
+      "positions_shape": [
+        256,
+        13,
+        2
+      ],
+      "positions_dtype": "int8",
+      "position_min": [
+        0,
+        0
+      ],
+      "position_max": [
+        7,
+        7
+      ],
+      "unique_start_positions": 63,
+      "unique_positions_visited": 64,
+      "no_movement_fraction": 0.10481770833333333,
+      "seeds_first_last": [
+        9000,
+        9255
+      ],
+      "content_sha256": "06503e226c144f55aec027179af67715ccc5dba2914429a15d3772d1636a671a"
+    }
+  },
+  "checks": {
+    "train_validation_seeds_disjoint": true,
+    "regeneration_matches_first_16_training_trajectories": true,
+    "train_validation_duplicate_start_action_sequences": 0,
+    "all_action_values_valid": true,
+    "all_positions_inside_grid": true
+  },
+  "files": {
+    "train": {
+      "path": "experiments\\m1_toy\\data\\train.npz",
+      "bytes": 54837,
+      "sha256": "de82178f539682003465354a15acf4547277f6474bbbfc2e6e7aee357de529da"
+    },
+    "validation": {
+      "path": "experiments\\m1_toy\\data\\validation.npz",
+      "bytes": 14696,
+      "sha256": "f716d59e73a0d3b1043f8d7ea6e58b9e7e3d83a971b9ff403a03a18e5ff00ac6"
+    }
+  }
+}

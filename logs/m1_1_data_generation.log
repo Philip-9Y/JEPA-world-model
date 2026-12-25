@@ -1,0 +1,39 @@
+=== M1.1 toy world data generated ===
+World: 8x8 grid, 4x4 pixels/cell -> 32x32 images
+Actions: 0=up, 1=down, 2=left, 3=right
+train: 1024 trajectories, 13 frames each, 12288 transitions
+  actions counts=[3057, 3067, 3003, 3161] | no-movement fraction=0.129 | unique start positions=64
+  observations=[1024, 13, 32, 32] uint8 values=[0, 255]
+  content sha256=d5e5d522c9635127326200b76bb1f54be515802082c1b5049f146ce78c091716
+  file=experiments\m1_toy\data\train.npz (54837 bytes)
+validation: 256 trajectories, 13 frames each, 3072 transitions
+  actions counts=[796, 731, 760, 785] | no-movement fraction=0.105 | unique start positions=63
+  observations=[256, 13, 32, 32] uint8 values=[0, 255]
+  content sha256=06503e226c144f55aec027179af67715ccc5dba2914429a15d3772d1636a671a
+  file=experiments\m1_toy\data\validation.npz (14696 bytes)
+Checks:
+  train_validation_seeds_disjoint: True
+  regeneration_matches_first_16_training_trajectories: True
+  train_validation_duplicate_start_action_sequences: 0
+  all_action_values_valid: True
+  all_positions_inside_grid: True
+Summary JSON: reports/m1_1_data_summary.json
+Sample validation[0]: start=(5, 1), first action=up, next=(4, 1)
+Start grid (. empty, O object):
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. O . . . . . .
+. . . . . . . .
+. . . . . . . .
+After first action:
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .
+. O . . . . . .
+. . . . . . . .
+. . . . . . . .
+. . . . . . . .

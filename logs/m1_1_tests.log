@@ -1,0 +1,16 @@
+test_default_split_sizes_and_disjoint_seeds (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_default_split_sizes_and_disjoint_seeds) ... ok
+test_each_action_from_center (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_each_action_from_center) ... ok
+test_frozen_config_values (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_frozen_config_values) ... ok
+test_generated_actions_cover_all_four_directions (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_generated_actions_cover_all_four_directions) ... ok
+test_generated_observations_match_positions (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_generated_observations_match_positions) ... ok
+test_invalid_inputs_raise (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_invalid_inputs_raise) ... ok
+test_render_observation_shape_and_values (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_render_observation_shape_and_values) ... ok
+test_rollout_obeys_dynamics_and_shapes (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_rollout_obeys_dynamics_and_shapes) ... ok
+test_same_seed_is_reproducible_and_seeds_differ (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_same_seed_is_reproducible_and_seeds_differ) ... ok
+test_trajectory_signatures_align_with_trajectories (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_trajectory_signatures_align_with_trajectories) ... ok
+test_walls_clip_not_wrap (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_walls_clip_not_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.063s
+
+OK

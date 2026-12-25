@@ -14,8 +14,11 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
   - NumPy：`2.4.6`
   - 实际 GPU 矩阵乘与反向传播检查通过
   - 详细证据见 [M0 环境检查报告](reports/M0_环境检查报告.md)
-- **下一步：M1 最小动作条件 JEPA 示例（尚未开始）**
-- **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04 与 [学习规划日志](学习规划日志.md) 的 #04。
+- **M1 进行中（更新日期：2026-12-25）**
+  - M1.0 实验方案 v1.0 已冻结：[M1 实验方案](reports/M1_实验方案.md)
+  - M1.1 玩具世界与数据已通过：[M1.1 报告](reports/M1_1_玩具世界与数据报告.md)；11 项契约测试通过，数据可确定性重建
+  - **下一步：M1.2** 编写小编码器、动作条件预测器和训练循环（尚未开始）
+- **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
 ## 项目日志
 
@@ -38,6 +41,13 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 .\.venv\Scripts\python.exe .\scripts\check_env.py --json .\reports\m0_check_result.json
 ```
 
+## 复现 M1.1 玩具数据
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest experiments.m1_toy.test_toy_world -v
+.\.venv\Scripts\python.exe -m experiments.m1_toy.generate_data
+```
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。
@@ -53,6 +63,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `执行日志.md` | 每次执行的工作记录与下一步 |
 | `学习规划日志.md` | 当前学习重点、概念讲解与系统学习清单 |
 | `AGENTS.md` | 每次执行后的日志/验证/提交约定 |
+| `experiments/m1_toy/` | M1 玩具世界、数据生成、契约测试和冻结配置 |
 | `reports/` | 每个阶段的检查/实验报告与机器可读结果 |
 | `scripts/` | 可直接运行的小脚本；当前只有环境检查 |
 | `logs/` | 安装和检查日志 |
@@ -60,6 +71,6 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `.venv/` | 本项目的独立 Python 环境（已被 Git 忽略） |
 | `.wheelhouse/` | 离线安装备份（已被 Git 忽略） |
 
-## 下一步（M1）
+## 下一步（M1.2）
 
-暂不安装仿真器、ROS 或购买任何硬件。M1 先在一个简单可控的玩具场景里做小型“动作条件预测”实验：观察 → 编码成潜表征 → 给定动作预测未来的潜表征，并与“状态不变”“忽略动作”的基线比较。
+暂不安装仿真器、ROS 或购买任何硬件。M1.2 先实现小编码器（图像 → 潜表征）和动作条件预测器（当前潜表征 + 动作 → 下一步潜表征），用单位化潜空间误差训练，在验证集上监控并检查是否出现表示坍缩。通过后再做 M1.3：与“状态不变”“忽略动作”两个基线正式比较。
