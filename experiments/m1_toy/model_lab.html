@@ -90,6 +90,27 @@
     .verdict { margin-top: 11px; padding: 9px 11px; border-radius: 11px; font-size: 13px; font-weight: 600; line-height: 1.45; }
     .verdict.ok { color: #a7f3d0; background: rgba(52,211,153,.09); border: 1px solid rgba(52,211,153,.26); }
     .verdict.bad { color: #fecdd3; background: rgba(251,113,133,.08); border: 1px solid rgba(251,113,133,.28); }
+    .verdict.pending { color: #cbd5e1; background: rgba(148,163,184,.08); border: 1px solid rgba(148,163,184,.22); }
+    .truth-wrap { position: relative; flex: 1; display: flex; flex-direction: column; }
+    .truth-content { flex: 1; display: flex; flex-direction: column; transition: opacity .2s ease; }
+    .truth-content.obscured { visibility: hidden; opacity: 0; pointer-events: none; }
+    .truth-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 10px; text-align: center; border-radius: 13px; border: 1px dashed #38546f; background: radial-gradient(circle at 50% 30%, #132c45 0%, #0a1a2c 72%); }
+    .truth-cover.hidden { display: none; }
+    .truth-cover .qmark { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--amber); border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.07); font-size: 33px; font-weight: 700; line-height: 1; }
+    .truth-cover p { margin: 0; color: #a9c0d6; font-size: 12px; line-height: 1.55; }
+    .reveal-btn { color: #3a2500; border-color: transparent; background: linear-gradient(135deg, #fde68a, #fbbf24); padding: 10px 15px; border-radius: 11px; }
+    .reveal-btn:hover { color: #2c1c00; border-color: transparent; background: linear-gradient(135deg, #fff1b8, #fcd34d); }
+    .futures { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .futures-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .future-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .future-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; min-width: 0; padding: 11px 13px; border-radius: 14px; background: #0b1c30; border: 1px solid #1c3651; }
+    .future-btn:hover { background: #102a40; border-color: #3d6a83; }
+    .future-btn.selected { border-color: var(--accent); background: linear-gradient(180deg, #0f2d3b, #0a1d2d); box-shadow: 0 0 0 2px rgba(94,234,212,.09); }
+    .future-action { color: #dcebfa; font-size: 15px; font-weight: 700; }
+    .future-kind { color: #7f9ab3; font-size: 11px; }
+    .future-btn.is-recorded .future-kind { color: #c6d6e7; }
+    .future-pos { color: var(--accent); font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .future-btn.selected .future-pos { color: var(--amber-light); }
     .lab-footer { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
     #feedback { color: #b5c9dd; font-size: 13px; line-height: 1.6; flex: 1 1 500px; }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
@@ -115,6 +136,7 @@
     }
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
+      .future-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 620px) {
       .page { padding: 18px 14px 30px; }
@@ -152,8 +174,8 @@
 
     <main>
       <section class="panel" aria-labelledby="lab-title">
-        <div class="panel-head"><h2 id="lab-title">模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
-        <p class="intro">模型只看到左边当前的 32×32 图和你选的动作。中间的“预测”不是生成的图片，而是诊断解码器从预测潜表征读出的下一步位置；右边是 8×8 世界的真实规则结果。你可以切换任意动作，看看模型的反事实预测是否与规则一致。</p>
+        <div class="panel-head"><h2 id="lab-title">先猜后看 · 模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
+        <p class="intro">模型只看左边当前的 32×32 图和你选的动作。页面会<b>先隐藏真实答案</b>：第 3 栏先出现模型猜测的下一步位置，你看完后再点第 4 栏的「揭晓真实下一步」。预测位置不是生成的图片，而是诊断解码器从预测潜表征读出的结果。</p>
 
         <div class="example-bar">
           <div class="range-wrap"><label for="example-slider">验证转移</label><input id="example-slider" type="range" min="0" max="3071" value="0" step="1"><span id="example-label">—</span></div>
@@ -189,15 +211,32 @@
             <div class="step-title"><span class="step-num">3</span><h3>模型预测的下一步</h3></div>
             <div id="predicted-grid" class="mini-grid pred" role="img" aria-label="模型预测的下一步位置"></div>
             <div class="big-readout"><span>解码位置（潜表征读出）</span><strong id="predicted-pos">—</strong></div>
-            <div id="verdict" class="verdict ok">—</div>
+            <div id="verdict" class="verdict pending">等待揭晓真实结果</div>
           </article>
 
           <article class="step-card">
             <div class="step-title"><span class="step-num amber">4</span><h3>真实规则的下一步</h3></div>
-            <div id="truth-grid" class="mini-grid truth" role="img" aria-label="真实规则给出的下一步位置"></div>
-            <div class="big-readout"><span>真实位置</span><strong id="truth-pos">—</strong></div>
-            <p class="subcaption" style="text-align:left">这是冻结的 8×8 玩具规则从当前真实位置算出的结果，不是模型的输出。</p>
+            <div class="truth-wrap">
+              <div id="truth-content" class="truth-content obscured">
+                <div id="truth-grid" class="mini-grid truth" role="img" aria-label="真实规则给出的下一步位置"></div>
+                <div class="big-readout"><span>真实位置</span><strong id="truth-pos">—</strong></div>
+                <p class="subcaption" style="text-align:left">这是冻结的 8×8 玩具规则从当前真实位置算出的结果，不是模型的输出。</p>
+              </div>
+              <div id="truth-cover" class="truth-cover">
+                <div class="qmark">?</div>
+                <p>先别偷看答案。<br>看看模型猜的下一步在哪里。</p>
+                <button id="reveal-button" class="reveal-btn" type="button">揭晓真实下一步</button>
+              </div>
+            </div>
           </article>
+        </div>
+
+        <div class="futures">
+          <div class="futures-head">
+            <h3>同一张当前观测 · 四个动作分别预测到哪里？</h3>
+            <span class="tiny">只改变动作输入，当前观测不变 · 点一张卡片可切换上方动作</span>
+          </div>
+          <div id="future-cards" class="future-cards" aria-label="四个候选动作的模型预测位置"></div>
         </div>
 
         <div class="lab-footer">
@@ -249,7 +288,7 @@
       const T = DATA.stepsPerTrajectory;
       const $ = (id) => document.getElementById(id);
       const slider = $("example-slider");
-      const state = { index: 0, action: DATA.actions[0] };
+      const state = { index: 0, action: DATA.actions[0], revealed: false };
       const errors = [];
       for (let i = 0; i < TOTAL; i++) {
         if (DATA.predictedPositions[i][DATA.actions[i]] !== DATA.nextPositions[i]) errors.push(i);
@@ -307,6 +346,31 @@
         ctx.fillRect(col * 4, row * 4, 4, 4);
       }
 
+      function renderFutureCards() {
+        const container = $("future-cards");
+        container.textContent = "";
+        const i = state.index;
+        const recordedAction = DATA.actions[i];
+        for (let action = 0; action < ACTIONS.length; action++) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "future-btn" + (action === state.action ? " selected" : "") + (action === recordedAction ? " is-recorded" : "");
+          button.dataset.action = String(action);
+          const arrow = document.createElement("span");
+          arrow.className = "future-action";
+          arrow.textContent = `${ACTIONS[action].arrow} ${ACTIONS[action].label}`;
+          const kind = document.createElement("span");
+          kind.className = "future-kind";
+          kind.textContent = action === recordedAction ? "模型预测 · 本样本记录动作" : "模型预测 · 反事实动作";
+          const pos = document.createElement("span");
+          pos.className = "future-pos";
+          pos.textContent = positionText(DATA.predictedPositions[i][action]);
+          button.append(arrow, kind, pos);
+          button.addEventListener("click", () => { state.action = action; state.revealed = false; render(); });
+          container.appendChild(button);
+        }
+      }
+
       function render() {
         const i = state.index;
         const current = DATA.currentPositions[i];
@@ -333,10 +397,23 @@
         $("predicted-pos").textContent = positionText(predicted);
         $("truth-pos").textContent = positionText(truth);
         const verdict = $("verdict");
-        verdict.className = "verdict " + (correct ? "ok" : "bad");
-        verdict.textContent = correct ? "✓ 解码位置与真实规则一致" : "✗ 解码位置与真实规则不一致";
+        $("truth-content").classList.toggle("obscured", !state.revealed);
+        $("truth-cover").classList.toggle("hidden", state.revealed);
+        if (state.revealed) {
+          verdict.className = "verdict " + (correct ? "ok" : "bad");
+          verdict.textContent = correct ? "✓ 解码位置与真实规则一致" : "✗ 解码位置与真实规则不一致";
+        } else {
+          verdict.className = "verdict pending";
+          verdict.textContent = "先猜后看：真实结果尚未揭晓";
+        }
         const recordedNext = DATA.nextPositions[i];
-        if (chosenAction === recordedAction) {
+        if (!state.revealed) {
+          if (chosenAction === recordedAction) {
+            $("feedback").textContent = `模型只看了当前观测，再结合动作 ${actionText(chosenAction)}，预测下一步在 ${positionText(predicted)}。真实结果还藏着——点第 4 步的「揭晓真实下一步」来核对。`;
+          } else {
+            $("feedback").textContent = `反事实动作 ${actionText(chosenAction)}：当前观测没有变，只换了动作输入，模型预测下一步在 ${positionText(predicted)}。点「揭晓真实下一步」按规则核对。`;
+          }
+        } else if (chosenAction === recordedAction) {
           $("feedback").textContent = correct
             ? `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，模型解码出的下一步位置与验证集里的真实下一步位置一致。`
             : `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，解码器读出的位置与验证集真实下一步不同。这是可视化诊断的解码误差；右侧仍是模型预测潜表征的读数，不是像素预测。`;
@@ -346,26 +423,29 @@
         if (chosenAction === recordedAction && recordedNext !== truth) {
           $("feedback").textContent += "（校验提示：记录动作的规则结果与数据文件不一致，请报告。）";
         }
+        renderFutureCards();
         document.getElementById("predicted-grid").setAttribute("aria-label", `模型预测下一步位置 ${positionText(predicted)}`);
         document.getElementById("truth-grid").setAttribute("aria-label", `真实规则下一步位置 ${positionText(truth)}`);
       }
 
       document.querySelectorAll(".action-btn").forEach((button) => {
-        button.addEventListener("click", () => { state.action = Number(button.dataset.action); render(); });
+        button.addEventListener("click", () => { state.action = Number(button.dataset.action); state.revealed = false; render(); });
       });
-      slider.addEventListener("input", () => { state.index = Number(slider.value); state.action = DATA.actions[state.index]; render(); });
-      $("prev-button").addEventListener("click", () => { state.index = (state.index - 1 + TOTAL) % TOTAL; state.action = DATA.actions[state.index]; render(); });
-      $("next-button").addEventListener("click", () => { state.index = (state.index + 1) % TOTAL; state.action = DATA.actions[state.index]; render(); });
+      $("reveal-button").addEventListener("click", () => { state.revealed = true; render(); });
+      slider.addEventListener("input", () => { state.index = Number(slider.value); state.action = DATA.actions[state.index]; state.revealed = false; render(); });
+      $("prev-button").addEventListener("click", () => { state.index = (state.index - 1 + TOTAL) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });
+      $("next-button").addEventListener("click", () => { state.index = (state.index + 1) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });
       $("random-button").addEventListener("click", () => {
         let next = Math.floor(Math.random() * TOTAL);
         if (next === state.index && TOTAL > 1) next = (next + 1) % TOTAL;
-        state.index = next; state.action = DATA.actions[next]; render();
+        state.index = next; state.action = DATA.actions[next]; state.revealed = false; render();
       });
       $("error-button").addEventListener("click", () => {
         if (!errors.length) return;
         const nextError = errors.find((item) => item > state.index);
         state.index = nextError !== undefined ? nextError : errors[0];
         state.action = DATA.actions[state.index];
+        state.revealed = false;
         render();
       });
       render();

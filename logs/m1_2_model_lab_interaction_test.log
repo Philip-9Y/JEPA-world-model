@@ -1,16 +1,18 @@
-PASS | metrics rendered from exported data | {"val":"0.00631","action":"100.0%","std":"1.258","rank":"4.33","probe":"0.00158","decode":"99.71%","ref":"0.07845","mean":"0.10234"}
+PASS | metrics rendered from exported data | {"val":"0.00631","action":"100.0%","std":"1.258","rank":"4.33","probe":"0.00158","decode":"99.71%"}
 PASS | initial example is validation transfer #1 seed 9000 | #1/3072 · seed 9000 · t=0→1
-PASS | initial input observation decoded position and record action | current=(5, 1), predicted=(4, 1)
-PASS | initial prediction grid and truth grid each mark one correct cell | predMarks=33, truthMarks=33
-PASS | initial verdict is consistent | ✓ 解码位置与真实规则一致
-PASS | decoder note reports error sample count | 跳到错误例（9）
-PASS | navigation contains M1.1 viewer and training report | ["viewer.html","model_lab.html","../../reports/M1_2_训练报告.md"]
-PASS | counterfactual down changes prediction and truth position | pred=(6, 1), truth=(6, 1)
-PASS | counterfactual action is clearly labelled | 记录动作：↑ 上当前是反事实动作 ↓ 下：真实下一步按规则推算，不是这条验证样本的记录结果。
-PASS | counterfactual left predicts and compares correctly | pred=(5, 0), truth=(5, 0)
-PASS | next button advances to transfer #2 and loads its recorded action | label=#2/3072 · seed 9000 · t=1→2, pos=(4, 2), selected=3
-PASS | metrics remain stable after navigation | 0.00631
-PASS | error button jumps to a real decoder mismatch and reports it | label=#370/3072 · seed 9030 · t=9→10, pred=(5, 0), truth=(4, 0)
-PASS | slider jumps to transfer #101 and uses its recorded action | label=#101/3072 · seed 9008 · t=4→5, selected=0, expected=0
+PASS | initial model input + predicted position | current=(5, 1), predicted=(4, 1)
+PASS | truth is concealed before reveal | 先猜后看：真实结果尚未揭晓
+PASS | four future cards show four predicted positions for the same observation | ["(4, 1)","(6, 1)","(5, 0)","(5, 2)"]
+PASS | feedback explains the prediction without revealing the truth | 模型只看了当前观测，再结合动作 ↑ 上，预测下一步在 (4, 1)。真实结果还藏着——点第 4 步的「揭晓真实下一步」来核对。
+PASS | reveal button shows the true outcome and marks correct prediction | truth=(4, 1), verdict=✓ 解码位置与真实规则一致
+PASS | counterfactual down changes predicted position and hides truth again | pred=(6, 1), verdict=先猜后看：真实结果尚未揭晓
+PASS | revealed counterfactual truth matches down rule | truth=(6, 1)
+PASS | clicking a four-futures card switches action and prediction | selected=2, pred=(5, 0)
+PASS | next button loads transfer #2, recorded right action, and hides truth | label=#2/3072 · seed 9000 · t=1→2, pred=(4, 2)
+PASS | transfer #2 revealed truth agrees with model prediction | truth=(4, 2)
+PASS | error button jumps to a real decoder mismatch with truth hidden | label=#370/3072 · seed 9030 · t=9→10, pred=(5, 0)
+PASS | revealed error example shows mismatch and decoder-error explanation | truth=(4, 0), verdict=✗ 解码位置与真实规则不一致
+PASS | slider jumps to transfer #101, loads recorded action, hides truth | label=#101/3072 · seed 9008 · t=4→5, selected=0
 PASS | previous button moves back to transfer #100 | #100/3072 · seed 9008 · t=3→4
-SUMMARY: 15/15 model-lab checks passed
+PASS | metrics do not change while interacting | 0.00631
+SUMMARY: 17/17 model-lab checks passed
