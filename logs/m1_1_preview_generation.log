@@ -1,0 +1,5 @@
+=== M1.1 preview assets written ===
+Source: experiments/m1_toy/data/validation.npz index=0 seed=9000
+Contact sheet: reports\m1_1_preview.png (1400x800, 97798 bytes)
+Animated GIF : reports\m1_1_preview.gif (560x626, 13 frames, 218913 bytes)
+These are actual stored toy observations, not model predictions or generated video.

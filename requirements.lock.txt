@@ -19,6 +19,7 @@ nvidia-cusparse==12.8.6.72
 nvidia-cusparselt-cu13==0.8.1.post1
 nvidia-nvjitlink==13.5.79
 nvidia-nvtx==13.4.92
+pillow==13.0.0
 pip==24.0
 setuptools==78.1.0
 sympy==1.14.0

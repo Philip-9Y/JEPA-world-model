@@ -1,0 +1,14 @@
+PASS | initial cell count and agent location | cell=41, pos=(5, 1)
+PASS | initial observation has 16 white pixels | white=16
+PASS | initial state has zero steps | steps=0
+PASS | demo 9000 auto-play finishes at expected cell | pos=(3, 1), steps=12
+PASS | demo 9000 history matches frozen positions | cell=25, clipped=0, done=12
+PASS | demo 9000 completion button offers replay | ↻ 再播一次
+PASS | reset returns to demo start | pos=(5, 1), steps=0
+PASS | six manual up moves stop at top wall | pos=(0, 1), steps=6, clipped=1, last=↑ 上（撞墙）
+PASS | canvas reflects manual move | white=16, cell=1
+PASS | ArrowRight keyboard moves agent right | pos=(0, 2), steps=7
+PASS | selecting demo 9001 loads its start state | pos=(1, 5), caption=seed 9001 · 起点 (1, 5) · 动作：
+PASS | demo 9001 auto-play matches frozen positions | pos=(2, 6), cell=22, done=12
+PASS | demo 9001 completion reports validation match | 播放完成：seed 9001 的 12 个动作都执行完了，结果与 validation.npz 一致。
+SUMMARY: 13/13 viewer checks passed

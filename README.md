@@ -6,6 +6,18 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 项目愿景、范围边界与 M0–M4 阶段门槛见 [项目立项书](JEPA机械臂抓取项目立项书.md)。
 
+## 先看玩具世界
+
+直接打开离线交互界面：[experiments/m1_toy/viewer.html](experiments/m1_toy/viewer.html)，或在该项目目录的 PowerShell 运行：
+
+```powershell
+Start-Process .\experiments\m1_toy\viewer.html
+```
+
+![M1.1 玩具世界预览](reports/m1_1_preview.png)
+
+另见 [动画 GIF](reports/m1_1_preview.gif) 和 [界面截图](reports/m1_1_viewer_screenshot.png)。这些是 **M1.1 的规则环境和真实数据** 的可视化，不是模型预测或视频生成；M1.2 才训练模型。
+
 ## 当前进度
 
 - **M0 环境就绪：通过（2026-12-25）**
@@ -17,6 +29,7 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 - **M1 进行中（更新日期：2026-12-25）**
   - M1.0 实验方案 v1.0 已冻结：[M1 实验方案](reports/M1_实验方案.md)
   - M1.1 玩具世界与数据已通过：[M1.1 报告](reports/M1_1_玩具世界与数据报告.md)；11 项契约测试通过，数据可确定性重建
+  - M1.1 可视化已补充：静态预览图、动画 GIF、离线交互式玩具世界查看器
   - **下一步：M1.2** 编写小编码器、动作条件预测器和训练循环（尚未开始）
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
@@ -46,6 +59,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 ```powershell
 .\.venv\Scripts\python.exe -m unittest experiments.m1_toy.test_toy_world -v
 .\.venv\Scripts\python.exe -m experiments.m1_toy.generate_data
+.\.venv\Scripts\python.exe -m experiments.m1_toy.make_preview
 ```
 
 ## 环境使用约定
@@ -63,7 +77,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `执行日志.md` | 每次执行的工作记录与下一步 |
 | `学习规划日志.md` | 当前学习重点、概念讲解与系统学习清单 |
 | `AGENTS.md` | 每次执行后的日志/验证/提交约定 |
-| `experiments/m1_toy/` | M1 玩具世界、数据生成、契约测试和冻结配置 |
+| `experiments/m1_toy/` | M1 玩具世界、数据生成、契约测试、预览生成和交互式查看器 |
 | `reports/` | 每个阶段的检查/实验报告与机器可读结果 |
 | `scripts/` | 可直接运行的小脚本；当前只有环境检查 |
 | `logs/` | 安装和检查日志 |

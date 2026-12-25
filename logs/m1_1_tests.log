@@ -11,6 +11,6 @@ test_trajectory_signatures_align_with_trajectories (experiments.m1_toy.test_toy_
 test_walls_clip_not_wrap (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_walls_clip_not_wrap) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.063s
+Ran 11 tests in 0.057s
 
 OK

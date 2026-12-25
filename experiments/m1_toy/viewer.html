@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEPA-Grasp · M1.1 玩具世界预览</title>
+  <style>
+    :root {
+      --bg: #07101e;
+      --panel: rgba(16, 31, 51, 0.9);
+      --panel-soft: #0b192c;
+      --line: rgba(125, 211, 252, 0.13);
+      --text: #edf5ff;
+      --muted: #8fa9c3;
+      --accent: #5eead4;
+      --accent-strong: #2dd4bf;
+      --amber: #fbbf24;
+      --amber-light: #fff1b8;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 620px at 10% -12%, #173a53 0%, transparent 62%),
+        radial-gradient(900px 560px at 105% 0%, #1b3331 0%, transparent 55%),
+        var(--bg);
+    }
+    .page { width: min(1180px, 100%); margin: 0 auto; padding: 30px 24px 42px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; color: var(--accent); font-size: 13px; letter-spacing: .04em; font-weight: 600; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(94,234,212,.12); }
+    .sep { color: #58768f; }
+    h1 { margin: 12px 0 8px; font-size: clamp(34px, 5vw, 52px); line-height: 1.06; letter-spacing: -.03em; }
+    h1 span { color: var(--accent); }
+    .lede { margin: 0; max-width: 780px; color: #b5c9dd; font-size: 17px; line-height: 1.7; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+    .tiny { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; box-shadow: 0 18px 60px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); backdrop-filter: blur(10px); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 18px; margin-top: 26px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 15px; }
+    .world { width: min(100%, 510px); aspect-ratio: 1; margin: 0 auto; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; padding: 11px; background: #09162a; border: 1px solid #223852; border-radius: 19px; }
+    .cell { position: relative; border-radius: 8px; background: linear-gradient(145deg, #142b44, #0f2136); transition: background .16s ease, transform .16s ease, box-shadow .16s ease; }
+    .cell.trail:not(.agent)::after { content: ""; position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; border-radius: 50%; background: rgba(251, 191, 36, .38); }
+    .cell.agent { background: radial-gradient(circle at 32% 28%, #fff8d2 0%, #fde047 27%, #fbbf24 62%, #d98b07 100%); box-shadow: 0 0 24px rgba(251, 191, 36, .55), inset 0 0 12px rgba(255,255,255,.36); transform: scale(1.045); z-index: 1; }
+    .status-grid { display: grid; grid-template-columns: 1.15fr .8fr 1.25fr; gap: 10px; margin-top: 15px; }
+    .stat { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; min-width: 0; }
+    .stat-label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .stat strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+    .feedback { min-height: 24px; margin: 13px 0 0; color: var(--amber-light); font-size: 14px; line-height: 1.55; }
+    .obs-panel { display: flex; flex-direction: column; }
+    .obs-stage { width: 100%; flex: 1; min-height: 330px; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(circle at 50% 45%, #14253b 0%, #060c16 75%); border: 1px solid var(--line); border-radius: 18px; }
+    #obs { display: block; width: min(100%, 330px); height: auto; aspect-ratio: 1; background: #000; border-radius: 4px; image-rendering: pixelated; box-shadow: 0 0 0 1px #34516d, 0 0 42px rgba(125,211,252,.09); }
+    .caption { color: #a9c0d6; font-size: 13px; line-height: 1.65; margin: 13px 0 12px; }
+    .pixel-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .pixel-facts div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
+    .pixel-facts span { color: var(--muted); }
+    .pixel-facts strong { color: #dbeafe; font-weight: 600; white-space: nowrap; }
+    .controls { display: flex; gap: 30px; flex-wrap: wrap; align-items: flex-start; margin-top: 18px; }
+    .control-block { min-width: min(100%, 280px); }
+    .control-block.grow { flex: 1; }
+    .control-block h2 { margin-bottom: 12px; }
+    .control-block .tiny { margin: 10px 0 0; }
+    .dir-buttons { display: flex; flex-wrap: wrap; gap: 9px; }
+    button, select { font: inherit; color: var(--text); }
+    button { cursor: pointer; border: 1px solid #304b67; background: #132941; border-radius: 13px; padding: 11px 15px; font-weight: 600; transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+    button:hover { background: #183552; border-color: #59829f; transform: translateY(-1px); }
+    button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:active { transform: translateY(0); }
+    .dir-button { font-size: 18px; min-width: 88px; }
+    .primary { color: #042f2e; background: linear-gradient(135deg, #5eead4, #2dd4bf); border-color: transparent; }
+    .primary:hover { background: linear-gradient(135deg, #99f6e4, #5eead4); border-color: transparent; }
+    .secondary { background: transparent; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .select-label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    select { background: #0c1b2e; border: 1px solid #304b67; border-radius: 11px; padding: 10px 12px; }
+    .plan { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 15px; min-height: 30px; }
+    .plan-caption { color: var(--muted); font-size: 12px; }
+    .plan-step { display: inline-flex; width: 27px; height: 27px; border-radius: 8px; align-items: center; justify-content: center; background: #0b192c; border: 1px solid #2a4059; color: #91aec8; font-size: 15px; }
+    .plan-step.done { background: rgba(251,191,36,.18); border-color: rgba(251,191,36,.5); color: var(--amber-light); }
+    .plan-step.current { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 2px rgba(94,234,212,.13); }
+    .log-panel { margin-top: 18px; }
+    .history { display: flex; flex-wrap: wrap; gap: 8px; min-height: 38px; align-items: center; }
+    .placeholder { color: var(--muted); font-size: 14px; }
+    .chip { display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 10px; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.28); color: #fde68a; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .chip.clipped { background: transparent; color: #8fa9c3; border-color: #314b65; border-style: dashed; }
+    .footnote { margin: 20px 3px 0; color: #7690a8; font-size: 12px; line-height: 1.8; }
+    .footnote a { color: #8dd9d2; }
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .obs-stage { min-height: 280px; }
+      #obs { width: min(100%, 280px); }
+    }
+    @media (max-width: 520px) {
+      .page { padding: 22px 14px 30px; }
+      .panel { border-radius: 18px; padding: 18px; }
+      .status-grid { grid-template-columns: 1fr 1fr; }
+      .stat:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> M1.1 数据环境预览 <span class="sep">·</span> 还不是训练好的 AI</div>
+      <h1>JEPA-Grasp <span>玩具世界</span></h1>
+      <p class="lede">按键盘方向键或下面的按钮推动物块。左边是人容易看懂的世界；右边是机器真正收到的 32×32 灰度观测。现在还没有模型，只有规则和真实数据。</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="world-title">
+        <div class="panel-head"><h2 id="world-title">人看到的：8×8 世界</h2><span class="tiny">行向下 ↓ · 列向右 →</span></div>
+        <div id="world" class="world" role="img" aria-label="8×8 世界网格"></div>
+        <div class="status-grid">
+          <div class="stat"><span class="stat-label">当前位置 (row, col)</span><strong id="position">—</strong></div>
+          <div class="stat"><span class="stat-label">已执行步数</span><strong id="steps">0</strong></div>
+          <div class="stat"><span class="stat-label">最后动作</span><strong id="last-action">—</strong></div>
+        </div>
+        <p id="feedback" class="feedback" aria-live="polite">点击方向按钮开始，或者播放一条验证集里的真实轨迹。</p>
+      </section>
+
+      <section class="panel obs-panel" aria-labelledby="obs-title">
+        <div class="panel-head"><h2 id="obs-title">机器看到的：真实观测</h2><span class="tiny">最近邻放大显示</span></div>
+        <div class="obs-stage"><canvas id="obs" width="32" height="32" aria-label="32乘32灰度观测"></canvas></div>
+        <p class="caption">数据文件里的原始观测：黑 = 0，白 = 255。白块由 4×4 = 16 个像素组成。这里放大显示，模型实际输入仍是 32×32。</p>
+        <div class="pixel-facts">
+          <div><span>形状</span><strong>32 × 32 × 1</strong></div>
+          <div><span>dtype</span><strong>uint8</strong></div>
+          <div><span>亮像素</span><strong>16</strong></div>
+          <div><span>取值</span><strong>0 / 255</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel controls" aria-label="操作区">
+      <div class="control-block">
+        <h2>手动推动</h2>
+        <div class="dir-buttons">
+          <button class="dir-button" type="button" data-action="0" aria-label="向上移动">↑ 上</button>
+          <button class="dir-button" type="button" data-action="1" aria-label="向下移动">↓ 下</button>
+          <button class="dir-button" type="button" data-action="2" aria-label="向左移动">← 左</button>
+          <button class="dir-button" type="button" data-action="3" aria-label="向右移动">→ 右</button>
+        </div>
+        <p class="tiny">也可以用键盘方向键。碰到边界时物块停在原地，不会从另一边出现。</p>
+      </div>
+
+      <div class="control-block grow">
+        <h2>回放真实验证轨迹</h2>
+        <div class="demo-controls">
+          <label class="select-label">轨迹
+            <select id="demo-select" aria-label="选择验证集轨迹">
+              <option value="0">seed 9000 · 起点 (5, 1)</option>
+              <option value="1">seed 9001 · 起点 (1, 5)</option>
+              <option value="2">seed 9002 · 起点 (4, 7)</option>
+            </select>
+          </label>
+          <button id="play-button" class="primary" type="button">▶ 播放轨迹</button>
+          <button id="reset-button" class="secondary" type="button">↺ 回到起点</button>
+        </div>
+        <div id="demo-plan" class="plan" aria-label="轨迹动作序列"></div>
+      </div>
+    </section>
+
+    <section class="panel log-panel" aria-labelledby="history-title">
+      <div class="panel-head"><h2 id="history-title">动作历史</h2><span class="tiny">撞墙的步骤会标出来</span></div>
+      <div id="history" class="history"><span class="placeholder">还没有动作。</span></div>
+    </section>
+
+    <p class="footnote">
+      数据来源：<code>experiments/m1_toy/data/validation.npz</code>，这里展示前 3 条验证轨迹（seed 9000–9002）。规则见 <code>config.py</code>：
+      8×8 网格、4 个方向动作、边界裁剪、32×32 uint8 观测。<br>
+      这是 M1.1 的<b>规则环境</b>，不是模型预测，也不是视频生成。M1.2 才会训练编码器和预测器。<br>
+      静态预览：<a href="../../reports/m1_1_preview.png">m1_1_preview.png</a> · <a href="../../reports/m1_1_preview.gif">m1_1_preview.gif</a>
+    </p>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const GRID = 8;
+      const CELL_PX = 4;
+      const OBS_SIZE = 32;
+      const ACTIONS = [
+        { name: "up", label: "上", arrow: "↑", dr: -1, dc: 0 },
+        { name: "down", label: "下", arrow: "↓", dr: 1, dc: 0 },
+        { name: "left", label: "左", arrow: "←", dr: 0, dc: -1 },
+        { name: "right", label: "右", arrow: "→", dr: 0, dc: 1 },
+      ];
+
+      // These three trajectories are copied from validation.npz (rows 0..2).
+      // positions contains the exact states produced by the frozen Python rules.
+      const DEMOS = [
+        {
+          seed: 9000,
+          start: [5, 1],
+          actions: [0, 3, 1, 1, 0, 1, 0, 0, 2, 2, 3, 0],
+          positions: [[5,1],[4,1],[4,2],[5,2],[6,2],[5,2],[6,2],[5,2],[4,2],[4,1],[4,0],[4,1],[3,1]],
+        },
+        {
+          seed: 9001,
+          start: [1, 5],
+          actions: [3, 1, 1, 3, 2, 1, 0, 3, 1, 0, 0, 2],
+          positions: [[1,5],[1,6],[2,6],[3,6],[3,7],[3,6],[4,6],[3,6],[3,7],[4,7],[3,7],[2,7],[2,6]],
+        },
+        {
+          seed: 9002,
+          start: [4, 7],
+          actions: [2, 1, 2, 3, 1, 3, 3, 1, 2, 1, 3, 2],
+          positions: [[4,7],[4,6],[5,6],[5,5],[5,6],[6,6],[6,7],[6,7],[7,7],[7,6],[7,6],[7,7],[7,6]],
+        },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const worldEl = $("world");
+      const canvas = $("obs");
+      const ctx = canvas.getContext("2d");
+      const positionEl = $("position");
+      const stepsEl = $("steps");
+      const lastActionEl = $("last-action");
+      const feedbackEl = $("feedback");
+      const historyEl = $("history");
+      const planEl = $("demo-plan");
+      const demoSelect = $("demo-select");
+      const playButton = $("play-button");
+      const resetButton = $("reset-button");
+      const cells = [];
+
+      const state = {
+        row: 0,
+        col: 0,
+        history: [],
+        trail: new Set(),
+        mode: "manual",
+        demoIndex: 0,
+        demoStep: 0,
+      };
+      let selectedDemo = 0;
+      let playing = false;
+      let timer = null;
+
+      for (let row = 0; row < GRID; row++) {
+        for (let col = 0; col < GRID; col++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.title = `(${row}, ${col})`;
+          worldEl.appendChild(cell);
+          cells.push(cell);
+        }
+      }
+      ctx.imageSmoothingEnabled = false;
+
+      const cellKey = (row, col) => row * GRID + col;
+
+      function move(row, col, actionIndex) {
+        const action = ACTIONS[actionIndex];
+        return {
+          row: Math.min(GRID - 1, Math.max(0, row + action.dr)),
+          col: Math.min(GRID - 1, Math.max(0, col + action.dc)),
+        };
+      }
+
+      function stopTimer() {
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      }
+
+      function updatePlayButton() {
+        if (playing) {
+          playButton.textContent = "⏸ 暂停";
+          return;
+        }
+        const demo = DEMOS[selectedDemo];
+        if (state.mode === "demo" && state.demoIndex === selectedDemo) {
+          if (state.demoStep >= demo.actions.length) {
+            playButton.textContent = "↻ 再播一次";
+          } else if (state.demoStep > 0) {
+            playButton.textContent = "▶ 继续播放";
+          } else {
+            playButton.textContent = "▶ 播放轨迹";
+          }
+        } else {
+          playButton.textContent = "▶ 播放轨迹";
+        }
+      }
+
+      function renderHistory() {
+        historyEl.textContent = "";
+        if (state.history.length === 0) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "placeholder";
+          placeholder.textContent = "还没有动作。用方向键推动物块，或播放一条真实验证轨迹。";
+          historyEl.appendChild(placeholder);
+          return;
+        }
+        state.history.forEach((step, i) => {
+          const action = ACTIONS[step.action];
+          const chip = document.createElement("span");
+          chip.className = "chip" + (step.moved ? "" : " clipped");
+          chip.textContent = `${i + 1}. ${action.arrow} ${action.name}` + (step.moved ? "" : " · 撞墙");
+          chip.title = `(${step.from.row}, ${step.from.col}) → (${step.to.row}, ${step.to.col})`;
+          historyEl.appendChild(chip);
+        });
+      }
+
+      function renderPlan() {
+        planEl.textContent = "";
+        const demo = DEMOS[selectedDemo];
+        const caption = document.createElement("span");
+        caption.className = "plan-caption";
+        caption.textContent = `seed ${demo.seed} · 起点 (${demo.start[0]}, ${demo.start[1]}) · 动作：`;
+        planEl.appendChild(caption);
+        demo.actions.forEach((actionIndex, i) => {
+          const action = ACTIONS[actionIndex];
+          const unit = document.createElement("span");
+          unit.className = "plan-step";
+          unit.textContent = action.arrow;
+          unit.title = `第 ${i + 1} 步：${action.name}`;
+          if (state.mode === "demo" && state.demoIndex === selectedDemo) {
+            if (i < state.demoStep) unit.classList.add("done");
+            if (i === state.demoStep && state.demoStep < demo.actions.length) unit.classList.add("current");
+          }
+          planEl.appendChild(unit);
+        });
+        if (state.mode === "manual") {
+          const note = document.createElement("span");
+          note.className = "plan-caption";
+          note.textContent = " · 自由操作中（点播放会从演示起点重放）";
+          planEl.appendChild(note);
+        }
+      }
+
+      function render() {
+        for (let row = 0; row < GRID; row++) {
+          for (let col = 0; col < GRID; col++) {
+            const cell = cells[row * GRID + col];
+            const isAgent = row === state.row && col === state.col;
+            cell.classList.toggle("agent", isAgent);
+            cell.classList.toggle("trail", state.trail.has(cellKey(row, col)));
+          }
+        }
+        worldEl.setAttribute("aria-label", `8乘8世界网格，物块位于第${state.row}行第${state.col}列`);
+        positionEl.textContent = `(${state.row}, ${state.col})`;
+        stepsEl.textContent = String(state.history.length);
+        if (state.history.length === 0) {
+          lastActionEl.textContent = "—";
+        } else {
+          const last = state.history[state.history.length - 1];
+          const action = ACTIONS[last.action];
+          lastActionEl.textContent = `${action.arrow} ${action.label}${last.moved ? "" : "（撞墙）"}`;
+        }
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, OBS_SIZE, OBS_SIZE);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(state.col * CELL_PX, state.row * CELL_PX, CELL_PX, CELL_PX);
+        renderHistory();
+        renderPlan();
+        updatePlayButton();
+      }
+
+      function applyAction(actionIndex, fromDemo) {
+        const action = ACTIONS[actionIndex];
+        const previous = { row: state.row, col: state.col };
+        const next = move(state.row, state.col, actionIndex);
+        const moved = next.row !== previous.row || next.col !== previous.col;
+        state.row = next.row;
+        state.col = next.col;
+        state.trail.add(cellKey(next.row, next.col));
+        state.history.push({ action: actionIndex, moved, from: previous, to: { ...next } });
+
+        const now = `(${next.row}, ${next.col})`;
+        if (fromDemo) {
+          const demo = DEMOS[state.demoIndex];
+          const label = `第 ${state.demoStep + 1}/${demo.actions.length} 步`;
+          feedbackEl.textContent = moved
+            ? `${label}：${action.arrow} ${action.label}，物块移动到 ${now}。`
+            : `${label}：${action.arrow} ${action.label} 撞到边界，物块仍停在 ${now}（不环绕）。`;
+        } else if (moved) {
+          feedbackEl.textContent = `已执行 ${action.arrow} ${action.label}：(${previous.row}, ${previous.col}) → ${now}。`;
+        } else {
+          feedbackEl.textContent = `撞到边界：${action.arrow} ${action.label} 没有让物块移动，仍停在 ${now}（规则：不环绕）。`;
+        }
+        render();
+      }
+
+      function stopPlayback() {
+        stopTimer();
+        playing = false;
+        updatePlayButton();
+      }
+
+      function loadDemo(index) {
+        stopPlayback();
+        selectedDemo = index;
+        demoSelect.value = String(index);
+        const demo = DEMOS[index];
+        state.mode = "demo";
+        state.demoIndex = index;
+        state.demoStep = 0;
+        state.row = demo.start[0];
+        state.col = demo.start[1];
+        state.history = [];
+        state.trail = new Set([cellKey(state.row, state.col)]);
+        feedbackEl.textContent = `已载入验证轨迹 seed ${demo.seed}（${demo.actions.length} 步）。点「播放轨迹」看动画，或用方向键手动操作。`;
+        render();
+      }
+
+      function manualMove(actionIndex) {
+        stopPlayback();
+        state.mode = "manual";
+        state.demoStep = 0;
+        applyAction(actionIndex, false);
+      }
+
+      function tick() {
+        if (!playing) return;
+        const demo = DEMOS[state.demoIndex];
+        if (state.demoStep >= demo.actions.length) {
+          playing = false;
+          updatePlayButton();
+          return;
+        }
+        const actionIndex = demo.actions[state.demoStep];
+        applyAction(actionIndex, true);
+        state.demoStep += 1;
+        const expected = demo.positions[state.demoStep];
+        if (state.row !== expected[0] || state.col !== expected[1]) {
+          playing = false;
+          feedbackEl.textContent = `校验失败：JS 结果 (${state.row}, ${state.col}) 与验证集 (${expected[0]}, ${expected[1]}) 不一致。`;
+          updatePlayButton();
+          return;
+        }
+        if (state.demoStep >= demo.actions.length) {
+          playing = false;
+          feedbackEl.textContent = `播放完成：seed ${demo.seed} 的 ${demo.actions.length} 个动作都执行完了，结果与 validation.npz 一致。`;
+          updatePlayButton();
+          render();
+          return;
+        }
+        render();
+        timer = setTimeout(tick, 650);
+      }
+
+      function togglePlayback() {
+        if (playing) {
+          stopTimer();
+          playing = false;
+          feedbackEl.textContent = "已暂停。点「继续播放」接着演示，或直接按方向键手动操作。";
+          updatePlayButton();
+          return;
+        }
+        const demo = DEMOS[selectedDemo];
+        if (state.mode !== "demo" || state.demoIndex !== selectedDemo || state.demoStep >= demo.actions.length) {
+          loadDemo(selectedDemo);
+        }
+        playing = true;
+        feedbackEl.textContent = `正在播放验证轨迹 seed ${demo.seed}…`;
+        updatePlayButton();
+        timer = setTimeout(tick, 180);
+      }
+
+      document.querySelectorAll(".dir-button").forEach((button) => {
+        button.addEventListener("click", () => manualMove(Number(button.dataset.action)));
+      });
+      playButton.addEventListener("click", togglePlayback);
+      demoSelect.addEventListener("change", () => loadDemo(Number(demoSelect.value)));
+      resetButton.addEventListener("click", () => loadDemo(selectedDemo));
+
+      window.addEventListener("keydown", (event) => {
+        const keyToAction = { ArrowUp: 0, ArrowDown: 1, ArrowLeft: 2, ArrowRight: 3 };
+        if (!(event.key in keyToAction)) return;
+        const tag = event.target && event.target.tagName;
+        if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+        event.preventDefault();
+        manualMove(keyToAction[event.key]);
+      });
+
+      loadDemo(0);
+    })();
+  </script>
+</body>
+</html>
