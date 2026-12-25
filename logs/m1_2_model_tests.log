@@ -1,0 +1,12 @@
+test_backward_reaches_online_encoder_and_predictor_only (experiments.m1_toy.test_models.ModelContractTests.test_backward_reaches_online_encoder_and_predictor_only) ... ok
+test_encoder_output_shape (experiments.m1_toy.test_models.ModelContractTests.test_encoder_output_shape) ... ok
+test_normalized_mse_known_values (experiments.m1_toy.test_models.ModelContractTests.test_normalized_mse_known_values) ... ok
+test_parameter_counts_match_trainable_subset (experiments.m1_toy.test_models.ModelContractTests.test_parameter_counts_match_trainable_subset) ... ok
+test_predictor_output_shape_and_action_effect (experiments.m1_toy.test_models.ModelContractTests.test_predictor_output_shape_and_action_effect) ... ok
+test_target_encoder_is_frozen_and_ema_updates_it (experiments.m1_toy.test_models.ModelContractTests.test_target_encoder_is_frozen_and_ema_updates_it) ... ok
+test_variance_regularizer_zero_for_spread_latents (experiments.m1_toy.test_models.ModelContractTests.test_variance_regularizer_zero_for_spread_latents) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.107s
+
+OK

@@ -1,0 +1,23 @@
+test_default_split_sizes_and_disjoint_seeds (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_default_split_sizes_and_disjoint_seeds) ... ok
+test_each_action_from_center (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_each_action_from_center) ... ok
+test_frozen_config_values (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_frozen_config_values) ... ok
+test_generated_actions_cover_all_four_directions (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_generated_actions_cover_all_four_directions) ... ok
+test_generated_observations_match_positions (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_generated_observations_match_positions) ... ok
+test_invalid_inputs_raise (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_invalid_inputs_raise) ... ok
+test_render_observation_shape_and_values (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_render_observation_shape_and_values) ... ok
+test_rollout_obeys_dynamics_and_shapes (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_rollout_obeys_dynamics_and_shapes) ... ok
+test_same_seed_is_reproducible_and_seeds_differ (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_same_seed_is_reproducible_and_seeds_differ) ... ok
+test_trajectory_signatures_align_with_trajectories (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_trajectory_signatures_align_with_trajectories) ... ok
+test_walls_clip_not_wrap (experiments.m1_toy.test_toy_world.ToyWorldContractTests.test_walls_clip_not_wrap) ... ok
+test_backward_reaches_online_encoder_and_predictor_only (experiments.m1_toy.test_models.ModelContractTests.test_backward_reaches_online_encoder_and_predictor_only) ... ok
+test_encoder_output_shape (experiments.m1_toy.test_models.ModelContractTests.test_encoder_output_shape) ... ok
+test_normalized_mse_known_values (experiments.m1_toy.test_models.ModelContractTests.test_normalized_mse_known_values) ... ok
+test_parameter_counts_match_trainable_subset (experiments.m1_toy.test_models.ModelContractTests.test_parameter_counts_match_trainable_subset) ... ok
+test_predictor_output_shape_and_action_effect (experiments.m1_toy.test_models.ModelContractTests.test_predictor_output_shape_and_action_effect) ... ok
+test_target_encoder_is_frozen_and_ema_updates_it (experiments.m1_toy.test_models.ModelContractTests.test_target_encoder_is_frozen_and_ema_updates_it) ... ok
+test_variance_regularizer_zero_for_spread_latents (experiments.m1_toy.test_models.ModelContractTests.test_variance_regularizer_zero_for_spread_latents) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.135s
+
+OK

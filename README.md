@@ -16,7 +16,16 @@ Start-Process .\experiments\m1_toy\viewer.html
 
 ![M1.1 玩具世界预览](reports/m1_1_preview.png)
 
-另见 [动画 GIF](reports/m1_1_preview.gif) 和 [界面截图](reports/m1_1_viewer_screenshot.png)。这些是 **M1.1 的规则环境和真实数据** 的可视化，不是模型预测或视频生成；M1.2 才训练模型。
+另见 [动画 GIF](reports/m1_1_preview.gif) 和 [界面截图](reports/m1_1_viewer_screenshot.png)。这些是 **M1.1 的规则环境和真实数据** 的可视化，不是模型预测或视频生成。M1.2 的训练结果见下方「M1.2 训练结果」。
+
+## M1.2 训练结果
+
+![M1.2 训练曲线与潜表征诊断](reports/m1_2_training_curves.png)
+
+- 单种子（seed 0）管线检查：验证 normalized latent MSE 从 1.85608 降到 **0.00631**；状态不变参考为 0.07845。
+- 动作 top-1（物块确实移动的验证转移）：**100%**（2750 条）；随机水平 25%。位置线性探针 MSE 0.00158（均值基线 0.10234）。
+- 潜表征未坍缩：online std 1.258、有效秩 4.33。
+- 完整报告：[M1.2 训练报告](reports/M1_2_训练报告.md)。**这不是 M1 最终验收**；下一小步 M1.3 是忽略动作基线的三随机种子正式对比。
 
 ## 当前进度
 
@@ -30,7 +39,8 @@ Start-Process .\experiments\m1_toy\viewer.html
   - M1.0 实验方案 v1.0 已冻结：[M1 实验方案](reports/M1_实验方案.md)
   - M1.1 玩具世界与数据已通过：[M1.1 报告](reports/M1_1_玩具世界与数据报告.md)；11 项契约测试通过，数据可确定性重建
   - M1.1 可视化已补充：静态预览图、动画 GIF、离线交互式玩具世界查看器
-  - **下一步：M1.2** 编写小编码器、动作条件预测器和训练循环（尚未开始）
+  - M1.2 最小动作条件模型训练与诊断已通过（seed 0；2026-12-25）：[M1.2 训练报告](reports/M1_2_训练报告.md)
+  - **下一步：M1.3** 训练忽略动作基线，在 seed 0、1、2 上做正式对比（尚未开始）
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
 ## 项目日志
@@ -62,6 +72,14 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 .\.venv\Scripts\python.exe -m experiments.m1_toy.make_preview
 ```
 
+## 复现 M1.2 训练
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest experiments.m1_toy.test_toy_world experiments.m1_toy.test_models -v
+.\.venv\Scripts\python.exe -m experiments.m1_toy.train_m1_2
+.\.venv\Scripts\python.exe -m experiments.m1_toy.plot_m1_2
+```
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。
@@ -77,7 +95,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `执行日志.md` | 每次执行的工作记录与下一步 |
 | `学习规划日志.md` | 当前学习重点、概念讲解与系统学习清单 |
 | `AGENTS.md` | 每次执行后的日志/验证/提交约定 |
-| `experiments/m1_toy/` | M1 玩具世界、数据生成、契约测试、预览生成和交互式查看器 |
+| `experiments/m1_toy/` | M1 玩具世界、数据生成、模型/训练/绘图脚本、契约测试和交互式查看器 |
 | `reports/` | 每个阶段的检查/实验报告与机器可读结果 |
 | `scripts/` | 可直接运行的小脚本；当前只有环境检查 |
 | `logs/` | 安装和检查日志 |
@@ -85,6 +103,6 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `.venv/` | 本项目的独立 Python 环境（已被 Git 忽略） |
 | `.wheelhouse/` | 离线安装备份（已被 Git 忽略） |
 
-## 下一步（M1.2）
+## 下一步（M1.3）
 
-暂不安装仿真器、ROS 或购买任何硬件。M1.2 先实现小编码器（图像 → 潜表征）和动作条件预测器（当前潜表征 + 动作 → 下一步潜表征），用单位化潜空间误差训练，在验证集上监控并检查是否出现表示坍缩。通过后再做 M1.3：与“状态不变”“忽略动作”两个基线正式比较。
+暂不安装仿真器、ROS 或购买任何硬件。M1.3 用与 M1.2 相同的模型配置（固定不再调参）训练“忽略动作”基线，在 seed 0、1、2 上分别与动作条件模型、“状态不变”基线比较。M1 正式通过门槛：动作条件模型在每个种子上的留出验证集归一化潜空间 MSE 都低于两个基线，并同时报告动作敏感性与 1/2/3/5 步 rollout。细节见 [M1.2 训练报告](reports/M1_2_训练报告.md) 第 9 节。
