@@ -269,6 +269,20 @@ def main() -> int:
     main_metrics = json.loads((REPORTS_DIR / "m1_2_seed0_metrics.json").read_text(encoding="utf-8"))
     final = main_metrics["final"]
     diagnostics = main_metrics["final_diagnostics"]
+    train_config = main_metrics["config"]
+    steps_per_epoch = (main_metrics["train_transitions"] + train_config["batch_size"] - 1) // train_config["batch_size"]
+    history_keys = [
+        "epoch",
+        "train_pred_loss",
+        "train_var_loss",
+        "val_loss",
+        "persistence_loss",
+        "online_std",
+        "online_effective_rank",
+        "action_top1_accuracy_when_moved",
+        "true_action_cosine_margin",
+    ]
+    compact_history = [{key: row.get(key) for key in history_keys} for row in main_metrics["history"]]
     data = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "note": "M1.2 single-seed pipeline check. Predicted positions are decoded by a separate diagnostic MLP, not generated pixels.",
@@ -290,6 +304,22 @@ def main() -> int:
             "effectiveRank": final["online_effective_rank"],
             "positionProbeMse": diagnostics["position_probe_mse"],
             "positionMeanBaselineMse": diagnostics["position_mean_baseline_mse"],
+        },
+        "training": {
+            "optimizer": "Adam",
+            "learningRate": train_config["lr"],
+            "batchSize": train_config["batch_size"],
+            "epochs": train_config["epochs"],
+            "stepsPerEpoch": steps_per_epoch,
+            "totalSteps": steps_per_epoch * train_config["epochs"],
+            "trainTransitions": main_metrics["train_transitions"],
+            "evalTransitions": main_metrics["eval_transitions"],
+            "elapsedSeconds": main_metrics["elapsed_seconds"],
+            "parameterCounts": main_metrics["parameter_counts"],
+            "varWeight": train_config["var_weight"],
+            "emaDecay": train_config["ema_decay"],
+            "latentDim": train_config["latent_dim"],
+            "history": compact_history,
         },
         "decoder": {
             "type": "diagnostic MLP 16-128-128-64, trained only on train target-encoder latents",

@@ -1,0 +1,11 @@
+PASS | training flow metadata comes from real training config | {"trainTransitions":"12,288","evalTransitions":"3,072","epochs":"30","batch":"256","steps":"48","trainable":"143,520","target":"136,976","optimizer":"Adam","lr":"0.001","totalSteps":"1,440"}
+PASS | epoch 0 playback shows untrained baseline | val=1.85608, action=25.6%, story=epoch 0 · 随机初始化：权重还没训练。验证预测损
+PASS | both training charts rendered non-empty pixels | lossAlpha=16316, accAlpha=9172
+PASS | main prediction lab still works before training playback | pred=(4, 1)
+PASS | slider at epoch 10 shows the recorded values and explanation | val=0.02376, action=59.6%, story=epoch 10 · 表征正在形成：online std 升到
+PASS | final epoch 30 shows converged real metrics and restart option | 0.00631, 100.0%, 1,440, ↻ 再播一次
+PASS | play button restarts from 0 and advances epochs | {"epoch":3,"button":"⏸ 暂停"}
+PASS | pause stops the training playback | epoch 3 / 30 -> epoch 3 / 30
+PASS | resuming playback reaches epoch 30 with final metrics | epoch 30 / 30
+PASS | blind-observation audit remains functional after adding playback | {"pressed":"true","pred":"(5, 5)","white":0}
+SUMMARY: 10/10 training-playback checks passed

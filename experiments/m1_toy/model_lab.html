@@ -144,10 +144,40 @@
     .audit-card .asub { margin-top: 5px; color: #819ab2; font-size: 11px; line-height: 1.55; }
     .audit-bottom { margin-top: 12px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(94,234,212,.18); background: rgba(94,234,212,.055); color: #b8d9d6; font-size: 13px; line-height: 1.65; }
     .audit-bottom b { color: var(--accent); }
+    .jump-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+    .jump-links a { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; border: 1px solid #2b4b64; background: rgba(11,28,48,.72); color: #a8d5d0; font-size: 12px; font-weight: 600; text-decoration: none; }
+    .jump-links a:hover { border-color: var(--accent); background: #102a3b; color: var(--text); }
+    .training-playback { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.45fr); gap: 16px; margin-top: 14px; align-items: start; }
+    .flow-card, .play-card { min-width: 0; padding: 16px 18px; border: 1px solid #1c3651; border-radius: 18px; background: #0b1c30; }
+    .flow-card h3, .play-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--text); }
+    .flow-step { display: flex; align-items: flex-start; gap: 9px; margin-top: 9px; }
+    .flow-num { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(94,234,212,.12); color: var(--accent); font-size: 12px; font-weight: 700; margin-top: 1px; }
+    .flow-step p { margin: 0; color: #b7cde0; font-size: 12px; line-height: 1.58; }
+    .flow-step p b { color: var(--text); }
+    .flow-step code { color: #a7e8df; font-size: 11px; }
+    .flow-note { margin-top: 12px; padding: 10px 11px; border-radius: 11px; background: #081524; border: 1px solid var(--line); color: #94aec5; font-size: 12px; line-height: 1.65; }
+    .flow-note b { color: var(--amber-light); }
+    .play-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .train-play { color: #042f2e; background: linear-gradient(135deg, #5eead4, #2dd4bf); border-color: transparent; }
+    .train-play:hover { background: linear-gradient(135deg, #99f6e4, #5eead4); border-color: transparent; }
+    #epoch-slider { flex: 1; min-width: 140px; }
+    .epoch-badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 9px; border: 1px solid #2b4c66; background: #081524; color: var(--amber-light); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .train-canvas-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 11px; }
+    .chart-box { padding: 8px 10px 5px; background: #081524; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    .chart-box .ctitle { margin-bottom: 3px; color: #bdd0e3; font-size: 12px; font-weight: 600; }
+    .chart-box canvas { display: block; width: 100%; height: 190px; }
+    .train-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 11px; }
+    .train-stat { padding: 8px 10px; background: #081524; border: 1px solid var(--line); border-radius: 11px; min-width: 0; }
+    .train-stat span { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .train-stat strong { display: block; margin-top: 2px; color: var(--text); font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .train-story { margin-top: 11px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(94,234,212,.18); background: rgba(94,234,212,.045); color: #b9d7d4; font-size: 12px; line-height: 1.65; min-height: 59px; }
+    .train-story b { color: var(--accent); }
+    .train-foot { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 12px; }
     @media (max-width: 1080px) {
       .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .audit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .training-playback { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
@@ -159,6 +189,8 @@
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: 1fr; }
       .audit-grid { grid-template-columns: 1fr 1fr; }
+      .train-canvas-grid { grid-template-columns: 1fr; }
+      .train-stats { grid-template-columns: 1fr 1fr; }
       .topnav a.doc { margin-left: 0; }
       #current-obs { width: min(100%, 170px); }
     }
@@ -176,6 +208,11 @@
       <div class="eyebrow"><span class="pulse"></span> M1.2 模型实验室 <span class="sep">·</span> 单种子管线检查</div>
       <h1>让模型先<span>猜下一步</span></h1>
       <p class="lede">给它当前 32×32 观测和一个动作，它不会生成像素，而是在潜空间里预测下一步。下面用一个<b>独立的诊断解码器</b>把预测的潜表征翻成“物块会在哪里”，让你能直观看到它想对了没有。</p>
+      <div class="jump-links" aria-label="页面快速跳转">
+        <a href="#prediction-lab">① 先猜后看：模型预测 ↓</a>
+        <a href="#training-lab">② 训练过程回放 ↓</a>
+        <a href="#audit-lab">③ 防偷看审计 ↓</a>
+      </div>
     </header>
 
     <div class="notice"><b>注意：</b><span>这是 M1.2 的单种子开发性检查，<b>不是整个 M1 的正式验收</b>。正式的三随机种子、忽略动作基线对比在 M1.3 完成。</span></div>
@@ -189,7 +226,7 @@
     </section>
 
     <main>
-      <section class="panel" aria-labelledby="lab-title">
+      <section class="panel" id="prediction-lab" aria-labelledby="lab-title">
         <div class="panel-head"><h2 id="lab-title">先猜后看 · 模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
         <p class="intro">模型只看左边当前的 32×32 图和你选的动作。页面会<b>先隐藏真实答案</b>：第 3 栏先出现模型猜测的下一步位置，你看完后再点第 4 栏的「揭晓真实下一步」。预测位置不是生成的图片，而是诊断解码器从预测潜表征读出的结果。</p>
 
@@ -262,7 +299,7 @@
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="audit-title">
+      <section class="panel" id="audit-lab" aria-labelledby="audit-title">
         <div class="panel-head"><h2 id="audit-title">它有没有偷看答案？</h2><span class="badge">因果干预 · 冻结模型</span></div>
         <p class="audit-intro"><b>你点选的动作是模型的合法输入，不是偷看。</b>动作条件预测要回答的正是“如果做这个动作，下一步会怎样”。模型从未收到真实下一帧、下一位置或验证集记录的动作标签。为检查它有没有作弊，我们在<b>不改任何权重</b>的情况下故意拿掉或换错输入，看结果怎么变：</p>
         <div class="audit-grid">
@@ -275,17 +312,44 @@
         <div class="audit-bottom"><b>怎么读：</b>把当前图遮住，准确率从 99.71% 掉到接近随机；换错图或动作，预测会跟着错配后的输入走，而不是仍贴着原答案；对从未见过的新轨迹仍保持高准确率。说明它依赖的是<b>当前像素 + 你给的动作</b>，而不是预存的真实下一步或记录的真动作。上面的“蒙住当前观测”按钮就是第一项探针的现场版。</div>
       </section>
 
-      <section class="panel" aria-labelledby="training-title">
-        <div class="panel-head"><h2 id="training-title">训练过程一瞥</h2><span class="tiny">seed 0 · 30 epochs · 目标端 EMA + 方差正则</span></div>
-        <div class="training-layout">
-          <a class="chart-wrap" href="../../reports/m1_2_training_curves.png" target="_blank" rel="noopener" title="点击查看完整诊断图">
-            <img src="../../reports/m1_2_training_curves.png" alt="M1.2 训练曲线：验证损失、动作 top-1、位置探针和健康检查摘要">
-          </a>
-          <div class="training-notes">
-            <div class="note-card"><div class="n">WHAT IT LEARNED</div><p>从 32×32 图编码出 <b>16 维潜表征</b>；预测器用当前表征 + 动作，预测下一步的表征。目标端是 online 编码器的 <b>EMA 副本</b>，不回传梯度。</p></div>
-            <div class="note-card"><div class="n">READ THE NUMBERS</div><p>验证损失从 <b>1.856 → 0.00631</b>；状态不变参考 0.07845。动作 top-1（物块确实移动的 2750 条转移）达 <b>100%</b>，随机为 25%。</p></div>
-            <div class="note-card"><div class="n">DON'T BE FOOLED BY LOW LOSS</div><p>epoch 1 的验证损失一度更低，但当时表征还没发展、动作 top-1 约等于瞎猜。<b>损失必须和动作/表征诊断一起读。</b></p></div>
-            <div class="doc-links"><a href="../../reports/M1_2_训练报告.md">完整训练报告</a><a href="../../reports/m1_2_seed0_metrics.json">原始指标 JSON</a><a href="viewer.html">M1.1 世界查看器</a></div>
+      <section class="panel" id="training-lab" aria-labelledby="training-title">
+        <div class="panel-head"><h2 id="training-title">训练过程回放：模型是怎样训出来的</h2><span class="badge">真实训练日志 · seed 0</span></div>
+        <p class="audit-intro"><b>训练素材完全来自本项目自己的 8×8 玩具世界</b>，不是真实相机，也没有任何预训练权重。每个样本是「当前 32×32 图像 + 动作 + 下一帧 32×32 图像」：<b id="flow-train-transitions">—</b> 个训练转移、<b id="flow-eval-transitions">—</b> 个验证转移。权重从随机初始化开始，训练 <b id="flow-epochs">—</b> 轮。拖动滑块或点播放，看每一轮的真实指标怎么变。</p>
+        <div class="training-playback">
+          <div class="flow-card">
+            <h3>一次参数更新做了什么？</h3>
+            <div class="flow-step"><span class="flow-num">1</span><p><b>采一个 batch：</b>从训练转移中随机取 <b id="flow-batch-size">—</b> 个「当前图、动作、下一帧」；一个 epoch 有 <b id="flow-steps-per-epoch">—</b> 个 batch，所以 1 个 epoch = 那么多次参数更新。</p></div>
+            <div class="flow-step"><span class="flow-num">2</span><p><b>online 编码：</b>当前图 → <code>E_online</code> → <code>z_t</code>（16 维）。<code>E_online</code> 是随机初始化的小卷积网络，可训练。</p></div>
+            <div class="flow-step"><span class="flow-num">3</span><p><b>条件预测：</b><code>z_t</code> 拼上动作 one-hot(4维) → 预测器 <code>P</code> → 预测的下一步表征 <code>ẑ_{t+1}</code>（16 维）。</p></div>
+            <div class="flow-step"><span class="flow-num">4</span><p><b>构造目标：</b>真实下一帧 → <code>E_target</code> → <code>z⁺_{t+1}</code>。它不接收梯度；初始等于 <code>E_online</code>，每步按 <b>EMA 0.99</b> 慢慢跟随 online。</p></div>
+            <div class="flow-step"><span class="flow-num">5</span><p><b>算损失：</b>两者各自 L2 归一化后算平方距离（0–4），再 <code>+0.1 × 方差正则</code>。报告的验证损失只用纯预测项，不含正则。</p></div>
+            <div class="flow-step"><span class="flow-num">6</span><p><b>反向传播并更新：</b><code>zero_grad → backward → Adam.step</code> 更新 online 编码器和预测器；最后 <code>target = 0.99×target + 0.01×online</code>。</p></div>
+            <div class="flow-note">可训练参数 <b id="flow-trainable">—</b>；目标编码器 <b id="flow-target">—</b>，仅 EMA 更新，不接收梯度。优化器 <b id="flow-optimizer">—</b>，学习率 <b id="flow-lr">—</b>，batch <b id="flow-batch-note">—</b>，共 <b id="flow-total-steps">—</b> 次更新。</div>
+          </div>
+          <div class="play-card">
+            <h3>每一轮真的发生了什么？（可拖动 / 播放）</h3>
+            <div class="play-controls">
+              <button id="train-play" class="train-play" type="button">▶ 播放训练过程</button>
+              <input id="epoch-slider" type="range" min="0" max="30" value="0" step="1" aria-label="选择训练epoch">
+              <span id="train-epoch-label" class="epoch-badge">epoch 0 / 30</span>
+            </div>
+            <div class="train-canvas-grid">
+              <div class="chart-box"><div class="ctitle">损失：训练预测 vs 验证预测（对数刻度）</div><canvas id="train-loss-canvas" width="900" height="300" aria-label="训练与验证损失随epoch变化的曲线"></canvas></div>
+              <div class="chart-box"><div class="ctitle">验证动作 top-1（只统计物块真的移动的样本）</div><canvas id="train-action-canvas" width="900" height="300" aria-label="验证动作top1随epoch变化的曲线"></canvas></div>
+            </div>
+            <div class="train-stats">
+              <div class="train-stat"><span>训练预测损失（纯 MSE）</span><strong id="train-stat-train">—</strong></div>
+              <div class="train-stat"><span>验证预测损失</span><strong id="train-stat-val">—</strong></div>
+              <div class="train-stat"><span>验证动作 top-1（移动样本）</span><strong id="train-stat-action">—</strong></div>
+              <div class="train-stat"><span>online 潜表征 std</span><strong id="train-stat-std">—</strong></div>
+              <div class="train-stat"><span>online 有效秩</span><strong id="train-stat-rank">—</strong></div>
+              <div class="train-stat"><span>累计参数更新步数</span><strong id="train-stat-steps">0</strong></div>
+            </div>
+            <div id="train-story" class="train-story" aria-live="polite">—</div>
+            <div class="train-foot">
+              <div class="doc-links"><a href="../../reports/M1_2_训练报告.md">完整训练报告</a><a href="../../reports/m1_2_seed0_metrics.json">原始逐轮指标 JSON</a><a href="../../reports/m1_2_training_curves.png" target="_blank" rel="noopener">静态诊断大图 ↗</a><a href="viewer.html">M1.1 世界查看器</a></div>
+              <span class="tiny">曲线读取自真实训练日志的 31 行记录（epoch 0–30），不是事后编的动画。</span>
+            </div>
           </div>
         </div>
       </section>
@@ -514,6 +578,210 @@
         render();
       });
       render();
+
+      // ---- Training-process playback (real per-epoch history) -------------------
+      const TRAIN = DATA.training;
+      const HIST = TRAIN.history;
+      const EPOCHS = HIST.length - 1;
+      const epochSlider = $("epoch-slider");
+      let trainEpoch = 0;
+      let trainPlaying = false;
+      let trainTimer = null;
+      epochSlider.max = String(EPOCHS);
+      $("flow-train-transitions").textContent = Number(TRAIN.trainTransitions).toLocaleString("en-US");
+      $("flow-eval-transitions").textContent = Number(TRAIN.evalTransitions).toLocaleString("en-US");
+      $("flow-epochs").textContent = String(TRAIN.epochs);
+      $("flow-batch-size").textContent = String(TRAIN.batchSize);
+      $("flow-steps-per-epoch").textContent = String(TRAIN.stepsPerEpoch);
+      $("flow-trainable").textContent = Number(TRAIN.parameterCounts.trainable).toLocaleString("en-US");
+      $("flow-target").textContent = Number(TRAIN.parameterCounts.target_encoder).toLocaleString("en-US");
+      $("flow-optimizer").textContent = TRAIN.optimizer;
+      $("flow-lr").textContent = String(TRAIN.learningRate);
+      $("flow-batch-note").textContent = String(TRAIN.batchSize);
+      $("flow-total-steps").textContent = Number(TRAIN.totalSteps).toLocaleString("en-US");
+
+      function chartSurface(canvas) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(160, Math.round(rect.height || 190));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '12px "Segoe UI", "Microsoft YaHei", sans-serif';
+        ctx.textBaseline = "middle";
+        return { ctx, w, h };
+      }
+
+      function drawSeries(ctx, hist, xp, yp, key, color, dash) {
+        ctx.beginPath();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = color;
+        ctx.setLineDash(dash || []);
+        let started = false;
+        hist.forEach((row, i) => {
+          const value = row[key];
+          if (value === null || value === undefined) return;
+          const x = xp(i), y = yp(value);
+          if (!started) { ctx.moveTo(x, y); started = true; }
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function drawTrainingCharts(epoch) {
+        const surface = chartSurface($("train-loss-canvas"));
+        const { ctx, w, h } = surface;
+        const left = 62, right = w - 14, top = 31, bottom = h - 29;
+        const xp = (i) => left + (i / EPOCHS) * (right - left);
+        const logMin = Math.log10(0.0022), logMax = Math.log10(3.0);
+        const yp = (value) => bottom - ((Math.log10(value) - logMin) / (logMax - logMin)) * (bottom - top);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(148,163,184,.16)";
+        ctx.fillStyle = "#819ab2";
+        ctx.textAlign = "right";
+        [0.003, 0.01, 0.03, 0.1, 0.3, 1].forEach((tick) => {
+          const y = yp(tick);
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+          ctx.fillText(String(tick), left - 7, y);
+        });
+        ctx.textAlign = "center";
+        [0, 5, 10, 15, 20, 25, 30].forEach((tick) => {
+          if (tick > EPOCHS) return;
+          const x = xp(tick);
+          ctx.strokeStyle = "rgba(148,163,184,.10)";
+          ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+          ctx.fillStyle = "#819ab2";
+          ctx.fillText(String(tick), x, bottom + 14);
+        });
+        ctx.strokeStyle = "rgba(148,163,184,.35)";
+        ctx.beginPath(); ctx.moveTo(left, bottom); ctx.lineTo(right, bottom); ctx.stroke();
+        // legend
+        const legend = [["#5eead4", "训练预测", []], ["#fbbf24", "验证预测", []], ["#94a3b8", "状态不变参考", [6, 5]]];
+        let lx = left;
+        ctx.textAlign = "left";
+        for (const [color, label, dash] of legend) {
+          ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.setLineDash(dash);
+          ctx.beginPath(); ctx.moveTo(lx, 13); ctx.lineTo(lx + 18, 13); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#a9c0d6"; ctx.fillText(label, lx + 24, 13);
+          lx += 28 + ctx.measureText(label).width + 18;
+        }
+        drawSeries(ctx, HIST, xp, yp, "persistence_loss", "#94a3b8", [6, 5]);
+        drawSeries(ctx, HIST, xp, yp, "train_pred_loss", "#5eead4", []);
+        drawSeries(ctx, HIST, xp, yp, "val_loss", "#fbbf24", []);
+        const cursorX = xp(epoch);
+        ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cursorX, top); ctx.lineTo(cursorX, bottom); ctx.stroke();
+        const row = HIST[epoch];
+        for (const [key, color] of [["train_pred_loss", "#5eead4"], ["val_loss", "#fbbf24"], ["persistence_loss", "#94a3b8"]]) {
+          if (row[key] === null || row[key] === undefined) continue;
+          ctx.beginPath(); ctx.arc(cursorX, yp(row[key]), 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = "#07101e"; ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        const acc = chartSurface($("train-action-canvas"));
+        const c2 = acc.ctx, w2 = acc.w, h2 = acc.h;
+        const l2 = 52, r2 = w2 - 14, t2 = 27, b2 = h2 - 29;
+        const xp2 = (i) => l2 + (i / EPOCHS) * (r2 - l2);
+        const yp2 = (value) => b2 - value * (b2 - t2);
+        c2.lineWidth = 1; c2.fillStyle = "#819ab2"; c2.textAlign = "right";
+        [0, 0.25, 0.5, 0.75, 1].forEach((tick) => {
+          const y = yp2(tick);
+          c2.strokeStyle = "rgba(148,163,184,.16)"; c2.beginPath(); c2.moveTo(l2, y); c2.lineTo(r2, y); c2.stroke();
+          c2.fillText(`${tick * 100}%`, l2 - 7, y);
+        });
+        c2.textAlign = "center";
+        [0, 5, 10, 15, 20, 25, 30].forEach((tick) => {
+          if (tick > EPOCHS) return;
+          const x = xp2(tick);
+          c2.fillStyle = "#819ab2"; c2.fillText(String(tick), x, b2 + 14);
+        });
+        c2.setLineDash([5, 5]); c2.strokeStyle = "#64748b"; c2.lineWidth = 1.5;
+        c2.beginPath(); c2.moveTo(l2, yp2(0.25)); c2.lineTo(r2, yp2(0.25)); c2.stroke(); c2.setLineDash([]);
+        c2.textAlign = "right"; c2.fillStyle = "#819ab2"; c2.fillText("随机 25%", r2 - 2, yp2(0.25) - 10);
+        c2.textAlign = "left"; c2.fillStyle = "#5eead4"; c2.fillText("动作 top-1（移动样本）", l2, 13);
+        drawSeries(c2, HIST, xp2, yp2, "action_top1_accuracy_when_moved", "#5eead4", []);
+        const cx2 = xp2(epoch);
+        c2.strokeStyle = "rgba(255,255,255,.35)"; c2.lineWidth = 1;
+        c2.beginPath(); c2.moveTo(cx2, t2); c2.lineTo(cx2, b2); c2.stroke();
+        c2.beginPath(); c2.arc(cx2, yp2(row.action_top1_accuracy_when_moved), 4.5, 0, Math.PI * 2);
+        c2.fillStyle = "#5eead4"; c2.fill(); c2.strokeStyle = "#07101e"; c2.lineWidth = 2; c2.stroke();
+      }
+
+      function trainingStory(epoch, row) {
+        const f5 = (v) => Number(v).toFixed(5);
+        const a1 = pct(row.action_top1_accuracy_when_moved, 1);
+        if (epoch === 0) {
+          return `<b>epoch 0 · 随机初始化：</b>权重还没训练。验证预测损失 ${f5(row.val_loss)}，动作 top-1 ${a1}，大约在瞎猜。此时模型还不会预测下一步。`;
+        }
+        if (epoch <= 2) {
+          return `<b>epoch ${epoch} · 刚起步：</b>online std ${fmt(row.online_std, 3)}，动作 top-1 ${a1}，仍接近随机。验证损失 ${f5(row.val_loss)} 看起来很低，但表征还没发展，不能当成学会——所以不能只挑 loss 最低的轮次。`;
+        }
+        if (epoch <= 10) {
+          return `<b>epoch ${epoch} · 表征正在形成：</b>online std 升到 ${fmt(row.online_std, 3)}、有效秩 ${fmt(row.online_effective_rank, 2)}；动作 top-1 升到 ${a1}。验证损失 ${f5(row.val_loss)} 比刚起步高，是因为目标表征在变强、任务变难，不是模型变坏。`;
+        }
+        if (epoch <= 20) {
+          return `<b>epoch ${epoch} · 动作信息被用起来：</b>验证损失降到 ${f5(row.val_loss)}，动作 top-1 从约 60% 升到 ${a1}；online std 回落到 ${fmt(row.online_std, 3)}，有效秩升到 ${fmt(row.online_effective_rank, 2)}。`;
+        }
+        if (epoch < EPOCHS) {
+          return `<b>epoch ${epoch} · 后段收敛：</b>验证损失 ${f5(row.val_loss)}（向最终的 0.00631 靠近），动作 top-1 ${a1}。online std ${fmt(row.online_std, 3)}、有效秩 ${fmt(row.online_effective_rank, 2)} 基本稳定。`;
+        }
+        return `<b>epoch ${EPOCHS} · 训练完成：</b>${TRAIN.totalSteps.toLocaleString("en-US")} 次更新后，验证损失 ${f5(row.val_loss)}，动作 top-1（移动样本）${a1}，online std ${fmt(row.online_std, 3)}、有效秩 ${fmt(row.online_effective_rank, 2)}。这只是玩具世界上的动作条件预测，仍需 M1.3 正式基线对比。`;
+      }
+
+      function updateTrainPlayButton() {
+        const button = $("train-play");
+        if (trainPlaying) button.textContent = "⏸ 暂停";
+        else if (trainEpoch >= EPOCHS) button.textContent = "↻ 再播一次";
+        else button.textContent = "▶ 播放训练过程";
+      }
+
+      function stopTrainingPlayback() {
+        if (trainTimer !== null) { clearInterval(trainTimer); trainTimer = null; }
+        trainPlaying = false;
+        updateTrainPlayButton();
+      }
+
+      function renderTraining(epoch) {
+        trainEpoch = Math.max(0, Math.min(EPOCHS, Math.round(epoch)));
+        epochSlider.value = String(trainEpoch);
+        const row = HIST[trainEpoch];
+        $("train-epoch-label").textContent = `epoch ${trainEpoch} / ${EPOCHS}`;
+        $("train-stat-train").textContent = row.train_pred_loss === null ? "—" : fmt(row.train_pred_loss, 5);
+        $("train-stat-val").textContent = fmt(row.val_loss, 5);
+        $("train-stat-action").textContent = pct(row.action_top1_accuracy_when_moved, 1);
+        $("train-stat-std").textContent = fmt(row.online_std, 3);
+        $("train-stat-rank").textContent = fmt(row.online_effective_rank, 2);
+        $("train-stat-steps").textContent = (trainEpoch * TRAIN.stepsPerEpoch).toLocaleString("en-US");
+        $("train-story").innerHTML = trainingStory(trainEpoch, row);
+        drawTrainingCharts(trainEpoch);
+        updateTrainPlayButton();
+      }
+
+      $("train-play").addEventListener("click", () => {
+        if (trainPlaying) { stopTrainingPlayback(); return; }
+        if (trainEpoch >= EPOCHS) renderTraining(0);
+        trainPlaying = true;
+        updateTrainPlayButton();
+        trainTimer = setInterval(() => {
+          if (!trainPlaying) return;
+          if (trainEpoch >= EPOCHS) { stopTrainingPlayback(); return; }
+          renderTraining(trainEpoch + 1);
+          if (trainEpoch >= EPOCHS) stopTrainingPlayback();
+        }, 620);
+      });
+      epochSlider.addEventListener("input", () => {
+        stopTrainingPlayback();
+        renderTraining(Number(epochSlider.value));
+      });
+      window.addEventListener("resize", () => renderTraining(trainEpoch));
+      renderTraining(0);
     })();
   </script>
 </body>
