@@ -1,0 +1,16 @@
+# Local Python environment
+.venv/
+.wheelhouse/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

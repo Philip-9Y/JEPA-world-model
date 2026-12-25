@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-25T21:25:57+08:00",
+  "python_version": "3.11.9",
+  "python_executable": "D:\\deepseek harness workplace\\usually\\世界模型JEPA-Grasp\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "result": "PASS",
+  "torch_version": "2.16.0+cu134",
+  "torch_cuda_build": "13.4",
+  "cuda_available": true,
+  "cuda_device_count": 1,
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "compute_capability": "8.9",
+  "total_vram_gib": 8.0,
+  "free_vram_at_start_gib": 6.94,
+  "matmul_size": 1024,
+  "matmul_ms_after_warmup": 0.393,
+  "matmul_max_abs_error_vs_cpu": 8.392333984375e-05,
+  "matmul_matches_cpu": true,
+  "autograd_gradients_finite": true,
+  "peak_allocated_gib": 0.025
+}
