@@ -6,17 +6,24 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 项目愿景、范围边界与 M0–M4 阶段门槛见 [项目立项书](JEPA机械臂抓取项目立项书.md)。
 
-## 先看玩具世界
+## 打开本地网站（UI）
 
-直接打开离线交互界面：[experiments/m1_toy/viewer.html](experiments/m1_toy/viewer.html)，或在该项目目录的 PowerShell 运行：
+两个离线页面（需要 Edge/Chrome 等浏览器，不需要服务器）：
+
+- [M1.1 世界查看器](experiments/m1_toy/viewer.html)：手动推动、键盘控制、回放真实验证轨迹；只展示规则和真实数据。
+- [M1.2 模型实验室](experiments/m1_toy/model_lab.html)：训练指标卡、真实预测/反事实动作查看，以及模型预测 vs 真实规则的下一步位置；下方还有完整训练诊断图。
+
+在项目根目录 PowerShell 中打开：
 
 ```powershell
-Start-Process .\experiments\m1_toy\viewer.html
+$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\viewer.html)).AbsoluteUri
+Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\model_lab.html)).AbsoluteUri
 ```
 
 ![M1.1 玩具世界预览](reports/m1_1_preview.png)
 
-另见 [动画 GIF](reports/m1_1_preview.gif) 和 [界面截图](reports/m1_1_viewer_screenshot.png)。这些是 **M1.1 的规则环境和真实数据** 的可视化，不是模型预测或视频生成。M1.2 的训练结果见下方「M1.2 训练结果」。
+另见 [动画 GIF](reports/m1_1_preview.gif)、[M1.1 界面截图](reports/m1_1_viewer_screenshot.png) 和 [M1.2 模型实验室截图](reports/m1_2_model_lab_screenshot.png)。M1.1 预览是规则环境和真实数据的可视化；M1.2 的模型预测显示在「M1.2 模型实验室」里，其预测位置来自诊断解码器而不是像素生成。
 
 ## M1.2 训练结果
 
@@ -40,6 +47,7 @@ Start-Process .\experiments\m1_toy\viewer.html
   - M1.1 玩具世界与数据已通过：[M1.1 报告](reports/M1_1_玩具世界与数据报告.md)；11 项契约测试通过，数据可确定性重建
   - M1.1 可视化已补充：静态预览图、动画 GIF、离线交互式玩具世界查看器
   - M1.2 最小动作条件模型训练与诊断已通过（seed 0；2026-12-25）：[M1.2 训练报告](reports/M1_2_训练报告.md)
+  - M1.2 网站 UI 已补齐：[M1.2 模型实验室](experiments/m1_toy/model_lab.html)，可查看验证样本、切换动作并比较真实下一步
   - **下一步：M1.3** 训练忽略动作基线，在 seed 0、1、2 上做正式对比（尚未开始）
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
@@ -78,6 +86,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 .\.venv\Scripts\python.exe -m unittest experiments.m1_toy.test_toy_world experiments.m1_toy.test_models -v
 .\.venv\Scripts\python.exe -m experiments.m1_toy.train_m1_2
 .\.venv\Scripts\python.exe -m experiments.m1_toy.plot_m1_2
+.\.venv\Scripts\python.exe -m experiments.m1_toy.export_model_lab
 ```
 
 ## 环境使用约定
@@ -95,7 +104,7 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 | `执行日志.md` | 每次执行的工作记录与下一步 |
 | `学习规划日志.md` | 当前学习重点、概念讲解与系统学习清单 |
 | `AGENTS.md` | 每次执行后的日志/验证/提交约定 |
-| `experiments/m1_toy/` | M1 玩具世界、数据生成、模型/训练/绘图脚本、契约测试和交互式查看器 |
+| `experiments/m1_toy/` | M1 玩具世界、数据生成、模型/训练/绘图/UI 导出脚本、契约测试、世界查看器和模型实验室 |
 | `reports/` | 每个阶段的检查/实验报告与机器可读结果 |
 | `scripts/` | 可直接运行的小脚本；当前只有环境检查 |
 | `logs/` | 安装和检查日志 |

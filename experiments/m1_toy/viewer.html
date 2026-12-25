@@ -30,12 +30,18 @@
         var(--bg);
     }
     .page { width: min(1180px, 100%); margin: 0 auto; padding: 30px 24px 42px; }
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
+    .topnav a { color: #a8bfd3; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid transparent; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .topnav a:hover { background: #10283d; border-color: #2b4c65; color: var(--text); }
+    .topnav a.active { color: #042f2e; background: linear-gradient(135deg, #5eead4, #2dd4bf); }
+    .topnav a.doc { margin-left: auto; border-color: var(--line); color: #8fa9c3; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; color: var(--accent); font-size: 13px; letter-spacing: .04em; font-weight: 600; }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(94,234,212,.12); }
     .sep { color: #58768f; }
     h1 { margin: 12px 0 8px; font-size: clamp(34px, 5vw, 52px); line-height: 1.06; letter-spacing: -.03em; }
     h1 span { color: var(--accent); }
     .lede { margin: 0; max-width: 780px; color: #b5c9dd; font-size: 17px; line-height: 1.7; }
+    .lede a { color: var(--accent); font-weight: 600; }
     h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
     .tiny { color: var(--muted); font-size: 13px; line-height: 1.55; }
     .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; box-shadow: 0 18px 60px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); backdrop-filter: blur(10px); }
@@ -98,15 +104,21 @@
       .panel { border-radius: 18px; padding: 18px; }
       .status-grid { grid-template-columns: 1fr 1fr; }
       .stat:last-child { grid-column: 1 / -1; }
+      .topnav a.doc { margin-left: 0; }
     }
   </style>
 </head>
 <body>
   <div class="page">
+    <nav class="topnav" aria-label="项目页面导航">
+      <a class="active" href="viewer.html">M1.1 世界查看器</a>
+      <a href="model_lab.html">M1.2 模型实验室 →</a>
+      <a class="doc" href="../../reports/M1_2_训练报告.md">训练报告 ↗</a>
+    </nav>
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> M1.1 数据环境预览 <span class="sep">·</span> 还不是训练好的 AI</div>
       <h1>JEPA-Grasp <span>玩具世界</span></h1>
-      <p class="lede">按键盘方向键或下面的按钮推动物块。左边是人容易看懂的世界；右边是机器真正收到的 32×32 灰度观测。现在还没有模型，只有规则和真实数据。</p>
+      <p class="lede">按键盘方向键或下面的按钮推动物块。左边是人容易看懂的世界；右边是机器真正收到的 32×32 灰度观测。这个页面只展示规则与真实数据；想看已经训练好的小模型如何预测下一步，请打开 <a href="model_lab.html">M1.2 模型实验室 →</a></p>
     </header>
 
     <main class="layout">

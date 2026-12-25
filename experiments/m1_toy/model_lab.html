@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEPA-Grasp · M1.2 模型实验室</title>
+  <style>
+    :root {
+      --bg: #07101e;
+      --panel: rgba(16, 31, 51, 0.9);
+      --panel-soft: #0b192c;
+      --line: rgba(125, 211, 252, 0.13);
+      --text: #edf5ff;
+      --muted: #8fa9c3;
+      --accent: #5eead4;
+      --amber: #fbbf24;
+      --amber-light: #fff1b8;
+      --pink: #f472b6;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 620px at 10% -12%, #173a53 0%, transparent 62%),
+        radial-gradient(900px 560px at 105% 0%, #1b3331 0%, transparent 55%),
+        var(--bg);
+    }
+    .page { width: min(1240px, 100%); margin: 0 auto; padding: 24px 24px 42px; }
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; align-items: center; }
+    .topnav a { color: #a8bfd3; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid transparent; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .topnav a:hover { background: #10283d; border-color: #2b4c65; color: var(--text); }
+    .topnav a.active { color: #042f2e; background: linear-gradient(135deg, #5eead4, #2dd4bf); }
+    .topnav a.doc { margin-left: auto; border-color: var(--line); color: #8fa9c3; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; color: var(--accent); font-size: 13px; letter-spacing: .04em; font-weight: 600; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(94,234,212,.12); }
+    .sep { color: #58768f; }
+    h1 { margin: 12px 0 8px; font-size: clamp(34px, 5vw, 52px); line-height: 1.06; letter-spacing: -.03em; }
+    h1 span { color: var(--accent); }
+    .lede { margin: 0; max-width: 920px; color: #b5c9dd; font-size: 17px; line-height: 1.72; }
+    h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+    h3 { margin: 0; font-size: 16px; }
+    .tiny { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .notice { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(251,191,36,.28); background: rgba(251,191,36,.07); color: #fde9ae; font-size: 14px; line-height: 1.6; }
+    .notice b { color: var(--amber); white-space: nowrap; }
+    .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .metric { min-width: 0; padding: 15px 16px 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 42px rgba(0,0,0,.18); }
+    .metric .label { color: var(--muted); font-size: 12px; line-height: 1.45; min-height: 35px; }
+    .metric .value { margin-top: 5px; color: var(--accent); font-size: clamp(22px, 2.3vw, 31px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .metric.amber .value { color: var(--amber); }
+    .metric .sub { margin-top: 5px; color: #7f9ab3; font-size: 12px; line-height: 1.45; }
+    .panel { margin-top: 18px; padding: 22px 24px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 18px 60px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); backdrop-filter: blur(10px); }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+    .badge { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(94,234,212,.24); background: rgba(94,234,212,.08); color: var(--accent); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .intro { color: #a9c0d6; font-size: 14px; line-height: 1.7; margin: 0 0 16px; }
+    .example-bar { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: center; padding: 11px 14px; border-radius: 15px; background: #0a1829; border: 1px solid var(--line); }
+    .range-wrap { display: flex; align-items: center; gap: 10px; flex: 1 1 380px; min-width: 260px; }
+    .range-wrap label { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    input[type="range"] { accent-color: var(--accent); flex: 1; min-width: 120px; height: 24px; cursor: pointer; }
+    #example-label { color: #c1d4e7; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .nav-buttons { display: flex; gap: 7px; flex-wrap: wrap; }
+    button { font: inherit; color: var(--text); cursor: pointer; border: 1px solid #304b67; background: #132941; border-radius: 11px; padding: 8px 12px; font-weight: 600; font-size: 13px; transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+    button:hover { background: #183552; border-color: #59829f; transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .step-card { min-width: 0; padding: 16px; border-radius: 18px; background: #0b1c30; border: 1px solid #1c3651; display: flex; flex-direction: column; }
+    .step-card.highlight { border-color: rgba(94,234,212,.27); background: linear-gradient(180deg, #0c2234 0%, #0a1b2e 100%); }
+    .step-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(94,234,212,.13); color: var(--accent); font-size: 12px; font-weight: 700; }
+    .step-num.amber { background: rgba(251,191,36,.15); color: var(--amber); }
+    #current-obs { display: block; width: min(100%, 196px); height: auto; aspect-ratio: 1; background: #000; border: 1px solid #3a566f; border-radius: 4px; image-rendering: pixelated; margin: 0 auto; box-shadow: 0 0 28px rgba(125,211,252,.08); }
+    .subcaption { margin: 10px 0 0; color: #89a4bd; font-size: 12px; line-height: 1.55; text-align: center; }
+    .big-readout { margin-top: 12px; padding: 9px 11px; border-radius: 11px; background: #081524; border: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .big-readout strong { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+    .action-btn { padding: 12px 8px; font-size: 17px; border-radius: 12px; }
+    .action-btn small { display: block; font-size: 11px; font-weight: 500; color: #8fa9c3; margin-top: 2px; }
+    .action-btn.selected { color: #042f2e; border-color: transparent; background: linear-gradient(135deg, #5eead4, #2dd4bf); }
+    .action-btn.selected small { color: #0f4e49; }
+    .action-meta { margin-top: 11px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .action-meta b { color: var(--amber-light); font-weight: 600; }
+    .mini-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 7px; background: #060f1b; border-radius: 12px; border: 1px solid #1f3a55; aspect-ratio: 1; width: 100%; margin: 0 auto; }
+    .mini-cell { border-radius: 4px; background: #132a43; }
+    .mini-grid.pred .mini-cell.mark { background: radial-gradient(circle at 30% 25%, #d8fffa 0%, #5eead4 45%, #0f9f92 100%); box-shadow: 0 0 18px rgba(94,234,212,.5); transform: scale(1.06); }
+    .mini-grid.truth .mini-cell.mark { background: radial-gradient(circle at 30% 25%, #fff8d2 0%, #fde047 27%, #fbbf24 62%, #d98b07 100%); box-shadow: 0 0 18px rgba(251,191,36,.46); transform: scale(1.06); }
+    .verdict { margin-top: 11px; padding: 9px 11px; border-radius: 11px; font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .verdict.ok { color: #a7f3d0; background: rgba(52,211,153,.09); border: 1px solid rgba(52,211,153,.26); }
+    .verdict.bad { color: #fecdd3; background: rgba(251,113,133,.08); border: 1px solid rgba(251,113,133,.28); }
+    .lab-footer { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    #feedback { color: #b5c9dd; font-size: 13px; line-height: 1.6; flex: 1 1 500px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .legend .teal-dot { background: var(--accent); }
+    .legend .amber-dot { background: var(--amber); }
+    .training-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+    .chart-wrap { border-radius: 16px; overflow: hidden; border: 1px solid #1e3a55; background: #07101e; }
+    .chart-wrap img { display: block; width: 100%; height: auto; }
+    .training-notes { display: flex; flex-direction: column; gap: 10px; }
+    .note-card { padding: 12px 13px; background: #0b1c30; border: 1px solid #1c3651; border-radius: 14px; }
+    .note-card .n { color: var(--accent); font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 4px; }
+    .note-card p { margin: 0; color: #b7cde0; font-size: 13px; line-height: 1.65; }
+    .note-card p b { color: var(--text); }
+    .doc-links { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 2px; }
+    .doc-links a { display: inline-flex; padding: 7px 10px; border: 1px solid #2a4963; border-radius: 10px; color: #9fdcd5; text-decoration: none; font-size: 12px; }
+    .doc-links a:hover { background: #102b3e; }
+    .footnote { margin: 18px 3px 0; color: #7690a8; font-size: 12px; line-height: 1.8; }
+    .footnote code { color: #9db5cc; }
+    @media (max-width: 1080px) {
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .training-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .page { padding: 18px 14px 30px; }
+      .panel { padding: 18px; border-radius: 18px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-grid { grid-template-columns: 1fr; }
+      .topnav a.doc { margin-left: 0; }
+      #current-obs { width: min(100%, 170px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topnav" aria-label="项目页面导航">
+      <a href="viewer.html">← M1.1 世界查看器</a>
+      <a class="active" href="model_lab.html">M1.2 模型实验室</a>
+      <a class="doc" href="../../reports/M1_2_训练报告.md">训练报告 ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> M1.2 模型实验室 <span class="sep">·</span> 单种子管线检查</div>
+      <h1>让模型先<span>猜下一步</span></h1>
+      <p class="lede">给它当前 32×32 观测和一个动作，它不会生成像素，而是在潜空间里预测下一步。下面用一个<b>独立的诊断解码器</b>把预测的潜表征翻成“物块会在哪里”，让你能直观看到它想对了没有。</p>
+    </header>
+
+    <div class="notice"><b>注意：</b><span>这是 M1.2 的单种子开发性检查，<b>不是整个 M1 的正式验收</b>。正式的三随机种子、忽略动作基线对比在 M1.3 完成。</span></div>
+
+    <section class="metrics" aria-label="M1.2 核心指标">
+      <div class="metric"><div class="label">验证集潜空间损失 ↓</div><div class="value" id="metric-val">—</div><div class="sub">状态不变参考 <span id="metric-ref">—</span></div></div>
+      <div class="metric amber"><div class="label">动作 top-1<br>（移动样本）↑</div><div class="value" id="metric-action">—</div><div class="sub">随机猜 25% · 真动作是否最接近</div></div>
+      <div class="metric"><div class="label">online 潜表征标准差</div><div class="value" id="metric-std">—</div><div class="sub">有效秩 <span id="metric-rank">—</span> · 未坍缩</div></div>
+      <div class="metric"><div class="label">位置线性探针 MSE ↓</div><div class="value" id="metric-probe">—</div><div class="sub">只猜均值 <span id="metric-mean">—</span></div></div>
+      <div class="metric"><div class="label">诊断位置解码准确率</div><div class="value" id="metric-decode">—</div><div class="sub">仅用于可视化 · 不是像素重建</div></div>
+    </section>
+
+    <main>
+      <section class="panel" aria-labelledby="lab-title">
+        <div class="panel-head"><h2 id="lab-title">模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
+        <p class="intro">模型只看到左边当前的 32×32 图和你选的动作。中间的“预测”不是生成的图片，而是诊断解码器从预测潜表征读出的下一步位置；右边是 8×8 世界的真实规则结果。你可以切换任意动作，看看模型的反事实预测是否与规则一致。</p>
+
+        <div class="example-bar">
+          <div class="range-wrap"><label for="example-slider">验证转移</label><input id="example-slider" type="range" min="0" max="3071" value="0" step="1"><span id="example-label">—</span></div>
+          <div class="nav-buttons">
+            <button id="prev-button" type="button">← 上一条</button>
+            <button id="next-button" type="button">下一条 →</button>
+            <button id="random-button" type="button">随机</button>
+            <button id="error-button" type="button">跳到错误例</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <article class="step-card">
+            <div class="step-title"><span class="step-num">1</span><h3>模型输入：当前观测</h3></div>
+            <canvas id="current-obs" width="32" height="32" aria-label="当前观测的32乘32灰度图"></canvas>
+            <p class="subcaption">32×32 灰度观测（最近邻放大）<br>黑 = 0，白 = 255</p>
+            <div class="big-readout"><span>当前真实位置</span><strong id="current-pos">—</strong></div>
+          </article>
+
+          <article class="step-card highlight">
+            <div class="step-title"><span class="step-num">2</span><h3>你选的动作</h3></div>
+            <div class="actions" aria-label="选择动作">
+              <button class="action-btn" type="button" data-action="0">↑ 上<small>row − 1</small></button>
+              <button class="action-btn" type="button" data-action="1">↓ 下<small>row + 1</small></button>
+              <button class="action-btn" type="button" data-action="2">← 左<small>col − 1</small></button>
+              <button class="action-btn" type="button" data-action="3">→ 右<small>col + 1</small></button>
+            </div>
+            <div class="action-meta" id="action-meta">—</div>
+            <p class="subcaption" style="text-align:left;margin-top:auto">预测器只接收“当前潜表征 + 这个动作”。碰到边界时规则会让物块停住。</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-title"><span class="step-num">3</span><h3>模型预测的下一步</h3></div>
+            <div id="predicted-grid" class="mini-grid pred" role="img" aria-label="模型预测的下一步位置"></div>
+            <div class="big-readout"><span>解码位置（潜表征读出）</span><strong id="predicted-pos">—</strong></div>
+            <div id="verdict" class="verdict ok">—</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-title"><span class="step-num amber">4</span><h3>真实规则的下一步</h3></div>
+            <div id="truth-grid" class="mini-grid truth" role="img" aria-label="真实规则给出的下一步位置"></div>
+            <div class="big-readout"><span>真实位置</span><strong id="truth-pos">—</strong></div>
+            <p class="subcaption" style="text-align:left">这是冻结的 8×8 玩具规则从当前真实位置算出的结果，不是模型的输出。</p>
+          </article>
+        </div>
+
+        <div class="lab-footer">
+          <div id="feedback" aria-live="polite">正在载入验证预测数据……</div>
+          <div class="legend"><span><i class="teal-dot"></i>模型预测（诊断解码）</span><span><i class="amber-dot"></i>真实规则下一步</span></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="training-title">
+        <div class="panel-head"><h2 id="training-title">训练过程一瞥</h2><span class="tiny">seed 0 · 30 epochs · 目标端 EMA + 方差正则</span></div>
+        <div class="training-layout">
+          <a class="chart-wrap" href="../../reports/m1_2_training_curves.png" target="_blank" rel="noopener" title="点击查看完整诊断图">
+            <img src="../../reports/m1_2_training_curves.png" alt="M1.2 训练曲线：验证损失、动作 top-1、位置探针和健康检查摘要">
+          </a>
+          <div class="training-notes">
+            <div class="note-card"><div class="n">WHAT IT LEARNED</div><p>从 32×32 图编码出 <b>16 维潜表征</b>；预测器用当前表征 + 动作，预测下一步的表征。目标端是 online 编码器的 <b>EMA 副本</b>，不回传梯度。</p></div>
+            <div class="note-card"><div class="n">READ THE NUMBERS</div><p>验证损失从 <b>1.856 → 0.00631</b>；状态不变参考 0.07845。动作 top-1（物块确实移动的 2750 条转移）达 <b>100%</b>，随机为 25%。</p></div>
+            <div class="note-card"><div class="n">DON'T BE FOOLED BY LOW LOSS</div><p>epoch 1 的验证损失一度更低，但当时表征还没发展、动作 top-1 约等于瞎猜。<b>损失必须和动作/表征诊断一起读。</b></p></div>
+            <div class="doc-links"><a href="../../reports/M1_2_训练报告.md">完整训练报告</a><a href="../../reports/m1_2_seed0_metrics.json">原始指标 JSON</a><a href="viewer.html">M1.1 世界查看器</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="footnote">
+      这个页面展示的是 M1.2 在验证集上的预测，不是新的训练。模型输入只含当前 32×32 灰度观测和动作；显示用的位置来自一个<b>诊断位置解码器</b>（在 train 目标潜表征上训练的独立 MLP，不参与世界模型的训练目标），不是模型生成像素。<br>
+      数据：<code>experiments/m1_toy/model_lab_data.js</code>（由 <code>export_model_lab.py</code> 从训练好的 checkpoint 和 <code>validation.npz</code> 导出）· <span id="decoder-note">解码器验证信息载入中</span><br>
+      诊断解码器在验证集“实际动作”的下一步位置上精确匹配 <span id="decoder-acc">—</span>。它只是可视化读数，不是 M1 的正式验收指标。
+    </p>
+  </div>
+
+  <script src="model_lab_data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const DATA = window.MODEL_LAB_DATA;
+      if (!DATA) {
+        document.getElementById("feedback").textContent = "无法加载 model_lab_data.js。请先在项目根目录运行 export_model_lab.py。";
+        return;
+      }
+      const ACTIONS = [
+        { name: "up", label: "上", arrow: "↑", dr: -1, dc: 0 },
+        { name: "down", label: "下", arrow: "↓", dr: 1, dc: 0 },
+        { name: "left", label: "左", arrow: "←", dr: 0, dc: -1 },
+        { name: "right", label: "右", arrow: "→", dr: 0, dc: 1 },
+      ];
+      const GRID = DATA.gridSize;
+      const TOTAL = DATA.currentPositions.length;
+      const T = DATA.stepsPerTrajectory;
+      const $ = (id) => document.getElementById(id);
+      const slider = $("example-slider");
+      const state = { index: 0, action: DATA.actions[0] };
+      const errors = [];
+      for (let i = 0; i < TOTAL; i++) {
+        if (DATA.predictedPositions[i][DATA.actions[i]] !== DATA.nextPositions[i]) errors.push(i);
+      }
+
+      function fmt(value, digits) { return Number(value).toFixed(digits); }
+      function pct(value, digits = 1) { return (value * 100).toFixed(digits) + "%"; }
+      function positionText(flat) { return `(${Math.floor(flat / GRID)}, ${flat % GRID})`; }
+      function actionText(action) { const a = ACTIONS[action]; return `${a.arrow} ${a.label}`; }
+      function nextPosition(flat, action) {
+        const row = Math.floor(flat / GRID), col = flat % GRID, a = ACTIONS[action];
+        return Math.min(GRID - 1, Math.max(0, row + a.dr)) * GRID + Math.min(GRID - 1, Math.max(0, col + a.dc));
+      }
+
+      // Top metrics come from the trained run's metrics JSON.
+      $("metric-val").textContent = fmt(DATA.metrics.valLoss, 5);
+      $("metric-ref").textContent = fmt(DATA.metrics.persistenceLoss, 5);
+      $("metric-action").textContent = pct(DATA.metrics.actionTop1Moved, 1);
+      $("metric-std").textContent = fmt(DATA.metrics.onlineStd, 3);
+      $("metric-rank").textContent = fmt(DATA.metrics.effectiveRank, 2);
+      $("metric-probe").textContent = fmt(DATA.metrics.positionProbeMse, 5);
+      $("metric-mean").textContent = fmt(DATA.metrics.positionMeanBaselineMse, 5);
+      $("metric-decode").textContent = pct(DATA.decoder.validation_predicted_next_exact_accuracy, 2);
+      $("decoder-acc").textContent = `${pct(DATA.decoder.validation_predicted_next_exact_accuracy, 2)}（${DATA.decoder.validation_predicted_next_correct}/${DATA.decoder.validation_predicted_next_total}）`;
+      $("decoder-note").textContent = `诊断解码器在 train 目标潜表征上准确率 ${pct(DATA.decoder.train_target_accuracy, 1)}；反事实四动作整体解码匹配率 ${pct(DATA.decoder.validation_counterfactual_all_actions_accuracy, 2)}；实际动作解码错误的例子共 ${errors.length} 条。`;
+      slider.max = String(TOTAL - 1);
+      $("error-button").textContent = `跳到错误例（${errors.length}）`;
+      $("error-button").disabled = errors.length === 0;
+
+      const canvas = $("current-obs");
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      const predictedCells = [], truthCells = [];
+      function fillGrid(container, array) {
+        container.textContent = "";
+        array.length = 0;
+        for (let i = 0; i < GRID * GRID; i++) {
+          const cell = document.createElement("div");
+          cell.className = "mini-cell";
+          container.appendChild(cell);
+          array.push(cell);
+        }
+      }
+      fillGrid($("predicted-grid"), predictedCells);
+      fillGrid($("truth-grid"), truthCells);
+
+      function markGrid(cells, flat) {
+        for (let i = 0; i < cells.length; i++) cells[i].classList.toggle("mark", i === flat);
+      }
+      function drawObservation(flat) {
+        const row = Math.floor(flat / GRID), col = flat % GRID;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, 32, 32);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(col * 4, row * 4, 4, 4);
+      }
+
+      function render() {
+        const i = state.index;
+        const current = DATA.currentPositions[i];
+        const recordedAction = DATA.actions[i];
+        const chosenAction = state.action;
+        const predicted = DATA.predictedPositions[i][chosenAction];
+        const truth = nextPosition(current, chosenAction);
+        const correct = predicted === truth;
+        const trajectory = Math.floor(i / T);
+        const step = i % T;
+        slider.value = String(i);
+        $("example-label").textContent = `#${i + 1}/${TOTAL} · seed ${DATA.seeds[trajectory]} · t=${step}→${step + 1}`;
+        $("current-pos").textContent = positionText(current);
+        drawObservation(current);
+        document.querySelectorAll(".action-btn").forEach((button) => {
+          button.classList.toggle("selected", Number(button.dataset.action) === chosenAction);
+        });
+        let actionMeta = `记录动作：<b>${actionText(recordedAction)}</b>`;
+        if (chosenAction !== recordedAction) actionMeta += `<br>当前是<b>反事实动作 ${actionText(chosenAction)}</b>：真实下一步按规则推算，不是这条验证样本的记录结果。`;
+        else actionMeta += "（这条验证样本里实际执行的动作）";
+        $("action-meta").innerHTML = actionMeta;
+        markGrid(predictedCells, predicted);
+        markGrid(truthCells, truth);
+        $("predicted-pos").textContent = positionText(predicted);
+        $("truth-pos").textContent = positionText(truth);
+        const verdict = $("verdict");
+        verdict.className = "verdict " + (correct ? "ok" : "bad");
+        verdict.textContent = correct ? "✓ 解码位置与真实规则一致" : "✗ 解码位置与真实规则不一致";
+        const recordedNext = DATA.nextPositions[i];
+        if (chosenAction === recordedAction) {
+          $("feedback").textContent = correct
+            ? `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，模型解码出的下一步位置与验证集里的真实下一步位置一致。`
+            : `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，解码器读出的位置与验证集真实下一步不同。这是可视化诊断的解码误差；右侧仍是模型预测潜表征的读数，不是像素预测。`;
+        } else {
+          $("feedback").textContent = `正在看反事实动作 ${actionText(chosenAction)}：模型从同一个当前潜表征换了动作输入，得到一个新的预测位置；真实位置由冻结规则从 ${positionText(current)} 推算。`;
+        }
+        if (chosenAction === recordedAction && recordedNext !== truth) {
+          $("feedback").textContent += "（校验提示：记录动作的规则结果与数据文件不一致，请报告。）";
+        }
+        document.getElementById("predicted-grid").setAttribute("aria-label", `模型预测下一步位置 ${positionText(predicted)}`);
+        document.getElementById("truth-grid").setAttribute("aria-label", `真实规则下一步位置 ${positionText(truth)}`);
+      }
+
+      document.querySelectorAll(".action-btn").forEach((button) => {
+        button.addEventListener("click", () => { state.action = Number(button.dataset.action); render(); });
+      });
+      slider.addEventListener("input", () => { state.index = Number(slider.value); state.action = DATA.actions[state.index]; render(); });
+      $("prev-button").addEventListener("click", () => { state.index = (state.index - 1 + TOTAL) % TOTAL; state.action = DATA.actions[state.index]; render(); });
+      $("next-button").addEventListener("click", () => { state.index = (state.index + 1) % TOTAL; state.action = DATA.actions[state.index]; render(); });
+      $("random-button").addEventListener("click", () => {
+        let next = Math.floor(Math.random() * TOTAL);
+        if (next === state.index && TOTAL > 1) next = (next + 1) % TOTAL;
+        state.index = next; state.action = DATA.actions[next]; render();
+      });
+      $("error-button").addEventListener("click", () => {
+        if (!errors.length) return;
+        const nextError = errors.find((item) => item > state.index);
+        state.index = nextError !== undefined ? nextError : errors[0];
+        state.action = DATA.actions[state.index];
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

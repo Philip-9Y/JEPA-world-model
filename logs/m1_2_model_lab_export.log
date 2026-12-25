@@ -1,0 +1,10 @@
+=== M1.2 model-lab data exported ===
+checkpoint: experiments\m1_toy\runs\m1_2_seed0\checkpoint.pt | device=cuda
+diagnostic decoder: train target acc=1.0000, validation target acc=1.0000
+predicted-next decoded position exact matches: 3063/3072 = 99.71%
+counterfactual all-action decoded-position accuracy by action (up/down/left/right):
+  100.00%, 100.00%, 98.27%, 100.00%
+counterfactual overall: 99.57%
+wrote experiments\m1_toy\model_lab_data.js (67013 bytes)
+wrote reports\m1_2_model_lab_summary.json (4161 bytes)
+reminder: positions are a diagnostic readout of predicted latents, not generated pixels.
