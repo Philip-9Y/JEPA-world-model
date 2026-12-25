@@ -66,6 +66,8 @@
     button:hover { background: #183552; border-color: #59829f; transform: translateY(-1px); }
     button:active { transform: translateY(0); }
     button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .blind-btn.active { color: #332000; background: linear-gradient(135deg, #fde68a, #fbbf24); border-color: transparent; }
+    .blind-btn.active:hover { color: #261800; background: linear-gradient(135deg, #fff1b8, #fcd34d); border-color: transparent; }
     .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
     .step-card { min-width: 0; padding: 16px; border-radius: 18px; background: #0b1c30; border: 1px solid #1c3651; display: flex; flex-direction: column; }
     .step-card.highlight { border-color: rgba(94,234,212,.27); background: linear-gradient(180deg, #0c2234 0%, #0a1b2e 100%); }
@@ -130,9 +132,22 @@
     .doc-links a:hover { background: #102b3e; }
     .footnote { margin: 18px 3px 0; color: #7690a8; font-size: 12px; line-height: 1.8; }
     .footnote code { color: #9db5cc; }
+    .audit-intro { color: #a9c0d6; font-size: 14px; line-height: 1.72; margin: 0 0 4px; }
+    .audit-intro b { color: var(--text); }
+    .audit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .audit-card { min-width: 0; padding: 13px 14px; background: #0b1c30; border: 1px solid #1c3651; border-radius: 15px; }
+    .audit-card.good { border-color: rgba(94,234,212,.25); }
+    .audit-card.warn { border-color: rgba(251,191,36,.25); }
+    .audit-card .alabel { color: var(--muted); font-size: 12px; line-height: 1.45; min-height: 35px; }
+    .audit-card .abig { margin-top: 5px; color: var(--accent); font-size: 25px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .audit-card.warn .abig { color: var(--amber); }
+    .audit-card .asub { margin-top: 5px; color: #819ab2; font-size: 11px; line-height: 1.55; }
+    .audit-bottom { margin-top: 12px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(94,234,212,.18); background: rgba(94,234,212,.055); color: #b8d9d6; font-size: 13px; line-height: 1.65; }
+    .audit-bottom b { color: var(--accent); }
     @media (max-width: 1080px) {
       .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .audit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
@@ -143,6 +158,7 @@
       .panel { padding: 18px; border-radius: 18px; }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: 1fr; }
+      .audit-grid { grid-template-columns: 1fr 1fr; }
       .topnav a.doc { margin-left: 0; }
       #current-obs { width: min(100%, 170px); }
     }
@@ -184,6 +200,7 @@
             <button id="next-button" type="button">下一条 →</button>
             <button id="random-button" type="button">随机</button>
             <button id="error-button" type="button">跳到错误例</button>
+            <button id="blind-button" class="blind-btn" type="button" aria-pressed="false">蒙住当前观测（防偷看测试）</button>
           </div>
         </div>
 
@@ -191,7 +208,7 @@
           <article class="step-card">
             <div class="step-title"><span class="step-num">1</span><h3>模型输入：当前观测</h3></div>
             <canvas id="current-obs" width="32" height="32" aria-label="当前观测的32乘32灰度图"></canvas>
-            <p class="subcaption">32×32 灰度观测（最近邻放大）<br>黑 = 0，白 = 255</p>
+            <p id="obs-caption" class="subcaption">32×32 灰度观测（最近邻放大）<br>黑 = 0，白 = 255</p>
             <div class="big-readout"><span>当前真实位置</span><strong id="current-pos">—</strong></div>
           </article>
 
@@ -210,7 +227,7 @@
           <article class="step-card">
             <div class="step-title"><span class="step-num">3</span><h3>模型预测的下一步</h3></div>
             <div id="predicted-grid" class="mini-grid pred" role="img" aria-label="模型预测的下一步位置"></div>
-            <div class="big-readout"><span>解码位置（潜表征读出）</span><strong id="predicted-pos">—</strong></div>
+            <div class="big-readout"><span id="predicted-label">解码位置（潜表征读出）</span><strong id="predicted-pos">—</strong></div>
             <div id="verdict" class="verdict pending">等待揭晓真实结果</div>
           </article>
 
@@ -243,6 +260,19 @@
           <div id="feedback" aria-live="polite">正在载入验证预测数据……</div>
           <div class="legend"><span><i class="teal-dot"></i>模型预测（诊断解码）</span><span><i class="amber-dot"></i>真实规则下一步</span></div>
         </div>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-title">
+        <div class="panel-head"><h2 id="audit-title">它有没有偷看答案？</h2><span class="badge">因果干预 · 冻结模型</span></div>
+        <p class="audit-intro"><b>你点选的动作是模型的合法输入，不是偷看。</b>动作条件预测要回答的正是“如果做这个动作，下一步会怎样”。模型从未收到真实下一帧、下一位置或验证集记录的动作标签。为检查它有没有作弊，我们在<b>不改任何权重</b>的情况下故意拿掉或换错输入，看结果怎么变：</p>
+        <div class="audit-grid">
+          <div class="audit-card good"><div class="alabel">正常：真实现测 + 你选的动作</div><div class="abig" id="audit-real">—</div><div class="asub">下一位置诊断解码精确匹配率</div></div>
+          <div class="audit-card warn"><div class="alabel">蒙眼：把当前观测换成全黑</div><div class="abig" id="audit-blind">—</div><div class="asub">≈ 随机猜；全黑下只输出固定 2 个位置之一</div></div>
+          <div class="audit-card warn"><div class="alabel">换错当前观测（动作仍来自原样本）</div><div class="abig" id="audit-wrong-obs">—</div><div class="asub">对原答案命中率；但按错配图+动作规则 <span id="audit-wrong-obs-rule">—</span></div></div>
+          <div class="audit-card warn"><div class="alabel">把动作换成错误动作</div><div class="abig" id="audit-wrong-action">—</div><div class="asub">对原记录下一步命中；但按指定的错误动作规则 <span id="audit-wrong-action-rule">—</span></div></div>
+          <div class="audit-card good"><div class="alabel">全新 500 条轨迹（未参与训练/验证）</div><div class="abig" id="audit-fresh">—</div><div class="asub">seeds 30000–30499 · 6000 个转移 · 动作 top-1 <span id="audit-fresh-top1">—</span></div></div>
+        </div>
+        <div class="audit-bottom"><b>怎么读：</b>把当前图遮住，准确率从 99.71% 掉到接近随机；换错图或动作，预测会跟着错配后的输入走，而不是仍贴着原答案；对从未见过的新轨迹仍保持高准确率。说明它依赖的是<b>当前像素 + 你给的动作</b>，而不是预存的真实下一步或记录的真动作。上面的“蒙住当前观测”按钮就是第一项探针的现场版。</div>
       </section>
 
       <section class="panel" aria-labelledby="training-title">
@@ -288,7 +318,7 @@
       const T = DATA.stepsPerTrajectory;
       const $ = (id) => document.getElementById(id);
       const slider = $("example-slider");
-      const state = { index: 0, action: DATA.actions[0], revealed: false };
+      const state = { index: 0, action: DATA.actions[0], revealed: false, blind: false };
       const errors = [];
       for (let i = 0; i < TOTAL; i++) {
         if (DATA.predictedPositions[i][DATA.actions[i]] !== DATA.nextPositions[i]) errors.push(i);
@@ -314,6 +344,15 @@
       $("metric-decode").textContent = pct(DATA.decoder.validation_predicted_next_exact_accuracy, 2);
       $("decoder-acc").textContent = `${pct(DATA.decoder.validation_predicted_next_exact_accuracy, 2)}（${DATA.decoder.validation_predicted_next_correct}/${DATA.decoder.validation_predicted_next_total}）`;
       $("decoder-note").textContent = `诊断解码器在 train 目标潜表征上准确率 ${pct(DATA.decoder.train_target_accuracy, 1)}；反事实四动作整体解码匹配率 ${pct(DATA.decoder.validation_counterfactual_all_actions_accuracy, 2)}；实际动作解码错误的例子共 ${errors.length} 条。`;
+      const integrity = DATA.integrity;
+      $("audit-real").textContent = pct(DATA.decoder.validation_predicted_next_exact_accuracy, 2);
+      $("audit-blind").textContent = pct(integrity.blank_observation.accuracy_vs_true_next, 2);
+      $("audit-wrong-obs").textContent = pct(integrity.wrong_current_observation.accuracy_vs_original_true_next, 2);
+      $("audit-wrong-obs-rule").textContent = pct(integrity.wrong_current_observation.accuracy_vs_rule_for_supplied_obs_and_action, 2);
+      $("audit-wrong-action").textContent = pct(integrity.wrong_action.accuracy_vs_original_recorded_next, 2);
+      $("audit-wrong-action-rule").textContent = pct(integrity.wrong_action.accuracy_vs_rule_for_supplied_action, 2);
+      $("audit-fresh").textContent = pct(integrity.fresh_unseen_seeds.decoded_position_exact_accuracy, 2);
+      $("audit-fresh-top1").textContent = pct(integrity.fresh_unseen_seeds.action_top1_accuracy, 2);
       slider.max = String(TOTAL - 1);
       $("error-button").textContent = `跳到错误例（${errors.length}）`;
       $("error-button").disabled = errors.length === 0;
@@ -361,10 +400,14 @@
           arrow.textContent = `${ACTIONS[action].arrow} ${ACTIONS[action].label}`;
           const kind = document.createElement("span");
           kind.className = "future-kind";
-          kind.textContent = action === recordedAction ? "模型预测 · 本样本记录动作" : "模型预测 · 反事实动作";
+          if (state.blind) kind.textContent = "蒙眼预测 · 当前图全黑，只看到动作";
+          else kind.textContent = action === recordedAction ? "模型预测 · 本样本记录动作" : "模型预测 · 反事实动作";
           const pos = document.createElement("span");
           pos.className = "future-pos";
-          pos.textContent = positionText(DATA.predictedPositions[i][action]);
+          const predictedFlat = state.blind
+            ? DATA.integrity.blank_observation.predicted_position_by_action[action]
+            : DATA.predictedPositions[i][action];
+          pos.textContent = positionText(predictedFlat);
           button.append(arrow, kind, pos);
           button.addEventListener("click", () => { state.action = action; state.revealed = false; render(); });
           container.appendChild(button);
@@ -376,7 +419,9 @@
         const current = DATA.currentPositions[i];
         const recordedAction = DATA.actions[i];
         const chosenAction = state.action;
-        const predicted = DATA.predictedPositions[i][chosenAction];
+        const predicted = state.blind
+          ? DATA.integrity.blank_observation.predicted_position_by_action[chosenAction]
+          : DATA.predictedPositions[i][chosenAction];
         const truth = nextPosition(current, chosenAction);
         const correct = predicted === truth;
         const trajectory = Math.floor(i / T);
@@ -384,7 +429,20 @@
         slider.value = String(i);
         $("example-label").textContent = `#${i + 1}/${TOTAL} · seed ${DATA.seeds[trajectory]} · t=${step}→${step + 1}`;
         $("current-pos").textContent = positionText(current);
-        drawObservation(current);
+        if (state.blind) {
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, 32, 32);
+        } else {
+          drawObservation(current);
+        }
+        $("obs-caption").innerHTML = state.blind
+          ? "已蒙住：输入是全黑图，模型不知道物块在哪。<br>只有动作还能告诉它“做什么”。"
+          : "32×32 灰度观测（最近邻放大）<br>黑 = 0，白 = 255";
+        $("predicted-label").textContent = state.blind ? "蒙眼预测位置（全黑输入）" : "解码位置（潜表征读出）";
+        const blindButton = $("blind-button");
+        blindButton.classList.toggle("active", state.blind);
+        blindButton.setAttribute("aria-pressed", state.blind ? "true" : "false");
+        blindButton.textContent = state.blind ? "恢复真实观测" : "蒙住当前观测（防偷看测试）";
         document.querySelectorAll(".action-btn").forEach((button) => {
           button.classList.toggle("selected", Number(button.dataset.action) === chosenAction);
         });
@@ -408,11 +466,17 @@
         }
         const recordedNext = DATA.nextPositions[i];
         if (!state.revealed) {
-          if (chosenAction === recordedAction) {
+          if (state.blind) {
+            $("feedback").textContent = `防偷看测试：当前观测已换成全黑，模型不知道物块在哪，只看到动作 ${actionText(chosenAction)}，却仍要给出一个位置 ${positionText(predicted)}。点「揭晓真实下一步」看看它猜得怎样。`;
+          } else if (chosenAction === recordedAction) {
             $("feedback").textContent = `模型只看了当前观测，再结合动作 ${actionText(chosenAction)}，预测下一步在 ${positionText(predicted)}。真实结果还藏着——点第 4 步的「揭晓真实下一步」来核对。`;
           } else {
             $("feedback").textContent = `反事实动作 ${actionText(chosenAction)}：当前观测没有变，只换了动作输入，模型预测下一步在 ${positionText(predicted)}。点「揭晓真实下一步」按规则核对。`;
           }
+        } else if (state.blind) {
+          $("feedback").textContent = correct
+            ? `蒙眼测试：全黑输入下模型碰巧猜中了 ${positionText(truth)}。整体蒙眼准确率只有 ${pct(integrity.blank_observation.accuracy_vs_true_next, 2)}，说明正常预测依赖当前图像。`
+            : `防偷看测试：当前图被遮住后，模型只看动作 ${actionText(chosenAction)}，猜 ${positionText(predicted)}，真实是 ${positionText(truth)} → ✗。它没法靠偷看答案通过蒙眼测试。`;
         } else if (chosenAction === recordedAction) {
           $("feedback").textContent = correct
             ? `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，模型解码出的下一步位置与验证集里的真实下一步位置一致。`
@@ -424,7 +488,7 @@
           $("feedback").textContent += "（校验提示：记录动作的规则结果与数据文件不一致，请报告。）";
         }
         renderFutureCards();
-        document.getElementById("predicted-grid").setAttribute("aria-label", `模型预测下一步位置 ${positionText(predicted)}`);
+        document.getElementById("predicted-grid").setAttribute("aria-label", state.blind ? `蒙眼测试预测位置 ${positionText(predicted)}` : `模型预测下一步位置 ${positionText(predicted)}`);
         document.getElementById("truth-grid").setAttribute("aria-label", `真实规则下一步位置 ${positionText(truth)}`);
       }
 
@@ -432,6 +496,7 @@
         button.addEventListener("click", () => { state.action = Number(button.dataset.action); state.revealed = false; render(); });
       });
       $("reveal-button").addEventListener("click", () => { state.revealed = true; render(); });
+      $("blind-button").addEventListener("click", () => { state.blind = !state.blind; state.revealed = false; render(); });
       slider.addEventListener("input", () => { state.index = Number(slider.value); state.action = DATA.actions[state.index]; state.revealed = false; render(); });
       $("prev-button").addEventListener("click", () => { state.index = (state.index - 1 + TOTAL) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });
       $("next-button").addEventListener("click", () => { state.index = (state.index + 1) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });

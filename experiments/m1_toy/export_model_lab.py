@@ -22,7 +22,7 @@ from torch.nn import functional as F
 
 from .config import DATA_DIR, DEFAULT_CONFIG, EXPERIMENT_DIR, REPORTS_DIR
 from .models import LatentDynamicsModel
-from .toy_world import advance_position
+from .toy_world import advance_position, generate_split
 
 
 CHECKPOINT = EXPERIMENT_DIR / "runs" / "m1_2_seed0" / "checkpoint.pt"
@@ -173,6 +173,99 @@ def main() -> int:
     predicted_np = np.asarray(prediction_rows, dtype=np.int16)
     counterfactual_correct = predicted_np == true_flat_by_action
 
+    # ---- anti-leakage / causal dependence probes ---------------------------------
+    # These use exactly the same frozen model and decoder; no weights are updated.
+    with torch.no_grad():
+        def decode_rows(latent: torch.Tensor) -> torch.Tensor:
+            return decoder(F.normalize(latent, dim=-1)).argmax(dim=1)
+
+        # 1) Blind the model to the current observation: feed an all-black image.
+        blank_latent = model.encode_online(torch.zeros_like(current))
+        blank_predicted = [
+            decode_rows(model.predict(blank_latent, torch.full_like(actual_actions, action)))
+            for action in range(4)
+        ]
+        blank_stacked = torch.stack(blank_predicted, dim=1)  # [N,4]
+        blank_actual_prediction = blank_stacked[torch.arange(len(actual_actions), device=device), actual_actions]
+        blank_exact_accuracy = float((blank_actual_prediction == next_flat).float().mean().item())
+        blank_unique_positions = sorted({int(x) for row in blank_predicted for x in row.tolist()})
+        blank_by_action = [int(row[0].item()) for row in blank_predicted]
+        # All rows in each blank prediction should be identical because the input is identical.
+        blank_per_action_constant = all(bool((row == row[0]).all().item()) for row in blank_predicted)
+
+        # 2) Wrong current observation: permute current frames among examples, keep the action.
+        permutation_cpu = torch.randperm(len(current), generator=torch.Generator().manual_seed(7))
+        permutation = permutation_cpu.to(device)
+        shuffled_current = current[permutation]
+        shuffled_latent = model.encode_online(shuffled_current)
+        shuffled_predicted = decode_rows(model.predict(shuffled_latent, actual_actions))
+        shuffled_vs_original_next_accuracy = float((shuffled_predicted == next_flat).float().mean().item())
+        # Rule outcome for the mismatched state + the action that is actually supplied.
+        shuffled_positions = current_positions_np[permutation_cpu.numpy()]
+        shuffled_actions = actual_actions_np
+        rule_for_pair = np.asarray(
+            [advance_position(tuple(int(x) for x in shuffled_positions[i]), int(shuffled_actions[i])) for i in range(len(shuffled_positions))],
+            dtype=np.int16,
+        )
+        rule_for_pair_flat = torch.from_numpy(rule_for_pair[:, 0] * DEFAULT_CONFIG.grid_size + rule_for_pair[:, 1]).to(device)
+        shuffled_follows_given_input_accuracy = float((shuffled_predicted == rule_for_pair_flat).float().mean().item())
+
+        # 3) Wrong action: keep the real current frame but replace the action with (action+1)%4.
+        wrong_action = (actual_actions + 1) % 4
+        wrong_action_predicted = decode_rows(model.predict(online_latent, wrong_action))
+        wrong_action_vs_original_next_accuracy = float((wrong_action_predicted == next_flat).float().mean().item())
+        wrong_action_rule_flat = torch.from_numpy(
+            true_flat_by_action[np.arange(len(actual_actions_np)), wrong_action.cpu().numpy()].astype(np.int16)
+        ).to(device)
+        wrong_action_follows_supplied_action_accuracy = float((wrong_action_predicted == wrong_action_rule_flat).float().mean().item())
+
+        # 4) Freshly generated trajectories from seeds never used for train or validation.
+        fresh_seed_start = 30000
+        fresh_seed_count = 500
+        fresh = generate_split(range(fresh_seed_start, fresh_seed_start + fresh_seed_count), DEFAULT_CONFIG)
+        fresh_obs = torch.from_numpy(fresh["observations"]).to(torch.float32).div_(255.0).unsqueeze(2).to(device)
+        fresh_current = fresh_obs[:, :-1].reshape(-1, 1, 32, 32)
+        fresh_next = fresh_obs[:, 1:].reshape(-1, 1, 32, 32)
+        fresh_actions = torch.from_numpy(fresh["actions"]).long().reshape(-1).to(device)
+        fresh_next_flat = torch.from_numpy(
+            (fresh["positions"][:, 1:, 0] * DEFAULT_CONFIG.grid_size + fresh["positions"][:, 1:, 1]).reshape(-1)
+        ).to(device)
+        fresh_latent = model.encode_online(fresh_current)
+        fresh_predicted = decode_rows(model.predict(fresh_latent, fresh_actions))
+        fresh_position_accuracy = float((fresh_predicted == fresh_next_flat).float().mean().item())
+        fresh_target = F.normalize(model.encode_target(fresh_next), dim=-1)
+        fresh_candidate_sims = torch.stack(
+            [F.normalize(model.predict(fresh_latent, torch.full_like(fresh_actions, a)), dim=-1) for a in range(4)],
+            dim=1,
+        )
+        fresh_action_top1 = float((fresh_candidate_sims * fresh_target[:, None, :]).sum(dim=-1).argmax(dim=1).eq(fresh_actions).float().mean().item())
+        fresh_transition_count = len(fresh_actions)
+
+    integrity = {
+        "note": "Intervention probes on the frozen model and diagnostic decoder. Actions are an allowed input; the model is never given the next frame, next position or the recorded truth.",
+        "blank_observation": {
+            "accuracy_vs_true_next": blank_exact_accuracy,
+            "unique_predicted_positions": blank_unique_positions,
+            "predicted_position_by_action": blank_by_action,
+            "per_action_predictions_constant_across_states": bool(blank_per_action_constant),
+        },
+        "wrong_current_observation": {
+            "accuracy_vs_original_true_next": shuffled_vs_original_next_accuracy,
+            "accuracy_vs_rule_for_supplied_obs_and_action": shuffled_follows_given_input_accuracy,
+        },
+        "wrong_action": {
+            "accuracy_vs_original_recorded_next": wrong_action_vs_original_next_accuracy,
+            "accuracy_vs_rule_for_supplied_action": wrong_action_follows_supplied_action_accuracy,
+        },
+        "fresh_unseen_seeds": {
+            "seed_start": fresh_seed_start,
+            "seed_count": fresh_seed_count,
+            "transitions": fresh_transition_count,
+            "decoded_position_exact_accuracy": fresh_position_accuracy,
+            "action_top1_accuracy": fresh_action_top1,
+        },
+    }
+
     main_metrics = json.loads((REPORTS_DIR / "m1_2_seed0_metrics.json").read_text(encoding="utf-8"))
     final = main_metrics["final"]
     diagnostics = main_metrics["final_diagnostics"]
@@ -207,6 +300,7 @@ def main() -> int:
             "validation_counterfactual_all_actions_accuracy": float(counterfactual_correct.mean()),
             "validation_counterfactual_accuracy_by_action": [float(counterfactual_correct[:, a].mean()) for a in range(4)],
         },
+        "integrity": integrity,
         "gridSize": DEFAULT_CONFIG.grid_size,
         "stepsPerTrajectory": DEFAULT_CONFIG.trajectory_length,
         "seeds": validation["seeds"].tolist(),
@@ -231,6 +325,11 @@ def main() -> int:
     print("counterfactual all-action decoded-position accuracy by action (up/down/left/right):")
     print("  " + ", ".join(f"{100 * float(counterfactual_correct[:, a].mean()):.2f}%" for a in range(4)))
     print(f"counterfactual overall: {100 * float(counterfactual_correct.mean()):.2f}%")
+    print("--- anti-leakage / causal dependence probes ---")
+    print(f"blank observation + action: exact position accuracy={100 * blank_exact_accuracy:.2f}% | unique decoded positions={blank_unique_positions} | per-action constant={blank_per_action_constant} | by action={blank_by_action}")
+    print(f"wrong current observation (permuted, action kept): vs original next={100 * shuffled_vs_original_next_accuracy:.2f}% | vs rule for supplied obs+action={100 * shuffled_follows_given_input_accuracy:.2f}%")
+    print(f"wrong action (action+1 mod 4): vs original next={100 * wrong_action_vs_original_next_accuracy:.2f}% | vs rule for supplied action={100 * wrong_action_follows_supplied_action_accuracy:.2f}%")
+    print(f"fresh unseen trajectories (seeds {fresh_seed_start}..{fresh_seed_start + fresh_seed_count - 1}, {fresh_transition_count} transitions): decoded position accuracy={100 * fresh_position_accuracy:.2f}% | action top1={100 * fresh_action_top1:.2f}%")
     print(f"wrote {DATA_JS.relative_to(EXPERIMENT_DIR.parents[1])} ({DATA_JS.stat().st_size} bytes)")
     print(f"wrote {SUMMARY_JSON.relative_to(EXPERIMENT_DIR.parents[1])} ({SUMMARY_JSON.stat().st_size} bytes)")
     print("reminder: positions are a diagnostic readout of predicted latents, not generated pixels.")

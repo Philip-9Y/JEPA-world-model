@@ -1,18 +1,15 @@
-PASS | metrics rendered from exported data | {"val":"0.00631","action":"100.0%","std":"1.258","rank":"4.33","probe":"0.00158","decode":"99.71%"}
-PASS | initial example is validation transfer #1 seed 9000 | #1/3072 · seed 9000 · t=0→1
-PASS | initial model input + predicted position | current=(5, 1), predicted=(4, 1)
-PASS | truth is concealed before reveal | 先猜后看：真实结果尚未揭晓
-PASS | four future cards show four predicted positions for the same observation | ["(4, 1)","(6, 1)","(5, 0)","(5, 2)"]
-PASS | feedback explains the prediction without revealing the truth | 模型只看了当前观测，再结合动作 ↑ 上，预测下一步在 (4, 1)。真实结果还藏着——点第 4 步的「揭晓真实下一步」来核对。
-PASS | reveal button shows the true outcome and marks correct prediction | truth=(4, 1), verdict=✓ 解码位置与真实规则一致
-PASS | counterfactual down changes predicted position and hides truth again | pred=(6, 1), verdict=先猜后看：真实结果尚未揭晓
-PASS | revealed counterfactual truth matches down rule | truth=(6, 1)
-PASS | clicking a four-futures card switches action and prediction | selected=2, pred=(5, 0)
-PASS | next button loads transfer #2, recorded right action, and hides truth | label=#2/3072 · seed 9000 · t=1→2, pred=(4, 2)
-PASS | transfer #2 revealed truth agrees with model prediction | truth=(4, 2)
-PASS | error button jumps to a real decoder mismatch with truth hidden | label=#370/3072 · seed 9030 · t=9→10, pred=(5, 0)
-PASS | revealed error example shows mismatch and decoder-error explanation | truth=(4, 0), verdict=✗ 解码位置与真实规则不一致
-PASS | slider jumps to transfer #101, loads recorded action, hides truth | label=#101/3072 · seed 9008 · t=4→5, selected=0
-PASS | previous button moves back to transfer #100 | #100/3072 · seed 9008 · t=3→4
-PASS | metrics do not change while interacting | 0.00631
-SUMMARY: 17/17 model-lab checks passed
+PASS | audit cards render all intervention results from exported data | {"real":"99.71%","blind":"1.60%","wrongObs":"1.95%","wrongObsRule":"99.51%","wrongAction":"0.78%","wrongActionRule":"99.54%","fresh":"99.47%","freshTop1":"98.58%"}
+PASS | initial real-observation prediction is visible while truth is concealed | pred=(4, 1), white=16
+PASS | four future cards show distinct normal predictions before any reveal | ["(4, 1)","(6, 1)","(5, 0)","(5, 2)"]
+PASS | revealing with real observation shows agreement | ✓ 解码位置与真实规则一致
+PASS | blind toggle hides the observation and activates audit mode | white=0, caption=已蒙住：输入是全黑图，模型不知道物块在哪。只有动作还能告诉它“做什么”。
+PASS | blind prediction is the fixed action-only guess, not the true next state | pred=(5, 5), truth=(4, 1), expected=(5, 5)
+PASS | four future cards collapse to fixed action-only positions under blind input | ["(5, 5)","(5, 5)","(6, 2)","(5, 5)"]
+PASS | revealing under blind input shows the prediction is wrong | verdict=✗ 解码位置与真实规则不一致
+PASS | while still blind, changing action uses that action's fixed blind guess and hides truth | pred=(6, 2), expected=(6, 2)
+PASS | turning blind mode off restores real image and prediction | pred=(5, 0), normal=(5, 0), white=16
+PASS | after restoring sight, counterfactual left prediction matches revealed rule | truth=(5, 0)
+PASS | next example still follows the normal guess-before-reveal flow | #2/3072 · seed 9000 · t=1→2
+PASS | error button jumps to a hidden real decoder-mismatch example | #370/3072 · seed 9030 · t=9→10
+PASS | revealed error example is marked wrong and explains decoder error | ✗ 解码位置与真实规则不一致
+SUMMARY: 14/14 model-lab checks passed

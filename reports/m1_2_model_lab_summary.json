@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:08:35+08:00",
+  "generatedAt": "2026-12-25T23:25:36+08:00",
   "note": "M1.2 single-seed pipeline check. Predicted positions are decoded by a separate diagnostic MLP, not generated pixels.",
   "model": {
     "seed": 0,
@@ -34,6 +34,38 @@
       0.9827473958333334,
       1.0
     ]
+  },
+  "integrity": {
+    "note": "Intervention probes on the frozen model and diagnostic decoder. Actions are an allowed input; the model is never given the next frame, next position or the recorded truth.",
+    "blank_observation": {
+      "accuracy_vs_true_next": 0.01595052145421505,
+      "unique_predicted_positions": [
+        45,
+        50
+      ],
+      "predicted_position_by_action": [
+        45,
+        45,
+        50,
+        45
+      ],
+      "per_action_predictions_constant_across_states": true
+    },
+    "wrong_current_observation": {
+      "accuracy_vs_original_true_next": 0.01953125,
+      "accuracy_vs_rule_for_supplied_obs_and_action": 0.9951171875
+    },
+    "wrong_action": {
+      "accuracy_vs_original_recorded_next": 0.0078125,
+      "accuracy_vs_rule_for_supplied_action": 0.9954427480697632
+    },
+    "fresh_unseen_seeds": {
+      "seed_start": 30000,
+      "seed_count": 500,
+      "transitions": 6000,
+      "decoded_position_exact_accuracy": 0.9946666359901428,
+      "action_top1_accuracy": 0.9858333468437195
+    }
   },
   "gridSize": 8,
   "stepsPerTrajectory": 12,
