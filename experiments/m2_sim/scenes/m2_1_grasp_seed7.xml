@@ -1,0 +1,45 @@
+
+<mujoco model="jepa_m2_1_grasp_seed7">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="RK4" gravity="0 0 -9.81"/>
+  <visual><global offwidth="640" offheight="480"/></visual>
+  <worldbody>
+    <light name="key_light" directional="true" pos="0.4 -0.4 1.4" dir="0.15 0.2 -1" diffuse="1.0 0.98 0.93"/>
+    <light name="fill_light" directional="true" pos="0.2 0.8 1.0" dir="-0.3 -0.2 -1" diffuse="0.35 0.45 0.55"/>
+    <geom name="table" type="plane" pos="0 0 0.0" size="1.4 1.1 0.02" rgba="0.065 0.105 0.15 1" friction="1.4 0.02 0.002" condim="4"/>
+    <body name="cube" pos="0.518711 -0.253063 0.036000" quat="0.916226396 0 0 0.400660943">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.035 0.035 0.035" rgba="1.0 0.47 0.10 1" mass="0.06" friction="1.4 0.02 0.002" condim="4"/>
+    </body>
+    <body name="arm_base" pos="0 0 0.2">
+      <geom name="base_geom" type="cylinder" size="0.07 0.055" rgba="0.32 0.42 0.55 1" contype="0" conaffinity="0" mass="0.2"/>
+      <body name="link1" pos="0 0 0">
+        <joint name="shoulder" type="hinge" axis="0 0 1" range="-3.05 3.05" armature="0.05" damping="0.2"/>
+        <geom name="link1_geom" type="capsule" fromto="0 0 0 0.6 0 0" size="0.03" rgba="0.15 0.77 0.78 1" contype="0" conaffinity="0" mass="0.5"/>
+        <body name="link2" pos="0.6 0 0">
+          <joint name="elbow" type="hinge" axis="0 0 1" range="-3.05 3.05" armature="0.05" damping="0.2"/>
+          <geom name="link2_geom" type="capsule" fromto="0 0 0 0.4 0 0" size="0.026" rgba="0.36 0.56 0.95 1" contype="0" conaffinity="0" mass="0.3"/>
+          <body name="palm" pos="0.4 0 0">
+            <joint name="lift" type="slide" axis="0 0 1" range="-0.025 0.16" armature="0.05" damping="2.5"/>
+            <geom name="palm_geom" type="box" pos="0 0 0.006" size="0.038 0.086 0.018" rgba="0.70 0.76 0.86 1" contype="0" conaffinity="0" mass="0.12"/>
+            <body name="finger_left" pos="0 -0.07 -0.10">
+              <joint name="finger_left_joint" type="slide" axis="0 1 0" range="0 0.046" armature="0.02" damping="0.8"/>
+              <geom name="finger_left_geom" type="box" size="0.022 0.012 0.092" rgba="0.98 0.55 0.67 1" mass="0.025" friction="1.4 0.02 0.002" condim="4"/>
+            </body>
+            <body name="finger_right" pos="0 0.07 -0.10">
+              <joint name="finger_right_joint" type="slide" axis="0 -1 0" range="0 0.046" armature="0.02" damping="0.8"/>
+              <geom name="finger_right_geom" type="box" size="0.022 0.012 0.092" rgba="0.98 0.55 0.67 1" mass="0.025" friction="1.4 0.02 0.002" condim="4"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_servo" joint="shoulder" kp="60" kv="6" forcerange="-18 18"/>
+    <position name="elbow_servo" joint="elbow" kp="38" kv="4" forcerange="-12 12"/>
+    <position name="lift_servo" joint="lift" kp="180" kv="18" forcerange="-35 35"/>
+    <position name="finger_left_servo" joint="finger_left_joint" kp="100" kv="4" forcerange="-10 10"/>
+    <position name="finger_right_servo" joint="finger_right_joint" kp="100" kv="4" forcerange="-10 10"/>
+  </actuator>
+</mujoco>

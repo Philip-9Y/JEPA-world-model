@@ -1,0 +1,11 @@
+seed  0: target=(+0.692,+0.241) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.089s
+seed  1: target=(+0.468,+0.227) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.089s
+seed  2: target=(+0.640,+0.422) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.087s
+seed  3: target=(+0.550,+0.032) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.088s
+seed  4: target=(+0.479,-0.272) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.088s
+seed  5: target=(+0.634,+0.206) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.089s
+seed  6: target=(+0.656,+0.292) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.088s
+seed  7: target=(+0.519,-0.253) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.089s
+seed  8: target=(+0.452,+0.310) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.087s
+seed  9: target=(+0.611,-0.101) lift_gain=+10.57cm xy_err=0.00cm contacts=8 success=True wall=0.088s
+success 10/10 -> wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_1_results.json

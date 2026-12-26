@@ -1,8 +1,8 @@
-PASS | status now says M2.0 only reach, not grasping, and version is MuJoCo 3.17.0 | M2.0 只跑通到达；夹爪/抓取尚未实现
-PASS | timeline includes seven completed steps M0→M2.0 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0
-PASS | M2.0 table has 3 seeds with actual targets, finite final errors and all success | 0:3.30e-14, 1:2.80e-15, 2:2.59e-13
-PASS | M2.0 rendered screenshot image actually loaded (1960×500) | {"w":1960,"h":500,"src":"../../reports/m2_0_reach_baseline.png"}
-PASS | M2.5/M1 previous tables remain and M2-only caveat is visible | m15 rows=6
-PASS | dashboard links to M2.0 report/results/screenshot/decision | ../../reports/m2_0_results.json, ../../reports/m2_0_reach_baseline.png, ../../reports/m2_0_simulator_decision.md
-PASS | dashboard data embeds real M2.0 result: all_success true, simulator MuJoCo 3.17.0, 3 seeds
-SUMMARY: 7/7 M2.0-dashboard checks passed
+PASS | status now says M2.1 scripted 10/10 is not learned control | M2.1 在 MuJoCo 里用解析IK+固定时序+两指夹爪抓起并抬高方块：10/10 成功，抬高约 10.57cm、接触 8 对、水平误差≈0。但目标是已知摆放且方块朝向对齐夹爪，没有用 M1.5 预测评分、没有自动规划或泛化；M2 完整 MVP 未完成。
+PASS | timeline has eight steps ending M2.1 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1
+PASS | summary dynamically shows 10/10=100%, +10.57cm, ~0 xy error, 8 contacts | 10/10 = 100% | 10.57–10.57 cm | 3.9e-7 m（≈0） | contacts 8
+PASS | M2.1 table has 10 real rows, all success +10.57cm and 8 contacts | 0:10.57, 1:10.57, 2:10.57, 3:10.57, 4:10.57, 5:10.57, 6:10.57, 7:10.57, 8:10.57, 9:10.57
+PASS | actual M2.1 pick GIF loaded (480×360) in page | {"w":480,"h":360,"src":"../../reports/m2_1_grasp_replay_seed0.gif"}
+PASS | M2.1 report/json/gif/final/XML/viewer links present; old M20/M15 tables intact | hrefs count=59
+PASS | embedded data is real M2.1: 10 trials, all success, max lift 0.10566m, cube free/contact scope
+SUMMARY: 7/7 M2.1-dashboard checks passed

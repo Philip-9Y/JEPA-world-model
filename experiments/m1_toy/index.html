@@ -92,33 +92,33 @@
   <a class="active" href="index.html">项目进度总览</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m20">↓ 最新 M2.0 物理仿真</a>
+  <a href="#m21">↓ 最新 M2.1 夹爪抓取</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
 
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.0 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.1 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.0 仿真已起步</h2>
+        <h2>M1 PASS · M2.1 夹爪抓取基线</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.0 只跑通到达；夹爪/抓取尚未实现</h2>
+        <h2 id="status-limit-title">M2.1 脚本抓取 10/10；还不是学习控制</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.0</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.1</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -190,6 +190,16 @@
             </div>
             <span class="pill done">到达基线通过</span>
           </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.1</strong><small>脚本夹爪拾取</small></div>
+            <div>
+              <h3>第一次真的抓起物块：加夹爪、加升降、加接触</h3>
+              <p><b>脚本抓取基线，10/10 seed 成功。</b> 在原两连杆臂末端加一个升降 slide 关节和两个由位置伺服控制的手指，桌上放一个可自由落体的7cm方块。按固定时序：接近→下降→合爪→抬起→保持；每seed物块被抬高约10.57cm、手指-物块接触8对、水平误差≈0。仍是脚本IK+已知摆放/朝向，<strong>还没有用M1.5世界模型或自动规划</strong>。</p>
+              <div class="step-links"><a href="#m21">看 M2.1 真实抓取动画与10-seed结果 ↓</a><a href="../../reports/M2_1_抓取基线报告.md">M2.1 报告</a></div>
+            </div>
+            <span class="pill pass">脚本抓取 10/10</span>
+          </article>
         </div>
       </section>
 
@@ -260,20 +270,40 @@
         <div class="doc-links"><a href="../../reports/m2_0_replay_seed0.gif">seed0 仿真过程 GIF</a><a href="../../reports/m2_0_replay_seed1.gif">seed1 过程 GIF</a><a href="../../reports/m2_0_replay_seed2.gif">seed2 过程 GIF</a><a href="../../experiments/m2_sim/watch_m2_0.py">官方 MuJoCo 窗口观看脚本</a></div>
       </section>
 
+      <section class="panel" id="m21" aria-labelledby="m21-title">
+        <div class="panel-head"><h2 id="m21-title">M2.1 脚本夹爪拾取：真正的接触抓取，但还不是世界模型控制</h2><span class="badge">脚本基线 · 10 seeds · 10/10</span></div>
+        <p class="intro">在 M2.0 的两连杆臂末端加了 <b>升降 slide 关节 + 平行两指夹爪</b>，桌上放了一个 7cm、0.06kg 的可自由移动方块（有摩擦/重力/接触）。脚本按固定时序：<b>移到上方→下降到物块两侧→合爪→抬起→保持</b>。每个 seed 目标和方块朝向由同一个 <code>random.Random(seed)</code> 决定；<strong>是本机真实物理接触与重力，不是规则动画</strong>。</p>
+        <figure class="m20-figure" style="max-width:640px"><img src="../../reports/m2_1_grasp_replay_seed0.gif" alt="M2.1 实际 MuJoCo 抓取过程：机械臂到达方块、下降、两指合拢、夹住橙色方块并抬起；36帧循环"><figcaption style="padding:8px 12px;color:#a9c3d8;font-size:13px;line-height:1.65">👆 <b>seed0 的实际MuJoCo拾取过程</b>：两指从橙色方块两侧合拢，夹住后整体升起约10.6cm，最终仍保持8对手指-方块接触。36帧循环GIF由物理状态逐帧渲染；不是手画。</figcaption></figure>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>抓取成功率：</b><b id="m21-rate">—</b>（<span id="m21-trials">—</span>）</div>
+          <div class="callout"><b>方块抬高：</b><b id="m21-gain">—</b>（阈值5cm）</div>
+          <div class="callout"><b>最终水平误差：</b><b id="m21-xyerr">—</b>（阈值5cm）</div>
+          <div class="callout"><b>手指-方块接触：</b><b id="m21-contacts">—</b> 对/试</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>seed</th><th>目标 (x,y) m</th><th>方块抬高 cm</th><th>最终水平误差 cm</th><th>手指-方块接触对数</th><th>脚本成功</th><th>仿真墙钟</th></tr></thead>
+            <tbody id="m21-table"></tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b>边界（别当成智能抓取）：</b>10/10只证明我们写对了这套<strong>脚本基线</strong>：IK解析到目标、方块朝向按臂末端角度对齐、固定时序、物理摩擦夹住。还没有视觉输入、没有用 M1.5 预测器评分、没有候选动作搜索/自动规划、没有泛化到随机姿态/遮挡/扰动。下一步 M2.2 才采轨迹并训练抓取任务的动作条件世界模型。</div>
+        <div class="doc-links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1 完整报告</a><a href="../../reports/m2_1_results.json">M2.1 结果 JSON</a><a href="../../reports/m2_1_grasp_replay_seed0.gif">抓取过程 GIF</a><a href="../../reports/m2_1_grasp_final.png">抓取成功结束帧</a><a href="../../experiments/m2_sim/scenes/m2_1_grasp_seed0.xml">M2.1 场景XML（seed0）</a><a href="../../experiments/m2_sim/watch_m2_1.py">MuJoCo官方窗口观看脚本</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
-          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0只跑通了MuJoCo+平面臂到达；还没有夹爪/物体抓取、采集抓取轨迹、训练抓取任务模型、自动规划或成功率评估，M2完整MVP未完成。</div>
+          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0到达、M2.1脚本夹爪拾取（10/10）已完成；还没有采集用于学习的数据、训练抓取任务世界模型、候选动作预测评分、自动规划/滚动重观测；M2完整MVP未完成。</div>
           <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
           <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
         </div>
-        <p class="intro" style="margin-top:12px">M2.0 证明物理仿真器、脚本和控制基线能在本机跑；它<strong>没有</strong>把 M1.5 的 8×8 玩具世界模型直接变成抓取模型。下一步 M2.1 才是在 MuJoCo 里加夹爪/物体与接触抓取基线；自动规划器与真机仍未开始；仍不需要购买硬件。</p>
+        <p class="intro" style="margin-top:12px">M2.1 证明脚本控制能在 MuJoCo 里通过真实接触夹起并抬高方块；但它是<strong>解析IK+固定时序的参考基线</strong>，不是 M1.5 世界模型控制。下一步 M2.2 才是采集抓取轨迹并训练该任务的潜空间动力学；自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
     </main>
 
     <footer>
       本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
-      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a>、<a href="../../reports/M2_1_抓取基线报告.md">M2.1</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
     </footer>
   </div>
 
@@ -303,8 +333,12 @@
       const a13 = D.m13.aggregate;
       $("status-pass").textContent = `M1.3：动作条件 3 个 seed 单步都低于训练过的忽略动作与状态不变基线。均值 ${fmt(a13.action.single_step_nmse.mean)} vs 忽略动作 ${fmt(a13.ignore.single_step_nmse.mean)} vs 状态不变 ${fmt(a13.action.persistence_single_step_nmse.mean)}。`;
       const a15 = D.m15.aggregate.action;
-      $("status-limit-title").textContent = "M2.0 只跑通到达；夹爪/抓取尚未实现";
-      $("status-limit").textContent = `M1.5 已修复玩具世界多步漂移。M2.0 在 MuJoCo ${D.m20.simulator.version} 用脚本 IK 到达三个随机目标；但只是无夹爪的两连杆平面臂到达基线，没有物体接触、抓取成功率或JEPA规划。M2完整MVP尚未完成。`;
+      $("status-limit-title").textContent = "M2.1 脚本抓取 10/10；还不是学习控制";
+      const m21 = D.m21;
+      const m21Gains = m21.results.map((r) => r.cube_lift_gain_m);
+      const m21Xy = m21.results.map((r) => r.cube_final_xy_error_m);
+      const m21Contacts = [...new Set(m21.results.map((r) => r.finger_cube_contacts_final))];
+      $("status-limit").textContent = `M2.1 在 MuJoCo 里用解析IK+固定时序+两指夹爪抓起并抬高方块：${m21.success_count}/${m21.num_trials} 成功，抬高约 ${(Math.min(...m21Gains) * 100).toFixed(2)}cm、接触 ${m21Contacts.join("/")} 对、水平误差≈0。但目标是已知摆放且方块朝向对齐夹爪，没有用 M1.5 预测评分、没有自动规划或泛化；M2 完整 MVP 未完成。`;
       $("m13-action").textContent = ms(a13.action.single_step_nmse, 4);
       $("m13-ignore").textContent = ms(a13.ignore.single_step_nmse, 4);
       $("m13-persist").textContent = ms(a13.action.persistence_single_step_nmse, 4);
@@ -327,6 +361,11 @@
       $("m20-ver-card").textContent = m20.simulator.version;
       const m20Pass = m20.results.filter((r) => r.success).length;
       $("m20-pass-count").textContent = `${m20Pass}/${m20.results.length} 个 seed 成功到达（阈值 ${m20.task.threshold_m * 100}cm；实际最终误差约 1e-13 m）。`;
+      $("m21-rate").textContent = `${m21.success_count}/${m21.num_trials} = ${(m21.success_rate * 100).toFixed(0)}%`;
+      $("m21-trials").textContent = `${m21.num_trials} 个随机目标`;
+      $("m21-gain").textContent = `${(Math.min(...m21Gains) * 100).toFixed(2)}–${(Math.max(...m21Gains) * 100).toFixed(2)} cm`;
+      $("m21-xyerr").textContent = `${Math.max(...m21Xy).toExponential(1)} m（≈0）`;
+      $("m21-contacts").textContent = `${m21Contacts.join("/")}`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -381,6 +420,13 @@
         const ee = row.final_ee_xy_m.map((v) => Number(v).toFixed(3)).join(", ");
         tr.innerHTML = `<td>${row.seed}</td><td>(${target})</td><td>${q}</td><td>(${ee})</td><td>${row.final_error_m.toExponential(2)}</td><td class="good">${row.success ? "✓" : "✗"}</td><td>${row.wall_seconds.toFixed(3)} s</td>`;
         m20Table.appendChild(tr);
+      });
+      const m21Table = $("m21-table");
+      m21.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        const target = row.target_xy_m.map((v) => Number(v).toFixed(3)).join(", ");
+        tr.innerHTML = `<td>${row.seed}</td><td>(${target})</td><td class="good">${(row.cube_lift_gain_m * 100).toFixed(2)}</td><td>${(row.cube_final_xy_error_m * 100).toFixed(4)}</td><td>${row.finger_cube_contacts_final}</td><td class="good">${row.success ? "✓" : "✗"}</td><td>${row.wall_seconds.toFixed(3)} s</td>`;
+        m21Table.appendChild(tr);
       });
     })();
   </script>

@@ -1,0 +1,894 @@
+{
+  "stage": "M2.1",
+  "scope": "scripted analytic-IK + two-finger pick-and-lift baseline only; no learned world model/planner, not full M2",
+  "controller": "analytic 2R IK + fixed phase schedule; lift and jaw position servos",
+  "task": {
+    "object": "free-jointed 7cm cube, mass 0.06kg, friction 1.4",
+    "target_generation": "same random.Random(seed) reach target as M2.0; cube yaw aligned to final arm yaw",
+    "phases": {
+      "approach": 650,
+      "descend": 450,
+      "close": 350,
+      "lift": 550,
+      "hold": 250
+    },
+    "timestep_s": 0.002,
+    "lift_success_threshold_m": 0.05,
+    "lift_high_ctrl_m": 0.1,
+    "lift_grasp_ctrl_m": 0.008,
+    "lift_raised_ctrl_m": 0.125,
+    "finger_open_ctrl_m": 0.0,
+    "finger_close_ctrl_m": 0.038
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "num_trials": 10,
+  "success_count": 10,
+  "success_rate": 1.0,
+  "results": [
+    {
+      "seed": 0,
+      "target_xy_m": [
+        0.6924789722369468,
+        0.24133112097043144
+      ],
+      "ik_q_rad": [
+        -0.24115068253097616,
+        1.5337715412743276
+      ],
+      "yaw_rad": 1.2926208587433514,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.6924789439780411,
+        0.24133102201720877,
+        0.1416600003887644
+      ],
+      "cube_lift_gain_m": 0.10566000038876439,
+      "cube_final_xy_error_m": 1.0290921254266713e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08917149999979301,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.692479,
+            0.241331,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.692479,
+            0.241331,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.6924789690347879,
+            0.2413310015013764,
+            0.03479875526445151
+          ],
+          "cube_z_gain_m": -0.0012012447355484873
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.6924789437306111,
+            0.24133102115954216,
+            0.1437064603248429
+          ],
+          "cube_z_gain_m": 0.1077064603248429
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.6924789439780411,
+            0.24133102201720877,
+            0.1416600003887644
+          ],
+          "cube_z_gain_m": 0.10566000038876439
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "target_xy_m": [
+        0.46813377037486126,
+        0.22709582305189796
+      ],
+      "ik_q_rad": [
+        -0.26513391874690195,
+        2.116862733140943
+      ],
+      "yaw_rad": 1.851728814394041,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.4681337406505126,
+        0.22709592605954115,
+        0.141660000109697
+      ],
+      "cube_lift_gain_m": 0.105660000109697,
+      "cube_final_xy_error_m": 1.0721059396709199e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08917399999882036,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.468134,
+            0.227096,
+            0.034798974345677997
+          ],
+          "cube_z_gain_m": -0.0012010256543220008
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.468134,
+            0.227096,
+            0.03479897434576959
+          ],
+          "cube_z_gain_m": -0.0012010256542304074
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.46813385552737247,
+            0.22709595105475816,
+            0.034798755251784955
+          ],
+          "cube_z_gain_m": -0.0012012447482150426
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.4681337403919773,
+            0.22709592695552533,
+            0.14370646004477688
+          ],
+          "cube_z_gain_m": 0.10770646004477688
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.4681337406505126,
+            0.22709592605954115,
+            0.141660000109697
+          ],
+          "cube_z_gain_m": 0.105660000109697
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "target_xy_m": [
+        0.6404923334697785,
+        0.42162492654366923
+      ],
+      "ik_q_rad": [
+        0.03955661354410833,
+        1.428655659303564
+      ],
+      "yaw_rad": 1.4682122728476723,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.6404923352550458,
+        0.42162494388270627,
+        0.1416600003843829
+      ],
+      "cube_lift_gain_m": 0.10566000038438289,
+      "cube_final_xy_error_m": 1.7430702357409526e-08,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08717850000175531,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.640492,
+            0.421625,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.640492,
+            0.421625,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.6404921681301058,
+            0.42162502755732856,
+            0.034798755265583146
+          ],
+          "cube_z_gain_m": -0.0012012447344168509
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.6404923352963389,
+            0.42162494400558287,
+            0.14370646032096854
+          ],
+          "cube_z_gain_m": 0.10770646032096853
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.6404923352550458,
+            0.42162494388270627,
+            0.1416600003843829
+          ],
+          "cube_z_gain_m": 0.10566000038438289
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "target_xy_m": [
+        0.5504781872583752,
+        0.03168631711680146
+      ],
+      "ik_q_rad": [
+        -0.647276165085407,
+        2.037491080189543
+      ],
+      "yaw_rad": 1.3902149151041363,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.5504781261222487,
+        0.031685982252372354,
+        0.1416600000010129
+      ],
+      "cube_lift_gain_m": 0.10566000000101289,
+      "cube_final_xy_error_m": 3.403994886092784e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08785449999959383,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.550478,
+            0.031686,
+            0.03479897434567798
+          ],
+          "cube_z_gain_m": -0.0012010256543220146
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.550478,
+            0.031686,
+            0.034798974345769576
+          ],
+          "cube_z_gain_m": -0.0012010256542304212
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.5504780711366272,
+            0.03168599197513807,
+            0.034798755245575345
+          ],
+          "cube_z_gain_m": -0.0012012447544246518
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.5504781255905014,
+            0.03168597933976155,
+            0.1437064599354671
+          ],
+          "cube_z_gain_m": 0.1077064599354671
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.5504781261222487,
+            0.031685982252372354,
+            0.1416600000010129
+          ],
+          "cube_z_gain_m": 0.10566000000101289
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "target_xy_m": [
+        0.47912973251631363,
+        -0.2717190319491979
+      ],
+      "ik_q_rad": [
+        -1.2209108248204155,
+        2.038969985633528
+      ],
+      "yaw_rad": 0.8180591608131125,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.47912987250100214,
+        -0.2717188825080816,
+        0.1416599999519591
+      ],
+      "cube_lift_gain_m": 0.1056599999519591,
+      "cube_final_xy_error_m": 2.0476415761900943e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.0880436000006739,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.47913,
+            -0.271719,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.47913,
+            -0.271719,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.47912992440098606,
+            -0.271718938348242,
+            0.034798755243384355
+          ],
+          "cube_z_gain_m": -0.0012012447566156423
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.47912987371859617,
+            -0.2717188812082136,
+            0.1437064598863128
+          ],
+          "cube_z_gain_m": 0.1077064598863128
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.47912987250100214,
+            -0.2717188825080816,
+            0.1416599999519591
+          ],
+          "cube_z_gain_m": 0.1056599999519591
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "target_xy_m": [
+        0.6341977748569112,
+        0.20617821764060937
+      ],
+      "ik_q_rad": [
+        -0.3197030202960614,
+        1.7282876701646261
+      ],
+      "yaw_rad": 1.4085846498685648,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.6341977484401117,
+        0.2061780562165083,
+        0.14166000043867605
+      ],
+      "cube_lift_gain_m": 0.10566000043867604,
+      "cube_final_xy_error_m": 1.6357135354234298e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08883619999869552,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.634198,
+            0.206178,
+            0.03479897434567798
+          ],
+          "cube_z_gain_m": -0.0012010256543220146
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.634198,
+            0.206178,
+            0.034798974345769576
+          ],
+          "cube_z_gain_m": -0.0012010256542304212
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.6341978610163787,
+            0.20617799891670713,
+            0.034798755267998374
+          ],
+          "cube_z_gain_m": -0.0012012447320016231
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.634197748208851,
+            0.20617805481545087,
+            0.14370646037501258
+          ],
+          "cube_z_gain_m": 0.10770646037501258
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.6341977484401117,
+            0.2061780562165083,
+            0.14166000043867605
+          ],
+          "cube_z_gain_m": 0.10566000043867604
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "target_xy_m": [
+        0.6560263832926234,
+        0.29181551108984155
+      ],
+      "ik_q_rad": [
+        -0.17232200405712345,
+        1.5801154031624922
+      ],
+      "yaw_rad": 1.4077933991053688,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.6560264460346389,
+        0.2918158925910102,
+        0.1416600003442163
+      ],
+      "cube_lift_gain_m": 0.1056600003442163,
+      "cube_final_xy_error_m": 3.8662604955083016e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08792159999939031,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.656026,
+            0.291816,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.656026,
+            0.291816,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.6560262390379493,
+            0.2918160130944051,
+            0.034798755264315646
+          ],
+          "cube_z_gain_m": -0.0012012447356843509
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.6560264465907308,
+            0.29181589589346446,
+            0.14370646028119297
+          ],
+          "cube_z_gain_m": 0.10770646028119296
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.6560264460346389,
+            0.2918158925910102,
+            0.1416600003442163
+          ],
+          "cube_z_gain_m": 0.1056600003442163
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "target_xy_m": [
+        0.5187108782227345,
+        -0.25306313529928537
+      ],
+      "ik_q_rad": [
+        -1.146268700618073,
+        1.97074491485579
+      ],
+      "yaw_rad": 0.8244762142377171,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.5187109990724397,
+        -0.2530630046149577,
+        0.14166000013377
+      ],
+      "cube_lift_gain_m": 0.10566000013377,
+      "cube_final_xy_error_m": 1.7799731665103072e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08930369999870891,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.518711,
+            -0.253063,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.518711,
+            -0.253063,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.5187110010845716,
+            -0.25306300083646066,
+            0.03479875525150171
+          ],
+          "cube_z_gain_m": -0.0012012447484982883
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.5187110001235521,
+            -0.25306300347831684,
+            0.14370646006928897
+          ],
+          "cube_z_gain_m": 0.10770646006928897
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.5187109990724397,
+            -0.2530630046149577,
+            0.14166000013377
+          ],
+          "cube_z_gain_m": 0.10566000013377
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "target_xy_m": [
+        0.45198906287390866,
+        0.30987541649040323
+      ],
+      "ik_q_rad": [
+        -0.10525832092325282,
+        2.046172735959374
+      ],
+      "yaw_rad": 1.9409144150361213,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.4519891935587836,
+        0.3098750796733052,
+        0.14165999991267453
+      ],
+      "cube_lift_gain_m": 0.10565999991267452,
+      "cube_final_xy_error_m": 3.6128146100943835e-07,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08664469999894209,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.451989,
+            0.309875,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.451989,
+            0.309875,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.4519891067983891,
+            0.3098750497218759,
+            0.034798755241672905
+          ],
+          "cube_z_gain_m": -0.0012012447583270927
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.4519891946954854,
+            0.309875076743685,
+            0.1437064598474691
+          ],
+          "cube_z_gain_m": 0.1077064598474691
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.4519891935587836,
+            0.3098750796733052,
+            0.14165999991267453
+          ],
+          "cube_z_gain_m": 0.10565999991267452
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "target_xy_m": [
+        0.6105275260446409,
+        -0.10146961218863863
+      ],
+      "ik_q_rad": [
+        -0.8327206498911222,
+        1.8601506540968211
+      ],
+      "yaw_rad": 1.027430004205699,
+      "success": true,
+      "cube_initial_z_m": 0.036,
+      "cube_final_xyz_m": [
+        0.610527492176526,
+        -0.10146966826040008,
+        0.1416599998557361
+      ],
+      "cube_lift_gain_m": 0.1056599998557361,
+      "cube_final_xy_error_m": 6.550642438695649e-08,
+      "finger_cube_contacts_final": 8,
+      "sim_steps": 2250,
+      "sim_time_s": 4.5,
+      "wall_seconds": 0.08822269999836863,
+      "phase_steps": {
+        "approach": 650,
+        "descend": 450,
+        "close": 350,
+        "lift": 550,
+        "hold": 250
+      },
+      "final_phase": [
+        {
+          "phase": "approach",
+          "sim_steps": 650,
+          "cube_xyz_m": [
+            0.610528,
+            -0.10147,
+            0.03479897434567799
+          ],
+          "cube_z_gain_m": -0.0012010256543220077
+        },
+        {
+          "phase": "descend",
+          "sim_steps": 1100,
+          "cube_xyz_m": [
+            0.610528,
+            -0.10147,
+            0.03479897434576958
+          ],
+          "cube_z_gain_m": -0.0012010256542304143
+        },
+        {
+          "phase": "close",
+          "sim_steps": 1450,
+          "cube_xyz_m": [
+            0.6105276942591235,
+            -0.1014698644407706,
+            0.034798755241006896
+          ],
+          "cube_z_gain_m": -0.0012012447589931016
+        },
+        {
+          "phase": "lift",
+          "sim_steps": 2000,
+          "cube_xyz_m": [
+            0.61052749188206,
+            -0.10146966874572723,
+            0.14370645979162655
+          ],
+          "cube_z_gain_m": 0.10770645979162655
+        },
+        {
+          "phase": "hold",
+          "sim_steps": 2250,
+          "cube_xyz_m": [
+            0.610527492176526,
+            -0.10146966826040008,
+            0.1416599998557361
+          ],
+          "cube_z_gain_m": 0.1056599998557361
+        }
+      ]
+    }
+  ],
+  "scene_xmls": [
+    "experiments/m2_sim/scenes/m2_1_grasp_seed0.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed1.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed2.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed3.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed4.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed5.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed6.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed7.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed8.xml",
+    "experiments/m2_sim/scenes/m2_1_grasp_seed9.xml"
+  ],
+  "wall_seconds_total": 0.9082342999990942,
+  "note": "M2.1 is a scripted physical pick-and-lift test. It does not use M1.5 as a controller yet and is not evidence of general robotic grasping."
+}

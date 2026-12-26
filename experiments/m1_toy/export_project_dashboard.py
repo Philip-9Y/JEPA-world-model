@@ -30,6 +30,7 @@ def main() -> int:
     m15 = _read("m1_5_results.json")
     manifest15 = _read("m1_5_model_manifest.json")
     m20 = _read("m2_0_results.json")
+    m21 = _read("m2_1_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -93,6 +94,7 @@ def main() -> int:
             "models": manifest15["models"],
         },
         "m20": m20,
+        "m21": m21,
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -101,6 +103,7 @@ def main() -> int:
     print(f"wrote {DATA_JS} ({DATA_JS.stat().st_size} bytes)")
     print(f"M0={payload['m0']['result']} | M1.3 m1_pass={payload['m13']['m1_pass']} | models={len(payload['m13']['models'])} | M1.5 success={payload['m15']['m15_success']} | M1.5 models={len(payload['m15']['models'])}")
     print(f"M2.0 simulator={payload['m20']['simulator']['name']} {payload['m20']['simulator']['version']} | all_success={payload['m20']['all_success']}")
+    print(f"M2.1 scripted grasp: {payload['m21']['success_count']}/{payload['m21']['num_trials']} | rate={payload['m21']['success_rate']}")
     return 0
 
 
