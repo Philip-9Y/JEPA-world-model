@@ -1,0 +1,16 @@
+=== JEPA-Grasp M0 environment check ===
+Python       : 3.11.9 (64bit)
+OS           : Windows-10-10.0.22631-SP0
+PyTorch      : 2.16.0+cu134
+CUDA build   : 13.4
+cudnn version: 92801
+torch.cuda.is_available(): True
+CUDA devices : 1
+GPU          : NVIDIA GeForce RTX 4060 Laptop GPU
+Compute cap. : 8.9
+VRAM total   : 8.00 GiB (free at start: 6.94 GiB)
+GPU matmul   : 1024x1024 in 0.93 ms
+CPU ref diff : max abs error 8.392e-05 -> OK
+GPU autograd : gradients finite = True
+Peak alloc   : 0.025 GiB in this check
+RESULT: PASS - PyTorch can run real computations on the CUDA GPU.

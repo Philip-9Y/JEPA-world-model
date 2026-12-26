@@ -414,6 +414,16 @@
         </div>
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
+      <section class="panel" id="closing" aria-labelledby="closing-title">
+        <div class="panel-head"><h2 id="closing-title">收尾总结：停在这里——证据、限制与恢复路线</h2><span class="badge">2026-12-26 · 暂停于 M2.2e</span></div>
+        <p class="intro">这次阶段已收尾，不是“世界模型已经会抓取”的宣布。M1玩具世界的目标条件预测与M1.5尺度修复已按门槛完成；M2.0/2.1是<strong>脚本基线</strong>（到达3/3、脚本拾取10/10）；M2.2b状态潜模型与探针说明状态latent保留关键物理量；M2.2c像素JEPA潜NMSE胜过基线，但M2.2d探针发现它读不出高度/夹爪；M2.2e物理接地把像素探针平均R²从0.348升到0.891、方块z R²0.018→0.843，却让动作预测NMSE退步到0.004996（差于persistence0.001669与ignore0.002075），<strong>整体未达标</strong>。</p>
+        <div class="notyet">
+          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo GIF/场景XML、模型实验室、M0→M2.2e项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
+          <div><b>尚未完成：</b>同时兼顾“物理可读且动作预测准”的像素模型、M2.3候选动作评分/执行→重观测→滚动规划闭环、M3扩展、M4真机、ROS2、真实相机/机械臂；没有学习控制抓取成功率。</div>
+          <div><b>恢复后建议先做：</b>M2.2f：只对当前latent做物理接地（取消readout_next对预测器直接梯度）、JEPA加权/warmup、冻结M2.2c预测器蒸馏；同一探针/同一val双达标后再进M2.3。也可先用状态latent做M2.3候选评分受控起点，但不能冒充像素成绩。</div>
+        </div>
+        <div class="doc-links"><a href="../../reports/项目收尾总结.md">项目收尾总结（完整）</a><a href="../../reports/M2_2e_物理接地报告.md">M2.2e报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志 #29</a></div>
+      </section>
     </main>
 
     <footer>
