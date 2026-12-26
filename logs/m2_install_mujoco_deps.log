@@ -1,0 +1,6 @@
+Collecting glfw
+  Downloading glfw-2.11.1-py2.py3-none-win_amd64.whl.metadata (5.5 kB)
+Collecting pyopengl
+  Downloading pyopengl-4.0.0-py3-none-any.whl.metadata (17 kB)
+Collecting absl-py
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)

@@ -1,8 +1,8 @@
-PASS | dashboard is generated with M1.5 success and all its gates true | M1.5 训练时修复了多步漂移，但仍只是玩具世界
-PASS | status headline and copy now say M1.5 fixed multi-step scale drift, still toy-only/M2 not started | M1.3 raw 的 h2 曾恶化到 1.219；M1.5 训练时把预测放进单位球后，不做事后校准，h2=0.0143、h3=0.0279、h5=0.0792，每个 seed/horizon 都低于 ignore 单位球基线与 persistence。但还没接相机、仿真器或机械臂，M2 未开始。
-PASS | timeline now includes all six completed steps M0→M1.5 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5
-PASS | M1.5 summary and six-row tables show real unit-sphere values | {"h2":"0.0143","h3":"0.0279","h5":"0.0792","single":"0.00590","h2note":"0.0143 ± 0.0035","h5note":"0.0792 ± 0.0331","singleNote":"0.00590 ± 0.00111"}
-PASS | six M1.5 model rows match manifest and have distinct hashes | 0.006580/0.117067, 0.006494/0.055779, 0.004612/0.064878, 0.114485/0.331533, 0.137503/0.394428, 0.067317/0.209118
-PASS | previous M1.3 six-model and M1.4 rollout tables remain intact
-PASS | M1.5 report/protocol/results/manifest links are present | ../../reports/M1_5_实验报告.md, ../../reports/M1_5_实验方案.md, ../../reports/M1_5_实验报告.md, ../../reports/M1_5_实验方案.md, ../../reports/M1_5_实验报告.md
-SUMMARY: 7/7 M1.5-dashboard checks passed
+PASS | status now says M2.0 only reach, not grasping, and version is MuJoCo 3.17.0 | M2.0 只跑通到达；夹爪/抓取尚未实现
+PASS | timeline includes seven completed steps M0→M2.0 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0
+PASS | M2.0 table has 3 seeds with actual targets, finite final errors and all success | 0:3.30e-14, 1:2.80e-15, 2:2.59e-13
+PASS | M2.0 rendered screenshot image actually loaded (1960×500) | {"w":1960,"h":500,"src":"../../reports/m2_0_reach_baseline.png"}
+PASS | M2.5/M1 previous tables remain and M2-only caveat is visible | m15 rows=6
+PASS | dashboard links to M2.0 report/results/screenshot/decision | ../../reports/m2_0_results.json, ../../reports/m2_0_reach_baseline.png, ../../reports/m2_0_simulator_decision.md
+PASS | dashboard data embeds real M2.0 result: all_success true, simulator MuJoCo 3.17.0, 3 seeds
+SUMMARY: 7/7 M2.0-dashboard checks passed

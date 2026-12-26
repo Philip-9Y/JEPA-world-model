@@ -1,0 +1,17 @@
+Collecting mujoco<4,>=3.2
+  Downloading mujoco-3.17.0-cp311-cp311-win_amd64.whl.metadata (237 kB)
+     ------------------------------------ 237.6/237.6 kB 428.2 kB/s eta 0:00:00
+Collecting absl-py (from mujoco<4,>=3.2)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting etils[epath] (from mujoco<4,>=3.2)
+  Downloading etils-1.15.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting glfw (from mujoco<4,>=3.2)
+  Downloading glfw-2.11.1-py2.py3-none-win_amd64.whl.metadata (5.5 kB)
+Requirement already satisfied: numpy in d:\deepseek harness workplace\usually\世界模型jepa-grasp\.venv\lib\site-packages (from mujoco<4,>=3.2) (2.4.6)
+Collecting pyopengl (from mujoco<4,>=3.2)
+  Downloading pyopengl-4.0.0-py3-none-any.whl.metadata (17 kB)
+
+=== final successful install path (recorded after run) ===
+Mujoco 3.17.0 cp311 win_amd64 wheel downloaded directly from files.pythonhosted.org (16,172,427 bytes), installed with pip --no-deps --no-index: OK
+pip dependency-resolution attempt was canceled; glfw 2.11.1 and PyOpenGL 4.0.0 wheels downloaded directly and installed with --no-deps: OK
+mujoco.__version__ == 3.17.0; classic Renderer import OK; M2.0 reach baseline all_success=True (3/3)

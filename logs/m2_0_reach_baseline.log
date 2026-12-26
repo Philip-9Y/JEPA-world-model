@@ -1,0 +1,4 @@
+seed 0: target=(+0.6925,+0.2413) IK=(q1=-0.2412, q2=+1.5338) final_error=0.0000m success=True wall=0.013s
+seed 1: target=(+0.4681,+0.2271) IK=(q1=-0.2651, q2=+2.1169) final_error=0.0000m success=True wall=0.013s
+seed 2: target=(+0.6405,+0.4216) IK=(q1=+0.0396, q2=+1.4287) final_error=0.0000m success=True wall=0.013s
+all_success=True | wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_0_results.json and D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_0_reach_baseline.png

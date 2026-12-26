@@ -53,6 +53,7 @@ Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\model_lab.html)).Ab
   - **M1.3 正式基线对比已完成（2026-12-26）：** seed 0/1/2 的动作条件单步 NMSE 均低于训练过的忽略动作基线与状态不变基线；M1 按冻结门槛 PASS。**多步 rollout 已诚实报告为失败**（2步起严重漂移），进入 M2 前先做此问题的诊断。详见 [M1.3 正式基线报告](reports/M1_3_正式基线报告.md)。
   - **M1.4 探索性多步诊断（2026-12-26）：** 不重训，只在自回归输入处做潜向量尺度校准（恢复到初始真实 online 范数）。动作条件 h2 1.219→0.0245、h5 1.521→0.168，强烈支持尺度漂移假设；但 h5 仍未全面胜过校准后的忽略动作，**不是正式门槛**。见 [M1.4 报告](reports/M1_4_多步稳定性诊断.md)。
   - **M1.5 训练时尺度一致性（2026-12-26，预注册方案）：** predictor输入/输出统一L2单位化到单位球，无需事后校准；六个独立模型（动作/忽略×seed0/1/2）。动作条件单步0.005895±0.001112，原生h2/h3/h5=0.014284/0.027907/0.079241，全部预注册标准通过（每个seed每horizon都低于单位球ignore与persistence）。见 [M1.5 实验报告](reports/M1_5_实验报告.md) 与 [M1.5 方案](reports/M1_5_实验方案.md)。
+  - **M2 已开始 · M2.0 仿真器落地（2026-12-26）：** 选用 **MuJoCo 3.17.0**；自建2连杆平面机械臂+两旋转关节+位置伺服；三个随机seed目标的解析IK脚本到达基线 **3/3成功**（阈值4cm，误差~1e-13m）、经典OpenGL渲染640×480，4项M2契约测试通过。**仅到达，不含夹爪/物体抓取/世界模型规划；M2完整MVP未完成。** 见 [M2.0 报告](reports/M2_0_仿真器落地报告.md)、[选型记录](reports/m2_0_simulator_decision.md) 与 [截图](reports/m2_0_reach_baseline.png)。
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
 ## 项目日志
@@ -94,6 +95,15 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 .\.venv\Scripts\python.exe -m experiments.m1_toy.export_model_lab
 ```
 
+## M2.0 MuJoCo 到达基线
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest experiments.m2_sim.test_m2_0_reach -v
+.\.venv\Scripts\python.exe -m experiments.m2_sim.reach_baseline
+```
+
+成功输出 `all_success=True`，并写 `reports/m2_0_results.json` 与 `reports/m2_0_reach_baseline.png`。使用 MuJoCo 3.17.0 + glfw2.11.1 + PyOpenGL4.0.0（见 `requirements.lock.txt`）。目前只是2连杆平面机械臂脚本IK**到达**，还没有夹爪/抓取/学习规划。
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。
@@ -120,4 +130,4 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 ## 下一步
 
 M1.3 已用与 M1.2 相同的配置（未再调参）训练忽略动作基线：seed 0/1/2 的动作条件单步 NMSE 为 0.00631/0.00635/0.00965，均低于忽略动作（0.07300/0.04859/0.03509）与状态不变基线；19 项契约测试通过，M1 按冻结门槛 PASS。
-M1.3 的 raw 动作条件多步曾从h2崩坏（1.219）；M1.4探索性测试时尺度校准（h2 .0245、h5 .168）指向尺度漂移机制。**M1.5已把该机制做成训练时方案并通过预注册标准：** predictor输入/输出L2单位化，无需事后校准；单步0.005895±0.001112，原生h2 .014284、h3 .027907、h5 .079241，每个seed每horizon都低于同架构单位球ignore与persistence；六模型清单/index/结果已更新。下一步进入 **M2 轻量仿真抓取闭环**（尚未开始）：选仿真器、脚本抓取基线、采轨迹、预测评分、滚动重观测；暂不安装仿真器/ROS或购买硬件。详见 [M1.5报告](reports/M1_5_实验报告.md)。
+M1.5已修复玩具世界多步尺度问题；**M2.0 已完成 MuJoCo 3.17.0 仿真器落地与三seed脚本IK到达基线**。下一步 **M2.1**：给机械臂增加夹爪/可抓物体与接触，先做出脚本抓取（闭合夹爪+抬起）成功率基线，再采轨迹、训练动作条件世界模型、用预测评分做滚动规划。当前自动规划器/真机/ROS2均未开始。详见 [M2.0报告](reports/M2_0_仿真器落地报告.md)。

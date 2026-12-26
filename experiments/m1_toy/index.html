@@ -73,6 +73,8 @@
     .callout.warn { border-color:rgba(251,191,36,.25); background:rgba(251,191,36,.055); color:#ead8b2; }
     .callout b { color:var(--accent); }
     .callout.warn b { color:var(--amber); }
+    .m20-figure { margin:12px 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#071321; }
+    .m20-figure img { display:block; width:100%; height:auto; }
     .doc-links { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; }
     .doc-links a { display:inline-flex; padding:7px 10px; border:1px solid #2a4963; border-radius:10px; color:#9fdcd5; font-size:12px; }
     .doc-links a:hover { background:#102b3e; text-decoration:none; }
@@ -96,26 +98,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M1.5 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.0 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 按冻结门槛 PASS</h2>
+        <h2>M1 PASS · M2.0 仿真已起步</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M1.5 修复多步漂移，但仍不是抓取系统</h2>
+        <h2 id="status-limit-title">M2.0 只跑通到达；夹爪/抓取尚未实现</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M1.5</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.0</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -177,6 +179,16 @@
             </div>
             <span class="pill pass">预注册标准通过</span>
           </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.0</strong><small>仿真器落地</small></div>
+            <div>
+              <h3>第一次进物理仿真：MuJoCo + 平面双臂 + 脚本 IK 到达</h3>
+              <p><b>只是“到达”，还不是抓取。</b> 用 MuJoCo <span id="m20-version">—</span> 跑自建的 2 连杆平面机械臂、两台位置伺服和解析 IK；seed0/1/2 三个随机目标全部到达（阈值 4cm）。这验证了轻量仿真器、渲染、随机种子和脚本基线能跑；夹爪/物体/碰撞抓取/采集/规划还没做。</p>
+              <div class="step-links"><a href="#m20">看 M2.0 截图和三个 seed ↓</a><a href="../../reports/M2_0_仿真器落地报告.md">M2.0 报告</a></div>
+            </div>
+            <span class="pill done">到达基线通过</span>
+          </article>
         </div>
       </section>
 
@@ -226,20 +238,38 @@
         <div class="doc-links"><a href="../../reports/M1_5_实验报告.md">M1.5 实验报告</a><a href="../../reports/M1_5_实验方案.md">预注册方案</a><a href="../../reports/m1_5_results.json">M1.5 结果 JSON</a><a href="../../reports/m1_5_model_manifest.json">M1.5 六模型哈希清单</a></div>
       </section>
 
+      <section class="panel" id="m20" aria-labelledby="m20-title">
+        <div class="panel-head"><h2 id="m20-title">M2.0 仿真器落地：MuJoCo 平面机械臂脚本到达基线</h2><span class="badge">只到达 · 尚未抓取</span></div>
+        <p class="intro">从8×8玩具规则迈到真实物理引擎的第一步。MuJoCo <span id="m20-version-note">—</span> 中自建一个2连杆、2个旋转关节（肩/肘）的平面机械臂；目标位置由 <code>random.Random(seed)</code> 生成，seed 0/1/2 各一个。控制器是解析逆运动学+位置伺服（脚本基线），不含学习模型、不含夹爪/物体抓取。</p>
+        <figure class="m20-figure"><img src="../../reports/m2_0_reach_baseline.png" alt="MuJoCo 平面两连杆机械臂三个随机目标到达结果：seed0/1/2，误差均为0.00cm"></figure>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>仿真器：</b>MuJoCo <span id="m20-ver-card">—</span>（pip wheel，CPU运算）<br>自建MJCF：两连杆+两hinge+position servo，OpenGL经典Renderer 640×480。</div>
+          <div class="callout"><b>脚本基线：</b>解析2连杆IK + 位置伺服，固定1500步×2ms=3秒；阈值4cm。<br><b id="m20-pass-count">—</b></div>
+          <div class="callout warn"><b>还没做：</b>夹爪、可抓物体、接触/摩擦、拾起成功率、轨迹采集、世界模型规划评分。自动规划器/M2完整MVP仍未完成。</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>seed</th><th>随机目标 (x,y) m</th><th>IK 关节角 q1/q2 (rad)</th><th>最终末端位置 (x,y) m</th><th>最终误差 m</th><th>成功（≤0.04m）</th><th>仿真用时（墙钟）</th></tr></thead>
+            <tbody id="m20-table"></tbody>
+          </table>
+        </div>
+        <div class="doc-links"><a href="../../reports/M2_0_仿真器落地报告.md">M2.0 报告</a><a href="../../reports/m2_0_results.json">M2.0 结果 JSON</a><a href="../../reports/m2_0_reach_baseline.png">到达基线截图</a><a href="../../reports/m2_0_simulator_decision.md">仿真器选型记录</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
-          <div><b>M2 · 轻量仿真抓取闭环</b>还没有选轻量仿真器、采集抓取轨迹、训练抓取任务模型、自动规划或成功率评估。</div>
+          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0只跑通了MuJoCo+平面臂到达；还没有夹爪/物体抓取、采集抓取轨迹、训练抓取任务模型、自动规划或成功率评估，M2完整MVP未完成。</div>
           <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
           <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
         </div>
-        <p class="intro" style="margin-top:12px">M1.5 已经把训练时的多步尺度问题显著修复，但任务仍是 8×8 玩具世界，没有仿真抓取/自动规划/真机。下一步是进入 M2 轻量仿真抓取闭环（尚未开始）；仍不需要购买硬件。</p>
+        <p class="intro" style="margin-top:12px">M2.0 证明物理仿真器、脚本和控制基线能在本机跑；它<strong>没有</strong>把 M1.5 的 8×8 玩具世界模型直接变成抓取模型。下一步 M2.1 才是在 MuJoCo 里加夹爪/物体与接触抓取基线；自动规划器与真机仍未开始；仍不需要购买硬件。</p>
       </section>
     </main>
 
     <footer>
       本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
-      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
     </footer>
   </div>
 
@@ -269,8 +299,8 @@
       const a13 = D.m13.aggregate;
       $("status-pass").textContent = `M1.3：动作条件 3 个 seed 单步都低于训练过的忽略动作与状态不变基线。均值 ${fmt(a13.action.single_step_nmse.mean)} vs 忽略动作 ${fmt(a13.ignore.single_step_nmse.mean)} vs 状态不变 ${fmt(a13.action.persistence_single_step_nmse.mean)}。`;
       const a15 = D.m15.aggregate.action;
-      $("status-limit-title").textContent = D.m15.m15_success ? "M1.5 训练时修复了多步漂移，但仍只是玩具世界" : "M1.5 尚未达到预注册标准";
-      $("status-limit").textContent = `M1.3 raw 的 h2 曾恶化到 ${fmt(a13.action.rollout_nmse["2"].mean, 3)}；M1.5 训练时把预测放进单位球后，不做事后校准，h2=${fmt(a15.rollout_nmse["2"].mean, 4)}、h3=${fmt(a15.rollout_nmse["3"].mean, 4)}、h5=${fmt(a15.rollout_nmse["5"].mean, 4)}，每个 seed/horizon 都低于 ignore 单位球基线与 persistence。但还没接相机、仿真器或机械臂，M2 未开始。`;
+      $("status-limit-title").textContent = "M2.0 只跑通到达；夹爪/抓取尚未实现";
+      $("status-limit").textContent = `M1.5 已修复玩具世界多步漂移。M2.0 在 MuJoCo ${D.m20.simulator.version} 用脚本 IK 到达三个随机目标；但只是无夹爪的两连杆平面臂到达基线，没有物体接触、抓取成功率或JEPA规划。M2完整MVP尚未完成。`;
       $("m13-action").textContent = ms(a13.action.single_step_nmse, 4);
       $("m13-ignore").textContent = ms(a13.ignore.single_step_nmse, 4);
       $("m13-persist").textContent = ms(a13.action.persistence_single_step_nmse, 4);
@@ -287,6 +317,12 @@
       $("m15-h2-note").textContent = ms(a15.rollout_nmse["2"], 4);
       $("m15-h3-note").textContent = ms(a15.rollout_nmse["3"], 4);
       $("m15-h5-note").textContent = ms(a15.rollout_nmse["5"], 4);
+      const m20 = D.m20;
+      $("m20-version").textContent = m20.simulator.version;
+      $("m20-version-note").textContent = m20.simulator.version;
+      $("m20-ver-card").textContent = m20.simulator.version;
+      const m20Pass = m20.results.filter((r) => r.success).length;
+      $("m20-pass-count").textContent = `${m20Pass}/${m20.results.length} 个 seed 成功到达（阈值 ${m20.task.threshold_m * 100}cm；实际最终误差约 1e-13 m）。`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -332,6 +368,15 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `<td class="mono">${m.runName}</td><td>${m.seed}</td><td class="good">${fmt(m.singleStepNmse, 6)}</td><td>${fmt(m.rolloutH2, 6)}</td><td>${fmt(m.rolloutH5, 6)}</td><td class="mono">${m.checkpoint.path}<br><span class="sub">${m.checkpoint.sha256.slice(0, 16)}… · ${m.checkpoint.bytes.toLocaleString("en-US")} bytes</span></td>`;
         m15Models.appendChild(tr);
+      });
+      const m20Table = $("m20-table");
+      m20.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        const target = row.target_xy_m.map((v) => Number(v).toFixed(3)).join(", ");
+        const q = row.ik_q_rad.map((v) => Number(v).toFixed(3)).join(" / ");
+        const ee = row.final_ee_xy_m.map((v) => Number(v).toFixed(3)).join(", ");
+        tr.innerHTML = `<td>${row.seed}</td><td>(${target})</td><td>${q}</td><td>(${ee})</td><td>${row.final_error_m.toExponential(2)}</td><td class="good">${row.success ? "✓" : "✗"}</td><td>${row.wall_seconds.toFixed(3)} s</td>`;
+        m20Table.appendChild(tr);
       });
     })();
   </script>
