@@ -173,11 +173,41 @@
     .train-story { margin-top: 11px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(94,234,212,.18); background: rgba(94,234,212,.045); color: #b9d7d4; font-size: 12px; line-height: 1.65; min-height: 59px; }
     .train-story b { color: var(--accent); }
     .train-foot { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .prediction-replay { margin-top: 15px; padding: 16px 18px 15px; border-radius: 18px; border: 1px solid rgba(94,234,212,.26); background: linear-gradient(180deg, #0c2233 0%, #091a2b 100%); }
+    .replay-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+    .replay-title { margin: 0; color: var(--text); font-size: 17px; font-weight: 700; }
+    .replay-title small { margin-left: 7px; color: var(--accent); font-size: 12px; font-weight: 600; }
+    .replay-sub { margin: 4px 0 0; color: #9eb7cc; font-size: 12px; line-height: 1.6; }
+    .replay-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .replay-nav .sample { color: #bcd0e2; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .replay-nav button { padding: 4px 9px; border-radius: 8px; font-size: 11px; }
+    .replay-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 16px 22px; align-items: center; margin-top: 14px; }
+    .replay-visuals { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .replay-unit { flex: 0 1 154px; min-width: 118px; text-align: center; }
+    .replay-unit .rlabel { display: flex; align-items: center; justify-content: center; min-height: 30px; margin-bottom: 5px; color: #c0d2e4; font-size: 12px; font-weight: 600; line-height: 1.4; }
+    .replay-unit .mini-grid.replay-grid { width: 100%; max-width: 140px; padding: 5px; gap: 2px; border-radius: 10px; }
+    .mini-grid.current .mini-cell.mark { background: radial-gradient(circle at 30% 25%, #ffffff 0%, #d7e6f5 42%, #94b4d0 100%); box-shadow: 0 0 15px rgba(191,219,254,.4); transform: scale(1.06); }
+    .replay-unit .rpos { margin-top: 5px; color: var(--accent); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .replay-unit.current .rpos { color: #e6f0fb; }
+    .replay-unit.truth .rpos { color: var(--amber-light); }
+    .replay-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; color: var(--amber-light); font-size: 19px; font-weight: 700; line-height: 1.2; }
+    .replay-arrow small { color: var(--muted); font-size: 10px; font-weight: 400; white-space: nowrap; }
+    .replay-vs { color: #708aa3; font-size: 11px; font-weight: 600; align-self: center; }
+    .replay-status { min-width: 0; }
+    .replay-verdict { padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.55; }
+    .replay-verdict.ok { color: #a7f3d0; background: rgba(52,211,153,.09); border: 1px solid rgba(52,211,153,.26); }
+    .replay-verdict.bad { color: #fecdd3; background: rgba(251,113,133,.08); border: 1px solid rgba(251,113,133,.28); }
+    .replay-metric { margin-top: 10px; color: #a9c0d6; font-size: 12px; line-height: 1.5; }
+    .replay-metric strong { display: block; margin-top: 2px; color: var(--accent); font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .replay-bar { height: 7px; margin-top: 7px; overflow: hidden; border-radius: 999px; background: #071220; border: 1px solid #1d3952; }
+    .replay-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #fde047); transition: width .2s ease; }
+    .replay-note { margin-top: 10px; color: #8da7bd; font-size: 11px; line-height: 1.65; }
     @media (max-width: 1080px) {
       .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .audit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .training-playback { grid-template-columns: 1fr; }
+      .replay-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
@@ -315,6 +345,51 @@
       <section class="panel" id="training-lab" aria-labelledby="training-title">
         <div class="panel-head"><h2 id="training-title">训练过程回放：模型是怎样训出来的</h2><span class="badge">真实训练日志 · seed 0</span></div>
         <p class="audit-intro"><b>训练素材完全来自本项目自己的 8×8 玩具世界</b>，不是真实相机，也没有任何预训练权重。每个样本是「当前 32×32 图像 + 动作 + 下一帧 32×32 图像」：<b id="flow-train-transitions">—</b> 个训练转移、<b id="flow-eval-transitions">—</b> 个验证转移。权重从随机初始化开始，训练 <b id="flow-epochs">—</b> 轮。拖动滑块或点播放，看每一轮的真实指标怎么变。</p>
+        <div class="prediction-replay" aria-labelledby="replay-title">
+          <div class="replay-top">
+            <div>
+              <h3 class="replay-title" id="replay-title">真实预测回放 <small>同一验证样本 · 每个 epoch 当时权重的实际输出</small></h3>
+              <p class="replay-sub">不是用图表倒推预测。固定当前观测和记录动作，拖动滑块或播放 <b>epoch 0→30</b>，看每一轮模型的预测格子怎样从乱猜变成正确。下面可以切换验证样本。</p>
+              <div class="replay-nav">
+                <span class="sample" id="replay-sample-label">—</span>
+                <button id="replay-prev" type="button">← 上一个</button>
+                <button id="replay-next" type="button">下一个 →</button>
+                <button id="replay-random" type="button">随机样本</button>
+              </div>
+            </div>
+            <div class="play-controls">
+              <button id="train-play" class="train-play" type="button">▶ 播放训练过程</button>
+              <input id="epoch-slider" type="range" min="0" max="30" value="0" step="1" aria-label="选择训练epoch">
+              <span id="train-epoch-label" class="epoch-badge">epoch 0 / 30</span>
+            </div>
+          </div>
+          <div class="replay-body">
+            <div class="replay-visuals">
+              <div class="replay-unit current">
+                <div class="rlabel">当前观测（输入）</div>
+                <div id="replay-current-grid" class="mini-grid current replay-grid" role="img" aria-label="回放中当前观测的位置"></div>
+                <div class="rpos" id="replay-current-pos">—</div>
+              </div>
+              <div class="replay-arrow"><span id="replay-action">—</span><small>记录动作（模型输入）</small></div>
+              <div class="replay-unit">
+                <div class="rlabel">epoch <span id="replay-epoch-inline">0</span> 的模型预测</div>
+                <div id="replay-pred-grid" class="mini-grid pred replay-grid" role="img" aria-label="该epoch的模型预测位置"></div>
+                <div class="rpos" id="replay-pred-pos">—</div>
+              </div>
+              <div class="replay-vs">vs</div>
+              <div class="replay-unit truth">
+                <div class="rlabel">真实下一步（用于评分）</div>
+                <div id="replay-truth-grid" class="mini-grid truth replay-grid" role="img" aria-label="该样本的真实下一位置"></div>
+                <div class="rpos" id="replay-truth-pos">—</div>
+              </div>
+            </div>
+            <div class="replay-status">
+              <div id="replay-verdict" class="replay-verdict bad">—</div>
+              <div class="replay-metric">同一 epoch 下，全部 3,072 条验证转移（实际动作）的位置匹配率<strong id="replay-accuracy">—</strong><div class="replay-bar"><i id="replay-bar"></i></div></div>
+              <div class="replay-note"><b>读数方式：</b>每轮用当时权重算出真实预测潜向量，再用<b>该轮 target 编码器</b>给 64 个标准位置图编码成原型、取余弦最近邻得到位置——不读取真实下一位置，也不使用最终模型解码器。回放专用原型读出最终 98.60%，与顶部独立的 MLP 解码器 99.71% 略有差异。</div>
+            </div>
+          </div>
+        </div>
         <div class="training-playback">
           <div class="flow-card">
             <h3>一次参数更新做了什么？</h3>
@@ -327,12 +402,7 @@
             <div class="flow-note">可训练参数 <b id="flow-trainable">—</b>；目标编码器 <b id="flow-target">—</b>，仅 EMA 更新，不接收梯度。优化器 <b id="flow-optimizer">—</b>，学习率 <b id="flow-lr">—</b>，batch <b id="flow-batch-note">—</b>，共 <b id="flow-total-steps">—</b> 次更新。</div>
           </div>
           <div class="play-card">
-            <h3>每一轮真的发生了什么？（可拖动 / 播放）</h3>
-            <div class="play-controls">
-              <button id="train-play" class="train-play" type="button">▶ 播放训练过程</button>
-              <input id="epoch-slider" type="range" min="0" max="30" value="0" step="1" aria-label="选择训练epoch">
-              <span id="train-epoch-label" class="epoch-badge">epoch 0 / 30</span>
-            </div>
+            <h3>同时看训练指标：损失与动作 top-1</h3>
             <div class="train-canvas-grid">
               <div class="chart-box"><div class="ctitle">损失：训练预测 vs 验证预测（对数刻度）</div><canvas id="train-loss-canvas" width="900" height="300" aria-label="训练与验证损失随epoch变化的曲线"></canvas></div>
               <div class="chart-box"><div class="ctitle">验证动作 top-1（只统计物块真的移动的样本）</div><canvas id="train-action-canvas" width="900" height="300" aria-label="验证动作top1随epoch变化的曲线"></canvas></div>
@@ -383,6 +453,7 @@
       const $ = (id) => document.getElementById(id);
       const slider = $("example-slider");
       const state = { index: 0, action: DATA.actions[0], revealed: false, blind: false };
+      let onTrainingStateChange = null;
       const errors = [];
       for (let i = 0; i < TOTAL; i++) {
         if (DATA.predictedPositions[i][DATA.actions[i]] !== DATA.nextPositions[i]) errors.push(i);
@@ -425,6 +496,7 @@
       const ctx = canvas.getContext("2d");
       ctx.imageSmoothingEnabled = false;
       const predictedCells = [], truthCells = [];
+      const replayCurrentCells = [], replayPredCells = [], replayTruthCells = [];
       function fillGrid(container, array) {
         container.textContent = "";
         array.length = 0;
@@ -437,6 +509,9 @@
       }
       fillGrid($("predicted-grid"), predictedCells);
       fillGrid($("truth-grid"), truthCells);
+      fillGrid($("replay-current-grid"), replayCurrentCells);
+      fillGrid($("replay-pred-grid"), replayPredCells);
+      fillGrid($("replay-truth-grid"), replayTruthCells);
 
       function markGrid(cells, flat) {
         for (let i = 0; i < cells.length; i++) cells[i].classList.toggle("mark", i === flat);
@@ -554,6 +629,7 @@
         renderFutureCards();
         document.getElementById("predicted-grid").setAttribute("aria-label", state.blind ? `蒙眼测试预测位置 ${positionText(predicted)}` : `模型预测下一步位置 ${positionText(predicted)}`);
         document.getElementById("truth-grid").setAttribute("aria-label", `真实规则下一步位置 ${positionText(truth)}`);
+        if (onTrainingStateChange) onTrainingStateChange();
       }
 
       document.querySelectorAll(".action-btn").forEach((button) => {
@@ -581,6 +657,7 @@
 
       // ---- Training-process playback (real per-epoch history) -------------------
       const TRAIN = DATA.training;
+      const REPLAY = DATA.trainingReplay;
       const HIST = TRAIN.history;
       const EPOCHS = HIST.length - 1;
       const epochSlider = $("epoch-slider");
@@ -748,6 +825,38 @@
         updateTrainPlayButton();
       }
 
+      function renderTrainingReplay(epoch) {
+        if (!REPLAY) {
+          $("replay-verdict").textContent = "缺少 trainingReplay 数据，请重新运行 export_model_lab.py。";
+          return;
+        }
+        const i = state.index;
+        const current = DATA.currentPositions[i];
+        const recordedAction = DATA.actions[i];
+        const predicted = REPLAY.predictions_by_epoch[epoch][i];
+        const truth = DATA.nextPositions[i];
+        const correct = predicted === truth;
+        markGrid(replayCurrentCells, current);
+        markGrid(replayPredCells, predicted);
+        markGrid(replayTruthCells, truth);
+        $("replay-current-pos").textContent = positionText(current);
+        $("replay-pred-pos").textContent = positionText(predicted);
+        $("replay-truth-pos").textContent = positionText(truth);
+        $("replay-action").textContent = `${ACTIONS[recordedAction].arrow} ${ACTIONS[recordedAction].label}`;
+        $("replay-epoch-inline").textContent = String(epoch);
+        $("replay-sample-label").textContent = `样本 #${i + 1}/${TOTAL} · seed ${DATA.seeds[Math.floor(i / T)]} · t=${i % T}→${i % T + 1} · 记录动作 ${actionText(recordedAction)}`;
+        const verdict = $("replay-verdict");
+        verdict.className = "replay-verdict " + (correct ? "ok" : "bad");
+        verdict.textContent = correct
+          ? `✓ epoch ${epoch} 这一轮预测正确：${positionText(predicted)}`
+          : `✗ epoch ${epoch} 这一轮猜错：它预测 ${positionText(predicted)}，真实是 ${positionText(truth)}`;
+        const accuracy = REPLAY.readout.validation_predicted_next_accuracy_by_epoch[epoch];
+        $("replay-accuracy").textContent = pct(accuracy, 2);
+        $("replay-bar").style.width = `${Math.max(0, Math.min(100, accuracy * 100)).toFixed(2)}%`;
+        $("replay-pred-grid").setAttribute("aria-label", `epoch ${epoch} 对样本 ${i + 1} 的模型预测位置 ${positionText(predicted)}`);
+        $("replay-truth-grid").setAttribute("aria-label", `样本 ${i + 1} 的真实下一位置 ${positionText(truth)}`);
+      }
+
       function renderTraining(epoch) {
         trainEpoch = Math.max(0, Math.min(EPOCHS, Math.round(epoch)));
         epochSlider.value = String(trainEpoch);
@@ -761,6 +870,7 @@
         $("train-stat-steps").textContent = (trainEpoch * TRAIN.stepsPerEpoch).toLocaleString("en-US");
         $("train-story").innerHTML = trainingStory(trainEpoch, row);
         drawTrainingCharts(trainEpoch);
+        renderTrainingReplay(trainEpoch);
         updateTrainPlayButton();
       }
 
@@ -780,7 +890,31 @@
         stopTrainingPlayback();
         renderTraining(Number(epochSlider.value));
       });
+      $("replay-prev").addEventListener("click", () => {
+        stopTrainingPlayback();
+        state.index = (state.index - 1 + TOTAL) % TOTAL;
+        state.action = DATA.actions[state.index];
+        state.revealed = false;
+        render();
+      });
+      $("replay-next").addEventListener("click", () => {
+        stopTrainingPlayback();
+        state.index = (state.index + 1) % TOTAL;
+        state.action = DATA.actions[state.index];
+        state.revealed = false;
+        render();
+      });
+      $("replay-random").addEventListener("click", () => {
+        stopTrainingPlayback();
+        let next = Math.floor(Math.random() * TOTAL);
+        if (next === state.index && TOTAL > 1) next = (next + 1) % TOTAL;
+        state.index = next;
+        state.action = DATA.actions[next];
+        state.revealed = false;
+        render();
+      });
       window.addEventListener("resize", () => renderTraining(trainEpoch));
+      onTrainingStateChange = () => renderTraining(trainEpoch);
       renderTraining(0);
     })();
   </script>

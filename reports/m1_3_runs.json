@@ -1,0 +1,72 @@
+{
+  "command": "train_m1_2.py with frozen settings, seed 0/1/2; ignore_action baseline adds --ignore-action",
+  "variants": [
+    {
+      "run_name": "m1_3_action_seed0",
+      "variant": "action",
+      "seed": 0,
+      "val_loss": 0.006306751631200314,
+      "persistence_loss": 0.07845281809568405,
+      "action_top1_accuracy_when_moved": 1.0,
+      "elapsed_seconds": 6.296414299999924,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_action_seed0_train.log"
+    },
+    {
+      "run_name": "m1_3_action_seed1",
+      "variant": "action",
+      "seed": 1,
+      "val_loss": 0.006352615542709827,
+      "persistence_loss": 0.14615455269813538,
+      "action_top1_accuracy_when_moved": 0.996363639831543,
+      "elapsed_seconds": 6.276406399999814,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_action_seed1_train.log"
+    },
+    {
+      "run_name": "m1_3_action_seed2",
+      "variant": "action",
+      "seed": 2,
+      "val_loss": 0.009652631357312202,
+      "persistence_loss": 0.08333884179592133,
+      "action_top1_accuracy_when_moved": 0.9905454516410828,
+      "elapsed_seconds": 6.232677799999692,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_action_seed2_train.log"
+    },
+    {
+      "run_name": "m1_3_ignore_seed0",
+      "variant": "ignore",
+      "seed": 0,
+      "val_loss": 0.07299592345952988,
+      "persistence_loss": 0.07708307355642319,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.205001899999843,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_ignore_seed0_train.log"
+    },
+    {
+      "run_name": "m1_3_ignore_seed1",
+      "variant": "ignore",
+      "seed": 1,
+      "val_loss": 0.0485851988196373,
+      "persistence_loss": 0.05272037535905838,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.196322400000099,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_ignore_seed1_train.log"
+    },
+    {
+      "run_name": "m1_3_ignore_seed2",
+      "variant": "ignore",
+      "seed": 2,
+      "val_loss": 0.03508786857128143,
+      "persistence_loss": 0.037703949958086014,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.110951000000114,
+      "peak_cuda_memory_bytes": 209027584,
+      "log": "logs\\m1_3_ignore_seed2_train.log"
+    }
+  ],
+  "wall_seconds": 78.96976039999981
+}

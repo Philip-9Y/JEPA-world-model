@@ -31,6 +31,18 @@ class ModelContractTests(unittest.TestCase):
         self.assertEqual(pred_up.shape, (self.batch, 16))
         self.assertFalse(torch.allclose(pred_up, pred_down))
 
+    def test_ignore_action_mode_removes_action_dependence(self) -> None:
+        torch.manual_seed(0)
+        latent = torch.randn(self.batch, 16)
+        up = torch.zeros(self.batch, dtype=torch.long)
+        right = torch.full((self.batch,), 3, dtype=torch.long)
+        normal = LatentDynamicsModel(latent_dim=16, hidden_dim=64)
+        ignored = LatentDynamicsModel(latent_dim=16, hidden_dim=64, ignore_action=True)
+        ignored.load_state_dict(normal.state_dict())  # identical weights; only the input convention changes
+        self.assertFalse(torch.allclose(normal.predict(latent, up), normal.predict(latent, right)))
+        self.assertTrue(torch.allclose(ignored.predict(latent, up), ignored.predict(latent, right)))
+        self.assertEqual(normal.parameter_counts()["trainable"], ignored.parameter_counts()["trainable"])
+
     def test_normalized_mse_known_values(self) -> None:
         first = torch.tensor([[1.0, 0.0], [0.0, 1.0]])
         self.assertAlmostEqual(float(normalized_mse(first, first)), 0.0, places=6)

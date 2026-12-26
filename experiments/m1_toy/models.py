@@ -58,8 +58,13 @@ class Predictor(nn.Module):
             nn.Linear(hidden_dim, latent_dim),
         )
 
-    def forward(self, latent: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
-        action_one_hot = F.one_hot(actions.long(), num_classes=NUM_ACTIONS).to(dtype=latent.dtype)
+    def forward(self, latent: torch.Tensor, actions: torch.Tensor, ignore_action: bool = False) -> torch.Tensor:
+        if ignore_action:
+            action_one_hot = torch.zeros(
+                (latent.shape[0], NUM_ACTIONS), dtype=latent.dtype, device=latent.device
+            )
+        else:
+            action_one_hot = F.one_hot(actions.long(), num_classes=NUM_ACTIONS).to(dtype=latent.dtype)
         return self.net(torch.cat([latent, action_one_hot], dim=-1))
 
 
@@ -93,6 +98,7 @@ class LatentDynamicsModel(nn.Module):
         hidden_dim: int = 64,
         ema_decay: float = 0.99,
         use_ema: bool = True,
+        ignore_action: bool = False,
     ) -> None:
         super().__init__()
         if not 0.0 <= ema_decay < 1.0:
@@ -105,6 +111,7 @@ class LatentDynamicsModel(nn.Module):
         self.latent_dim = latent_dim
         self.ema_decay = float(ema_decay)
         self.use_ema = bool(use_ema)
+        self.ignore_action = bool(ignore_action)
 
     def encode_online(self, observation: torch.Tensor) -> torch.Tensor:
         return self.online_encoder(observation)
@@ -114,7 +121,7 @@ class LatentDynamicsModel(nn.Module):
         return self.target_encoder(observation)
 
     def predict(self, current_latent: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
-        return self.predictor(current_latent, actions)
+        return self.predictor(current_latent, actions, ignore_action=self.ignore_action)
 
     @torch.no_grad()
     def update_target(self) -> None:

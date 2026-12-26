@@ -1,0 +1,10 @@
+PASS | epoch0 replay shows real wrong prediction, not the truth | pred=(4, 6), truth=(4, 1), ✗ epoch 0 这一轮猜错：它预测 (4, 6)，真实是 (4, 1)
+PASS | epoch0 grids are the actual current/predicted/true positions and overall prototype accuracy is real | marks=41/38/33; accuracy=1.66%, bar=1.66%
+PASS | replay shows recorded action and sample while the main lab is still guess-before-reveal | 样本 #1/3072 · seed 9000 · t=0→1 · 记录动作 ↑ 上
+PASS | slider to epoch30 makes actual prediction correct and accuracy rise | pred=(4, 1), accuracy=98.60%
+PASS | replay-next changes the sample and uses that sample's epoch30 actual prediction | sample=样本 #2/3072 · seed 9000 · t=1→2 · 记录动作 → 右, pred=(4, 2)
+PASS | counterfactual in main lab does not corrupt recorded-action replay truth | labAction=1, replayAction=→ 右, topPred=(5, 1), replayPred=(4, 2)
+PASS | playing training advances the actual prediction grid through epochs | epoch=3, pred=(7, 0)
+PASS | pause stops epoch and prediction playback | epoch 3 / 30 -> epoch 3 / 30
+PASS | chart canvases still render alongside the prediction replay | canvas pixels > 500
+SUMMARY: 9/9 prediction-replay checks passed

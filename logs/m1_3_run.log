@@ -1,0 +1,67 @@
+=== running m1_3_action_seed0 ===
+epoch  29 | train_pred 0.00609 | val 0.00642 | persist 0.07682 | std 1.256 | rank 4.29 | top1(moved) 1.000 | 0.19s
+epoch  30 | train_pred 0.00604 | val 0.00631 | persist 0.07845 | std 1.258 | rank 4.33 | top1(moved) 1.000 | 0.19s
+=== final summary ===
+val_loss=0.006307 | val_cosine=0.996847 | persistence_loss=0.078453
+online_std=1.2580 | effective_rank=4.331 | target_std=1.2497
+candidate action pairwise distance=0.077634 | action top1=0.981 | top1 when moved=1.000 | true-action cosine margin=0.078466
+position_probe_mse=0.001576 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_action_seed0_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_action_seed0\checkpoint.pt
+elapsed_seconds=6.30
+=== running m1_3_action_seed1 ===
+epoch  29 | train_pred 0.00644 | val 0.00639 | persist 0.14417 | std 1.276 | rank 3.26 | top1(moved) 0.996 | 0.20s
+epoch  30 | train_pred 0.00644 | val 0.00635 | persist 0.14615 | std 1.285 | rank 3.28 | top1(moved) 0.996 | 0.20s
+=== final summary ===
+val_loss=0.006353 | val_cosine=0.996824 | persistence_loss=0.146155
+online_std=1.2848 | effective_rank=3.276 | target_std=1.2904
+candidate action pairwise distance=0.149029 | action top1=0.975 | top1 when moved=0.996 | true-action cosine margin=0.149986
+position_probe_mse=0.007271 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_action_seed1_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_action_seed1\checkpoint.pt
+elapsed_seconds=6.28
+=== running m1_3_action_seed2 ===
+epoch  29 | train_pred 0.00928 | val 0.00965 | persist 0.08032 | std 1.296 | rank 3.89 | top1(moved) 0.997 | 0.19s
+epoch  30 | train_pred 0.00955 | val 0.00965 | persist 0.08334 | std 1.298 | rank 3.92 | top1(moved) 0.991 | 0.20s
+=== final summary ===
+val_loss=0.009653 | val_cosine=0.995174 | persistence_loss=0.083339
+online_std=1.2977 | effective_rank=3.917 | target_std=1.2904
+candidate action pairwise distance=0.076040 | action top1=0.972 | top1 when moved=0.991 | true-action cosine margin=0.076397
+position_probe_mse=0.006361 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_action_seed2_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_action_seed2\checkpoint.pt
+elapsed_seconds=6.23
+=== running m1_3_ignore_seed0 ===
+epoch  29 | train_pred 0.06842 | val 0.07088 | persist 0.07526 | std 4.709 | rank 3.86 | top1(moved) 0.253 | 0.19s
+epoch  30 | train_pred 0.07013 | val 0.07300 | persist 0.07708 | std 4.811 | rank 3.90 | top1(moved) 0.253 | 0.20s
+=== final summary ===
+val_loss=0.072996 | val_cosine=0.963502 | persistence_loss=0.077083
+online_std=4.8108 | effective_rank=3.903 | target_std=4.6227
+candidate action pairwise distance=0.000000 | action top1=0.259 | top1 when moved=0.253 | true-action cosine margin=-0.000000
+position_probe_mse=0.016389 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_ignore_seed0_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_ignore_seed0\checkpoint.pt
+elapsed_seconds=6.21
+=== running m1_3_ignore_seed1 ===
+epoch  29 | train_pred 0.04377 | val 0.04774 | persist 0.05127 | std 4.326 | rank 2.58 | top1(moved) 0.253 | 0.21s
+epoch  30 | train_pred 0.04425 | val 0.04859 | persist 0.05272 | std 4.344 | rank 2.70 | top1(moved) 0.253 | 0.21s
+=== final summary ===
+val_loss=0.048585 | val_cosine=0.975707 | persistence_loss=0.052720
+online_std=4.3442 | effective_rank=2.702 | target_std=4.2697
+candidate action pairwise distance=0.000000 | action top1=0.259 | top1 when moved=0.253 | true-action cosine margin=-0.000000
+position_probe_mse=0.009894 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_ignore_seed1_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_ignore_seed1\checkpoint.pt
+elapsed_seconds=6.20
+=== running m1_3_ignore_seed2 ===
+epoch  29 | train_pred 0.03002 | val 0.03348 | persist 0.03637 | std 3.920 | rank 4.15 | top1(moved) 0.253 | 0.21s
+epoch  30 | train_pred 0.03145 | val 0.03509 | persist 0.03770 | std 3.951 | rank 4.18 | top1(moved) 0.253 | 0.22s
+=== final summary ===
+val_loss=0.035088 | val_cosine=0.982456 | persistence_loss=0.037704
+online_std=3.9514 | effective_rank=4.184 | target_std=3.8760
+candidate action pairwise distance=0.000000 | action top1=0.259 | top1 when moved=0.253 | true-action cosine margin=-0.000000
+position_probe_mse=0.015800 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_3_ignore_seed2_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_3_ignore_seed2\checkpoint.pt
+elapsed_seconds=6.11
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m1_3_runs.json | six runs completed in 79.0s

@@ -1,0 +1,26 @@
+action seed0: single=0.006307 persist=0.078453 rollout={'1': 0.006269117351621389, '2': 1.2303440570831299, '3': 1.710024118423462, '5': 1.7275912761688232} top1moved=1.000
+action seed1: single=0.006353 persist=0.146155 rollout={'1': 0.006270560901612043, '2': 1.2025411128997803, '3': 1.358680248260498, '5': 1.3641996383666992} top1moved=0.996
+action seed2: single=0.009653 persist=0.083339 rollout={'1': 0.009560855105519295, '2': 1.2247741222381592, '3': 1.4769775867462158, '5': 1.4702341556549072} top1moved=0.991
+ignore seed0: single=0.072996 persist=0.077083 rollout={'1': 0.07150469720363617, '2': 0.16990742087364197, '3': 0.671989381313324, '5': 1.3695461750030518} top1moved=0.253
+ignore seed1: single=0.048585 persist=0.052720 rollout={'1': 0.04853580892086029, '2': 0.20233550667762756, '3': 0.6347215175628662, '5': 0.723475992679596} top1moved=0.253
+ignore seed2: single=0.035088 persist=0.037704 rollout={'1': 0.03452066704630852, '2': 0.07087709754705429, '3': 0.42604249715805054, '5': 1.7633609771728516} top1moved=0.253
+
+=== mean ± sample std over seeds 0,1,2: single-step NMSE ===
+action: 0.007437 ± 0.001919 | persistence 0.102649
+ignore: 0.052223 ± 0.019214 | persistence 0.055836
+=== rollout NMSE (mean over seeds) ===
+h=1: action 0.007367 | action-persist 0.101242 | ignore 0.051520 | ignore-persist 0.055117
+h=2: action 1.219220 | action-persist 0.163079 | ignore 0.147707 | ignore-persist 0.097740
+h=3: action 1.515227 | action-persist 0.214434 | ignore 0.577584 | ignore-persist 0.133597
+h=5: action 1.520675 | action-persist 0.284948 | ignore 1.285461 | ignore-persist 0.188866
+=== gates ===
+action_lt_ignore: True
+action_lt_persistence: True
+not_collapsed: True
+action_used: True
+all_seed_checks: True
+reproducible_native_single_step: True
+objective_unchanged: True
+multi_step_reported: True
+M1 DECISION: PASS
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m1_3_results.json

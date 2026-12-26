@@ -26,6 +26,7 @@ from torch.nn import functional as F
 
 from .config import DATA_DIR, EXPERIMENT_DIR, NUM_ACTIONS, REPORTS_DIR
 from .models import LatentDynamicsModel, normalized_mse, variance_regularizer
+from .toy_world import render_observation
 
 
 @dataclass(frozen=True)
@@ -38,6 +39,7 @@ class TrainConfig:
     hidden_dim: int = 64
     ema_decay: float = 0.99
     var_weight: float = 0.1
+    ignore_action: bool = False
     overfit_size: int = 0
     run_name: str = ""
 
@@ -162,6 +164,41 @@ def evaluate(model: LatentDynamicsModel, split: dict[str, torch.Tensor], device:
     }
 
 
+@torch.no_grad()
+def prototype_prediction_snapshot(
+    model: LatentDynamicsModel,
+    split: dict[str, torch.Tensor],
+    device: torch.device,
+    grid_size: int = 8,
+) -> tuple[list[int], float]:
+    """Decode current predictions via same-epoch target prototypes.
+
+    Diagnostic readout only: encode the 64 canonical one-block images with the
+    current EMA target encoder, then assign each predicted latent to its
+    nearest normalized prototype. This lets the training replay show what the
+    model actually predicted at every epoch without fitting a new decoder or
+    looking at the final checkpoint. It is not part of the training objective.
+    """
+    model.eval()
+    prototypes = torch.stack(
+        [
+            torch.from_numpy(render_observation((flat // grid_size, flat % grid_size)))
+            .to(torch.float32)
+            .div_(255.0)
+            .unsqueeze(0)
+            for flat in range(grid_size * grid_size)
+        ]
+    ).to(device)
+    normalised_prototypes = F.normalize(model.encode_target(prototypes), dim=-1)
+    online_latent = model.encode_online(split["cur"])
+    predicted_latent = model.predict(online_latent, split["action"])
+    similarity = F.normalize(predicted_latent, dim=-1) @ normalised_prototypes.T
+    predicted_positions = similarity.argmax(dim=1)
+    true_next = split["pos_next"][:, 0] * grid_size + split["pos_next"][:, 1]
+    accuracy = float((predicted_positions == true_next).float().mean().item())
+    return [int(value) for value in predicted_positions.cpu().tolist()], accuracy
+
+
 def position_probe_mse(
     model: LatentDynamicsModel,
     train_split: dict[str, torch.Tensor],
@@ -205,6 +242,7 @@ def _config_from_args(args: argparse.Namespace) -> TrainConfig:
         hidden_dim=args.hidden_dim,
         ema_decay=args.ema_decay,
         var_weight=args.var_weight,
+        ignore_action=args.ignore_action,
         overfit_size=args.overfit_size,
         run_name=args.run_name or "",
     )
@@ -230,8 +268,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--hidden-dim", type=int, default=64)
     parser.add_argument("--ema-decay", type=float, default=0.99)
     parser.add_argument("--var-weight", type=float, default=0.1)
+    parser.add_argument("--ignore-action", action="store_true", help="M1.3 baseline: always feed an all-zero action vector; same architecture and budget.")
     parser.add_argument("--overfit-size", type=int, default=0, help="If >0, train on only the first N training transitions (sanity check).")
     parser.add_argument("--run-name", type=str, default="")
+    parser.add_argument(
+        "--capture-replay",
+        type=str,
+        default="",
+        help="Optional JSON path: record real per-epoch predicted positions using a nearest-prototype diagnostic readout.",
+    )
     args = parser.parse_args(argv)
 
     if args.epochs < 1:
@@ -261,7 +306,10 @@ def main(argv: list[str] | None = None) -> int:
         hidden_dim=config.hidden_dim,
         ema_decay=config.ema_decay,
         use_ema=True,
+        ignore_action=config.ignore_action,
     ).to(device)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
     model.train()
     optimizer = torch.optim.Adam(model.trainable_parameters(), lr=config.lr)
 
@@ -281,6 +329,12 @@ def main(argv: list[str] | None = None) -> int:
     initial.update({"epoch": 0, "train_pred_loss": None, "train_var_loss": None, "train_loss": None, "seconds": 0.0})
     history.append(initial)
     _print_row(initial)
+    replay_predictions: list[list[int]] = []
+    replay_accuracy: list[float] = []
+    if args.capture_replay:
+        initial_predictions, initial_accuracy = prototype_prediction_snapshot(model, eval_split, device)
+        replay_predictions.append(initial_predictions)
+        replay_accuracy.append(initial_accuracy)
 
     started = time.perf_counter()
     log_every = 1 if args.epochs <= 30 else max(1, args.epochs // 12)
@@ -318,6 +372,10 @@ def main(argv: list[str] | None = None) -> int:
             **metrics,
         }
         history.append(row)
+        if args.capture_replay:
+            epoch_predictions, epoch_accuracy = prototype_prediction_snapshot(model, eval_split, device)
+            replay_predictions.append(epoch_predictions)
+            replay_accuracy.append(epoch_accuracy)
         if epoch == 1 or epoch == config.epochs or epoch % log_every == 0:
             _print_row(row)
 
@@ -339,6 +397,7 @@ def main(argv: list[str] | None = None) -> int:
         "train_transitions": len(train_split["cur"]),
         "eval_transitions": len(eval_split["cur"]),
         "elapsed_seconds": elapsed,
+        "peak_cuda_memory_bytes": int(torch.cuda.max_memory_allocated(device)) if device.type == "cuda" else None,
         "history": history,
         "final": final,
         "final_diagnostics": {
@@ -359,6 +418,25 @@ def main(argv: list[str] | None = None) -> int:
         {"model_state_dict": model.state_dict(), "config": asdict(config), "epoch": config.epochs, "run_name": run_name},
         checkpoint_dir / "checkpoint.pt",
     )
+    if args.capture_replay:
+        replay_path = Path(args.capture_replay)
+        replay_path.parent.mkdir(parents=True, exist_ok=True)
+        replay_payload = {
+            "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "source_metrics": str(metrics_path.relative_to(REPORTS_DIR.parent)),
+            "run_name": run_name,
+            "seed": config.seed,
+            "epochs": list(range(config.epochs + 1)),
+            "readout": {
+                "type": "same_epoch_target_nearest_prototype_cosine",
+                "description": "Predicted latent -> cosine-nearest of 64 canonical one-block images encoded by this epoch's EMA target encoder. Diagnostic only; not part of training.",
+                "validation_predicted_next_accuracy_by_epoch": replay_accuracy,
+            },
+            "note": "Each row is the real predicted decoded next position for every validation transition (recorded action) at that epoch. No final decoder is used for intermediate epochs.",
+            "predictions_by_epoch": replay_predictions,
+        }
+        replay_path.write_text(json.dumps(replay_payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"training prediction replay: {replay_path} | final prototype-readout accuracy={replay_accuracy[-1]:.6f}")
 
     print("=== final summary ===")
     print(f"val_loss={final['val_loss']:.6f} | val_cosine={final['val_cosine']:.6f} | persistence_loss={final['persistence_loss']:.6f}")
@@ -375,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"position_probe_mse={probe_text} | mean_baseline_mse={mean_baseline_mse:.6f} | collapsed={not collapse_check_passed}")
     print(f"metrics: {metrics_path.relative_to(REPORTS_DIR.parent)}")
     print(f"checkpoint: {checkpoint_dir.relative_to(REPORTS_DIR.parent)}\\checkpoint.pt")
+    if args.capture_replay:
+        print(f"replay snapshots: {len(replay_predictions)} epochs x {len(eval_split['cur'])} validation transitions")
     print(f"elapsed_seconds={elapsed:.2f}")
     return 0 if collapse_check_passed else 2
 
