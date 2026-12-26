@@ -92,33 +92,33 @@
   <a class="active" href="index.html">项目进度总览</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m21">↓ 最新 M2.1 夹爪抓取</a>
+  <a href="#m22">↓ 最新 M2.2 轨迹与潜动力学</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
 
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.1 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.1 夹爪抓取基线</h2>
+        <h2>M1 PASS · M2.2 状态潜动力学基线</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.1 脚本抓取 10/10；还不是学习控制</h2>
+        <h2 id="status-limit-title">M2.2 动作条件预测有效；还没有像素编码器/规划</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.1</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -199,6 +199,16 @@
               <div class="step-links"><a href="#m21">看 M2.1 真实抓取动画与10-seed结果 ↓</a><a href="../../reports/M2_1_抓取基线报告.md">M2.1 报告</a></div>
             </div>
             <span class="pill pass">脚本抓取 10/10</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.2</strong><small>轨迹+状态潜模型</small></div>
+            <div>
+              <h3>先学会“动作会带来什么”：64条轨迹、3seed动作条件潜预测器</h3>
+              <p><b>轨迹数据 + 状态JEPA基线。</b> 用带变化的脚本采集64条真实MuJoCo轨迹（48训练/16验证；每条91个采样状态、90个转移，共5760个转移）。状态23维（qpos+qvel）、动作5维连续伺服目标；同时保存64×64 RGB。三个随机种子训练状态潜模型：动作条件验证NMSE均值 <b id="m22-timeline-action">—</b>，低于 persistence <b id="m22-timeline-persist">—</b> 和忽略动作 <b id="m22-timeline-ignore">—</b>。<strong>本轮模型只用结构化状态，尚未用RGB学像素编码器；还没有规划器。</strong></p>
+              <div class="step-links"><a href="#m22">看 M2.2 数据集预览、三基线结果与边界 ↓</a><a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2 报告</a></div>
+            </div>
+            <span class="pill done">状态潜预测基线</span>
           </article>
         </div>
       </section>
@@ -293,24 +303,41 @@
             <tbody id="m21-table"></tbody>
           </table>
         </div>
-        <div class="callout warn"><b>边界（别当成智能抓取）：</b>10/10只证明我们写对了这套<strong>脚本基线</strong>：IK解析到目标、方块朝向按臂末端角度对齐、固定时序、物理摩擦夹住。还没有视觉输入、没有用 M1.5 预测器评分、没有候选动作搜索/自动规划、没有泛化到随机姿态/遮挡/扰动。下一步 M2.2 才采轨迹并训练抓取任务的动作条件世界模型。</div>
+        <div class="callout warn"><b>边界（别当成智能抓取）：</b>10/10只证明我们写对了这套<strong>脚本基线</strong>：IK解析到目标、方块朝向按臂末端角度对齐、固定时序、物理摩擦夹住。没有视觉输入、没有用 M1.5 预测器评分、没有候选动作搜索/自动规划、没有泛化到随机姿态/遮挡/扰动。M2.2已用带变化的脚本采集轨迹并训练状态潜预测基线，见下。</div>
         <div class="doc-links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1 完整报告</a><a href="../../reports/M2_1_查看器操作指南.md">MuJoCo窗口操作指南（完整键表）</a><a href="../../reports/m2_1_results.json">M2.1 结果 JSON</a><a href="../../reports/m2_1_grasp_replay_seed0.gif">抓取过程 GIF</a><a href="../../reports/m2_1_grasp_final.png">抓取成功结束帧</a><a href="../../experiments/m2_sim/scenes/m2_1_grasp_seed0.xml">M2.1 场景XML（seed0）</a><a href="../../experiments/m2_sim/watch_m2_1.py">MuJoCo官方窗口观看脚本</a></div>
+      </section>
+
+      <section class="panel" id="m22" aria-labelledby="m22-title">
+        <div class="panel-head"><h2 id="m22-title">M2.2 轨迹数据 + 状态潜动力学基线：动作条件预测优于两条基线</h2><span class="badge">3 seeds · 状态输入 · 非像素编码器</span></div>
+        <p class="intro">先用已有脚本老师采集轨迹：<b>64条轨迹</b>（train 48个seed / val 16个seed，完全按seed分开）。每条2250个物理步、每25步采样一次得到91个状态、90个转移；合计<b>5,760个转移</b>（train 4320 / val 1440）。每个状态是<b>23维结构化数值</b>（qpos 12 + qvel 11），每个动作是<b>5维连续伺服目标</b>；<b>64×64 RGB也一起保存</b>供下一步视觉实验。教学策略随机改变夹爪闭合量（0.022–0.042）和抓取高度（0.004–0.014），64次中55次成功、9次失败（都是闭合量0.022太弱）；<strong>失败轨迹也保留进数据</strong>。这不是学习策略，轨迹来自带变化的脚本。</p>
+        <figure class="m20-figure" style="max-width:1000px"><img src="../../reports/m2_2_dataset_preview.png" alt="M2.2轨迹数据预览：验证seed2000的6个阶段64×64 RGB帧放大图"><figcaption style="padding:8px 12px;color:#a9c3d8;font-size:13px;line-height:1.65">▲ 数据集里保存的真实 64×64 RGB 帧（这里放大成6格预览）：开始→接近→下降→合爪→抬起→保持。RGB尚未被本轮状态模型使用；本轮输入是 qpos+qvel。</figcaption></figure>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>轨迹：</b><b id="m22-count">—</b>（train/val）</div>
+          <div class="callout"><b>转移：</b><b id="m22-transitions">—</b></div>
+          <div class="callout"><b>脚本成功率：</b><b id="m22-success">—</b>（含失败，不是10/10那套原基线）</div>
+          <div class="callout"><b>数据大小/图像：</b><span id="m22-images">—</span></div>
+        </div>
+        <h3 style="margin:16px 0 8px">3个随机种子：动作条件状态潜预测器 vs 基线</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型seed</th><th>动作条件 验证NMSE ↓</th><th>持久化 persistence ↓</th><th>忽略动作 (同潜空间) ↓</th><th>动作/持久化</th><th>动作/忽略动作</th><th>训练墙钟</th></tr></thead><tbody id="m22-table"></tbody></table></div>
+        <div class="callout"><b>结果（均值 of 3 seeds）：</b>动作条件 <b id="m22-action">—</b> vs 持久化 <b id="m22-persistence">—</b> → 误差约↓<b id="m22-vs-persist">—</b>；vs 同潜空间忽略动作 <b id="m22-ignore">—</b> → 约↓<b id="m22-vs-ignore">—</b>。每个seed都满足动作条件更低；online/target潜向量std约0.248，没有坍缩。最难的是lift阶段（接触/重力变化），但NMSE仍显著低于persistence。这是<strong>探索性基线的真实结果</strong>，不是M1式预注册正式门槛。</div>
+        <div class="callout warn"><b>边界：</b>模型输入是仿真器给的qpos/qvel，不是64×64像素；它只验证“给定状态+5维动作，能预测下一步潜表征”，还没有训练视觉编码器，也不能据此声称已会规划或通用抓取。数据集来自脚本老师，成功/失败均有；M2.2b checkpoint本地保存并在结果JSON记哈希；下一小步先做视觉编码器或简化的动作候选评分。</div>
+        <div class="doc-links"><a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2 完整报告</a><a href="../../reports/m2_2_dataset.json">数据集摘要 JSON</a><a href="../../reports/m2_2_dynamics_results.json">潜动力学结果 JSON</a><a href="../../reports/m2_2_dataset_preview.png">数据集预览 PNG</a><a href="../../experiments/m2_sim/collect_m2_2.py">采集脚本</a><a href="../../experiments/m2_sim/train_m2_2.py">训练脚本</a></div>
       </section>
 
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
-          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0到达、M2.1脚本夹爪拾取（10/10）已完成；还没有采集用于学习的数据、训练抓取任务世界模型、候选动作预测评分、自动规划/滚动重观测；M2完整MVP未完成。</div>
+          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0到达、M2.1脚本夹爪拾取（10/10）、M2.2轨迹数据+状态潜动力学基线已完成；还没有训练使用RGB的像素世界模型、没有候选动作评分/自动规划/滚动重观测；M2完整MVP未完成。</div>
           <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
           <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
         </div>
-        <p class="intro" style="margin-top:12px">M2.1 证明脚本控制能在 MuJoCo 里通过真实接触夹起并抬高方块；但它是<strong>解析IK+固定时序的参考基线</strong>，不是 M1.5 世界模型控制。下一步 M2.2 才是采集抓取轨迹并训练该任务的潜空间动力学；自动规划器/真机仍未开始；仍不需要购买硬件。</p>
+        <p class="intro" style="margin-top:12px">M2.2 证明给定结构化状态与5维动作，轻量潜预测器能显著优于持久化/忽略动作基线；但它还<strong>不读64×64 RGB、不控制夹爪、不做规划</strong>。下一步是用已收藏的RGB训练视觉编码器或先用状态模型做隔离的候选动作评分实验；自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
     </main>
 
     <footer>
       本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
-      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a>、<a href="../../reports/M2_1_抓取基线报告.md">M2.1</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a>、<a href="../../reports/M2_1_抓取基线报告.md">M2.1</a>、<a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
     </footer>
   </div>
 
@@ -340,7 +367,7 @@
       const a13 = D.m13.aggregate;
       $("status-pass").textContent = `M1.3：动作条件 3 个 seed 单步都低于训练过的忽略动作与状态不变基线。均值 ${fmt(a13.action.single_step_nmse.mean)} vs 忽略动作 ${fmt(a13.ignore.single_step_nmse.mean)} vs 状态不变 ${fmt(a13.action.persistence_single_step_nmse.mean)}。`;
       const a15 = D.m15.aggregate.action;
-      $("status-limit-title").textContent = "M2.1 脚本抓取 10/10；还不是学习控制";
+      $("status-limit-title").textContent = "M2.2 动作条件潜预测优于基线；还不是像素世界模型/规划器";
       const m21 = D.m21;
       const m21Gains = m21.results.map((r) => r.cube_lift_gain_m);
       const m21Xy = m21.results.map((r) => r.cube_final_xy_error_m);
@@ -373,6 +400,24 @@
       $("m21-gain").textContent = `${(Math.min(...m21Gains) * 100).toFixed(2)}–${(Math.max(...m21Gains) * 100).toFixed(2)} cm`;
       $("m21-xyerr").textContent = `${Math.max(...m21Xy).toExponential(1)} m（≈0）`;
       $("m21-contacts").textContent = `${m21Contacts.join("/")}`;
+      const m22 = D.m22;
+      const d22 = m22.dataset;
+      const dyn22 = m22.dynamics;
+      const m22Total = (d22.num_train + d22.num_val) * d22.transitions_per_episode;
+      const m22Success = Math.round(d22.success_rate * (d22.num_train + d22.num_val));
+      $("status-limit").textContent = `M2.2 采集 ${d22.num_train + d22.num_val} 条 MuJoCo 轨迹（${d22.num_train} 训练 / ${d22.num_val} 验证；成功 ${m22Success}/${d22.num_train + d22.num_val}，失败也保留），训练3个随机种子的状态潜预测器。动作条件验证NMSE均值 ${dyn22.mean_action_nmse.toFixed(6)}，低于持久化 ${dyn22.mean_persistence_target_nmse.toFixed(6)} 和忽略动作 ${dyn22.mean_ignore_action_nmse.toFixed(6)}；但模型用 qpos/qvel（不是64×64 RGB），还没有自动规划/像素编码器/闭环控制。`;
+      $("m22-timeline-action").textContent = dyn22.mean_action_nmse.toFixed(6);
+      $("m22-timeline-persist").textContent = dyn22.mean_persistence_target_nmse.toFixed(6);
+      $("m22-timeline-ignore").textContent = dyn22.mean_ignore_action_nmse.toFixed(6);
+      $("m22-count").textContent = `${d22.num_train} 训练 + ${d22.num_val} 验证 = ${d22.num_train + d22.num_val} 条`;
+      $("m22-transitions").textContent = `${m22Total.toLocaleString("en-US")}（train ${(d22.num_train * d22.transitions_per_episode).toLocaleString("en-US")} / val ${(d22.num_val * d22.transitions_per_episode).toLocaleString("en-US")}）`;
+      $("m22-success").textContent = `${m22Success}/${d22.num_train + d22.num_val} = ${(d22.success_rate * 100).toFixed(2)}%（train ${d22.train_success}/${d22.num_train}，val ${d22.val_success}/${d22.num_val}）`;
+      $("m22-images").textContent = `${(d22.dataset_bytes / 1024 / 1024).toFixed(2)} MB · 64×64 RGB · ${d22.states_per_episode} 帧/轨迹`;
+      $("m22-action").textContent = dyn22.mean_action_nmse.toFixed(6);
+      $("m22-persistence").textContent = dyn22.mean_persistence_target_nmse.toFixed(6);
+      $("m22-ignore").textContent = dyn22.mean_ignore_action_nmse.toFixed(6);
+      $("m22-vs-persist").textContent = `${((1 - dyn22.mean_action_nmse / dyn22.mean_persistence_target_nmse) * 100).toFixed(1)}%`;
+      $("m22-vs-ignore").textContent = `${((1 - dyn22.mean_action_nmse / dyn22.mean_ignore_action_nmse) * 100).toFixed(1)}%`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -434,6 +479,12 @@
         const target = row.target_xy_m.map((v) => Number(v).toFixed(3)).join(", ");
         tr.innerHTML = `<td>${row.seed}</td><td>(${target})</td><td class="good">${(row.cube_lift_gain_m * 100).toFixed(2)}</td><td>${(row.cube_final_xy_error_m * 100).toFixed(4)}</td><td>${row.finger_cube_contacts_final}</td><td class="good">${row.success ? "✓" : "✗"}</td><td>${row.wall_seconds.toFixed(3)} s</td>`;
         m21Table.appendChild(tr);
+      });
+      const m22Table = $("m22-table");
+      dyn22.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.seed}</td><td class="good">${row.action_nmse.toFixed(6)}</td><td>${row.persistence_target_nmse.toFixed(6)}</td><td>${row.ignore_action_nmse.toFixed(6)}</td><td>${row.action_vs_persistence_ratio.toFixed(3)}</td><td>${row.action_vs_ignore_ratio.toFixed(3)}</td><td>${row.train_seconds.toFixed(2)} s</td>`;
+        m22Table.appendChild(tr);
       });
     })();
   </script>

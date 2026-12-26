@@ -56,6 +56,7 @@ Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\model_lab.html)).Ab
   - **M2 已开始 · M2.0 仿真器落地（2026-12-26）：** 选用 **MuJoCo 3.17.0**；自建2连杆平面机械臂+两旋转关节+位置伺服；三个随机seed目标的解析IK脚本到达基线 **3/3成功**（阈值4cm，误差~1e-13m）、经典OpenGL渲染640×480，4项M2契约测试通过。**仅到达，不含夹爪/物体抓取/世界模型规划；M2完整MVP未完成。** 见 [M2.0 报告](reports/M2_0_仿真器落地报告.md)、[选型记录](reports/m2_0_simulator_decision.md) 与 [截图](reports/m2_0_reach_baseline.png)。
   - **M2.0 的机械臂在哪里看？** 在 [项目进度总览的 M2.0 面板](experiments/m1_toy/index.html#m20)（不是 M1.2 模型实验室）；顶部导航现在直达最新 M2.1，也有M2.0入口。实际 MJCF 场景也已导出：[seed0 XML](experiments/m2_sim/scenes/m2_0_reach_seed0.xml)。截图里浅蓝大圆=底座，青/蓝两段=两连杆，红球=目标（黄色末端到点后与红球重合）。
   - **M2.1 脚本夹爪拾取（2026-12-26）：** 在M2.0平面臂末端增加升降slide关节+平行两指位置伺服夹爪，桌上放7cm可自由运动方块（质量0.06kg、摩擦/接触/重力）。固定脚本时序 approach→descend→close→lift→hold，**seed0…9 十次 10/10 成功**，每次方块抬高约10.57cm、最终水平误差≈0、8对手指-方块接触；[真实抓取GIF](reports/m2_1_grasp_replay_seed0.gif)、[报告](reports/M2_1_抓取基线报告.md)、[结果JSON](reports/m2_1_results.json)。**仍是解析IK+已知目标坐标/对齐朝向的脚本基线，不是M1.5学习控制或自动规划；M2完整MVP未完成。**
+  - **M2.2 轨迹+状态潜动力学基线（2026-12-26）：** 采集64条带变化的真实MuJoCo轨迹（48 train seeds1000–1047 / 16 val seeds2000–2015；每条91状态、90转移，共5760转移；同时保存64×64 RGB）。状态23维(qpos+qvel)、动作5维伺服目标；3个seed训练状态JEPA（16维单位球，EMA目标，5024参数）。验证潜NMSE动作条件均值 **0.000395** vs persistence **0.002928**（↓86.5%）vs 忽略动作 **0.002284**（↓82.7%）；3/3 seed全部更低。**本轮只用结构化状态，RGB存了但未训练像素编码器；没有规划器/控制闭环。** 见 [报告](reports/M2_2_轨迹与潜动力学报告.md)、[结果JSON](reports/m2_2_dynamics_results.json)、[数据集摘要](reports/m2_2_dataset.json)。
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
 ## 项目日志
@@ -126,6 +127,16 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 
 `grasp_baseline`跑seed0…9并写 `reports/m2_1_results.json`；成功输出 `success 10/10`。[M2.1面板](experiments/m1_toy/index.html#m21)含真实抓取过程GIF与10行结果表；官方窗口可实时看夹爪下落→合拢→抬起再循环。脚本基线不等于JEPA规划。
 
+## M2.2 轨迹与状态潜动力学基线
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.m2_sim.collect_m2_2
+.\.venv\Scripts\python.exe -m experiments.m2_sim.train_m2_2
+.\.venv\Scripts\python.exe -m unittest experiments.m2_sim.test_m2_2_dynamics -v
+```
+
+数据保存在本地被gitignore的 `experiments/m2_sim/data/m2_2_trajectories.npz`，checkpoint在 `experiments/m2_sim/runs/`；摘要/指标写入 `reports/m2_2_dataset.json`、`reports/m2_2_dynamics_results.json`，[M2.2面板](experiments/m1_toy/index.html#m22)有数据集预览与三seed基线表。**这是状态潜预测，不是像素模型、不是自动规划。**
+
 **MuJoCo窗口按键怎么用：** 先点一下窗口让它获得焦点；`F1`看官方帮助。鼠标左键拖动旋转、右键拖动平移、滚轮/中键缩放；`C`显示接触点、`F`接触力、`J`关节、`U`执行器。注意这是 `launch_passive` 被动查看窗口：`Space`/`Backspace`/方向键/`+``-`调速**不生效**（物理由Python脚本驱动）；关闭窗口或`Ctrl+Q`退出，换seed/速度用命令行的`--seed`/`--speed`。完整表见 [MuJoCo窗口操作指南](reports/M2_1_查看器操作指南.md)（依据 [官方Simulate快捷键表](https://mujoco.readthedocs.io/en/stable/programming/samples.html#shortcuts)）。
 
 **MuJoCo窗口UI面板：** 左上 `Pause/Run` 在被动窗口灰/无效果；`Align`复位相机；`Watch`的Field/Index选择监视的物理量（本场景`qpos[0]`是方块x，把Index改`2`看方块z高度）；`Physics/Rendering/Visualization`是折叠设置区，`Joint/Control/Equality`在右侧（关节/5个伺服/等式约束；本场景无等式约束）。指南第0节有实际窗口截图和逐项表：[界面截图](reports/m2_1_mujoco_ui.png)。
@@ -156,4 +167,4 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 ## 下一步
 
 M1.3 已用与 M1.2 相同的配置（未再调参）训练忽略动作基线：seed 0/1/2 的动作条件单步 NMSE 为 0.00631/0.00635/0.00965，均低于忽略动作（0.07300/0.04859/0.03509）与状态不变基线；19 项契约测试通过，M1 按冻结门槛 PASS。
-M1.5已修复玩具世界多步尺度问题；**M2.1已完成MuJoCo两指夹爪脚本拾取基线（10/10抬起约10.57cm）**。下一步 **M2.2**：采集带相机/关节状态+动作+结果的抓取轨迹，训练抓取任务的动作条件潜空间世界模型；M2.3再做候选动作预测评分→执行→重观测→滚动规划，与脚本基线同任务比较。当前自动规划器/真机/ROS2均未开始。详见 [M2.1报告](reports/M2_1_抓取基线报告.md)。
+M1.5已修复玩具世界多步尺度问题；M2.1脚本夹爪拾取10/10；**M2.2已采集64条轨迹（含64×64 RGB、状态、5维动作、成功/失败结果）并完成状态潜动力学基线**：动作条件验证NMSE0.000395，优于persistence0.002928与忽略动作0.002284。下一步用已存RGB训练**像素编码器/JEPA头**并与状态基线对照；再进入M2.3候选动作评分→执行→重观测→滚动规划。当前没有像素世界模型/规划器/真机/ROS2。详见 [M2.2报告](reports/M2_2_轨迹与潜动力学报告.md)。

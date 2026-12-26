@@ -5,6 +5,8 @@
 # Generated M1 toy datasets (deterministically rebuilt by the script)
 experiments/m1_toy/data/
 experiments/m1_toy/runs/
+experiments/m2_sim/data/
+experiments/m2_sim/runs/
 
 # Python caches and build artifacts
 __pycache__/

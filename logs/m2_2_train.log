@@ -1,0 +1,4 @@
+seed 0: action=0.000455 | persistence(target)=0.002456 | ignore-action=0.001854 | ratio_vs_persist=0.185 | train=1.89s
+seed 1: action=0.000303 | persistence(target)=0.002735 | ignore-action=0.002326 | ratio_vs_persist=0.111 | train=3.35s
+seed 2: action=0.000425 | persistence(target)=0.003593 | ignore-action=0.002671 | ratio_vs_persist=0.118 | train=3.45s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_2_dynamics_results.json | total wall=15.89s

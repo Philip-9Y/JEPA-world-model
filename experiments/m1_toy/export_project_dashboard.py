@@ -31,6 +31,8 @@ def main() -> int:
     manifest15 = _read("m1_5_model_manifest.json")
     m20 = _read("m2_0_results.json")
     m21 = _read("m2_1_results.json")
+    m22_dataset = _read("m2_2_dataset.json")
+    m22_dynamics = _read("m2_2_dynamics_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -95,6 +97,7 @@ def main() -> int:
         },
         "m20": m20,
         "m21": m21,
+        "m22": {"dataset": m22_dataset, "dynamics": m22_dynamics},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -104,6 +107,7 @@ def main() -> int:
     print(f"M0={payload['m0']['result']} | M1.3 m1_pass={payload['m13']['m1_pass']} | models={len(payload['m13']['models'])} | M1.5 success={payload['m15']['m15_success']} | M1.5 models={len(payload['m15']['models'])}")
     print(f"M2.0 simulator={payload['m20']['simulator']['name']} {payload['m20']['simulator']['version']} | all_success={payload['m20']['all_success']}")
     print(f"M2.1 scripted grasp: {payload['m21']['success_count']}/{payload['m21']['num_trials']} | rate={payload['m21']['success_rate']}")
+    print(f"M2.2 dataset: {payload['m22']['dataset']['num_train']}+{payload['m22']['dataset']['num_val']} trajectories, success={payload['m22']['dataset']['success_rate']:.3f}; state-latent action NMSE={payload['m22']['dynamics']['mean_action_nmse']:.6f}, persistence={payload['m22']['dynamics']['mean_persistence_target_nmse']:.6f}")
     return 0
 
 
