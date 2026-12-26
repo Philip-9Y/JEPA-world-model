@@ -128,6 +128,8 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 
 **MuJoCo窗口按键怎么用：** 先点一下窗口让它获得焦点；`F1`看官方帮助。鼠标左键拖动旋转、右键拖动平移、滚轮/中键缩放；`C`显示接触点、`F`接触力、`J`关节、`U`执行器。注意这是 `launch_passive` 被动查看窗口：`Space`/`Backspace`/方向键/`+``-`调速**不生效**（物理由Python脚本驱动）；关闭窗口或`Ctrl+Q`退出，换seed/速度用命令行的`--seed`/`--speed`。完整表见 [MuJoCo窗口操作指南](reports/M2_1_查看器操作指南.md)（依据 [官方Simulate快捷键表](https://mujoco.readthedocs.io/en/stable/programming/samples.html#shortcuts)）。
 
+**MuJoCo窗口UI面板：** 左上 `Pause/Run` 在被动窗口灰/无效果；`Align`复位相机；`Watch`的Field/Index选择监视的物理量（本场景`qpos[0]`是方块x，把Index改`2`看方块z高度）；`Physics/Rendering/Visualization`是折叠设置区，`Joint/Control/Equality`在右侧（关节/5个伺服/等式约束；本场景无等式约束）。指南第0节有实际窗口截图和逐项表：[界面截图](reports/m2_1_mujoco_ui.png)。
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。
