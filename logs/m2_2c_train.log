@@ -1,0 +1,20 @@
+device=cuda | train_transitions=4320 val_transitions=1440 | image_shape=(90, 64, 64, 3)
+seed 0 epoch 1/20: train_loss=0.63767
+seed 0 epoch 5/20: train_loss=0.09650
+seed 0 epoch 10/20: train_loss=0.09319
+seed 0 epoch 15/20: train_loss=0.08989
+seed 0 epoch 20/20: train_loss=0.08942
+seed 0: action=0.001734 | persistence=0.002149 | ignore=0.002041 | std=0.2382 | train=6.4s
+seed 1 epoch 1/20: train_loss=1.01673
+seed 1 epoch 5/20: train_loss=0.10570
+seed 1 epoch 10/20: train_loss=0.09052
+seed 1 epoch 15/20: train_loss=0.08395
+seed 1 epoch 20/20: train_loss=0.08206
+seed 1: action=0.000424 | persistence=0.000905 | ignore=0.000960 | std=0.2395 | train=6.3s
+seed 2 epoch 1/20: train_loss=0.72720
+seed 2 epoch 5/20: train_loss=0.09439
+seed 2 epoch 10/20: train_loss=0.08728
+seed 2 epoch 15/20: train_loss=0.08529
+seed 2 epoch 20/20: train_loss=0.08613
+seed 2: action=0.000896 | persistence=0.001029 | ignore=0.001156 | std=0.2414 | train=6.3s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_2c_pixel_results.json | total wall=24.2s

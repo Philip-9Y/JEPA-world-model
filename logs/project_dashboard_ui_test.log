@@ -1,9 +1,9 @@
-PASS | status=M2.2 state-latent beats baselines; not pixel model/planner | M2.2 动作条件潜预测优于基线；还不是像素世界模型/规划器
-PASS | timeline=9 milestones ending M2.2 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2
-PASS | dataset summary shows 48+16, 5760 (4,320/1,440) transitions, 55/64=85.94%, RGB frames | 5,760（train 4,320 / val 1,440） | 55/64 = 85.94%（train 43/48，val 12/16）
-PASS | 3 real seed rows, each action NMSE lower than persistence and ignore | 0.000455, 0.000303, 0.000425
-PASS | means and reductions match result JSON | 0.000395/0.002928/0.002284
-PASS | dataset preview PNG loaded at 1208×208 | {"src":"../../reports/m2_2_dataset_preview.png","w":1208,"h":208}
-PASS | M2.2 links exist and old M2.1/M1.5 tables intact | hrefs=71
-PASS | embedded data real; scope says RGB collected but pixel model not trained
-SUMMARY: 8/8 M2.2-dashboard checks passed
+PASS | status says M2.2c pixel JEPA beats baselines but is weaker than state input and has no planner | M2.2c 像素JEPA初步可学；仍弱于状态输入，还没有规划器
+PASS | timeline has 10 steps ending M2.2c | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c
+PASS | M2.2c 3 real rows: 0.001734 / 0.000424 / 0.000896, each action lower than both baselines | 0.001734, 0.000424, 0.000896
+PASS | means/reductions match JSON: .001018/.001361/.001386, 25.2%/26.5% | 0.001018/0.001361/0.001386 | 25.2%/26.5%
+PASS | M2.2c report, results JSON and pixel training/test scripts are linked | href count=79
+PASS | old M2.2 state table (3 rows) and M2.1 grasp table (10 rows) remain | 3/10
+PASS | embedded m22c data real: 3 seeds, all better, 223232 params, 64x64 RGB scope
+PASS | not-done section now says pixel probe/decoder, candidate scoring and planner missing
+SUMMARY: 8/8 M2.2c-dashboard checks passed

@@ -1,0 +1,122 @@
+{
+  "stage": "M2.2c",
+  "scope": "64x64 RGB pixel-encoder JEPA baseline; same action-conditioned latent target as M2.2b; no planner/control",
+  "data_summary": "experiments/m2_sim/data/m2_2_trajectories.npz",
+  "data": {
+    "train_transitions": 4320,
+    "val_transitions": 1440,
+    "image_shape": [
+      90,
+      64,
+      64,
+      3
+    ]
+  },
+  "config": {
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "ema_target": 0.99,
+    "latent_dim": 16,
+    "image_size": 64,
+    "encoder": "3 conv + groupnorm + SiLU + MLP head",
+    "predictor_hidden": 64,
+    "loss": "normalized latent MSE + 0.1 variance regularizer",
+    "device": "cuda"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "trainable_params": 223232,
+      "action_nmse": 0.0017338190227746964,
+      "persistence_target_nmse": 0.002149369800463319,
+      "persistence_online_nmse": 0.008045312017202377,
+      "ignore_action_nmse": 0.0020412770099937916,
+      "action_vs_persistence_ratio": 0.8066638985999309,
+      "action_vs_ignore_ratio": 0.8493795865461541,
+      "per_phase_action_nmse": {
+        "approach": 0.002468632999807596,
+        "descend": 0.001679396373219788,
+        "close": 0.001006219768896699,
+        "lift": 0.001630895072594285,
+        "hold": 0.0011663358891382813
+      },
+      "online_latent_std": 0.23818136751651764,
+      "target_latent_std": 0.23479890823364258,
+      "first_train_loss": 0.6376702391049441,
+      "last_train_loss": 0.08942065453704666,
+      "train_seconds": 6.445049800000561,
+      "peak_cuda_memory_bytes": 90791936,
+      "checkpoint": "experiments/m2_sim/runs/m2_2c_pixel_jepa_seed0.pt",
+      "checkpoint_bytes": 1788657,
+      "checkpoint_sha256": "69df72ee284d7ef11295dcb3a9ffddf7f22e84a31594ca7fa0fcf97fe71a1ab6"
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "trainable_params": 223232,
+      "action_nmse": 0.00042384848347865045,
+      "persistence_target_nmse": 0.0009050547378137708,
+      "persistence_online_nmse": 0.004622127860784531,
+      "ignore_action_nmse": 0.000960266450420022,
+      "action_vs_persistence_ratio": 0.4683125404132893,
+      "action_vs_ignore_ratio": 0.4413863290686231,
+      "per_phase_action_nmse": {
+        "approach": 0.0008143680752255023,
+        "descend": 0.00022273097420111299,
+        "close": 0.0002938320394605398,
+        "lift": 0.00028979964554309845,
+        "hold": 0.0002474396023899317
+      },
+      "online_latent_std": 0.23953495919704437,
+      "target_latent_std": 0.23273175954818726,
+      "first_train_loss": 1.016727617558311,
+      "last_train_loss": 0.08205596226103165,
+      "train_seconds": 6.257803999998941,
+      "peak_cuda_memory_bytes": 90791936,
+      "checkpoint": "experiments/m2_sim/runs/m2_2c_pixel_jepa_seed1.pt",
+      "checkpoint_bytes": 1788657,
+      "checkpoint_sha256": "5895ca27080525b279be18fc66471ff43cb92b6417ec18ec1fd716ef15da808a"
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "trainable_params": 223232,
+      "action_nmse": 0.0008959861588664353,
+      "persistence_target_nmse": 0.0010286899050697684,
+      "persistence_online_nmse": 0.004638148006051779,
+      "ignore_action_nmse": 0.0011558807455003262,
+      "action_vs_persistence_ratio": 0.8709973282042339,
+      "action_vs_ignore_ratio": 0.775154497861806,
+      "per_phase_action_nmse": {
+        "approach": 0.001374798477627337,
+        "descend": 0.0007934522000141442,
+        "close": 0.0007371165556833148,
+        "lift": 0.0006781796691939235,
+        "hold": 0.0005372266168706119
+      },
+      "online_latent_std": 0.2414240539073944,
+      "target_latent_std": 0.2386615127325058,
+      "first_train_loss": 0.7271980380310732,
+      "last_train_loss": 0.08613480539882884,
+      "train_seconds": 6.309965500000544,
+      "peak_cuda_memory_bytes": 90791936,
+      "checkpoint": "experiments/m2_sim/runs/m2_2c_pixel_jepa_seed2.pt",
+      "checkpoint_bytes": 1788657,
+      "checkpoint_sha256": "0321f9cbbfa2ef70d348e3c50c5d1d93fb49f8370cd7dc02ffffef63dcf925d0"
+    }
+  ],
+  "mean_action_nmse": 0.0010178845550399274,
+  "mean_persistence_target_nmse": 0.001361038147782286,
+  "mean_ignore_action_nmse": 0.0013858080686380465,
+  "all_action_better_than_persistence": true,
+  "all_action_better_than_ignore": true,
+  "wall_seconds_total": 24.235517000000982,
+  "note": "Exploratory pixel baseline on scripted-teacher trajectories. Different input from M2.2b state baseline (reported separately, not the same latent space). Checkpoints local only."
+}

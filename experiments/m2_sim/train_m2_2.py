@@ -97,7 +97,7 @@ def _train_ignore_predictor(target_encoder, z_t_train, z_next_train, epochs: int
         for i in range(0, n, 256):
             idx = perm[i : i + 256]
             # feed empty action tensor: ActionStatePredictor's linear is built with action_dim=0
-            zero_a = torch.zeros((len(idx), 0), dtype=z_t_train.dtype)
+            zero_a = torch.zeros((len(idx), 0), dtype=z_t_train.dtype, device=z_t_train.device)
             pred = model(z_t_train[idx], zero_a)
             loss = normalized_mse(pred, z_next_train[idx])
             opt.zero_grad(); loss.backward(); opt.step()
