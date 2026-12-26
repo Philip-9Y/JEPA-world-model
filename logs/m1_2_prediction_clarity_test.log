@@ -1,0 +1,12 @@
+PASS | normal prediction is now the first panel under final metrics | first=prediction-lab
+PASS | plain-language explanation tells what prediction means before reveal | 大白话：预测就是“答案还没揭晓，模型先猜下一步物块会去哪”。第1栏是它此刻看到的图；你在第2栏点一个动作；模型先把猜测写在第3栏（青色）。真实答案先藏起来，你点第4栏的「揭晓真实下
+PASS | default mode is clearly NORMAL, not blind | 正常预测：看得到当前图
+PASS | predicted card speaks plainly: model guesses (4,1) before answer reveal | 模型猜：下一步在 (4, 1); 真实答案还没揭晓——先看模型猜的位置
+PASS | reveal uses plain correctness wording | ✓ 模型猜对了：真实下一步就是 (4, 1)
+PASS | blind mode shows an unmistakable warning that it is NOT normal prediction | ⚠ 你现在在“蒙眼测试”，这不是正常预测！ 模型看不到当前图，只凭动作乱猜，所以猜错是故意的。点这里恢复真实观测 →
+PASS | blind mode relabels the guess card and explains it is deliberate random guessing | 蒙眼测试的乱猜（不是正常预测） | 蒙眼乱猜：(5, 5)（看不到图）
+PASS | recovery button inside the warning exits blind mode back to normal | 正常预测：看得到当前图 | 模型猜：下一步在 (4, 1)
+PASS | changing action updates the plain guess sentence and hides truth again | 按 ↓ 下，模型猜：下一步在 (6, 1)
+PASS | after reveal the counterfactual prediction is shown as correct in plain words | ✓ 模型猜对了：真实下一步就是 (6, 1)
+PASS | existing four-action forecast, six model cards and real replay still render | future=4, models=6, replay=1.66%
+SUMMARY: 11/11 plain-language prediction checks passed

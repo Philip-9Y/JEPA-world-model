@@ -68,6 +68,18 @@
     button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .blind-btn.active { color: #332000; background: linear-gradient(135deg, #fde68a, #fbbf24); border-color: transparent; }
     .blind-btn.active:hover { color: #261800; background: linear-gradient(135deg, #fff1b8, #fcd34d); border-color: transparent; }
+    .mode-badge.blind { color: #332000; background: #fbbf24; border-color: transparent; }
+    .blind-warning { display: none; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 10px 0 4px; padding: 12px 14px; border-radius: 13px; border: 1px solid rgba(251,191,36,.55); background: rgba(251,191,36,.12); color: #ffe3a3; font-size: 14px; font-weight: 600; line-height: 1.6; }
+    .blind-warning.show { display: flex; }
+    .blind-warning b { color: #fff7dc; }
+    .prediction-headline { margin: 0 0 9px; padding: 9px 11px; border-radius: 11px; border: 1px solid rgba(94,234,212,.35); background: rgba(94,234,212,.09); color: #d6fffa; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: center; }
+    .step-card.blind-mode { border-color: rgba(251,191,36,.55); background: linear-gradient(180deg, #241b0d 0%, #151923 100%); }
+    .step-card.blind-mode .prediction-headline { color: #ffe3a3; border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.1); }
+    .prediction-plain { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(94,234,212,.25); background: rgba(94,234,212,.055); color: #c5e1df; font-size: 14px; line-height: 1.7; }
+    .prediction-plain b { color: var(--accent); }
+    .tech-details { margin-top: 10px; color: #8da7bd; font-size: 12px; line-height: 1.65; }
+    .tech-details summary { cursor: pointer; color: #9eb7cc; }
+    .tech-details p { margin: 6px 0 0; }
     .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
     .step-card { min-width: 0; padding: 16px; border-radius: 18px; background: #0b1c30; border: 1px solid #1c3651; display: flex; flex-direction: column; }
     .step-card.highlight { border-color: rgba(94,234,212,.27); background: linear-gradient(180deg, #0c2234 0%, #0a1b2e 100%); }
@@ -77,7 +89,7 @@
     #current-obs { display: block; width: min(100%, 196px); height: auto; aspect-ratio: 1; background: #000; border: 1px solid #3a566f; border-radius: 4px; image-rendering: pixelated; margin: 0 auto; box-shadow: 0 0 28px rgba(125,211,252,.08); }
     .subcaption { margin: 10px 0 0; color: #89a4bd; font-size: 12px; line-height: 1.55; text-align: center; }
     .big-readout { margin-top: 12px; padding: 9px 11px; border-radius: 11px; background: #081524; border: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .big-readout strong { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+    .big-readout strong { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
     .action-btn { padding: 12px 8px; font-size: 17px; border-radius: 12px; }
     .action-btn small { display: block; font-size: 11px; font-weight: 500; color: #8fa9c3; margin-top: 2px; }
@@ -261,14 +273,14 @@
       <h1>让模型先<span>猜下一步</span></h1>
       <p class="lede">给它当前 32×32 观测和一个动作，它不会生成像素，而是在潜空间里预测下一步。下面用一个<b>独立的诊断解码器</b>把预测的潜表征翻成“物块会在哪里”，让你能直观看到它想对了没有。</p>
       <div class="jump-links" aria-label="页面快速跳转">
-        <a href="#prediction-lab">① 先猜后看：模型预测 ↓</a>
-        <a href="#training-lab">② 训练过程回放 ↓</a>
-        <a href="#audit-lab">③ 防偷看审计 ↓</a>
-        <a href="#m13-models">④ M1.3 的六个模型 ↓</a>
+        <a href="#prediction-lab">先看模型预测 ↓</a>
+        <a href="#training-lab">看训练时的真实预测 ↓</a>
+        <a href="#audit-lab">防偷看审计 ↓</a>
+        <a href="#m13-models">M1.3 的六个模型 ↓</a>
       </div>
     </header>
 
-    <div class="notice"><b>注意：</b><span>这是 M1.2 的单种子开发性检查，<b>不是整个 M1 的正式验收</b>。正式的三随机种子、忽略动作基线对比在 M1.3 完成。</span></div>
+    <div class="notice"><b>注意：</b><span>本页的交互预测与回放使用的是 <b>M1.2 seed 0</b> 模型；它用于讲解预测。正式的 M1.3（三随机种子+忽略动作基线）已完成：<b>单步门槛 PASS，但多步 rollout 失败</b>，见下方六模型与报告。</span></div>
 
     <section class="metrics" aria-label="M1.2 核心指标">
       <div class="metric"><div class="label">验证集潜空间损失 ↓</div><div class="value" id="metric-val">—</div><div class="sub">状态不变参考 <span id="metric-ref">—</span></div></div>
@@ -291,8 +303,9 @@
       </section>
 
       <section class="panel" id="prediction-lab" aria-labelledby="lab-title">
-        <div class="panel-head"><h2 id="lab-title">先猜后看 · 模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
-        <p class="intro">模型只看左边当前的 32×32 图和你选的动作。页面会<b>先隐藏真实答案</b>：第 3 栏先出现模型猜测的下一步位置，你看完后再点第 4 栏的「揭晓真实下一步」。预测位置不是生成的图片，而是诊断解码器从预测潜表征读出的结果。</p>
+        <div class="panel-head"><h2 id="lab-title">先猜后看：模型预测到底是什么</h2><span id="mode-badge" class="badge mode-badge">正常预测：看得到当前图</span></div>
+        <p class="prediction-plain"><b>大白话：预测就是“答案还没揭晓，模型先猜下一步物块会去哪”。</b><br>第1栏是它此刻看到的图；你在第2栏点一个动作；模型先把猜测写在第3栏（青色）。真实答案先藏起来，你点第4栏的「揭晓真实下一步」才看到规则会把它带到哪（黄色）。猜对显示 ✓，猜错显示 ✗。下面就是正常预测。</p>
+        <div id="blind-warning" class="blind-warning" role="alert"><span><b>⚠ 你现在在“蒙眼测试”，这不是正常预测！</b> 模型看不到当前图，只凭动作乱猜，所以猜错是故意的。</span><button id="blind-exit-button" type="button">点这里恢复真实观测 →</button></div>
 
         <div class="example-bar">
           <div class="range-wrap"><label for="example-slider">验证转移</label><input id="example-slider" type="range" min="0" max="3071" value="0" step="1"><span id="example-label">—</span></div>
@@ -301,7 +314,7 @@
             <button id="next-button" type="button">下一条 →</button>
             <button id="random-button" type="button">随机</button>
             <button id="error-button" type="button">跳到错误例</button>
-            <button id="blind-button" class="blind-btn" type="button" aria-pressed="false">蒙住当前观测（防偷看测试）</button>
+            <button id="blind-button" class="blind-btn" type="button" aria-pressed="false">蒙眼测试：遮住图（故意不是正常预测）</button>
           </div>
         </div>
 
@@ -325,11 +338,13 @@
             <p class="subcaption" style="text-align:left;margin-top:auto">预测器只接收“当前潜表征 + 这个动作”。碰到边界时规则会让物块停住。</p>
           </article>
 
-          <article class="step-card">
-            <div class="step-title"><span class="step-num">3</span><h3>模型预测的下一步</h3></div>
+          <article class="step-card" id="predicted-card">
+            <div class="step-title"><span class="step-num">3</span><h3 id="predicted-title">模型先猜的下一步</h3></div>
+            <div id="predicted-headline" class="prediction-headline">模型先猜：下一步在 —</div>
             <div id="predicted-grid" class="mini-grid pred" role="img" aria-label="模型预测的下一步位置"></div>
-            <div class="big-readout"><span id="predicted-label">解码位置（潜表征读出）</span><strong id="predicted-pos">—</strong></div>
+            <div class="big-readout"><span id="predicted-label">模型猜的位置</span><strong id="predicted-pos">—</strong></div>
             <div id="verdict" class="verdict pending">等待揭晓真实结果</div>
+            <details class="tech-details"><summary>它真的是猜出来的吗？位置小点怎么来的？</summary><p>模型实际输出的是 16 个数字（潜向量），不是像素图。这里用一个独立的诊断解码器把这 16 个数字读成物块位置，再画成青色小点。上面先显示的青色点就是模型的猜测；黄色点是之后才揭晓的规则答案。</p></details>
           </article>
 
           <article class="step-card">
@@ -342,7 +357,7 @@
               </div>
               <div id="truth-cover" class="truth-cover">
                 <div class="qmark">?</div>
-                <p>先别偷看答案。<br>看看模型猜的下一步在哪里。</p>
+                <p>真实答案先藏起来。<br>模型已经在左边先猜了，你信它吗？</p>
                 <button id="reveal-button" class="reveal-btn" type="button">揭晓真实下一步</button>
               </div>
             </div>
@@ -475,6 +490,10 @@
         document.getElementById("feedback").textContent = "无法加载 model_lab_data.js。请先在项目根目录运行 export_model_lab.py。";
         return;
       }
+      // Make the normal prediction demo the first thing under the final metrics cards.
+      const mainEl = document.querySelector("main");
+      const predictionPanel = document.getElementById("prediction-lab");
+      if (mainEl && predictionPanel) mainEl.insertBefore(predictionPanel, mainEl.firstElementChild);
       const ACTIONS = [
         { name: "up", label: "上", arrow: "↑", dr: -1, dc: 0 },
         { name: "down", label: "下", arrow: "↓", dr: 1, dc: 0 },
@@ -629,13 +648,24 @@
           drawObservation(current);
         }
         $("obs-caption").innerHTML = state.blind
-          ? "已蒙住：输入是全黑图，模型不知道物块在哪。<br>只有动作还能告诉它“做什么”。"
+          ? "已蒙眼：输入是全黑图，模型不知道物块在哪。<br>这是防偷看测试，不是正常预测。"
           : "32×32 灰度观测（最近邻放大）<br>黑 = 0，白 = 255";
-        $("predicted-label").textContent = state.blind ? "蒙眼预测位置（全黑输入）" : "解码位置（潜表征读出）";
         const blindButton = $("blind-button");
         blindButton.classList.toggle("active", state.blind);
         blindButton.setAttribute("aria-pressed", state.blind ? "true" : "false");
-        blindButton.textContent = state.blind ? "恢复真实观测" : "蒙住当前观测（防偷看测试）";
+        blindButton.textContent = state.blind ? "恢复真实观测（退出蒙眼测试）" : "蒙眼测试：遮住图（故意不是正常预测）";
+        $("blind-warning").classList.toggle("show", state.blind);
+        $("mode-badge").classList.toggle("blind", state.blind);
+        $("mode-badge").textContent = state.blind ? "⚠ 蒙眼测试中 · 看不到图，不是正常预测" : "正常预测：看得到当前图";
+        $("predicted-card").classList.toggle("blind-mode", state.blind);
+        $("predicted-title").textContent = state.blind ? "蒙眼测试的乱猜（不是正常预测）" : "模型先猜的下一步";
+        $("predicted-label").textContent = state.blind ? "蒙眼乱猜的位置" : "模型猜的位置";
+        const readablePrediction = positionText(predicted).replace(" ", "\u00a0");
+        $("predicted-headline").textContent = state.blind
+          ? `蒙眼乱猜：${readablePrediction}（看不到图）`
+          : (chosenAction === recordedAction
+              ? `模型猜：下一步在 ${readablePrediction}`
+              : `按 ${actionText(chosenAction)}，模型猜：下一步在 ${readablePrediction}`);
         document.querySelectorAll(".action-btn").forEach((button) => {
           button.classList.toggle("selected", Number(button.dataset.action) === chosenAction);
         });
@@ -652,19 +682,21 @@
         $("truth-cover").classList.toggle("hidden", state.revealed);
         if (state.revealed) {
           verdict.className = "verdict " + (correct ? "ok" : "bad");
-          verdict.textContent = correct ? "✓ 解码位置与真实规则一致" : "✗ 解码位置与真实规则不一致";
+          verdict.textContent = correct
+            ? `✓ 模型猜对了：真实下一步就是 ${positionText(truth)}`
+            : `✗ 模型猜错了：它猜 ${positionText(predicted)}，真实是 ${positionText(truth)}`;
         } else {
           verdict.className = "verdict pending";
-          verdict.textContent = "先猜后看：真实结果尚未揭晓";
+          verdict.textContent = state.blind ? "蒙眼测试中：这是乱猜，不是正常预测" : "真实答案还没揭晓——先看模型猜的位置";
         }
         const recordedNext = DATA.nextPositions[i];
         if (!state.revealed) {
           if (state.blind) {
-            $("feedback").textContent = `防偷看测试：当前观测已换成全黑，模型不知道物块在哪，只看到动作 ${actionText(chosenAction)}，却仍要给出一个位置 ${positionText(predicted)}。点「揭晓真实下一步」看看它猜得怎样。`;
+            $("feedback").textContent = `蒙眼测试（不是正常预测）：当前图被遮成全黑，模型只看到动作 ${actionText(chosenAction)}，只能乱猜 ${positionText(predicted)}。点「揭晓真实下一步」看看它错得多离谱。`;
           } else if (chosenAction === recordedAction) {
-            $("feedback").textContent = `模型只看了当前观测，再结合动作 ${actionText(chosenAction)}，预测下一步在 ${positionText(predicted)}。真实结果还藏着——点第 4 步的「揭晓真实下一步」来核对。`;
+            $("feedback").textContent = `模型看了当前图（物块在 ${positionText(current)}），你选了动作 ${actionText(chosenAction)}；它先猜下一步在 ${positionText(predicted)}。真实答案还藏着——点第 4 栏「揭晓真实下一步」核对。`;
           } else {
-            $("feedback").textContent = `反事实动作 ${actionText(chosenAction)}：当前观测没有变，只换了动作输入，模型预测下一步在 ${positionText(predicted)}。点「揭晓真实下一步」按规则核对。`;
+            $("feedback").textContent = `反事实动作 ${actionText(chosenAction)}：当前观测没有变，只换了动作输入，模型猜下一步在 ${positionText(predicted)}。点「揭晓真实下一步」按规则核对。`;
           }
         } else if (state.blind) {
           $("feedback").textContent = correct
@@ -672,8 +704,8 @@
             : `防偷看测试：当前图被遮住后，模型只看动作 ${actionText(chosenAction)}，猜 ${positionText(predicted)}，真实是 ${positionText(truth)} → ✗。它没法靠偷看答案通过蒙眼测试。`;
         } else if (chosenAction === recordedAction) {
           $("feedback").textContent = correct
-            ? `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，模型解码出的下一步位置与验证集里的真实下一步位置一致。`
-            : `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}，解码器读出的位置与验证集真实下一步不同。这是可视化诊断的解码误差；右侧仍是模型预测潜表征的读数，不是像素预测。`;
+            ? `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}。模型先猜 ${positionText(predicted)}，揭晓后真实下一步正是 ${positionText(truth)}——猜对了。`
+            : `验证样本 #${i + 1}：记录动作 ${actionText(recordedAction)}。模型先猜 ${positionText(predicted)}，揭晓后真实是 ${positionText(truth)}——猜错了。这是诊断解码器的可视化误差；模型真正预测的是潜向量，不是像素。`;
         } else {
           $("feedback").textContent = `正在看反事实动作 ${actionText(chosenAction)}：模型从同一个当前潜表征换了动作输入，得到一个新的预测位置；真实位置由冻结规则从 ${positionText(current)} 推算。`;
         }
@@ -691,6 +723,7 @@
       });
       $("reveal-button").addEventListener("click", () => { state.revealed = true; render(); });
       $("blind-button").addEventListener("click", () => { state.blind = !state.blind; state.revealed = false; render(); });
+      $("blind-exit-button").addEventListener("click", () => { state.blind = false; state.revealed = false; render(); });
       slider.addEventListener("input", () => { state.index = Number(slider.value); state.action = DATA.actions[state.index]; state.revealed = false; render(); });
       $("prev-button").addEventListener("click", () => { state.index = (state.index - 1 + TOTAL) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });
       $("next-button").addEventListener("click", () => { state.index = (state.index + 1) % TOTAL; state.action = DATA.actions[state.index]; state.revealed = false; render(); });
