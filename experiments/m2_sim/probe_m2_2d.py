@@ -8,6 +8,7 @@ No encoder/predictor is updated; only a linear multi-output ridge probe per mode
 from __future__ import annotations
 
 import json
+import argparse
 from pathlib import Path
 import time
 
@@ -70,8 +71,8 @@ def _load_state_reps(seed: int, s_t: np.ndarray, s_next: np.ndarray, actions: np
     return {"oracle_next_target": z_next.numpy(), "action_predicted": z_pred.numpy(), "persistence_target": z_persist.numpy()}
 
 
-def _load_pixel_reps(seed: int, images_t: np.ndarray, images_next: np.ndarray, actions: np.ndarray, device):
-    ckpt = torch.load(ROOT / "experiments/m2_sim/runs" / f"m2_2c_pixel_jepa_seed{seed}.pt", map_location="cpu", weights_only=False)
+def _load_pixel_reps(seed: int, images_t: np.ndarray, images_next: np.ndarray, actions: np.ndarray, device, prefix: str = "m2_2c_pixel_jepa"):
+    ckpt = torch.load(ROOT / "experiments/m2_sim/runs" / f"{prefix}_seed{seed}.pt", map_location="cpu", weights_only=False)
     enc = PixelEncoder(latent_dim=16).to(device); enc.load_state_dict(ckpt["encoder"]); enc.eval()
     target = PixelEncoder(latent_dim=16).to(device); target.load_state_dict(ckpt["target_encoder"]); target.eval()
     pred = ActionStatePredictor(latent_dim=16, action_dim=5, hidden=64).to(device); pred.load_state_dict(ckpt["predictor"]); pred.eval()
@@ -90,6 +91,10 @@ def _load_pixel_reps(seed: int, images_t: np.ndarray, images_next: np.ndarray, a
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="M2.2d/e frozen linear physical probes")
+    parser.add_argument("--pixel-prefix", default="m2_2c_pixel_jepa", help="checkpoint filename prefix under experiments/m2_sim/runs (without _seedN.pt)")
+    parser.add_argument("--out", type=Path, default=REPORTS_DIR / "m2_2d_probe_results.json")
+    args = parser.parse_args()
     torch.set_num_threads(4)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     started = time.perf_counter()
@@ -116,7 +121,7 @@ def main() -> int:
     for family, loader in (("state", _load_state_reps), ("pixel", _load_pixel_reps)):
         for seed in (0, 1, 2):
             t0 = time.perf_counter()
-            reps = loader(seed, s_t, s_next, actions, device) if family == "state" else loader(seed, images_t, images_next, actions, device)
+            reps = loader(seed, s_t, s_next, actions, device) if family == "state" else loader(seed, images_t, images_next, actions, device, args.pixel_prefix)
             probe = fit_ridge(reps["oracle_next_target"][train_mask].astype(np.float64), y_next[train_mask])
             for rep_name in REP_NAMES:
                 m = metrics(y_next[~train_mask], probe(reps[rep_name][~train_mask].astype(np.float64)))
@@ -139,6 +144,7 @@ def main() -> int:
     payload = {
         "stage": "M2.2d",
         "protocol": "reports/M2_2d_探针协议.md",
+        "pixel_checkpoint_prefix": args.pixel_prefix,
         "scope": "frozen linear probes only; no encoder/predictor update; no planner/control",
         "target_names": TARGET_NAMES,
         "qpos_indices": QPOS_INDICES,
@@ -157,7 +163,7 @@ def main() -> int:
             "State and pixel probes are evaluated separately; latent absolute values are not comparable across families. RMSE in display units is the probe readout error.",
         ],
     }
-    out = REPORTS_DIR / "m2_2d_probe_results.json"
+    out = args.out
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} wall={payload['wall_seconds']:.1f}s")
     return 0
