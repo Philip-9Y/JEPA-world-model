@@ -202,12 +202,32 @@
     .replay-bar { height: 7px; margin-top: 7px; overflow: hidden; border-radius: 999px; background: #071220; border: 1px solid #1d3952; }
     .replay-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #fde047); transition: width .2s ease; }
     .replay-note { margin-top: 10px; color: #8da7bd; font-size: 11px; line-height: 1.65; }
+    .m13-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .m13-card { min-width: 0; padding: 13px 14px 12px; border: 1px solid #1c3651; border-radius: 15px; background: #0b1c30; }
+    .m13-card.action { border-color: rgba(94,234,212,.25); }
+    .m13-card.ignore { border-color: rgba(251,191,36,.25); }
+    .m13-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .m13-role { display: inline-flex; padding: 3px 8px; border-radius: 999px; color: #06342f; background: #5eead4; font-size: 11px; font-weight: 700; }
+    .m13-card.ignore .m13-role { color: #3b2500; background: #fbbf24; }
+    .m13-seed { color: #b8cde0; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .m13-loss { display: flex; align-items: baseline; gap: 7px; margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .m13-loss strong { color: var(--accent); font-size: 26px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .m13-card.ignore .m13-loss strong { color: var(--amber); }
+    .m13-meta { margin-top: 4px; color: #9eb7cc; font-size: 12px; line-height: 1.55; }
+    .m13-path { display: block; margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: #071220; color: #8fb0c9; font-size: 11px; overflow-wrap: anywhere; }
+    .m13-hash { margin-top: 5px; color: #7f9ab3; font-size: 11px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .m13-status { margin-top: 6px; color: #8eddd0; font-size: 11px; }
+    .m13-card.ignore .m13-status { color: #e4c177; }
+    .m13-verdict { margin-top: 12px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(94,234,212,.18); background: rgba(94,234,212,.055); color: #b8d9d6; font-size: 13px; line-height: 1.7; }
+    .m13-verdict b { color: var(--accent); }
+    .m13-verdict .warn { color: var(--amber-light); font-weight: 600; }
     @media (max-width: 1080px) {
       .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .audit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .training-playback { grid-template-columns: 1fr; }
       .replay-body { grid-template-columns: 1fr; }
+      .m13-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
@@ -221,6 +241,7 @@
       .audit-grid { grid-template-columns: 1fr 1fr; }
       .train-canvas-grid { grid-template-columns: 1fr; }
       .train-stats { grid-template-columns: 1fr 1fr; }
+      .m13-grid { grid-template-columns: 1fr; }
       .topnav a.doc { margin-left: 0; }
       #current-obs { width: min(100%, 170px); }
     }
@@ -242,6 +263,7 @@
         <a href="#prediction-lab">① 先猜后看：模型预测 ↓</a>
         <a href="#training-lab">② 训练过程回放 ↓</a>
         <a href="#audit-lab">③ 防偷看审计 ↓</a>
+        <a href="#m13-models">④ M1.3 的六个模型 ↓</a>
       </div>
     </header>
 
@@ -256,6 +278,17 @@
     </section>
 
     <main>
+      <section class="panel" id="m13-models" aria-labelledby="m13-title">
+        <div class="panel-head"><h2 id="m13-title">M1.3 正式对比：6 个独立训练模型</h2><span class="badge">2 种变体 × 3 个训练种子</span></div>
+        <p class="audit-intro"><b>不是同一个模型换了六个按钮。</b>正式实验分别训练 3 个动作条件模型（seed 0/1/2）和 3 个忽略动作基线（seed 0/1/2）：每个种子独立随机初始化、独立训练、各保存一个本地 checkpoint。下面的六个模型来自真实训练完成后的文件与冻结评估；上方主预测实验台和真实预测回放展示的是 <b>M1.2 seed 0</b> 的开发模型，两者不是同一批权重。</p>
+        <div id="m13-model-grid" class="m13-grid" aria-label="六个独立 M1.3 模型"></div>
+        <div class="m13-verdict"><b>门槛判定：M1 PASS（按冻结标准）。</b>动作条件 3 个 seed 的单步验证 NMSE 都低于训练过的忽略动作基线与状态不变基线。<span class="warn">但多步 rollout 从第 2 步起严重失败，尚不能用于长时规划。</span>完整表格与限制见 <a href="../../reports/M1_3_正式基线报告.md">M1.3 正式基线报告</a>。</div>
+        <div class="train-foot">
+          <div class="doc-links"><a href="../../reports/M1_3_正式基线报告.md">M1.3 正式报告</a><a href="../../reports/m1_3_results.json">全部评估结果 JSON</a><a href="../../reports/m1_3_model_manifest.json">六模型清单/哈希 JSON</a><a href="../../reports/m1_3_runs.json">训练运行记录</a></div>
+          <span class="tiny">checkpoint 在本地 <code>experiments/m1_toy/runs/m1_3_*/checkpoint.pt</code>（被 Git 忽略）；公开可核查的是每个模型的 metrics、清单哈希与评估结果。</span>
+        </div>
+      </section>
+
       <section class="panel" id="prediction-lab" aria-labelledby="lab-title">
         <div class="panel-head"><h2 id="lab-title">先猜后看 · 模型预测实验台</h2><span class="badge">交互 · 真实验证数据</span></div>
         <p class="intro">模型只看左边当前的 32×32 图和你选的动作。页面会<b>先隐藏真实答案</b>：第 3 栏先出现模型猜测的下一步位置，你看完后再点第 4 栏的「揭晓真实下一步」。预测位置不是生成的图片，而是诊断解码器从预测潜表征读出的结果。</p>
@@ -488,6 +521,26 @@
       $("audit-wrong-action-rule").textContent = pct(integrity.wrong_action.accuracy_vs_rule_for_supplied_action, 2);
       $("audit-fresh").textContent = pct(integrity.fresh_unseen_seeds.decoded_position_exact_accuracy, 2);
       $("audit-fresh-top1").textContent = pct(integrity.fresh_unseen_seeds.action_top1_accuracy, 2);
+      function renderM13Models() {
+        const grid = $("m13-model-grid");
+        if (!Array.isArray(DATA.m13Models) || DATA.m13Models.length !== 6) {
+          grid.textContent = "缺少 M1.3 六模型清单，请运行 export_m1_3_models.py 后再运行 export_model_lab.py。";
+          return;
+        }
+        DATA.m13Models.forEach((model) => {
+          const card = document.createElement("div");
+          card.className = `m13-card ${model.variant}`;
+          card.dataset.runName = model.runName;
+          card.innerHTML = `<div class="m13-top"><span class="m13-role">${model.variantLabel}</span><span class="m13-seed">seed ${model.seed}</span></div>
+            <div class="m13-loss"><strong>${fmt(model.singleStepNmse, 6)}</strong><span>单步验证 NMSE ↓<br>越低越好</span></div>
+            <div class="m13-meta">动作 top-1（移动）：${pct(model.actionTop1Moved, 1)} · online std ${fmt(model.onlineStd, 3)} · 有效秩 ${fmt(model.onlineEffectiveRank, 2)}</div>
+            <code class="m13-path">${model.checkpoint.path}</code>
+            <div class="m13-hash">SHA-256 ${model.checkpoint.sha256.slice(0, 16)}… · ${Number(model.checkpoint.bytes).toLocaleString("en-US")} bytes</div>
+            <div class="m13-status">✓ 本机 checkpoint 存在 · ${model.epochs} epochs · 可训练参数 ${Number(model.trainableParams).toLocaleString("en-US")}</div>`;
+          grid.appendChild(card);
+        });
+      }
+      renderM13Models();
       slider.max = String(TOTAL - 1);
       $("error-button").textContent = `跳到错误例（${errors.length}）`;
       $("error-button").disabled = errors.length === 0;

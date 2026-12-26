@@ -11,6 +11,7 @@ wrong current observation (permuted, action kept): vs original next=1.95% | vs r
 wrong action (action+1 mod 4): vs original next=0.78% | vs rule for supplied action=99.54%
 fresh unseen trajectories (seeds 30000..30499, 6000 transitions): decoded position accuracy=99.47% | action top1=98.58%
 training replay: 31 epochs x 3072 validation transitions | same-epoch prototype-readout accuracy epoch0=1.66% -> epoch30=98.60%
-wrote experiments\m1_toy\model_lab_data.js (351160 bytes)
-wrote reports\m1_2_model_lab_summary.json (21279 bytes)
+M1.3 models embedded: 6 independent runs | distinct checkpoint sha256=6
+wrote experiments\m1_toy\model_lab_data.js (355638 bytes)
+wrote reports\m1_2_model_lab_summary.json (27188 bytes)
 reminder: positions are a diagnostic readout of predicted latents, not generated pixels.

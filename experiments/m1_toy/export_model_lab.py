@@ -30,6 +30,7 @@ DATA_JS = EXPERIMENT_DIR / "model_lab_data.js"
 SUMMARY_JSON = REPORTS_DIR / "m1_2_model_lab_summary.json"
 DECODER_PATH = EXPERIMENT_DIR / "runs" / "m1_2_seed0" / "position_decoder.pt"
 TRAINING_REPLAY_JSON = REPORTS_DIR / "m1_2_training_replay.json"
+M13_MANIFEST_JSON = REPORTS_DIR / "m1_3_model_manifest.json"
 
 
 def _obs_tensor(observations: np.ndarray, device: torch.device) -> torch.Tensor:
@@ -294,6 +295,10 @@ def main() -> int:
             # real predicted positions [epoch][validation_transition], recorded action
             "predictions_by_epoch": replay_payload["predictions_by_epoch"],
         }
+    m13_models = None
+    if M13_MANIFEST_JSON.exists():
+        m13_manifest = json.loads(M13_MANIFEST_JSON.read_text(encoding="utf-8"))
+        m13_models = m13_manifest["models"]
     data = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "note": "M1.2 single-seed pipeline check. Predicted positions are decoded by a separate diagnostic MLP, not generated pixels.",
@@ -333,6 +338,7 @@ def main() -> int:
             "history": compact_history,
         },
         "trainingReplay": training_replay,
+        "m13Models": m13_models,
         "decoder": {
             "type": "diagnostic MLP 16-128-128-64, trained only on train target-encoder latents",
             **decoder_stats,
@@ -383,6 +389,8 @@ def main() -> int:
     if training_replay is not None:
         replay_acc = training_replay["readout"]["validation_predicted_next_accuracy_by_epoch"]
         print(f"training replay: {len(training_replay['predictions_by_epoch'])} epochs x {len(training_replay['predictions_by_epoch'][0])} validation transitions | same-epoch prototype-readout accuracy epoch0={100 * replay_acc[0]:.2f}% -> epoch30={100 * replay_acc[-1]:.2f}%")
+    if m13_models is not None:
+        print(f"M1.3 models embedded: {len(m13_models)} independent runs | distinct checkpoint sha256={len({m['checkpoint']['sha256'] for m in m13_models})}")
     print(f"wrote {DATA_JS.relative_to(EXPERIMENT_DIR.parents[1])} ({DATA_JS.stat().st_size} bytes)")
     print(f"wrote {SUMMARY_JSON.relative_to(EXPERIMENT_DIR.parents[1])} ({SUMMARY_JSON.stat().st_size} bytes)")
     print("reminder: positions are a diagnostic readout of predicted latents, not generated pixels.")

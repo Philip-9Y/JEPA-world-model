@@ -1,0 +1,9 @@
+PASS | six model cards render from the manifest | count=6
+PASS | cards are 3 action-conditioned and 3 ignore-action, each seed 0/1/2 | m1_3_action_seed0, m1_3_action_seed1, m1_3_action_seed2, m1_3_ignore_seed0, m1_3_ignore_seed1, m1_3_ignore_seed2
+PASS | displayed values match six manifest models | seed 0:0.006307 | seed 1:0.006353 | seed 2:0.009653 | seed 0:0.072996 | seed 1:0.048585 | seed 2:0.035088
+PASS | each card names a real distinct local checkpoint and 16-hex SHA prefix | 161a41a1e5170407…, 4fc9b8f8530ef529…, 2ff33ce266b26fc1…, 2f466b3648a04dae…, e627ef325ae1d7a7…, 69957f6e854801d8…
+PASS | manifest reports 6 existing checkpoint files with identical 1,130,465-byte size and 143,520 trainable parameters | all 6: 143,520 trainable; metrics consistent with results
+PASS | verdict states M1 PASS and the multi-step failure | 门槛判定：M1 PASS（按冻结标准）。动作条件 3 个 seed 的单步验证 NMSE 都低于训练过的忽略动作基线与状态不变基线。但多步 rollout 从第 2 步起严重失败，
+PASS | panel links to M1.3 report/results/manifest and jump link is visible | ④ M1.3 的六个模型 ↓
+PASS | existing prediction lab and real replay still initialize | pred=(4, 1), replayAcc=1.66%
+SUMMARY: 8/8 six-model-visibility checks passed
