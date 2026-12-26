@@ -43,6 +43,16 @@ class ModelContractTests(unittest.TestCase):
         self.assertTrue(torch.allclose(ignored.predict(latent, up), ignored.predict(latent, right)))
         self.assertEqual(normal.parameter_counts()["trainable"], ignored.parameter_counts()["trainable"])
 
+    def test_unit_sphere_mode_normalizes_inputs_and_predictions(self) -> None:
+        torch.manual_seed(0)
+        latent = torch.randn(self.batch, 16) * 9.0
+        actions = torch.tensor([0, 1, 2, 3], dtype=torch.long)
+        model = LatentDynamicsModel(latent_dim=16, hidden_dim=64, unit_sphere=True)
+        output = model.predict(latent, actions)
+        self.assertTrue(torch.allclose(output.norm(dim=-1), torch.ones(self.batch), atol=1e-5))
+        self.assertTrue(torch.allclose(model.predict(latent, actions), model.predict(latent * 13.0, actions), atol=1e-5))
+        self.assertFalse(torch.allclose(model.predict(latent, actions), model.predict(latent, actions.flip(0))))
+
     def test_normalized_mse_known_values(self) -> None:
         first = torch.tensor([[1.0, 0.0], [0.0, 1.0]])
         self.assertAlmostEqual(float(normalized_mse(first, first)), 0.0, places=6)

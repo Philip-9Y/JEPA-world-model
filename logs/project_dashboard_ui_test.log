@@ -1,10 +1,8 @@
-PASS | dashboard loads generated data and title | 2026-12-26T12:34:17+08:00
-PASS | status shows M1 PASS and explicitly warns multi-step failure / M2 not started | raw 多步 rollout 第2步即恶化到 1.219（persistence 0.163）；M1.4 校准后 h2 降到 0.0245，但 h5 仍未全面胜过校准后的忽略动作。M2/真机均未开始。
-PASS | M0 environment step reflects real check | {"python":"3.11.9","torch":"2.16.0+cu134","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","vram":"8.0 GiB"}
-PASS | M1.1 data step reflects real 1024/12288 and 256/3072 | {"train":"1,024","trainT":"12,288","val":"256","valT":"3,072"}
-PASS | M1.2 step shows real trainable params and val/persistence | {"params":"143,520","val":"0.00631","persist":"0.07845"}
-PASS | M1.3 bars and six model rows match real aggregate and manifest | 0.00631,0.00635,0.00965,0.07300,0.04859,0.03509
-PASS | M1.4 table shows raw vs calibrated numbers from JSON | ["1.2192","0.0245","1.5207","0.1682"]
-PASS | all five milestones M0/M1.1/M1.2/M1.3/M1.4 and not-yet panel visible | M0 → M1.1 → M1.2 → M1.3 → M1.4
-PASS | dashboard links to overview, viewer, lab and all evidence reports | 26 relative hrefs
-SUMMARY: 9/9 project-overview checks passed
+PASS | dashboard is generated with M1.5 success and all its gates true | M1.5 训练时修复了多步漂移，但仍只是玩具世界
+PASS | status headline and copy now say M1.5 fixed multi-step scale drift, still toy-only/M2 not started | M1.3 raw 的 h2 曾恶化到 1.219；M1.5 训练时把预测放进单位球后，不做事后校准，h2=0.0143、h3=0.0279、h5=0.0792，每个 seed/horizon 都低于 ignore 单位球基线与 persistence。但还没接相机、仿真器或机械臂，M2 未开始。
+PASS | timeline now includes all six completed steps M0→M1.5 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5
+PASS | M1.5 summary and six-row tables show real unit-sphere values | {"h2":"0.0143","h3":"0.0279","h5":"0.0792","single":"0.00590","h2note":"0.0143 ± 0.0035","h5note":"0.0792 ± 0.0331","singleNote":"0.00590 ± 0.00111"}
+PASS | six M1.5 model rows match manifest and have distinct hashes | 0.006580/0.117067, 0.006494/0.055779, 0.004612/0.064878, 0.114485/0.331533, 0.137503/0.394428, 0.067317/0.209118
+PASS | previous M1.3 six-model and M1.4 rollout tables remain intact
+PASS | M1.5 report/protocol/results/manifest links are present | ../../reports/M1_5_实验报告.md, ../../reports/M1_5_实验方案.md, ../../reports/M1_5_实验报告.md, ../../reports/M1_5_实验方案.md, ../../reports/M1_5_实验报告.md
+SUMMARY: 7/7 M1.5-dashboard checks passed

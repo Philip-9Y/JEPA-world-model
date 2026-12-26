@@ -96,7 +96,7 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M1.4 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M1.5 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
@@ -108,14 +108,14 @@
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2>不能把 PASS 当成“能规划”</h2>
+        <h2 id="status-limit-title">M1.5 修复多步漂移，但仍不是抓取系统</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M1.4</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M1.5</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -162,10 +162,20 @@
             <div class="step-tag"><strong>M1.4</strong><small>多步稳定性诊断</small></div>
             <div>
               <h3>发现尺度漂移：只恢复向量长度，多步误差大跌</h3>
-              <p><b>探索性、非正式门槛、不重训权重。</b> 每一步把预测潜向量归一化后恢复到初始真实范数再递归：动作条件 h2 <b id="m14-h2-raw">—</b> → <b id="m14-h2-cal">—</b>，h5 <b id="m14-h5-raw">—</b> → <b id="m14-h5-cal">—</b>。但 h5 仍不稳定，并未在所有 seed 胜过校准后的忽略动作基线。</p>
+              <p><b>探索性、非正式门槛、不重训权重。</b> 每一步把预测潜向量归一化后恢复到初始真实范数再递归：动作条件 h2 <b id="m14-h2-raw">—</b> → <b id="m14-h2-cal">—</b>，h5 <b id="m14-h5-raw">—</b> → <b id="m14-h5-cal">—</b>。这支持尺度漂移假设，但 h5 仍不稳定；后续 M1.5 把它做成训练时方案后解决。</p>
               <div class="step-links"><a href="#multistep">看多步校准结果 ↓</a><a href="../../reports/M1_4_多步稳定性诊断.md">M1.4 报告</a></div>
             </div>
             <span class="pill explore">探索性结果</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M1.5</strong><small>训练时尺度一致性</small></div>
+            <div>
+              <h3>把潜向量放到单位球上训练，多步不再“断崖”</h3>
+              <p><b>预注册方案、6个独立训练。</b> 预测器输入/输出均 L2 归一化后再训练，模型自己就不会在自回归时丢范数；无需任何额外校准。动作条件 h2 <b id="m15-h2">—</b>、h3 <b id="m15-h3">—</b>、h5 <b id="m15-h5">—</b>，每个seed/horizon都低于单位球 ignore 基线与 persistence；单步均值 <b id="m15-single">—</b> 也优于M1.3。</p>
+              <div class="step-links"><a href="#m15">看 M1.5 完整结果与六模型 ↓</a><a href="../../reports/M1_5_实验报告.md">M1.5 报告</a><a href="../../reports/M1_5_实验方案.md">预注册方案</a></div>
+            </div>
+            <span class="pill pass">预注册标准通过</span>
           </article>
         </div>
       </section>
@@ -193,8 +203,27 @@
             <tbody id="m14-table"></tbody>
           </table>
         </div>
-        <div class="callout warn"><b>诚实的边界：</b>校准让动作条件 h2 从 1.219 降到 0.0245（误差 ↓98%），h5 从 1.521 降到 0.168（↓89%）；但 h5 仍有两个 seed 比校准后的忽略动作差，均值也略高（0.168 vs 0.160）。这是<strong>探索性后续诊断，不是预注册的正式门槛，也不替换 M1.3 的 raw 多步结果</strong>。下一步应把尺度一致性做成训练时方案并用新实验验证，再进入 M2。</div>
+        <div class="callout warn"><b>诚实的边界：</b>校准让动作条件 h2 从 1.219 降到 0.0245（误差 ↓98%），h5 从 1.521 降到 0.168（↓89%）；但 h5 仍有两个 seed 比校准后的忽略动作差，均值也略高（0.168 vs 0.160）。这是<strong>探索性后续诊断，不是预注册的正式门槛，也不替换 M1.3 的 raw 多步结果</strong>。后续 M1.5 已把这个发现做成训练时方案并验证，见下。</div>
         <div class="doc-links"><a href="../../reports/M1_4_多步稳定性诊断.md">M1.4 诊断报告</a><a href="../../reports/m1_4_results.json">M1.4 结果 JSON</a></div>
+      </section>
+
+      <section class="panel" id="m15" aria-labelledby="m15-title">
+        <div class="panel-head"><h2 id="m15-title">M1.5 训练时修复：单位球潜动力学的原生多步</h2><span class="badge">预注册方案 · 六模型 · 通过</span></div>
+        <p class="intro">M1.5 在<strong>训练时</strong>让 predictor 的输入和输出都 L2 归一化到单位球（编码器/target 不变，损失/参数量/30轮预算不变）。自回归不再把长度越滚越小，无需 M1.4 那种事后范数校准。下表是同一 1/2/3/5 步协议、3 个 seeds 的均值±样本标准差；M1.3/M1.4 是历史对照，M1.5 是新的预注册训练方案。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>步数 h</th><th>M1.3 动作条件 raw</th><th>M1.4 事后校准（参考）</th><th>M1.5 单位球 动作条件</th><th>M1.5 单位球 ignore</th><th>M1.5 动作条件 persistence</th></tr></thead>
+            <tbody id="m15-table"></tbody>
+          </table>
+        </div>
+        <div class="callout"><b>结果：</b>M1.5 的预注册 4 组标准全部通过。动作条件单位球模型单步均值 <b id="m15-single-note">—</b>（低于 M1.3 的0.00744）；原生自回归 h2 <b id="m15-h2-note">—</b>、h3 <b id="m15-h3-note">—</b>、h5 <b id="m15-h5-note">—</b>，相比 M1.3 raw 的1.219/1.515/1.521下降约98.8%/98.2%/94.8%。每个 seed、每个 h 都低于同架构 ignore 单位球模型与自己的 persistence；std/有效秩/位置探针健康，动作 top-1（移动）99.8%–100%，ignore仅25.3%。<strong>仍只是玩具世界，不等于能抓取。</strong></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>M1.5 模型</th><th>seed</th><th>单步 NMSE</th><th>原生 h2</th><th>原生 h5</th><th>本地 checkpoint + SHA 前16位</th></tr></thead>
+            <tbody id="m15-models-table"></tbody>
+          </table>
+        </div>
+        <div class="doc-links"><a href="../../reports/M1_5_实验报告.md">M1.5 实验报告</a><a href="../../reports/M1_5_实验方案.md">预注册方案</a><a href="../../reports/m1_5_results.json">M1.5 结果 JSON</a><a href="../../reports/m1_5_model_manifest.json">M1.5 六模型哈希清单</a></div>
       </section>
 
       <section class="panel" aria-labelledby="next-title">
@@ -204,13 +233,13 @@
           <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
           <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
         </div>
-        <p class="intro" style="margin-top:12px">因此：当前 M1 PASS 指“玩具世界的单步动作条件潜空间预测显著优于训练过的忽略动作和状态不变基线”，不指多步可靠、不指能抓取。下一步先处理多步尺度问题，再进入 M2；仍不需要购买硬件。</p>
+        <p class="intro" style="margin-top:12px">M1.5 已经把训练时的多步尺度问题显著修复，但任务仍是 8×8 玩具世界，没有仿真抓取/自动规划/真机。下一步是进入 M2 轻量仿真抓取闭环（尚未开始）；仍不需要购买硬件。</p>
       </section>
     </main>
 
     <footer>
       本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
-      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
     </footer>
   </div>
 
@@ -239,7 +268,9 @@
 
       const a13 = D.m13.aggregate;
       $("status-pass").textContent = `M1.3：动作条件 3 个 seed 单步都低于训练过的忽略动作与状态不变基线。均值 ${fmt(a13.action.single_step_nmse.mean)} vs 忽略动作 ${fmt(a13.ignore.single_step_nmse.mean)} vs 状态不变 ${fmt(a13.action.persistence_single_step_nmse.mean)}。`;
-      $("status-limit").textContent = `raw 多步 rollout 第2步即恶化到 ${fmt(a13.action.rollout_nmse["2"].mean, 3)}（persistence ${fmt(a13.action.persistence_rollout_nmse["2"].mean, 3)}）；M1.4 校准后 h2 降到 ${fmt(D.m14.aggregate.action.calibrated_rollout_nmse["2"].mean, 4)}，但 h5 仍未全面胜过校准后的忽略动作。M2/真机均未开始。`;
+      const a15 = D.m15.aggregate.action;
+      $("status-limit-title").textContent = D.m15.m15_success ? "M1.5 训练时修复了多步漂移，但仍只是玩具世界" : "M1.5 尚未达到预注册标准";
+      $("status-limit").textContent = `M1.3 raw 的 h2 曾恶化到 ${fmt(a13.action.rollout_nmse["2"].mean, 3)}；M1.5 训练时把预测放进单位球后，不做事后校准，h2=${fmt(a15.rollout_nmse["2"].mean, 4)}、h3=${fmt(a15.rollout_nmse["3"].mean, 4)}、h5=${fmt(a15.rollout_nmse["5"].mean, 4)}，每个 seed/horizon 都低于 ignore 单位球基线与 persistence。但还没接相机、仿真器或机械臂，M2 未开始。`;
       $("m13-action").textContent = ms(a13.action.single_step_nmse, 4);
       $("m13-ignore").textContent = ms(a13.ignore.single_step_nmse, 4);
       $("m13-persist").textContent = ms(a13.action.persistence_single_step_nmse, 4);
@@ -248,6 +279,14 @@
       $("m14-h2-cal").textContent = fmt(a14.calibrated_rollout_nmse["2"].mean, 4);
       $("m14-h5-raw").textContent = fmt(a14.raw_rollout_nmse["5"].mean, 4);
       $("m14-h5-cal").textContent = fmt(a14.calibrated_rollout_nmse["5"].mean, 4);
+      $("m15-h2").textContent = fmt(a15.rollout_nmse["2"].mean, 4);
+      $("m15-h3").textContent = fmt(a15.rollout_nmse["3"].mean, 4);
+      $("m15-h5").textContent = fmt(a15.rollout_nmse["5"].mean, 4);
+      $("m15-single").textContent = fmt(a15.single_step_nmse.mean, 5);
+      $("m15-single-note").textContent = ms(a15.single_step_nmse, 5);
+      $("m15-h2-note").textContent = ms(a15.rollout_nmse["2"], 4);
+      $("m15-h3-note").textContent = ms(a15.rollout_nmse["3"], 4);
+      $("m15-h5-note").textContent = ms(a15.rollout_nmse["5"], 4);
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -279,6 +318,20 @@
         const ig = D.m14.aggregate.ignore.calibrated_rollout_nmse[key];
         tr.innerHTML = `<td>${h}</td><td class="warn">${ms(a14.raw_rollout_nmse[key], 4)}</td><td class="good">${ms(a14.calibrated_rollout_nmse[key], 4)}</td><td>${ms(a14.persistence_rollout_nmse[key], 4)}</td><td>${ms(ig, 4)}</td>`;
         t14.appendChild(tr);
+      });
+
+      const m15Table = $("m15-table");
+      D.m13.horizons.forEach((h) => {
+        const key = String(h);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${h}</td><td>${fmt(D.m15.references.m13_action_raw_mean[key], 4)}</td><td>${fmt(D.m15.references.m14_action_calibrated_mean[key], 4)}</td><td class="good">${ms(a15.rollout_nmse[key], 4)}</td><td>${ms(D.m15.aggregate.ignore.rollout_nmse[key], 4)}</td><td>${ms(a15.persistence_rollout_nmse[key], 4)}</td>`;
+        m15Table.appendChild(tr);
+      });
+      const m15Models = $("m15-models-table");
+      D.m15.models.forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="mono">${m.runName}</td><td>${m.seed}</td><td class="good">${fmt(m.singleStepNmse, 6)}</td><td>${fmt(m.rolloutH2, 6)}</td><td>${fmt(m.rolloutH5, 6)}</td><td class="mono">${m.checkpoint.path}<br><span class="sub">${m.checkpoint.sha256.slice(0, 16)}… · ${m.checkpoint.bytes.toLocaleString("en-US")} bytes</span></td>`;
+        m15Models.appendChild(tr);
       });
     })();
   </script>

@@ -1,0 +1,84 @@
+{
+  "command": "train_m1_2.py --unit-sphere (plus --ignore-action for ignore variant), seeds 0,1,2",
+  "variants": [
+    {
+      "run_name": "m1_5_action_seed0",
+      "variant": "action",
+      "seed": 0,
+      "val_loss": 0.00658029830083251,
+      "persistence_loss": 0.2512940764427185,
+      "action_top1_accuracy_when_moved": 0.9978181719779968,
+      "elapsed_seconds": 6.2872182999999495,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": false,
+      "log": "logs\\m1_5_action_seed0_train.log"
+    },
+    {
+      "run_name": "m1_5_action_seed1",
+      "variant": "action",
+      "seed": 1,
+      "val_loss": 0.006493835709989071,
+      "persistence_loss": 0.16375266015529633,
+      "action_top1_accuracy_when_moved": 1.0,
+      "elapsed_seconds": 6.249529199999415,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": false,
+      "log": "logs\\m1_5_action_seed1_train.log"
+    },
+    {
+      "run_name": "m1_5_action_seed2",
+      "variant": "action",
+      "seed": 2,
+      "val_loss": 0.004612289369106293,
+      "persistence_loss": 0.06227847933769226,
+      "action_top1_accuracy_when_moved": 1.0,
+      "elapsed_seconds": 6.298734999999397,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": false,
+      "log": "logs\\m1_5_action_seed2_train.log"
+    },
+    {
+      "run_name": "m1_5_ignore_seed0",
+      "variant": "ignore",
+      "seed": 0,
+      "val_loss": 0.11448518931865692,
+      "persistence_loss": 0.12342429161071777,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.082003700000314,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": true,
+      "log": "logs\\m1_5_ignore_seed0_train.log"
+    },
+    {
+      "run_name": "m1_5_ignore_seed1",
+      "variant": "ignore",
+      "seed": 1,
+      "val_loss": 0.13750311732292175,
+      "persistence_loss": 0.15064311027526855,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.144146799999362,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": true,
+      "log": "logs\\m1_5_ignore_seed1_train.log"
+    },
+    {
+      "run_name": "m1_5_ignore_seed2",
+      "variant": "ignore",
+      "seed": 2,
+      "val_loss": 0.06731677800416946,
+      "persistence_loss": 0.07151687145233154,
+      "action_top1_accuracy_when_moved": 0.25309088826179504,
+      "elapsed_seconds": 6.2546087000000625,
+      "peak_cuda_memory_bytes": 209027584,
+      "unit_sphere": true,
+      "ignore_action": true,
+      "log": "logs\\m1_5_ignore_seed2_train.log"
+    }
+  ],
+  "wall_seconds": 81.36706669999967
+}

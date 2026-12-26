@@ -27,6 +27,8 @@ def main() -> int:
     m13 = _read("m1_3_results.json")
     m14 = _read("m1_4_results.json")
     manifest = _read("m1_3_model_manifest.json")
+    m15 = _read("m1_5_results.json")
+    manifest15 = _read("m1_5_model_manifest.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -79,13 +81,23 @@ def main() -> int:
             "per_seed": m14["per_seed"],
             "checks": m14["checks"],
         },
+        "m15": {
+            "protocol": m15["protocol"],
+            "aggregate": m15["aggregate"],
+            "per_seed": m15["per_seed"],
+            "gates": m15["gates"],
+            "m15_success": m15["m15_success"],
+            "action_vs_unit_ignore": m15["action_vs_unit_ignore"],
+            "references": m15["references"],
+            "models": manifest15["models"],
+        },
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
     print(f"wrote {DATA_JS} ({DATA_JS.stat().st_size} bytes)")
-    print(f"M0={payload['m0']['result']} | M1.3 m1_pass={payload['m13']['m1_pass']} | models={len(payload['m13']['models'])}")
+    print(f"M0={payload['m0']['result']} | M1.3 m1_pass={payload['m13']['m1_pass']} | models={len(payload['m13']['models'])} | M1.5 success={payload['m15']['m15_success']} | M1.5 models={len(payload['m15']['models'])}")
     return 0
 
 

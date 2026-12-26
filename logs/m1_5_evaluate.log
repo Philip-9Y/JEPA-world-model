@@ -1,0 +1,17 @@
+action seed0: single=0.006580 persist=0.251294 rollout={'1': 0.006518329493701458, '2': 0.017969321459531784, '3': 0.03763045743107796, '5': 0.11706667393445969} top1moved=0.998
+action seed1: single=0.006494 persist=0.163753 rollout={'1': 0.0064537981525063515, '2': 0.013796668499708176, '3': 0.023948125541210175, '5': 0.05577888339757919} top1moved=1.000
+action seed2: single=0.004612 persist=0.062278 rollout={'1': 0.004590572323650122, '2': 0.011085543781518936, '3': 0.02214367315173149, '5': 0.06487762928009033} top1moved=1.000
+ignore seed0: single=0.114485 persist=0.123424 rollout={'1': 0.11398622393608093, '2': 0.19002127647399902, '3': 0.24827435612678528, '5': 0.33153313398361206} top1moved=0.253
+ignore seed1: single=0.137503 persist=0.150643 rollout={'1': 0.13704808056354523, '2': 0.2268640697002411, '3': 0.29627931118011475, '5': 0.3944278359413147} top1moved=0.253
+ignore seed2: single=0.067317 persist=0.071517 rollout={'1': 0.0671582818031311, '2': 0.11457246541976929, '3': 0.15045325458049774, '5': 0.2091178297996521} top1moved=0.253
+
+=== M1.5 aggregate across seeds (mean ± sample std) ===
+single NMSE action: {'mean': 0.005895473839094241, 'std': 0.0011121109536282915} | ignore: {'mean': 0.10643501828114192, 'std': 0.035778957421612946}
+h=1: action {'mean': 0.005854233323285977, 'std': 0.0010948380770687632} | action-persist {'mean': 0.15857266013820967, 'std': 0.09434352323847522} | unit-ignore {'mean': 0.10606419543425243, 'std': 0.03561200491941774}
+h=2: action {'mean': 0.014283844580252966, 'std': 0.0034676511041580043} | action-persist {'mean': 0.24455227454503378, 'std': 0.12808759833988242} | unit-ignore {'mean': 0.1771526038646698, 'std': 0.05724118402876633}
+h=3: action {'mean': 0.027907418708006542, 'std': 0.008468596319003138} | action-persist {'mean': 0.3041849235693614, 'std': 0.14462291921055465} | unit-ignore {'mean': 0.2316689739624659, 'std': 0.07431765425163793}
+h=5: action {'mean': 0.07924106220404308, 'std': 0.03307233694863128} | action-persist {'mean': 0.38966532548268634, 'std': 0.17371427093495254} | unit-ignore {'mean': 0.3116929332415263, 'std': 0.09423467922251581}
+gates: {'single_step_mean_le_0.007511': True, 'action_lt_ignore_single_each_seed': True, 'action_lt_persistence_single_each_seed': True, 'rollout_mean_h235_lt_persistence': True, 'rollout_each_seed_h235_lt_persistence': True, 'rollout_mean_h235_lt_m13_action_raw': True, 'healthy_representation_and_action_use': True}
+M1.5 scheme success: True
+action vs unit-ignore: {'1': {'action_mean': 0.005854233323285977, 'ignore_unit_mean': 0.10606419543425243, 'action_lower_on_mean': True, 'action_lower_each_seed': True}, '2': {'action_mean': 0.014283844580252966, 'ignore_unit_mean': 0.1771526038646698, 'action_lower_on_mean': True, 'action_lower_each_seed': True}, '3': {'action_mean': 0.027907418708006542, 'ignore_unit_mean': 0.2316689739624659, 'action_lower_on_mean': True, 'action_lower_each_seed': True}, '5': {'action_mean': 0.07924106220404308, 'ignore_unit_mean': 0.3116929332415263, 'action_lower_on_mean': True, 'action_lower_each_seed': True}}
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m1_5_results.json

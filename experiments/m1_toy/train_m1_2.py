@@ -40,6 +40,7 @@ class TrainConfig:
     ema_decay: float = 0.99
     var_weight: float = 0.1
     ignore_action: bool = False
+    unit_sphere: bool = False
     overfit_size: int = 0
     run_name: str = ""
 
@@ -243,6 +244,7 @@ def _config_from_args(args: argparse.Namespace) -> TrainConfig:
         ema_decay=args.ema_decay,
         var_weight=args.var_weight,
         ignore_action=args.ignore_action,
+        unit_sphere=args.unit_sphere,
         overfit_size=args.overfit_size,
         run_name=args.run_name or "",
     )
@@ -269,6 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ema-decay", type=float, default=0.99)
     parser.add_argument("--var-weight", type=float, default=0.1)
     parser.add_argument("--ignore-action", action="store_true", help="M1.3 baseline: always feed an all-zero action vector; same architecture and budget.")
+    parser.add_argument("--unit-sphere", action="store_true", help="M1.5: normalize predictor inputs and outputs to unit L2 norm for scale-stable autoregression.")
     parser.add_argument("--overfit-size", type=int, default=0, help="If >0, train on only the first N training transitions (sanity check).")
     parser.add_argument("--run-name", type=str, default="")
     parser.add_argument(
@@ -307,6 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         ema_decay=config.ema_decay,
         use_ema=True,
         ignore_action=config.ignore_action,
+        unit_sphere=config.unit_sphere,
     ).to(device)
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)

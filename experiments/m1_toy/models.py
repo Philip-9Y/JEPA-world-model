@@ -99,6 +99,7 @@ class LatentDynamicsModel(nn.Module):
         ema_decay: float = 0.99,
         use_ema: bool = True,
         ignore_action: bool = False,
+        unit_sphere: bool = False,
     ) -> None:
         super().__init__()
         if not 0.0 <= ema_decay < 1.0:
@@ -112,6 +113,7 @@ class LatentDynamicsModel(nn.Module):
         self.ema_decay = float(ema_decay)
         self.use_ema = bool(use_ema)
         self.ignore_action = bool(ignore_action)
+        self.unit_sphere = bool(unit_sphere)
 
     def encode_online(self, observation: torch.Tensor) -> torch.Tensor:
         return self.online_encoder(observation)
@@ -121,7 +123,9 @@ class LatentDynamicsModel(nn.Module):
         return self.target_encoder(observation)
 
     def predict(self, current_latent: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
-        return self.predictor(current_latent, actions, ignore_action=self.ignore_action)
+        latent = F.normalize(current_latent, dim=-1) if self.unit_sphere else current_latent
+        predicted = self.predictor(latent, actions, ignore_action=self.ignore_action)
+        return F.normalize(predicted, dim=-1) if self.unit_sphere else predicted
 
     @torch.no_grad()
     def update_target(self) -> None:

@@ -1,0 +1,45 @@
+=== M1.2 minimal action-conditioned latent model ===
+mode=full | device=cuda | seed=1 | run_name=m1_5_action_seed1
+train_transitions=12288 | eval_transitions=3072
+params: online_encoder=136,976 | target_encoder=136,976 | predictor=6,544 | trainable=143,520
+objective: normalized latent MSE + 0.1 * variance regularizer; EMA decay=0.99
+epoch | train_pred | val_loss | persistence | online_std | eff_rank | top1_when_moved | seconds
+epoch   0 | train_pred   --    | val 1.27764 | persist 0.00390 | std 0.003 | rank 10.58 | top1(moved) 0.256 | 0.00s
+epoch   1 | train_pred 0.22693 | val 0.01519 | persist 0.00156 | std 0.034 | rank 3.36 | top1(moved) 0.253 | 0.36s
+epoch   2 | train_pred 0.01165 | val 0.01919 | persist 0.01065 | std 2.335 | rank 2.54 | top1(moved) 0.287 | 0.18s
+epoch   3 | train_pred 0.03060 | val 0.03842 | persist 0.03952 | std 2.909 | rank 2.45 | top1(moved) 0.360 | 0.18s
+epoch   4 | train_pred 0.04065 | val 0.03578 | persist 0.07054 | std 3.030 | rank 2.96 | top1(moved) 0.606 | 0.17s
+epoch   5 | train_pred 0.03302 | val 0.02494 | persist 0.08664 | std 2.971 | rank 3.71 | top1(moved) 0.833 | 0.17s
+epoch   6 | train_pred 0.02366 | val 0.01893 | persist 0.09768 | std 2.986 | rank 4.22 | top1(moved) 0.928 | 0.18s
+epoch   7 | train_pred 0.01809 | val 0.01584 | persist 0.10484 | std 3.004 | rank 4.33 | top1(moved) 0.977 | 0.18s
+epoch   8 | train_pred 0.01498 | val 0.01333 | persist 0.10941 | std 3.001 | rank 4.39 | top1(moved) 0.995 | 0.18s
+epoch   9 | train_pred 0.01353 | val 0.01238 | persist 0.11275 | std 3.002 | rank 4.46 | top1(moved) 1.000 | 0.19s
+epoch  10 | train_pred 0.01243 | val 0.01199 | persist 0.11638 | std 2.991 | rank 4.54 | top1(moved) 1.000 | 0.18s
+epoch  11 | train_pred 0.01179 | val 0.01148 | persist 0.12027 | std 2.978 | rank 4.61 | top1(moved) 1.000 | 0.18s
+epoch  12 | train_pred 0.01135 | val 0.01103 | persist 0.12430 | std 2.964 | rank 4.70 | top1(moved) 1.000 | 0.22s
+epoch  13 | train_pred 0.01098 | val 0.01031 | persist 0.12765 | std 2.962 | rank 4.75 | top1(moved) 1.000 | 0.21s
+epoch  14 | train_pred 0.01029 | val 0.00988 | persist 0.13023 | std 2.953 | rank 4.80 | top1(moved) 1.000 | 0.21s
+epoch  15 | train_pred 0.00981 | val 0.00930 | persist 0.13216 | std 2.945 | rank 4.81 | top1(moved) 1.000 | 0.21s
+epoch  16 | train_pred 0.00938 | val 0.00883 | persist 0.13370 | std 2.940 | rank 4.83 | top1(moved) 1.000 | 0.22s
+epoch  17 | train_pred 0.00902 | val 0.00875 | persist 0.13499 | std 2.925 | rank 4.84 | top1(moved) 1.000 | 0.21s
+epoch  18 | train_pred 0.00881 | val 0.00901 | persist 0.13636 | std 2.911 | rank 4.87 | top1(moved) 1.000 | 0.20s
+epoch  19 | train_pred 0.00879 | val 0.00886 | persist 0.13806 | std 2.891 | rank 4.93 | top1(moved) 1.000 | 0.21s
+epoch  20 | train_pred 0.00892 | val 0.00862 | persist 0.14018 | std 2.883 | rank 5.00 | top1(moved) 1.000 | 0.23s
+epoch  21 | train_pred 0.00883 | val 0.00858 | persist 0.14282 | std 2.871 | rank 5.11 | top1(moved) 1.000 | 0.23s
+epoch  22 | train_pred 0.00882 | val 0.00850 | persist 0.14607 | std 2.879 | rank 5.19 | top1(moved) 1.000 | 0.21s
+epoch  23 | train_pred 0.00842 | val 0.00836 | persist 0.14894 | std 2.878 | rank 5.26 | top1(moved) 1.000 | 0.22s
+epoch  24 | train_pred 0.00808 | val 0.00808 | persist 0.15142 | std 2.876 | rank 5.33 | top1(moved) 1.000 | 0.21s
+epoch  25 | train_pred 0.00773 | val 0.00760 | persist 0.15393 | std 2.874 | rank 5.39 | top1(moved) 1.000 | 0.21s
+epoch  26 | train_pred 0.00736 | val 0.00722 | persist 0.15611 | std 2.877 | rank 5.43 | top1(moved) 1.000 | 0.22s
+epoch  27 | train_pred 0.00719 | val 0.00687 | persist 0.15815 | std 2.883 | rank 5.47 | top1(moved) 1.000 | 0.22s
+epoch  28 | train_pred 0.00683 | val 0.00736 | persist 0.16002 | std 2.882 | rank 5.51 | top1(moved) 1.000 | 0.21s
+epoch  29 | train_pred 0.00663 | val 0.00637 | persist 0.16202 | std 2.879 | rank 5.55 | top1(moved) 1.000 | 0.22s
+epoch  30 | train_pred 0.00639 | val 0.00649 | persist 0.16375 | std 2.877 | rank 5.59 | top1(moved) 1.000 | 0.23s
+=== final summary ===
+val_loss=0.006494 | val_cosine=0.996753 | persistence_loss=0.163753
+online_std=2.8768 | effective_rank=5.585 | target_std=2.8807
+candidate action pairwise distance=0.170133 | action top1=0.981 | top1 when moved=1.000 | true-action cosine margin=0.171378
+position_probe_mse=0.009917 | mean_baseline_mse=0.102345 | collapsed=False
+metrics: reports\m1_5_action_seed1_metrics.json
+checkpoint: experiments\m1_toy\runs\m1_5_action_seed1\checkpoint.pt
+elapsed_seconds=6.25
