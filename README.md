@@ -126,6 +126,8 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 
 `grasp_baseline`跑seed0…9并写 `reports/m2_1_results.json`；成功输出 `success 10/10`。[M2.1面板](experiments/m1_toy/index.html#m21)含真实抓取过程GIF与10行结果表；官方窗口可实时看夹爪下落→合拢→抬起再循环。脚本基线不等于JEPA规划。
 
+**MuJoCo窗口按键怎么用：** 先点一下窗口让它获得焦点；`F1`看官方帮助。鼠标左键拖动旋转、右键拖动平移、滚轮/中键缩放；`C`显示接触点、`F`接触力、`J`关节、`U`执行器。注意这是 `launch_passive` 被动查看窗口：`Space`/`Backspace`/方向键/`+``-`调速**不生效**（物理由Python脚本驱动）；关闭窗口或`Ctrl+Q`退出，换seed/速度用命令行的`--seed`/`--speed`。完整表见 [MuJoCo窗口操作指南](reports/M2_1_查看器操作指南.md)（依据 [官方Simulate快捷键表](https://mujoco.readthedocs.io/en/stable/programming/samples.html#shortcuts)）。
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。

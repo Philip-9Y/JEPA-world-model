@@ -274,6 +274,12 @@
         <div class="panel-head"><h2 id="m21-title">M2.1 脚本夹爪拾取：真正的接触抓取，但还不是世界模型控制</h2><span class="badge">脚本基线 · 10 seeds · 10/10</span></div>
         <p class="intro">在 M2.0 的两连杆臂末端加了 <b>升降 slide 关节 + 平行两指夹爪</b>，桌上放了一个 7cm、0.06kg 的可自由移动方块（有摩擦/重力/接触）。脚本按固定时序：<b>移到上方→下降到物块两侧→合爪→抬起→保持</b>。每个 seed 目标和方块朝向由同一个 <code>random.Random(seed)</code> 决定；<strong>是本机真实物理接触与重力，不是规则动画</strong>。</p>
         <figure class="m20-figure" style="max-width:640px"><img src="../../reports/m2_1_grasp_replay_seed0.gif" alt="M2.1 实际 MuJoCo 抓取过程：机械臂到达方块、下降、两指合拢、夹住橙色方块并抬起；36帧循环"><figcaption style="padding:8px 12px;color:#a9c3d8;font-size:13px;line-height:1.65">👆 <b>seed0 的实际MuJoCo拾取过程</b>：两指从橙色方块两侧合拢，夹住后整体升起约10.6cm，最终仍保持8对手指-方块接触。36帧循环GIF由物理状态逐帧渲染；不是手画。</figcaption></figure>
+        <details open style="margin:12px 0;padding:11px 14px;border:1px solid #2b4c65;border-radius:12px;background:#071523;line-height:1.75">
+          <summary style="cursor:pointer;color:#5eead4;font-weight:700">🖱️ MuJoCo 窗口怎么操作？鼠标 + 键盘速查（先点一下窗口让它获得焦点）</summary>
+          <p style="margin:8px 0 4px"><b>鼠标：</b>左键拖动 = 旋转视角；右键拖动 = 上下平移；Shift+右键拖动 = 左右平移；滚轮/中键拖动 = 缩放；双击物体 = 选中；右键双击 = 把视角中心移到该点；Ctrl+右键双击 = 跟随选中物体。<b>不记得快捷键就按 F1</b>（官方帮助浮层）。</p>
+          <p style="margin:4px 0"><b>常用按键：</b><code>F1</code> 帮助；<code>F2</code> 信息浮层；<code>F5</code> 全屏；<code>Tab</code> / <code>Shift+Tab</code> 隐藏/显示左、右面板；<code>Esc</code> 切回自由相机；<code>Ctrl+A</code> 对齐自由相机；<code>Ctrl+Q</code> 或关窗口 = 退出。<b>看物理：</b><code>C</code> 接触点（可看两指与方块的接触）；<code>F</code> 接触力；<code>J</code> 关节；<code>U</code> 执行器。再按一次关闭。</p>
+          <p style="margin:6px 0 0;color:#f3cf8c"><b>⚠ 这些键在本窗口不生效：</b><code>Space</code> 暂停、<code>Backspace</code> 重置、<code>←/→</code> 单步、<code>+/-</code> 调速。因为这是 <b>passive</b> 窗口——物理由我们的 Python 脚本驱动，不是由查看器的运行按钮驱动。速度和 seed 用命令行：关闭窗口后运行 <code>.\.venv\Scripts\python.exe -m experiments.m2_sim.watch_m2_1 --seed 0 --speed 0.75</code>（<code>--seed 0…9</code>；<code>--speed 0.05…2.0</code>；<code>--loops 1</code>只播一轮）。默认自动循环；没有键盘暂停键，要停就关窗口。网页GIF是离线帧回放，不能拖视角；实时交互在桌面窗口。</p>
+        </details>
         <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
           <div class="callout"><b>抓取成功率：</b><b id="m21-rate">—</b>（<span id="m21-trials">—</span>）</div>
           <div class="callout"><b>方块抬高：</b><b id="m21-gain">—</b>（阈值5cm）</div>
@@ -287,7 +293,7 @@
           </table>
         </div>
         <div class="callout warn"><b>边界（别当成智能抓取）：</b>10/10只证明我们写对了这套<strong>脚本基线</strong>：IK解析到目标、方块朝向按臂末端角度对齐、固定时序、物理摩擦夹住。还没有视觉输入、没有用 M1.5 预测器评分、没有候选动作搜索/自动规划、没有泛化到随机姿态/遮挡/扰动。下一步 M2.2 才采轨迹并训练抓取任务的动作条件世界模型。</div>
-        <div class="doc-links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1 完整报告</a><a href="../../reports/m2_1_results.json">M2.1 结果 JSON</a><a href="../../reports/m2_1_grasp_replay_seed0.gif">抓取过程 GIF</a><a href="../../reports/m2_1_grasp_final.png">抓取成功结束帧</a><a href="../../experiments/m2_sim/scenes/m2_1_grasp_seed0.xml">M2.1 场景XML（seed0）</a><a href="../../experiments/m2_sim/watch_m2_1.py">MuJoCo官方窗口观看脚本</a></div>
+        <div class="doc-links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1 完整报告</a><a href="../../reports/M2_1_查看器操作指南.md">MuJoCo窗口操作指南（完整键表）</a><a href="../../reports/m2_1_results.json">M2.1 结果 JSON</a><a href="../../reports/m2_1_grasp_replay_seed0.gif">抓取过程 GIF</a><a href="../../reports/m2_1_grasp_final.png">抓取成功结束帧</a><a href="../../experiments/m2_sim/scenes/m2_1_grasp_seed0.xml">M2.1 场景XML（seed0）</a><a href="../../experiments/m2_sim/watch_m2_1.py">MuJoCo官方窗口观看脚本</a></div>
       </section>
 
       <section class="panel" aria-labelledby="next-title">
