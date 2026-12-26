@@ -105,6 +105,15 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 
 成功输出 `all_success=True`，并写 `reports/m2_0_results.json` 与 `reports/m2_0_reach_baseline.png`。使用 MuJoCo 3.17.0 + glfw2.11.1 + PyOpenGL4.0.0（见 `requirements.lock.txt`）。目前只是2连杆平面机械臂脚本IK**到达**，还没有夹爪/抓取/学习规划。
 
+看实际仿真过程（不是只看结束帧）：
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.m2_sim.make_replay --seeds 0 1 2
+.\.venv\Scripts\python.exe -m experiments.m2_sim.watch_m2_0 --seed 0 --speed 0.5
+```
+
+第一条重新导出三个真实帧序列 GIF 到 `reports/m2_0_replay_seed*.gif`；第二条打开 **MuJoCo 官方交互窗口**，半速循环播放 robot 从初始姿态到目标、再重播；关闭窗口即退出。网页总览只嵌入 GIF（不运行物理引擎），[M2.0 面板](experiments/m1_toy/index.html#m20) 可看动画。
+
 ## 环境使用约定
 
 - **始终显式使用项目虚拟环境** `.venv\Scripts\python.exe`，或以后在 VS Code 中选择它作为解释器。直接输入 `python` 会用到系统 PATH 里的 Anaconda，那不是本项目环境。

@@ -243,6 +243,8 @@
         <div class="panel-head"><h2 id="m20-title">M2.0 仿真器落地：MuJoCo 平面机械臂脚本到达基线</h2><span class="badge">只到达 · 尚未抓取</span></div>
         <p class="intro">从8×8玩具规则迈到真实物理引擎的第一步。MuJoCo <span id="m20-version-note">—</span> 中自建一个2连杆、2个旋转关节（肩/肘）的平面机械臂；目标位置由 <code>random.Random(seed)</code> 生成，seed 0/1/2 各一个。控制器是解析逆运动学+位置伺服（脚本基线），不含学习模型、不含夹爪/物体抓取。</p>
         <figure class="m20-figure"><img src="../../reports/m2_0_reach_baseline.png" alt="MuJoCo 平面两连杆机械臂三个随机目标到达结果：seed0/1/2，误差均为0.00cm"></figure>
+        <figure class="m20-figure" style="max-width:640px"><img src="../../reports/m2_0_replay_seed0.gif" alt="seed0 实际 MuJoCo 仿真过程：机械臂从初始姿态逐步转向并到达红色目标，31帧循环回放"><figcaption style="padding:8px 12px;color:#a9c3d8;font-size:13px;line-height:1.65">👆 <b>seed0 的实际仿真过程</b>：这是 MuJoCo 物理状态每 50 步由 OpenGL 渲染一帧得到的 31 帧循环回放（480×360），不是手画示意。看它从初始姿态逐渐转向、最后到达红球；上方第一张是三 seed 的<strong>结束帧</strong>并排图。</figcaption></figure>
+        <div class="callout"><b>还可以直接看桌面 MuJoCo 仿真窗口：</b>在项目根目录运行 <code>.\.venv\Scripts\python.exe -m experiments.m2_sim.watch_m2_0 --seed 0</code>（官方交互查看器，默认半速循环；可改 <code>--seed 1</code> 或 <code>2</code>，关闭窗口即停止）。网页不运行物理引擎，只嵌入从真实仿真帧导出的 GIF，所以刷新即可观看。</div>
         <div class="m20-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px">
           <div class="callout"><b>仿真器：</b>MuJoCo <span id="m20-ver-card">—</span>（pip wheel，CPU运算）<br>自建MJCF：两连杆+两hinge+position servo，OpenGL经典Renderer 640×480。</div>
           <div class="callout"><b>脚本基线：</b>解析2连杆IK + 位置伺服，固定1500步×2ms=3秒；阈值4cm。<br><b id="m20-pass-count">—</b></div>
@@ -255,6 +257,7 @@
           </table>
         </div>
         <div class="doc-links"><a href="../../reports/M2_0_仿真器落地报告.md">M2.0 报告</a><a href="../../reports/m2_0_results.json">M2.0 结果 JSON</a><a href="../../reports/m2_0_reach_baseline.png">到达基线截图</a><a href="../../reports/m2_0_simulator_decision.md">仿真器选型记录</a><a href="../../experiments/m2_sim/scenes/m2_0_reach_seed0.xml">看实际 MJCF 场景 XML（seed0）</a></div>
+        <div class="doc-links"><a href="../../reports/m2_0_replay_seed0.gif">seed0 仿真过程 GIF</a><a href="../../reports/m2_0_replay_seed1.gif">seed1 过程 GIF</a><a href="../../reports/m2_0_replay_seed2.gif">seed2 过程 GIF</a><a href="../../experiments/m2_sim/watch_m2_0.py">官方 MuJoCo 窗口观看脚本</a></div>
       </section>
 
       <section class="panel" aria-labelledby="next-title">
