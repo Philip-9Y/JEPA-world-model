@@ -80,6 +80,16 @@
     .tech-details { margin-top: 10px; color: #8da7bd; font-size: 12px; line-height: 1.65; }
     .tech-details summary { cursor: pointer; color: #9eb7cc; }
     .tech-details p { margin: 6px 0 0; }
+    .prediction-contract { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 8px; }
+    .contract-card { padding: 10px 12px; border-radius: 12px; border: 1px solid #2a4963; background: #081625; }
+    .contract-card.allowed { border-color: rgba(94,234,212,.3); background: rgba(94,234,212,.055); }
+    .contract-card.forbidden { border-color: rgba(251,191,36,.32); background: rgba(251,191,36,.055); }
+    .contract-tag { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+    .contract-card.allowed .contract-tag { color: var(--accent); }
+    .contract-card.forbidden .contract-tag { color: var(--amber-light); }
+    .contract-card p { margin: 0; color: #c7dcec; font-size: 13px; line-height: 1.55; }
+    .how-predict { margin: 0 0 10px; padding: 11px 13px; border: 1px solid #294965; border-radius: 12px; background: #071523; color: #b5cde1; font-size: 13px; line-height: 1.72; }
+    .how-predict b { color: var(--accent); }
     .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
     .step-card { min-width: 0; padding: 16px; border-radius: 18px; background: #0b1c30; border: 1px solid #1c3651; display: flex; flex-direction: column; }
     .step-card.highlight { border-color: rgba(94,234,212,.27); background: linear-gradient(180deg, #0c2234 0%, #0a1b2e 100%); }
@@ -244,6 +254,7 @@
     @media (max-width: 820px) {
       .training-layout { grid-template-columns: 1fr; }
       .future-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prediction-contract { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
       .page { padding: 18px 14px 30px; }
@@ -305,6 +316,11 @@
       <section class="panel" id="prediction-lab" aria-labelledby="lab-title">
         <div class="panel-head"><h2 id="lab-title">先猜后看：模型预测到底是什么</h2><span id="mode-badge" class="badge mode-badge">正常预测：看得到当前图</span></div>
         <p class="prediction-plain"><b>大白话：预测就是“答案还没揭晓，模型先猜下一步物块会去哪”。</b><br>第1栏是它此刻看到的图；你在第2栏点一个动作；模型先把猜测写在第3栏（青色）。真实答案先藏起来，你点第4栏的「揭晓真实下一步」才看到规则会把它带到哪（黄色）。猜对显示 ✓，猜错显示 ✗。下面就是正常预测。</p>
+        <div class="prediction-contract" aria-label="预测的输入与禁止输入">
+          <div class="contract-card allowed"><span class="contract-tag">✓ 模型会收到 · 这是问题</span><p>当前这张 32×32 图 + 你点下的方向（↑ ↓ ← →）。你选方向，其实是在问：“如果我这样做，下一步会怎样？”</p></div>
+          <div class="contract-card forbidden"><span class="contract-tag">✗ 模型不会收到 · 这是答案</span><p>真实下一帧、真实下一位置、标准答案、验证集记录的动作。这些只在揭晓后用来核对，不进入预测。</p></div>
+        </div>
+        <div class="how-predict"><b>它是怎么猜的？</b> ① 编码器把当前图压成16个数字（潜向量）；② 把这16个数字和你点的方向一起送入预测器；③ 预测器输出下一组16个数字；④ 诊断解码器把这组数字读成位置“物块会到哪”。这是一次确定的前向计算，<b>预测不掷骰子、不使用随机数</b>；随机种子只在训练时决定初始权重和打乱数据的顺序。同一个模型 + 同一张图 + 同一个方向，每次预测都完全相同。</div>
         <div id="blind-warning" class="blind-warning" role="alert"><span><b>⚠ 你现在在“蒙眼测试”，这不是正常预测！</b> 模型看不到当前图，只凭动作乱猜，所以猜错是故意的。</span><button id="blind-exit-button" type="button">点这里恢复真实观测 →</button></div>
 
         <div class="example-bar">
@@ -313,7 +329,7 @@
             <button id="prev-button" type="button">← 上一条</button>
             <button id="next-button" type="button">下一条 →</button>
             <button id="random-button" type="button">随机</button>
-            <button id="error-button" type="button">跳到错误例</button>
+            <button id="error-button" type="button">看模型猜错的例子</button>
             <button id="blind-button" class="blind-btn" type="button" aria-pressed="false">蒙眼测试：遮住图（故意不是正常预测）</button>
           </div>
         </div>
@@ -335,7 +351,7 @@
               <button class="action-btn" type="button" data-action="3">→ 右<small>col + 1</small></button>
             </div>
             <div class="action-meta" id="action-meta">—</div>
-            <p class="subcaption" style="text-align:left;margin-top:auto">预测器只接收“当前潜表征 + 这个动作”。碰到边界时规则会让物块停住。</p>
+            <p class="subcaption" style="text-align:left;margin-top:auto">模型必须看见你点的方向——这是它在回答的问题；它没有看见真实下一步。换方向 = 问另一个“如果……会怎样”。碰到边界时规则会让物块停住。</p>
           </article>
 
           <article class="step-card" id="predicted-card">
@@ -344,7 +360,7 @@
             <div id="predicted-grid" class="mini-grid pred" role="img" aria-label="模型预测的下一步位置"></div>
             <div class="big-readout"><span id="predicted-label">模型猜的位置</span><strong id="predicted-pos">—</strong></div>
             <div id="verdict" class="verdict pending">等待揭晓真实结果</div>
-            <details class="tech-details"><summary>它真的是猜出来的吗？位置小点怎么来的？</summary><p>模型实际输出的是 16 个数字（潜向量），不是像素图。这里用一个独立的诊断解码器把这 16 个数字读成物块位置，再画成青色小点。上面先显示的青色点就是模型的猜测；黄色点是之后才揭晓的规则答案。</p></details>
+            <details class="tech-details"><summary>它真的是猜出来的吗？位置小点怎么来的？</summary><p>模型实际输出的是 16 个数字（潜向量），不是像素图。这里用一个独立的诊断解码器把这 16 个数字读成物块位置，再画成青色小点。上面先显示的青色点就是模型的猜测；黄色点是之后才揭晓的规则答案。预测时神经网络是确定函数：不采样、不开启 dropout；UI 的「随机」按钮只是随机换一条验证样本，不是随机生成预测。</p></details>
           </article>
 
           <article class="step-card">
@@ -562,7 +578,7 @@
       }
       renderM13Models();
       slider.max = String(TOTAL - 1);
-      $("error-button").textContent = `跳到错误例（${errors.length}）`;
+      $("error-button").textContent = `看模型猜错的例子（${errors.length}）`;
       $("error-button").disabled = errors.length === 0;
 
       const canvas = $("current-obs");

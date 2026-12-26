@@ -1,0 +1,8 @@
+PASS | contract: current image + clicked direction are the problem inputs | ✓ 模型会收到 · 这是问题当前这张 32×32 图 + 你点下的方向（↑ ↓ ← →）。你选方向，其实是在问：“如果我这样做，下一步会怎样？”
+PASS | contract: next frame/position/standard answer/recorded action never enter prediction | ✗ 模型不会收到 · 这是答案真实下一帧、真实下一位置、标准答案、验证集记录的动作。这些只在揭晓后用来核对，不进入预测。
+PASS | how-predict gives the full deterministic chain and says seed is training-only | 它是怎么猜的？ ① 编码器把当前图压成16个数字（潜向量）；② 把这16个数字和你点的方向一起送入预测器；③ 预测器输出下一组16个数字；④ 诊断解码器把这组数字读成位置“物块会到哪”。这是一次确定的前向计算，预测不掷骰子、不使用随机数；随
+PASS | action panel says direction is the question, not peeking at the next step | 模型必须看见你点的方向——这是它在回答的问题；它没有看见真实下一步。换方向 = 问另一个“如果……会怎样”。碰到边界时规则会让物块停住。
+PASS | normal default is still (4,1) guess before reveal, same after recompute
+PASS | labelled mistake example jumps to real model error: guesses (5,0), truth (4,0), hidden | 模型猜：下一步在 (5, 0) | (5, 0) vs (4, 0)
+PASS | revealing the mistake says plainly it guessed wrong | ✗ 模型猜错了：它猜 (5, 0)，真实是 (4, 0)
+SUMMARY: 7/7 prediction-contract checks passed
