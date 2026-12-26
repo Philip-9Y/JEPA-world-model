@@ -8,8 +8,9 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 ## 打开本地网站（UI）
 
-两个离线页面（需要 Edge/Chrome 等浏览器，不需要服务器）：
+三个离线页面（需要 Edge/Chrome 等浏览器，不需要服务器）。建议从 **项目进度总览** 开始：
 
+- [项目进度总览](experiments/m1_toy/index.html)：每一步完成后集中展示 **M0→M1.4**——环境、玩具世界、模型训练、六模型正式基线、多步稳定性诊断与尚未做的 M2/真机。数据由报告 JSON 自动生成到 `project_dashboard_data.js`，不是手工截图；
 - [M1.1 世界查看器](experiments/m1_toy/viewer.html)：手动推动、键盘控制、回放真实验证轨迹；只展示规则和真实数据。
 - [M1.2 模型实验室](experiments/m1_toy/model_lab.html)：顶部 **M1.3 六模型面板**（逐个显示动作条件/忽略动作 × seed0/1/2 的指标、本地 checkpoint 路径与 SHA-256）；训练指标卡、**先猜后看**（真实答案先隐藏，模型预测可见，点「揭晓真实下一步」再比较）、同一观测的**四动作预测卡**、反事实动作切换、**防偷看审计与「蒙住当前观测」测试**，以及**真实预测回放**（拖动/播放 epoch 0–30，看同一验证样本在当时权重下的预测格子从乱猜变正确，同时联动损失/动作指标）。
 
@@ -17,13 +18,14 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 ```powershell
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\index.html)).AbsoluteUri
 Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\viewer.html)).AbsoluteUri
 Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\model_lab.html)).AbsoluteUri
 ```
 
 ![M1.1 玩具世界预览](reports/m1_1_preview.png)
 
-另见 [动画 GIF](reports/m1_1_preview.gif)、[M1.1 界面截图](reports/m1_1_viewer_screenshot.png) 和 [M1.2 模型实验室截图](reports/m1_2_model_lab_screenshot.png)。M1.1 预览是规则环境和真实数据的可视化；M1.2 的模型预测显示在「M1.2 模型实验室」里，其预测位置来自诊断解码器而不是像素生成。
+另见 [动画 GIF](reports/m1_1_preview.gif)、[M1.1 界面截图](reports/m1_1_viewer_screenshot.png)、[项目进度总览截图](reports/project_overview_screenshot.png) 和 [M1.2 模型实验室截图](reports/m1_2_model_lab_screenshot.png)。M1.1 预览是规则环境和真实数据的可视化；M1.2 的模型预测显示在「M1.2 模型实验室」里，其预测位置来自诊断解码器而不是像素生成。
 
 ## M1.2 训练结果
 
@@ -47,8 +49,9 @@ Start-Process $edge ([uri](Resolve-Path .\experiments\m1_toy\model_lab.html)).Ab
   - M1.1 玩具世界与数据已通过：[M1.1 报告](reports/M1_1_玩具世界与数据报告.md)；11 项契约测试通过，数据可确定性重建
   - M1.1 可视化已补充：静态预览图、动画 GIF、离线交互式玩具世界查看器
   - M1.2 最小动作条件模型训练与诊断已通过（seed 0；2026-12-25）：[M1.2 训练报告](reports/M1_2_训练报告.md)
-  - M1.2 网站 UI 已补齐并优化：[M1.2 模型实验室](experiments/m1_toy/model_lab.html)，先显示模型预测，真实结果点按钮才揭晓；同一观测的四动作预测一目了然；提供**蒙眼测试与防偷看审计**（遮住当前图后预测准确率从 99.71% 跌到 1.60%）；新增**训练过程回放**，可播放/拖动 epoch 0–30 查看每一步真实指标
+  - M1.2 网站 UI 已补齐并优化：[M1.2 模型实验室](experiments/m1_toy/model_lab.html)，先显示模型预测，真实结果点按钮才揭晓；同一观测的四动作预测一目了然；提供**蒙眼测试与防偷看审计**；新增**真实预测回放**（每轮当时权重对验证样本的预测格）与顶部**M1.3 六模型面板**。另有 [项目进度总览](experiments/m1_toy/index.html) 集中展示 M0→M1.4 每一步的证据。
   - **M1.3 正式基线对比已完成（2026-12-26）：** seed 0/1/2 的动作条件单步 NMSE 均低于训练过的忽略动作基线与状态不变基线；M1 按冻结门槛 PASS。**多步 rollout 已诚实报告为失败**（2步起严重漂移），进入 M2 前先做此问题的诊断。详见 [M1.3 正式基线报告](reports/M1_3_正式基线报告.md)。
+  - **M1.4 探索性多步诊断（2026-12-26）：** 不重训，只在自回归输入处做潜向量尺度校准（恢复到初始真实 online 范数）。动作条件 h2 1.219→0.0245、h5 1.521→0.168，强烈支持尺度漂移假设；但 h5 仍未全面胜过校准后的忽略动作，**不是正式门槛**。见 [M1.4 报告](reports/M1_4_多步稳定性诊断.md)。
 - **M1 开跑前准备与详细行动计划（2026-12-25 更新）：** 见 [执行日志](执行日志.md) 的 #04、#05 与 [学习规划日志](学习规划日志.md) 的 #04、#05。
 
 ## 项目日志
@@ -116,4 +119,4 @@ cd "D:\deepseek harness workplace\usually\世界模型JEPA-Grasp"
 ## 下一步
 
 M1.3 已用与 M1.2 相同的配置（未再调参）训练忽略动作基线：seed 0/1/2 的动作条件单步 NMSE 为 0.00631/0.00635/0.00965，均低于忽略动作（0.07300/0.04859/0.03509）与状态不变基线；19 项契约测试通过，M1 按冻结门槛 PASS。
-**重要限制：**多步 rollout 从第2步起严重漂移（动作条件 h2=1.219，差于 persistence0.163），不能拿当前模型做可靠的长时规划。下一步先诊断多步失败（尺度/自回归分布偏移），再把改进后的版本带入 M2 轻量仿真抓取闭环；暂不安装仿真器/ROS 或购买硬件。详见 [M1.3 正式基线报告](reports/M1_3_正式基线报告.md)。
+**重要限制：**raw 多步 rollout 从第2步起严重漂移（动作条件 h2=1.219，差于 persistence0.163），不能拿原始自回归做可靠长时规划。**M1.4 探索性诊断（2026-12-26）**已在测试时把预测潜向量恢复到初始真实范数：h2 1.219→0.0245、h5 1.521→0.168；但 h5 仍未全面胜过校准后的忽略动作，是非正式门槛的诊断。下一步：把尺度稳定性做成训练时方案并用预注册新实验验证，再带入 M2 轻量仿真抓取闭环；暂不安装仿真器/ROS 或购买硬件。详见 [M1.3 正式基线报告](reports/M1_3_正式基线报告.md) 与 [M1.4 多步稳定性诊断](reports/M1_4_多步稳定性诊断.md)。

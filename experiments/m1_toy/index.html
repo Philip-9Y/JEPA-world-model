@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEPA-Grasp · 项目进度总览</title>
+  <style>
+    :root { --bg:#06101e; --panel:#0a1a2d; --line:#1c3651; --text:#e8f1fa; --muted:#8aa4bc; --accent:#5eead4; --amber:#fbbf24; --amber-light:#fde68a; --bad:#fb7185; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; color:var(--text); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; background: radial-gradient(circle at 12% -6%, #113555 0%, transparent 36%), radial-gradient(circle at 100% 0%, #13332f 0%, transparent 30%), var(--bg); line-height:1.65; }
+    a { color:#8fe8dd; text-decoration:none; }
+    a:hover { color:#d8fffa; text-decoration:underline; }
+    code { font-family:Consolas,"Cascadia Code",monospace; font-size:.92em; color:#a7e8df; }
+    .page { max-width:1240px; margin:0 auto; padding:24px 24px 50px; }
+    .topnav { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:28px; }
+    .topnav a { padding:8px 14px; border-radius:999px; color:#a8bfd3; font-size:13px; font-weight:600; border:1px solid transparent; }
+    .topnav a:hover { background:#10283d; border-color:#2b4c65; text-decoration:none; color:var(--text); }
+    .topnav a.active { color:#042f2e; background:linear-gradient(135deg,#5eead4,#2dd4bf); }
+    .topnav a.doc { margin-left:auto; border-color:var(--line); color:#8fa9c3; }
+    .hero { padding:12px 0 24px; }
+    .eyebrow { color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.04em; display:flex; align-items:center; gap:8px; }
+    .pulse { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px rgba(94,234,212,.12); display:inline-block; }
+    h1 { font-size:clamp(34px,5vw,58px); line-height:1.12; margin:10px 0 12px; letter-spacing:-.035em; }
+    h1 span { color:var(--accent); }
+    .lede { color:#b7cfe2; font-size:16px; max-width:900px; margin:0; }
+    .hero-meta { margin-top:12px; color:#7896b0; font-size:12px; }
+    .status-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; margin:8px 0 16px; }
+    .status-card { border-radius:20px; padding:18px 20px; border:1px solid rgba(94,234,212,.25); background:linear-gradient(140deg,#0b2434,#0a1a2c); }
+    .status-card.warn { border-color:rgba(251,191,36,.3); background:linear-gradient(140deg,#2a2012,#151a22); }
+    .status-card .kicker { color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.06em; }
+    .status-card.warn .kicker { color:var(--amber); }
+    .status-card h2 { margin:4px 0 7px; font-size:23px; line-height:1.3; }
+    .status-card p { margin:0; color:#b7cfe2; font-size:13px; }
+    .status-card.warn p { color:#e3d0aa; }
+    .panel { background:linear-gradient(180deg,rgba(11,29,49,.95),rgba(8,22,38,.95)); border:1px solid var(--line); border-radius:22px; padding:22px 24px; margin-top:16px; box-shadow:0 16px 40px rgba(0,0,0,.16); }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; gap:10px 20px; flex-wrap:wrap; margin-bottom:8px; }
+    .panel h2 { margin:0; font-size:22px; letter-spacing:-.015em; }
+    .badge { display:inline-flex; padding:5px 11px; border-radius:999px; border:1px solid #2a4c68; color:#9fdbd4; font-size:12px; white-space:nowrap; }
+    .intro { color:#a9c0d6; font-size:14px; margin:0 0 10px; }
+    .timeline { display:grid; gap:10px; margin-top:14px; }
+    .step { display:grid; grid-template-columns:110px minmax(0,1fr) auto; gap:14px; align-items:start; padding:14px 16px; background:#0b1c30; border:1px solid var(--line); border-radius:16px; }
+    .step-tag { display:flex; flex-direction:column; gap:2px; }
+    .step-tag strong { font-size:20px; letter-spacing:-.02em; color:var(--text); }
+    .step-tag small { color:var(--muted); font-size:11px; }
+    .step h3 { margin:0 0 4px; font-size:16px; }
+    .step p { margin:0; color:#a9c0d6; font-size:13px; }
+    .step .step-links { margin-top:6px; display:flex; flex-wrap:wrap; gap:10px; font-size:12px; }
+    .pill { display:inline-flex; align-self:start; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+    .pill.pass { color:#06342f; background:#5eead4; }
+    .pill.done { color:#3a2500; background:#fbbf24; }
+    .pill.explore { color:#5a2500; background:#fdba74; }
+    .pill.todo { color:#cbd5e1; background:#1e3a52; border:1px solid #35546e; }
+    .keyline { color:#d0e5f6; font-weight:600; }
+    .table-wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:13px; }
+    table { width:100%; border-collapse:collapse; min-width:700px; font-size:13px; }
+    th, td { text-align:left; padding:9px 11px; border-bottom:1px solid rgba(28,54,81,.75); vertical-align:top; }
+    th { color:#8fb0ca; font-size:11px; letter-spacing:.035em; font-weight:700; background:#081524; white-space:nowrap; }
+    td { color:#c4d8e9; font-variant-numeric:tabular-nums; }
+    tr:last-child td { border-bottom:0; }
+    td.good { color:var(--accent); font-weight:700; }
+    td.warn { color:var(--amber-light); }
+    .mono { font-family:Consolas,"Cascadia Code",monospace; font-size:11px; overflow-wrap:anywhere; }
+    .sub { color:var(--muted); font-size:11px; }
+    .m13-bars { display:grid; gap:8px; margin:14px 0 4px; max-width:760px; }
+    .bar-row { display:grid; grid-template-columns:150px minmax(0,1fr) 90px; align-items:center; gap:10px; font-size:12px; color:#b9d0e3; }
+    .bar-track { height:14px; border-radius:999px; background:#071321; border:1px solid #1d3952; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2dd4bf,#5eead4); }
+    .bar-fill.ignore { background:linear-gradient(90deg,#d99a20,#fbbf24); }
+    .bar-fill.persist { background:linear-gradient(90deg,#5a7490,#94a3b8); }
+    .bar-val { text-align:right; color:#dcebf8; font-variant-numeric:tabular-nums; }
+    .callout { margin-top:12px; padding:11px 13px; border-radius:12px; border:1px solid rgba(94,234,212,.2); background:rgba(94,234,212,.05); color:#b8d9d6; font-size:13px; }
+    .callout.warn { border-color:rgba(251,191,36,.25); background:rgba(251,191,36,.055); color:#ead8b2; }
+    .callout b { color:var(--accent); }
+    .callout.warn b { color:var(--amber); }
+    .doc-links { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; }
+    .doc-links a { display:inline-flex; padding:7px 10px; border:1px solid #2a4963; border-radius:10px; color:#9fdcd5; font-size:12px; }
+    .doc-links a:hover { background:#102b3e; text-decoration:none; }
+    .notyet { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+    .notyet div { padding:12px 14px; border-radius:13px; border:1px dashed #36526b; background:#081625; color:#a7bfd4; font-size:12px; }
+    .notyet b { display:block; color:#d1e0ed; font-size:14px; margin-bottom:3px; }
+    footer { color:#728ca4; font-size:12px; margin:18px 4px 0; line-height:1.8; }
+    @media (max-width:900px) { .status-grid { grid-template-columns:1fr; } .step { grid-template-columns:1fr; } .notyet { grid-template-columns:1fr; } }
+    @media (max-width:620px) { .page { padding:16px 13px 36px; } .panel { padding:17px; border-radius:18px; } .bar-row { grid-template-columns:105px minmax(0,1fr) 78px; } .topnav a.doc { margin-left:0; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topnav" aria-label="项目页面导航">
+      <a class="active" href="index.html">项目进度总览</a>
+      <a href="viewer.html">M1.1 世界查看器 →</a>
+      <a href="model_lab.html">M1.2 模型实验室 →</a>
+      <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
+      <h1>每一步走完，<span>都在这里留下证据。</span></h1>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M1.4 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
+    </header>
+
+    <section class="status-grid" aria-label="当前状态">
+      <article class="status-card">
+        <div class="kicker">当前正式状态 · 2026-12-26</div>
+        <h2>M1 按冻结门槛 PASS</h2>
+        <p id="status-pass">正在读取评估结果…</p>
+      </article>
+      <article class="status-card warn">
+        <div class="kicker">必须同时记住的限制</div>
+        <h2>不能把 PASS 当成“能规划”</h2>
+        <p id="status-limit">正在读取多步结果…</p>
+      </article>
+    </section>
+
+    <main>
+      <section class="panel" aria-labelledby="steps-title">
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M1.4</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
+        <div class="timeline">
+          <article class="step">
+            <div class="step-tag"><strong>M0</strong><small>环境就绪</small></div>
+            <div>
+              <h3>Windows + 独立虚拟环境 + CUDA GPU</h3>
+              <p>Python <b id="m0-python">—</b> · PyTorch <b id="m0-torch">—</b> · GPU <b id="m0-gpu">—</b> · 显存 <b id="m0-vram">—</b>。真实矩阵乘与反向传播检查通过。</p>
+              <div class="step-links"><a href="../../reports/M0_环境检查报告.md">M0 环境报告</a><a href="../../reports/m0_check_result.json">环境检查 JSON</a></div>
+            </div>
+            <span class="pill pass">PASS</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M1.1</strong><small>玩具世界与数据</small></div>
+            <div>
+              <h3>自己能生成、能复现的第一份世界数据</h3>
+              <p>8×8 格、32×32 单通道灰度、4 方向动作。训练 <b id="m11-train">—</b> 条轨迹 / <b id="m11-train-t">—</b> 转移；验证 <b id="m11-val">—</b> 条 / <b id="m11-val-t">—</b> 转移；训练/验证种子不重叠。数据契约测试通过。</p>
+              <div class="step-links"><a href="viewer.html">打开 M1.1 世界查看器 →</a><a href="../../reports/M1_1_玩具世界与数据报告.md">M1.1 报告</a><a href="../../reports/m1_1_data_summary.json">数据摘要 JSON</a></div>
+            </div>
+            <span class="pill pass">PASS</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M1.2</strong><small>最小动作条件模型</small></div>
+            <div>
+              <h3>第一次把“当前图 + 动作 → 下一步表征”训练出来</h3>
+              <p>online CNN 编码器（16 维） + 动作条件预测器 + EMA target；可训练 <b id="m12-params">—</b> 参数。seed0 验证损失 <b id="m12-val">—</b>，状态不变参考 <b id="m12-persist">—</b>；固定 30 epochs。单种子开发性检查完成，不是最终门槛。</p>
+              <div class="step-links"><a href="model_lab.html#prediction-lab">打开模型实验室·先猜后看 →</a><a href="../../reports/M1_2_训练报告.md">M1.2 训练报告</a></div>
+            </div>
+            <span class="pill done">完成·开发检查</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M1.3</strong><small>正式三随机种子对照</small></div>
+            <div>
+              <h3>动作条件真的比训练过的基线更好吗？——是（单步）</h3>
+              <p><span class="keyline">6 个独立模型</span>：动作条件/忽略动作 × seed 0/1/2。单步平均 NMSE：动作条件 <b id="m13-action">—</b>，忽略动作 <b id="m13-ignore">—</b>，状态不变 <b id="m13-persist">—</b>；三个seed逐个过门。但 raw 多步 rollout 从第2步起失败。</p>
+              <div class="step-links"><a href="#baseline">看 M1.3 六模型与完整表格 ↓</a><a href="model_lab.html#m13-models">在模型实验室看六张模型卡 →</a><a href="../../reports/M1_3_正式基线报告.md">M1.3 报告</a></div>
+            </div>
+            <span class="pill pass">PASS·单步门槛</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M1.4</strong><small>多步稳定性诊断</small></div>
+            <div>
+              <h3>发现尺度漂移：只恢复向量长度，多步误差大跌</h3>
+              <p><b>探索性、非正式门槛、不重训权重。</b> 每一步把预测潜向量归一化后恢复到初始真实范数再递归：动作条件 h2 <b id="m14-h2-raw">—</b> → <b id="m14-h2-cal">—</b>，h5 <b id="m14-h5-raw">—</b> → <b id="m14-h5-cal">—</b>。但 h5 仍不稳定，并未在所有 seed 胜过校准后的忽略动作基线。</p>
+              <div class="step-links"><a href="#multistep">看多步校准结果 ↓</a><a href="../../reports/M1_4_多步稳定性诊断.md">M1.4 报告</a></div>
+            </div>
+            <span class="pill explore">探索性结果</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="baseline" aria-labelledby="baseline-title">
+        <div class="panel-head"><h2 id="baseline-title">M1.3 正式对比：六个模型和单步 NMSE</h2><span class="badge">2 变体 × 3 seeds · 真实训练</span></div>
+        <p class="intro">主指标是留出验证集 3,072 个转移上的归一化潜空间 MSE（越小越好）。下面三个条分别是 3 个 seed 的均值，六个模型的独立文件与逐项指标在表里。</p>
+        <div class="m13-bars" id="m13-bars" aria-label="M1.3 三个基线均值条形图"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>运行</th><th>变体</th><th>seed</th><th>单步验证 NMSE ↓</th><th>动作 top-1（移动）↑</th><th>checkpoint 路径 + SHA-256 前16位</th></tr></thead>
+            <tbody id="m13-seed-table"></tbody>
+          </table>
+        </div>
+        <div class="callout"><b>为什么可信：</b>六个 checkpoint 是真实、互不相同的本地文件；公开指标是 <a href="../../reports/m1_3_results.json">m1_3_results.json</a> 与 <a href="../../reports/m1_3_model_manifest.json">六模型哈希清单</a>。训练/验证代码与配置固定，未按结果挑轮次。</div>
+        <div class="doc-links"><a href="../../reports/M1_3_正式基线报告.md">M1.3 完整报告</a><a href="../../reports/m1_3_results.json">M1.3 评估 JSON</a><a href="../../reports/m1_3_model_manifest.json">六模型清单 JSON</a><a href="model_lab.html#m13-models">模型实验室·六模型面板 →</a><a href="model_lab.html">模型实验室·交互预测 →</a></div>
+      </section>
+
+      <section class="panel" id="multistep" aria-labelledby="multistep-title">
+        <div class="panel-head"><h2 id="multistep-title">M1.4 探索性诊断：为什么多步会崩，以及校准后怎样</h2><span class="badge">不重训 · 不改M1.3门槛</span></div>
+        <p class="intro">M1.3 raw 自回归把未归一化的预测向量喂回 predictor，范数从约8跌到0.35，方向随之漂移。M1.4 只在测试时把每一步预测方向归一化、恢复到该轨迹初始真实 online 潜向量的范数（不读取未来），再递归预测。均值±样本标准差（3 seeds）：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>步数 h</th><th>动作条件 raw</th><th>动作条件 校准后</th><th>动作条件模型 persistence</th><th>忽略动作 校准后</th></tr></thead>
+            <tbody id="m14-table"></tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b>诚实的边界：</b>校准让动作条件 h2 从 1.219 降到 0.0245（误差 ↓98%），h5 从 1.521 降到 0.168（↓89%）；但 h5 仍有两个 seed 比校准后的忽略动作差，均值也略高（0.168 vs 0.160）。这是<strong>探索性后续诊断，不是预注册的正式门槛，也不替换 M1.3 的 raw 多步结果</strong>。下一步应把尺度一致性做成训练时方案并用新实验验证，再进入 M2。</div>
+        <div class="doc-links"><a href="../../reports/M1_4_多步稳定性诊断.md">M1.4 诊断报告</a><a href="../../reports/m1_4_results.json">M1.4 结果 JSON</a></div>
+      </section>
+
+      <section class="panel" aria-labelledby="next-title">
+        <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
+        <div class="notyet">
+          <div><b>M2 · 轻量仿真抓取闭环</b>还没有选轻量仿真器、采集抓取轨迹、训练抓取任务模型、自动规划或成功率评估。</div>
+          <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
+          <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
+        </div>
+        <p class="intro" style="margin-top:12px">因此：当前 M1 PASS 指“玩具世界的单步动作条件潜空间预测显著优于训练过的忽略动作和状态不变基线”，不指多步可靠、不指能抓取。下一步先处理多步尺度问题，再进入 M2；仍不需要购买硬件。</p>
+      </section>
+    </main>
+
+    <footer>
+      本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+    </footer>
+  </div>
+
+  <script src="project_dashboard_data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const D = window.PROJECT_DASHBOARD_DATA;
+      if (!D) return;
+      const $ = (id) => document.getElementById(id);
+      const fmt = (v, digits = 5) => Number(v).toFixed(digits);
+      const pct = (v, digits = 1) => (Number(v) * 100).toFixed(digits) + "%";
+      const ms = (obj, digits = 5) => `${fmt(obj.mean, digits)} ± ${fmt(obj.std, digits)}`;
+      $("generated-at").textContent = D.generatedAt;
+      $("m0-python").textContent = D.m0.python;
+      $("m0-torch").textContent = D.m0.torch;
+      $("m0-gpu").textContent = D.m0.gpuName;
+      $("m0-vram").textContent = `${Number(D.m0.vramGib).toFixed(1)} GiB`;
+      $("m11-train").textContent = Number(D.m11.train.n_trajectories).toLocaleString("en-US");
+      $("m11-train-t").textContent = Number(D.m11.train.total_transitions).toLocaleString("en-US");
+      $("m11-val").textContent = Number(D.m11.validation.n_trajectories).toLocaleString("en-US");
+      $("m11-val-t").textContent = Number(D.m11.validation.total_transitions).toLocaleString("en-US");
+      $("m12-params").textContent = Number(D.m12.parameterCounts.trainable).toLocaleString("en-US");
+      $("m12-val").textContent = fmt(D.m12.final.val_loss);
+      $("m12-persist").textContent = fmt(D.m12.final.persistence_loss);
+
+      const a13 = D.m13.aggregate;
+      $("status-pass").textContent = `M1.3：动作条件 3 个 seed 单步都低于训练过的忽略动作与状态不变基线。均值 ${fmt(a13.action.single_step_nmse.mean)} vs 忽略动作 ${fmt(a13.ignore.single_step_nmse.mean)} vs 状态不变 ${fmt(a13.action.persistence_single_step_nmse.mean)}。`;
+      $("status-limit").textContent = `raw 多步 rollout 第2步即恶化到 ${fmt(a13.action.rollout_nmse["2"].mean, 3)}（persistence ${fmt(a13.action.persistence_rollout_nmse["2"].mean, 3)}）；M1.4 校准后 h2 降到 ${fmt(D.m14.aggregate.action.calibrated_rollout_nmse["2"].mean, 4)}，但 h5 仍未全面胜过校准后的忽略动作。M2/真机均未开始。`;
+      $("m13-action").textContent = ms(a13.action.single_step_nmse, 4);
+      $("m13-ignore").textContent = ms(a13.ignore.single_step_nmse, 4);
+      $("m13-persist").textContent = ms(a13.action.persistence_single_step_nmse, 4);
+      const a14 = D.m14.aggregate.action;
+      $("m14-h2-raw").textContent = fmt(a14.raw_rollout_nmse["2"].mean, 4);
+      $("m14-h2-cal").textContent = fmt(a14.calibrated_rollout_nmse["2"].mean, 4);
+      $("m14-h5-raw").textContent = fmt(a14.raw_rollout_nmse["5"].mean, 4);
+      $("m14-h5-cal").textContent = fmt(a14.calibrated_rollout_nmse["5"].mean, 4);
+
+      const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
+      const maxVal = Math.max(...bars.map((b) => b[1]));
+      const barsBox = $("m13-bars");
+      bars.forEach(([label, value, cls]) => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        const l = document.createElement("span"); l.textContent = label;
+        const track = document.createElement("div"); track.className = "bar-track";
+        const fill = document.createElement("div"); fill.className = "bar-fill " + cls; fill.style.width = `${(value / maxVal * 100).toFixed(2)}%`;
+        track.appendChild(fill);
+        const val = document.createElement("span"); val.className = "bar-val"; val.textContent = fmt(value, 5);
+        row.append(l, track, val); barsBox.appendChild(row);
+      });
+
+      const tbody = $("m13-seed-table");
+      D.m13.models.forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="mono">${m.runName}</td><td>${m.variantLabel}</td><td>${m.seed}</td><td class="good">${fmt(m.singleStepNmse)}</td><td>${pct(m.actionTop1Moved)}</td><td class="mono">${m.checkpoint.path}<br><span class="sub">${m.checkpoint.sha256.slice(0, 16)}… · ${m.checkpoint.bytes.toLocaleString("en-US")} bytes</span></td>`;
+        tbody.appendChild(tr);
+      });
+
+      const t14 = $("m14-table");
+      D.m13.horizons.forEach((h) => {
+        const key = String(h);
+        const tr = document.createElement("tr");
+        const raw = a14.raw_rollout_nmse[key].mean;
+        const cal = a14.calibrated_rollout_nmse[key].mean;
+        const ig = D.m14.aggregate.ignore.calibrated_rollout_nmse[key];
+        tr.innerHTML = `<td>${h}</td><td class="warn">${ms(a14.raw_rollout_nmse[key], 4)}</td><td class="good">${ms(a14.calibrated_rollout_nmse[key], 4)}</td><td>${ms(a14.persistence_rollout_nmse[key], 4)}</td><td>${ms(ig, 4)}</td>`;
+        t14.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>

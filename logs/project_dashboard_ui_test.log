@@ -1,0 +1,10 @@
+PASS | dashboard loads generated data and title | 2026-12-26T12:34:17+08:00
+PASS | status shows M1 PASS and explicitly warns multi-step failure / M2 not started | raw 多步 rollout 第2步即恶化到 1.219（persistence 0.163）；M1.4 校准后 h2 降到 0.0245，但 h5 仍未全面胜过校准后的忽略动作。M2/真机均未开始。
+PASS | M0 environment step reflects real check | {"python":"3.11.9","torch":"2.16.0+cu134","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","vram":"8.0 GiB"}
+PASS | M1.1 data step reflects real 1024/12288 and 256/3072 | {"train":"1,024","trainT":"12,288","val":"256","valT":"3,072"}
+PASS | M1.2 step shows real trainable params and val/persistence | {"params":"143,520","val":"0.00631","persist":"0.07845"}
+PASS | M1.3 bars and six model rows match real aggregate and manifest | 0.00631,0.00635,0.00965,0.07300,0.04859,0.03509
+PASS | M1.4 table shows raw vs calibrated numbers from JSON | ["1.2192","0.0245","1.5207","0.1682"]
+PASS | all five milestones M0/M1.1/M1.2/M1.3/M1.4 and not-yet panel visible | M0 → M1.1 → M1.2 → M1.3 → M1.4
+PASS | dashboard links to overview, viewer, lab and all evidence reports | 26 relative hrefs
+SUMMARY: 9/9 project-overview checks passed

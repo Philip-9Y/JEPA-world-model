@@ -1,0 +1,93 @@
+"""Build the data behind the offline project dashboard (experiments/m1_toy/index.html).
+
+The dashboard is a read-only view over the committed reports/JSON. It does not
+change model artifacts. Run after the relevant stage exports:
+    .venv\\Scripts\\python.exe -m experiments.m1_toy.export_project_dashboard
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+import json
+
+from .config import EXPERIMENT_DIR, REPORTS_DIR
+
+
+DATA_JS = EXPERIMENT_DIR / "project_dashboard_data.js"
+
+
+def _read(name: str):
+    return json.loads((REPORTS_DIR / name).read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    m0 = _read("m0_check_result.json")
+    m11 = _read("m1_1_data_summary.json")
+    m12 = _read("m1_2_seed0_metrics.json")
+    m13 = _read("m1_3_results.json")
+    m14 = _read("m1_4_results.json")
+    manifest = _read("m1_3_model_manifest.json")
+    payload = {
+        "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "m0": {
+            "result": m0["result"],
+            "python": m0["python_version"],
+            "torch": m0["torch_version"],
+            "cudaAvailable": m0["cuda_available"],
+            "gpuName": m0["gpu_name"],
+            "vramGib": m0["total_vram_gib"],
+            "timestamp": m0["timestamp"],
+        },
+        "m11": {
+            "protocol": m11["protocol_version"],
+            "config": m11["config"],
+            "train": m11["splits"]["train"],
+            "validation": m11["splits"]["validation"],
+            "checks": m11["checks"],
+        },
+        "m12": {
+            "config": m12["config"],
+            "parameterCounts": m12["parameter_counts"],
+            "elapsedSeconds": m12["elapsed_seconds"],
+            "final": {
+                k: m12["final"][k]
+                for k in (
+                    "val_loss",
+                    "persistence_loss",
+                    "online_std",
+                    "online_effective_rank",
+                    "action_top1_accuracy",
+                    "action_top1_accuracy_when_moved",
+                    "true_action_cosine_margin",
+                )
+            },
+            "diagnostics": m12["final_diagnostics"],
+        },
+        "m13": {
+            "horizons": m13["horizons"],
+            "seeds": m13["seeds"],
+            "aggregate": m13["aggregate"],
+            "per_seed": m13["per_seed"],
+            "gates": m13["gates"],
+            "m1_pass": m13["m1_pass"],
+            "models": manifest["models"],
+        },
+        "m14": {
+            "status": m14["status"],
+            "protocol": m14["protocol"],
+            "aggregate": m14["aggregate"],
+            "per_seed": m14["per_seed"],
+            "checks": m14["checks"],
+        },
+    }
+    DATA_JS.write_text(
+        "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"wrote {DATA_JS} ({DATA_JS.stat().st_size} bytes)")
+    print(f"M0={payload['m0']['result']} | M1.3 m1_pass={payload['m13']['m1_pass']} | models={len(payload['m13']['models'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

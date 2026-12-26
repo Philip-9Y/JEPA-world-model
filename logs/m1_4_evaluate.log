@@ -1,0 +1,10 @@
+=== M1.4 exploratory scale-calibrated rollout (mean ± sample std over 3 seeds) ===
+h=1 | action raw 0.007367±0.001900 | action calibrated 0.007367±0.001900 | action persistence 0.101242±0.036081 | ignore calibrated 0.051520±0.018672
+h=2 | action raw 1.219220±0.014710 | action calibrated 0.024521±0.009884 | action persistence 0.163079±0.059233 | ignore calibrated 0.087327±0.033058
+h=3 | action raw 1.515227±0.178768 | action calibrated 0.056340±0.038003 | action persistence 0.214434±0.078901 | ignore calibrated 0.116376±0.045012
+h=5 | action raw 1.520675±0.186873 | action calibrated 0.168159±0.139336 | action persistence 0.284948±0.103351 | ignore calibrated 0.160472±0.059015
+per-seed action calibrated: {0: {'1': 0.006269116885960102, '2': 0.014046506956219673, '3': 0.024022478610277176, '5': 0.060233816504478455}, 1: {'1': 0.006270560901612043, '2': 0.03368358314037323, '3': 0.09820728749036789, '5': 0.32545825839042664}, 2: {'1': 0.009560855105519295, '2': 0.025831904262304306, '3': 0.04679141938686371, '5': 0.11878392845392227}}
+per-seed ignore calibrated: {0: {'1': 0.07150469720363617, '2': 0.12327182292938232, '3': 0.16578562557697296, '5': 0.22466371953487396}, 1: {'1': 0.04853580892086029, '2': 0.08048149943351746, '3': 0.10563769936561584, '5': 0.14818519353866577}, 2: {'1': 0.03452066704630852, '2': 0.058227457106113434, '3': 0.07770463824272156, '5': 0.10856834053993225}}
+action calibrated latent norm mean: {'1': 7.958, '2': 7.958, '3': 7.958, '5': 7.958}
+checks: {'calibrated_improves_action_h2_h3_h5': True, 'h1_unchanged_by_scale_calibration': True, 'calibrated_action_lt_persistence_each_seed_each_horizon': True, 'calibrated_action_lt_ignore_each_seed_each_horizon': False, 'no_retraining_or_m1_gate_change': True}
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m1_4_results.json
