@@ -188,10 +188,17 @@ def main() -> int:
     started = time.perf_counter()
     rows = []
     frames = []
+    scenes_dir = Path(__file__).resolve().parent / "scenes"
+    scenes_dir.mkdir(parents=True, exist_ok=True)
+    written_scenes = []
     frame_dir = REPORTS_DIR / "_m2_0_frames"
     frame_dir.mkdir(parents=True, exist_ok=True)
     for seed in SEEDS:
         frame = frame_dir / f"seed{seed}.png"
+        target_x, target_y = target_for_seed(seed)
+        scene_path = scenes_dir / f"m2_0_reach_seed{seed}.xml"
+        scene_path.write_text(build_xml(target_x, target_y), encoding="utf-8")
+        written_scenes.append(str(scene_path.relative_to(ROOT)).replace("\\", "/"))
         row = run_seed(seed, frame)
         frames.append(frame)
         rows.append(row)
@@ -234,6 +241,7 @@ def main() -> int:
         "all_success": all(r["success"] for r in rows),
         "wall_seconds_total": time.perf_counter() - started,
         "render_png": str(args.image.relative_to(ROOT)),
+        "scene_xmls": written_scenes,
         "note": "M2 only started: M2.0 is not the full M2 grasp MVP. Next sub-step must add object/gripper/contact, scripted grasp baseline, trials and success metrics.",
     }
     args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,33 @@
+
+<mujoco model="jepa_m2_reach">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="RK4" gravity="0 0 -9.81"/>
+  <visual><global offwidth="640" offheight="480"/></visual>
+  <worldbody>
+    <light name="top_light" directional="true" pos="0.3 0 1.5" dir="0 0 -1" diffuse="0.95 0.95 0.95"/>
+    <geom name="table" type="plane" pos="0.3 0 -0.03" size="1.4 1.1 0.02" rgba="0.055 0.11 0.16 1" contype="0" conaffinity="0"/>
+    <body name="target" pos="0.692479 0.241331 0.240000">
+      <geom name="target_marker" type="sphere" size="0.042" rgba="0.95 0.24 0.3 1" contype="0" conaffinity="0" mass="0.01"/>
+    </body>
+    <body name="arm_base" pos="0 0 0.2">
+      <geom name="base_geom" type="cylinder" size="0.07 0.055" rgba="0.32 0.42 0.55 1" contype="0" conaffinity="0" mass="0.2"/>
+      <body name="link1" pos="0 0 0">
+        <joint name="shoulder" type="hinge" axis="0 0 1" range="-3.05 3.05" armature="0.05" damping="0.2"/>
+        <geom name="link1_geom" type="capsule" fromto="0 0 0 0.6 0 0" size="0.03" rgba="0.15 0.77 0.78 1" contype="0" conaffinity="0" mass="0.5"/>
+        <body name="link2" pos="0.6 0 0">
+          <joint name="elbow" type="hinge" axis="0 0 1" range="-3.05 3.05" armature="0.05" damping="0.2"/>
+          <geom name="link2_geom" type="capsule" fromto="0 0 0 0.4 0 0" size="0.026" rgba="0.36 0.56 0.95 1" contype="0" conaffinity="0" mass="0.3"/>
+          <body name="tip" pos="0.4 0 0">
+            <geom name="tip_geom" type="sphere" size="0.043" rgba="0.98 0.84 0.26 1" contype="0" conaffinity="0" mass="0.1"/>
+            <site name="ee" pos="0 0 0" size="0.006" rgba="1 1 1 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <camera name="top" pos="0.35 0.02 1.85" xyaxes="1 0 0 0 1 0" fovy="42"/>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_servo" joint="shoulder" kp="60" kv="6" forcerange="-18 18"/>
+    <position name="elbow_servo" joint="elbow" kp="38" kv="4" forcerange="-12 12"/>
+  </actuator>
+</mujoco>

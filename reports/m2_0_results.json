@@ -53,7 +53,7 @@
       "success": true,
       "sim_steps": 1500,
       "sim_time_s": 3.0,
-      "wall_seconds": 0.013453999999910593,
+      "wall_seconds": 0.012933100000736886,
       "trajectory_every_50_steps": [
         {
           "step": 0,
@@ -301,7 +301,7 @@
       "success": true,
       "sim_steps": 1500,
       "sim_time_s": 3.0,
-      "wall_seconds": 0.013020499998674495,
+      "wall_seconds": 0.01329039999836823,
       "trajectory_every_50_steps": [
         {
           "step": 0,
@@ -549,7 +549,7 @@
       "success": true,
       "sim_steps": 1500,
       "sim_time_s": 3.0,
-      "wall_seconds": 0.013245699999970384,
+      "wall_seconds": 0.013054299999566865,
       "trajectory_every_50_steps": [
         {
           "step": 0,
@@ -772,7 +772,12 @@
     }
   ],
   "all_success": true,
-  "wall_seconds_total": 0.45152819999930216,
+  "wall_seconds_total": 0.4168380999999499,
   "render_png": "reports\\m2_0_reach_baseline.png",
+  "scene_xmls": [
+    "experiments/m2_sim/scenes/m2_0_reach_seed0.xml",
+    "experiments/m2_sim/scenes/m2_0_reach_seed1.xml",
+    "experiments/m2_sim/scenes/m2_0_reach_seed2.xml"
+  ],
   "note": "M2 only started: M2.0 is not the full M2 grasp MVP. Next sub-step must add object/gripper/contact, scripted grasp baseline, trials and success metrics."
 }
