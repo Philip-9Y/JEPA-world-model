@@ -92,33 +92,33 @@
   <a class="active" href="index.html">项目进度总览</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m22c">↓ 最新 M2.2c 像素编码器</a>
+  <a href="#m22d">↓ 最新 M2.2d 物理解码探针</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
 
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2c 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2d 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.2c 像素编码器基线</h2>
+        <h2>M1 PASS · M2.2d 物理探针</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.2c 像素JEPA初步可学；仍弱于状态输入，还没有规划器</h2>
+        <h2 id="status-limit-title">M2.2d 探针：状态潜向量能读关键物理量；像素只读到一部分</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2c</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2d</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -219,6 +219,16 @@
               <div class="step-links"><a href="#m22c">看 M2.2c 三seed结果、与状态基线对照和边界 ↓</a><a href="../../reports/M2_2c_像素编码器报告.md">M2.2c 报告</a></div>
             </div>
             <span class="pill explore">像素JEPA · 初步</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.2d</strong><small>物理解码探针</small></div>
+            <div>
+              <h3>探针一照：状态潜向量读得出方块高度；像素潜向量读不出</h3>
+              <p><b>关键的负面/刹车结果。</b> 冻结M2.2b状态模型与M2.2c像素模型，不更新权重，只用线性岭回归从16维潜向量读8个物理量。状态动作条件潜向量平均R² <b id="m22d-state-r2">—</b>，方块z高度RMSE <b id="m22d-state-z">—</b>；像素平均R²仅 <b id="m22d-pixel-r2">—</b>，方块z R² <b id="m22d-pixel-z-r2">—</b>、RMSE <b id="m22d-pixel-z-rmse">—</b>，升降/手指也几乎读不出。上轮像素潜NMSE下降不能直接当物理意义；下一步先做物理接地像素编码器，暂不把像素latent接规划器。</p>
+              <div class="step-links"><a href="#m22d">看 M2.2d 探针表、结论和下一步 ↓</a><a href="../../reports/M2_2d_物理探针报告.md">M2.2d 报告</a><a href="../../reports/M2_2d_探针协议.md">预写探针协议</a></div>
+            </div>
+            <span class="pill explore">探针诊断 · 像素需改进</span>
           </article>
         </div>
       </section>
@@ -345,24 +355,42 @@
         </div>
         <div class="table-wrap"><table><thead><tr><th>模型seed</th><th>动作条件 像素JEPA NMSE ↓</th><th>persistence ↓</th><th>ignore-action ↓</th><th>动作/持久化</th><th>动作/忽略</th><th>online std</th><th>训练墙钟</th></tr></thead><tbody id="m22c-table"></tbody></table></div>
         <div class="callout"><b>结果：</b>3/3 seed的动作条件NMSE都低于 persistence 与 ignore-action；潜向量std约0.238–0.241未塌缩。均值动作条件 <b id="m22c-action-note">—</b>，较persistence↓<b id="m22c-vp">—</b>、较ignore↓<b id="m22c-vi">—</b>。<strong>像素表示初步可学，但比精确状态的相对降幅（86.5%/82.7%）小得多</strong>；两者是不同潜空间，绝对NMSE不能直接换算成厘米/成功率。</div>
-        <div class="callout warn"><b>边界：</b>只用图像+动作，没把状态/坐标/成功标签输入预测器；但还没做线性探针/解码器证明像素潜向量保留了方块高度/位置等物理量，也还没用于选动作或控制。数据是脚本老师简单任务；1轮冒烟曾近似坍缩/不达标，20轮正式3seed才健康；方差仍较大。下一步先做物理量探针，再进入候选动作评分/闭环。无planner、无真机。</div>
+        <div class="callout warn"><b>边界：</b>只用图像+动作，没把状态/坐标/成功标签输入预测器；物理解码探针结果见下方M2.2d：像素潜向量没保留方块z/升降/手指等关键物理量。还没用于选动作或控制。数据是脚本老师简单任务；1轮冒烟曾近似坍缩/不达标，20轮正式3seed才健康；方差仍较大。无planner、无真机。</div>
         <div class="doc-links"><a href="../../reports/M2_2c_像素编码器报告.md">M2.2c 完整报告</a><a href="../../reports/m2_2c_pixel_results.json">像素JEPA结果 JSON</a><a href="../../experiments/m2_sim/train_m2_2c_pixels.py">像素训练脚本</a><a href="../../experiments/m2_sim/test_m2_2c_pixel.py">M2.2c测试</a><a href="../../reports/m2_2_dataset.json">同一数据集摘要</a></div>
+      </section>
+
+      <section class="panel" id="m22d" aria-labelledby="m22d-title">
+        <div class="panel-head"><h2 id="m22d-title">M2.2d 冻结物理探针：状态latent保留关键量，像素latent只保留水平/姿势的一部分</h2><span class="badge">3 seeds · 线性岭回归 · 不更新模型</span></div>
+        <p class="intro">协议先写后跑，见下方<a href="../../reports/M2_2d_探针协议.md">M2_2d 探针协议</a>。对已训练的3seed状态模型与3seed像素模型<strong>冻结权重</strong>，用train4320转移拟合线性多输出岭回归（16维z→8个物理量，α=1.0固定，不在val调参）。探针训练用<strong>真实下一帧的目标编码器latent</strong>；在val1440转移上读三种latent：<b>oracle</b>=真下一帧target、<b>action-predicted</b>=训练好的预测器输出ẑ、<b>persistence</b>=当前帧target当作下一latent。输出：方块x/y/z、肩/肘关节角、升降、左右指开合。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>状态 action-predicted 平均R² ↑：</b><b id="m22d-state-r2-card">—</b></div>
+          <div class="callout"><b>状态 方块z：</b><span id="m22d-state-z-card">—</span></div>
+          <div class="callout"><b>像素 action-predicted 平均R² ↑：</b><b id="m22d-pixel-r2-card">—</b></div>
+          <div class="callout"><b>像素 方块z：</b><span id="m22d-pixel-z-card">—</span></div>
+        </div>
+        <h3 style="margin:16px 0 8px">总体：三种latent的线性探针可读性（3seed均值）</h3>
+        <div class="table-wrap"><table><thead><tr><th>输入家族</th><th>latent来源</th><th>平均探针R² ↑</th><th>平均读取RMSE（cm/度混算，仅描述性）</th></tr></thead><tbody id="m22d-overall"></tbody></table></div>
+        <h3 style="margin:16px 0 8px">逐物理量：action-predicted潜向量能读出多少？（3seed均值）</h3>
+        <div class="table-wrap"><table><thead><tr><th>物理量（报告单位）</th><th>状态 RMSE↓</th><th>状态 R²↑</th><th>像素 RMSE↓</th><th>像素 R²↑</th></tr></thead><tbody id="m22d-vars"></tbody></table></div>
+        <div class="callout"><b>关键读数：</b>状态 action-predicted平均R²≈<b>0.959</b>（oracle≈0.957，persistence≈0.929）；方块z RMSE≈<b>0.66cm</b>、R²≈<b>0.975</b>，升降/手指也强。像素 action-predicted平均R²只有<b>0.348</b>（oracle≈0.409、persistence≈0.363）；方块z RMSE≈<b>4.28cm</b>、R²≈<b>0.018</b>，升降R²≈0.035、左右指R²≈0.10–0.12，几乎只读训练均值。像素能读方块y（R²≈0.86）、肩≈0.91、方块x≈0.50，但肘≈0.24，关键抬起/夹爪没读到。</div>
+        <div class="callout warn"><b>重要结论：</b>像素的action-predicted潜向量在探针上<strong>没有稳定胜过persistence</strong>（三seed meanR² .360/.274/.410 vs .293/.380/.416；均值 .348 vs .363）。上轮“像素潜NMSE优于persistence”<strong>不能</strong>直接当作“像素潜向量有可用的物理意义”。这是有价值的负面结果：先做物理接地/M2.2e改进，再进入M2.3规划。探针是线性可读性的诊断，不等于真实成功率/控制能力；状态latent也非精确qpos（如方块z RMSE0.66cm）。</div>
+        <div class="doc-links"><a href="../../reports/M2_2d_物理探针报告.md">M2.2d 完整报告</a><a href="../../reports/M2_2d_探针协议.md">预写探针协议</a><a href="../../reports/m2_2d_probe_results.json">探针结果 JSON</a><a href="../../experiments/m2_sim/probe_m2_2d.py">探针代码</a><a href="../../experiments/m2_sim/test_m2_2d_probe.py">探针测试</a></div>
       </section>
 
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
-          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0到达、M2.1脚本抓取、M2.2状态潜模型、M2.2c像素编码器基线已完成；还没有像素物理量探针/解码器、候选动作评分、自动规划或滚动重观测；M2完整MVP未完成。</div>
+          <div><b>M2 · 轻量仿真抓取闭环</b>M2.0到达、M2.1脚本抓取、M2.2状态潜模型、M2.2c像素编码器、M2.2d物理探针已完成；探针显示状态latent保留关键物理量但像素latent读不出方块z/升降/手指；还没有物理接地的像素编码器、候选动作评分、自动规划或滚动重观测；M2完整MVP未完成。</div>
           <div><b>自动规划器</b>没有目标代价、候选动作搜索或 MPC。当前只有动作条件预测器；交互页面里动作是你点的，不是自动决策。</div>
           <div><b>真实相机 / 真实机械臂 / ROS2</b>没有安装或购买硬件，没有相机标定、限位急停、真机安全方案。</div>
         </div>
-        <p class="intro" style="margin-top:12px">M2.2c 证明只用64×64 RGB也能学到一个优于基线的动作条件潜空间，但相对提升明显小于状态输入、且没有证明潜向量保留了关键物理量；<strong>它不控制夹爪、不选动作、不做规划</strong>。下一步先做像素潜向量的物理量探针，再开始候选动作评分/闭环；自动规划器/真机仍未开始；仍不需要购买硬件。</p>
+        <p class="intro" style="margin-top:12px">M2.2d 探针显示：状态潜向量对规划更有希望（关键物理量可线性读出），但像素潜向量目前读不出方块高度/升降/手指——不能直接用于抓取评分。<strong>下一步先做物理接地的像素编码器（辅助探针损失或裁剪/增强），再用同一探针重测；</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
     </main>
 
     <footer>
       本页数据来自 <code>reports/</code> 的机器可读报告，由 <code>export_project_dashboard.py</code> 生成到 <code>project_dashboard_data.js</code>。<br>
-      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a>、<a href="../../reports/M2_1_抓取基线报告.md">M2.1</a>、<a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2</a>、<a href="../../reports/M2_2c_像素编码器报告.md">M2.2c</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
+      每次完成新的一步，应重新运行导出脚本并更新本页；不是手工改截图。详细文字与原始证据见 <a href="../../reports/M1_3_正式基线报告.md">M1.3</a>、<a href="../../reports/M1_4_多步稳定性诊断.md">M1.4</a>、<a href="../../reports/M1_5_实验报告.md">M1.5</a>、<a href="../../reports/M2_0_仿真器落地报告.md">M2.0</a>、<a href="../../reports/M2_1_抓取基线报告.md">M2.1</a>、<a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2</a>、<a href="../../reports/M2_2c_像素编码器报告.md">M2.2c</a>、<a href="../../reports/M2_2d_物理探针报告.md">M2.2d</a> 报告及 <a href="../../执行日志.md">执行日志</a>。
     </footer>
   </div>
 
@@ -456,6 +484,21 @@
       $("m22c-action-note").textContent = p22.mean_action_nmse.toFixed(6);
       $("m22c-vp").textContent = p22RedP;
       $("m22c-vi").textContent = p22RedI;
+      const d22d = D.m22d;
+      const agg22d = d22d.aggregated;
+      const st22d = agg22d["state:action_predicted"];
+      const px22d = agg22d["pixel:action_predicted"];
+      $("status-limit-title").textContent = "M2.2d 探针：状态潜向量能读关键物理量；像素只读到一部分";
+      $("status-limit").textContent = `M2.2d 冻结线性探针（不更新模型）：状态 action-predicted latent平均R² ${st22d.mean_r2.toFixed(3)}，方块z RMSE ${st22d.rmse_display_mean[2].toFixed(2)}cm / R² ${st22d.r2_mean[2].toFixed(3)}，关键物理量可读。像素 action-predicted平均R²只有 ${px22d.mean_r2.toFixed(3)}，方块z RMSE ${px22d.rmse_display_mean[2].toFixed(2)}cm / R² ${px22d.r2_mean[2].toFixed(3)}，升降/手指也几乎读不出；其探针R²还低于像素persistence。像素潜NMSE降低不等于保留物理意义；尚无规划器/闭环。`;
+      $("m22d-state-r2").textContent = st22d.mean_r2.toFixed(3);
+      $("m22d-state-z").textContent = `${st22d.rmse_display_mean[2].toFixed(2)} cm / R² ${st22d.r2_mean[2].toFixed(3)}`;
+      $("m22d-pixel-r2").textContent = px22d.mean_r2.toFixed(3);
+      $("m22d-pixel-z-r2").textContent = px22d.r2_mean[2].toFixed(3);
+      $("m22d-pixel-z-rmse").textContent = `${px22d.rmse_display_mean[2].toFixed(2)} cm`;
+      $("m22d-state-r2-card").textContent = st22d.mean_r2.toFixed(3);
+      $("m22d-state-z-card").textContent = `${st22d.rmse_display_mean[2].toFixed(2)}cm / R² ${st22d.r2_mean[2].toFixed(3)}`;
+      $("m22d-pixel-r2-card").textContent = px22d.mean_r2.toFixed(3);
+      $("m22d-pixel-z-card").textContent = `${px22d.rmse_display_mean[2].toFixed(2)}cm / R² ${px22d.r2_mean[2].toFixed(3)}`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -529,6 +572,19 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `<td>${row.seed}</td><td class="good">${row.action_nmse.toFixed(6)}</td><td>${row.persistence_target_nmse.toFixed(6)}</td><td>${row.ignore_action_nmse.toFixed(6)}</td><td>${row.action_vs_persistence_ratio.toFixed(3)}</td><td>${row.action_vs_ignore_ratio.toFixed(3)}</td><td>${row.online_latent_std.toFixed(3)}</td><td>${row.train_seconds.toFixed(2)} s</td>`;
         p22Table.appendChild(tr);
+      });
+      const m22dOverall = $("m22d-overall");
+      [["state:oracle_next_target", "状态23维", "oracle 真下一target"], ["state:action_predicted", "状态23维", "action-predicted ẑ"], ["state:persistence_target", "状态23维", "persistence 当前target"], ["pixel:oracle_next_target", "像素64×64", "oracle 真下一target"], ["pixel:action_predicted", "像素64×64", "action-predicted ẑ"], ["pixel:persistence_target", "像素64×64", "persistence 当前target"]].forEach(([key, family, label]) => {
+        const a = agg22d[key];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${family}</td><td>${label}</td><td>${a.mean_r2.toFixed(3)}</td><td>${a.mean_rmse_display.toFixed(3)}</td>`;
+        m22dOverall.appendChild(tr);
+      });
+      const m22dVars = $("m22d-vars");
+      d22d.target_names.forEach((name, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${name}（${d22d.display_units[i]}）</td><td>${st22d.rmse_display_mean[i].toFixed(2)}</td><td class="good">${st22d.r2_mean[i].toFixed(3)}</td><td>${px22d.rmse_display_mean[i].toFixed(2)}</td><td>${px22d.r2_mean[i].toFixed(3)}</td>`;
+        m22dVars.appendChild(tr);
       });
     })();
   </script>

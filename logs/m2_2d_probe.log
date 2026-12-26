@@ -1,0 +1,8 @@
+device=cuda transitions train=4320 val=1440 | probe targets=['cube_x', 'cube_y', 'cube_z', 'shoulder', 'elbow', 'lift', 'left_finger', 'right_finger']
+state seed0: oracle_next_target meanRMSE=2.380 meanR2=0.961 | action_predicted meanRMSE=2.202 meanR2=0.963 | persistence_target meanRMSE=2.801 meanR2=0.941
+state seed1: oracle_next_target meanRMSE=2.135 meanR2=0.968 | action_predicted meanRMSE=2.162 meanR2=0.970 | persistence_target meanRMSE=2.744 meanR2=0.944
+state seed2: oracle_next_target meanRMSE=3.217 meanR2=0.941 | action_predicted meanRMSE=2.987 meanR2=0.946 | persistence_target meanRMSE=3.938 meanR2=0.903
+pixel seed0: oracle_next_target meanRMSE=6.159 meanR2=0.374 | action_predicted meanRMSE=6.592 meanR2=0.360 | persistence_target meanRMSE=7.238 meanR2=0.293
+pixel seed1: oracle_next_target meanRMSE=4.455 meanR2=0.438 | action_predicted meanRMSE=6.872 meanR2=0.274 | persistence_target meanRMSE=5.715 meanR2=0.380
+pixel seed2: oracle_next_target meanRMSE=5.377 meanR2=0.417 | action_predicted meanRMSE=5.942 meanR2=0.410 | persistence_target meanRMSE=5.469 meanR2=0.416
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_2d_probe_results.json wall=1.3s

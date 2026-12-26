@@ -34,6 +34,7 @@ def main() -> int:
     m22_dataset = _read("m2_2_dataset.json")
     m22_dynamics = _read("m2_2_dynamics_results.json")
     m22c = _read("m2_2c_pixel_results.json")
+    m22d = _read("m2_2d_probe_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -100,6 +101,7 @@ def main() -> int:
         "m21": m21,
         "m22": {"dataset": m22_dataset, "dynamics": m22_dynamics},
         "m22c": m22c,
+        "m22d": m22d,
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -111,6 +113,7 @@ def main() -> int:
     print(f"M2.1 scripted grasp: {payload['m21']['success_count']}/{payload['m21']['num_trials']} | rate={payload['m21']['success_rate']}")
     print(f"M2.2 dataset: {payload['m22']['dataset']['num_train']}+{payload['m22']['dataset']['num_val']} trajectories, success={payload['m22']['dataset']['success_rate']:.3f}; state-latent action NMSE={payload['m22']['dynamics']['mean_action_nmse']:.6f}, persistence={payload['m22']['dynamics']['mean_persistence_target_nmse']:.6f}")
     print(f"M2.2c pixel-JEPA: action NMSE={payload['m22c']['mean_action_nmse']:.6f}, persistence={payload['m22c']['mean_persistence_target_nmse']:.6f}, all_action_better={payload['m22c']['all_action_better_than_persistence']}")
+    print(f"M2.2d probe mean R2 state/pixel action-pred={payload['m22d']['aggregated']['state:action_predicted']['mean_r2']:.3f}/{payload['m22d']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     return 0
 
 

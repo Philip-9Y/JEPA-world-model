@@ -1,9 +1,9 @@
-PASS | status says M2.2c pixel JEPA beats baselines but is weaker than state input and has no planner | M2.2c 像素JEPA初步可学；仍弱于状态输入，还没有规划器
-PASS | timeline has 10 steps ending M2.2c | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c
-PASS | M2.2c 3 real rows: 0.001734 / 0.000424 / 0.000896, each action lower than both baselines | 0.001734, 0.000424, 0.000896
-PASS | means/reductions match JSON: .001018/.001361/.001386, 25.2%/26.5% | 0.001018/0.001361/0.001386 | 25.2%/26.5%
-PASS | M2.2c report, results JSON and pixel training/test scripts are linked | href count=79
-PASS | old M2.2 state table (3 rows) and M2.1 grasp table (10 rows) remain | 3/10
-PASS | embedded m22c data real: 3 seeds, all better, 223232 params, 64x64 RGB scope
-PASS | not-done section now says pixel probe/decoder, candidate scoring and planner missing
-SUMMARY: 8/8 M2.2c-dashboard checks passed
+PASS | status says M2.2d probe: state readable, pixel only partly; no planner | M2.2d 探针：状态潜向量能读关键物理量；像素只读到一部分
+PASS | timeline has 11 milestones ending M2.2d | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d
+PASS | summary cards show state R².959 / z 0.66cm R².975 and pixel R².348 / z 4.28cm R².018 | 0.959 | 0.66cm / R² 0.975 | 0.348 | 4.28cm / R² 0.018
+PASS | overall table has 6 rows; state action .959, pixel action .348, pixel persistence .363 | 0.957/0.959/0.929/0.409/0.348/0.363
+PASS | per-physical table 8 rows; cube_z state .975 vs pixel .018; lift .035; fingers .115/.102 | cube_z 0.66/0.975/4.28/0.018; lift 0.035; fingers 0.115/0.102
+PASS | M2.2d report/protocol/results/code/test links present | hrefs=89
+PASS | old M2.2c/M2.2/M2.1 tables intact | 3/3/10
+PASS | embedded probe data real: 3seeds aggregated across 6 latent types; target names and alpha=1
+SUMMARY: 8/8 M2.2d-dashboard checks passed
