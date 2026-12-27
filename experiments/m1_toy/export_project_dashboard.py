@@ -41,6 +41,12 @@ def main() -> int:
     m22f_probe = _read("m2_2f_probe_results.json")
     m22f_l01_train = _read("m2_2f_l01_exploratory_results.json")
     m22f_l01_probe = _read("m2_2f_l01_exploratory_probe_results.json")
+    m22g_train = _read("m2_2g_wide_results.json")
+    m22g_probe = _read("m2_2g_wide_probe_results.json")
+    m22h_train = _read("m2_2h_frozen_results.json")
+    m22h_probe = _read("m2_2h_frozen_probe_results.json")
+    m22i_train = _read("m2_2i_residual_results.json")
+    m22i_probe = _read("m2_2i_residual_probe_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -110,6 +116,9 @@ def main() -> int:
         "m22d": m22d,
         "m22e": {"train": m22e_train, "probe": m22e_probe},
         "m22f": {"train": m22f_train, "probe": m22f_probe, "exploratory_train": m22f_l01_train, "exploratory_probe": m22f_l01_probe},
+        "m22g": {"train": m22g_train, "probe": m22g_probe},
+        "m22h": {"train": m22h_train, "probe": m22h_probe},
+        "m22i": {"train": m22i_train, "probe": m22i_probe},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -124,6 +133,8 @@ def main() -> int:
     print(f"M2.2d probe mean R2 state/pixel action-pred={payload['m22d']['aggregated']['state:action_predicted']['mean_r2']:.3f}/{payload['m22d']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     print(f"M2.2e grounded pixel: JEPA action/persistence={payload['m22e']['train']['mean_action_nmse']:.6f}/{payload['m22e']['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload['m22e']['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     print(f"M2.2f current-only grounding: JEPA action/persistence={payload['m22f']['train']['mean_action_nmse']:.6f}/{payload['m22f']['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload['m22f']['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}; exploratory R2={payload['m22f']['exploratory_probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
+    for tag in ("m22g", "m22h", "m22i"):
+        print(f"{tag.upper()} structure attempt: action/persistence={payload[tag]['train']['mean_action_nmse']:.6f}/{payload[tag]['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload[tag]['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     return 0
 
 

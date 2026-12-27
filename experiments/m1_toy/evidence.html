@@ -47,11 +47,11 @@
     <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
     <a href="../../README.md">README</a>
   </nav>
-  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.2f（13步）</strong> · 所有数字来自真实运行/报告JSON</div>
+  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.2i（16步）</strong> · 所有数字来自真实运行/报告JSON</div>
   <h1>实况台账：<span>每一步真的跑了什么</span></h1>
   <p class="lede">这张表区分三件事：①<strong>真实物理仿真</strong>有没有新跑、并有没有可看的真实画面；②<strong>模型/数据实际运行</strong>（训练、评估、探针）用了什么；③<strong>网站是否已更新</strong>。避免把“训练/评估”误当成新仿真，也不把没有新物理画面的步骤伪装成动画。</p>
 
-  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真集中在 <strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹</strong>。之后 <strong>M2.2b–M2.2f 没有新的机器人物理仿真</strong>——它们是在M2.2a真实保存的同一批MuJoCo轨迹上训练、评估、做线性物理探针和物理接地；每一步都有真实代码运行/结果JSON/网站更新，但没有新抓取动画。当前未做规划闭环。</div>
+  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真集中在 <strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹</strong>。之后 <strong>M2.2b–M2.2i 没有新的机器人物理仿真</strong>——它们是在M2.2a真实保存的同一批MuJoCo轨迹上训练、评估、做线性物理探针和物理接地；每一步都有真实代码运行/结果JSON/网站更新，但没有新抓取动画。当前未做规划闭环。</div>
 
   <section class="panel">
     <div><span class="badge sim">真实 MuJoCo 仿真</span><span class="badge">实际运行 10 个 seed</span><span class="badge">网站已更新</span></div>
@@ -71,7 +71,7 @@
     <h2>M2.2a真实仿真轨迹预览（验证 seed2000）</h2>
     <img src="../../reports/m2_2_dataset_preview.png" alt="M2.2数据集中验证seed2000的6个真实MuJoCo阶段帧" style="max-width:1100px;width:100%;border-radius:12px;border:1px solid #24415a">
     <p class="small">▲ 这是M2.2a实际采集时保存的64×64 RGB帧（放大成6格）：开始→接近→下降→合爪→抬起→保持。64条轨迹包含48训练/16验证，带变化的夹爪闭合/抓取高度，55/64成功、9失败也保留。文件 <span class="mono">experiments/m2_sim/data/m2_2_trajectories.npz</span> 本地ignored。</p>
-    <p>之后 M2.2b–f 的训练/评估/探针都使用这批<strong>真实保存数据</strong>，没有重新生成假数据；但它们自身不是新的物理抓取过程。</p>
+    <p>之后 M2.2b–i 的训练/评估/探针都使用这批<strong>真实保存数据</strong>，没有重新生成假数据；但它们自身不是新的物理抓取过程。</p>
     <div class="links"><a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2数据/状态潜模型报告</a><a href="../../reports/m2_2_dataset.json">数据摘要JSON</a><a href="index.html#m22">总览M2.2面板</a></div>
   </section>
 
@@ -95,10 +95,13 @@
           <tr><td class="step">M2.2d</td><td><span class="badge no-sim">冻结模型探针</span></td><td>线性岭回归读8个物理量；无权重更新</td><td>状态R².959 vs 像素.348；像素z R².018</td><td><a href="../../reports/M2_2d_物理探针报告.md">报告</a>·<a href="index.html#m22d">总览</a></td></tr>
           <tr><td class="step">M2.2e</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>像素JEPA加两个物理读出头，3seeds</td><td>探针R².891/z R².843，但动作NMSE.004996差于persistence→<strong>未达标</strong></td><td><a href="../../reports/M2_2e_物理接地报告.md">报告</a>·<a href="index.html#m22e">总览</a></td></tr>
           <tr><td class="step">M2.2f</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>只当前latent接地（去掉readout_next），3seeds</td><td>探针R².885/zR².848；动作NMSE.003331仍差于persistence.001637→<strong>未达标</strong></td><td><a href="../../reports/M2_2f_物理接地折中报告.md">报告</a>·<a href="index.html#m22f">总览</a></td></tr>
+          <tr><td class="step">M2.2g</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>只加宽预测器hidden64→256，current-only λ1，3seeds联合20ep</td><td>探针R².893/zR².848；动作NMSE.002947>persistence.001553/ignore.001464→<strong>未达标</strong></td><td><a href="../../reports/M2_2ghi_结构改进结果报告.md">报告</a>·<a href="index.html#m22i">总览</a></td></tr>
+          <tr><td class="step">M2.2h</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结M2.2f encoder，只训hidden256直接预测器200ep，3seeds</td><td>探针R².907/zR².877；动作.003104>persistence.001637/ignore.001596→<strong>未达标</strong></td><td><a href="../../reports/M2_2h_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
+          <tr><td class="step">M2.2i</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结encoder，训persistence残差预测器hidden128/200ep，3seeds</td><td>探针R².907/zR².874；动作.002990>persistence.001637/ignore.001606→<strong>未达标</strong></td><td><a href="../../reports/M2_2i_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–f没有做新物理仿真。下一步若要做新的真实仿真，应是在M2.3候选动作评分/闭环中让控制器或模型选择动作后实际执行并记录结果。</p>
+    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–i没有做新物理仿真。下一步若要做新的真实仿真，应是在M2.3候选动作评分/闭环中让控制器或模型选择动作后实际执行并记录结果。</p>
   </section>
 
   <section class="panel">
@@ -107,7 +110,7 @@
       <li>没有学习控制抓取成功率；M2.1的10/10是脚本基线。</li>
       <li>没有M2.3候选动作评分/执行→重观测→滚动规划闭环；没有把M2.2f接规划器。</li>
       <li>没有真机/真实相机/ROS2/M3/M4；不买硬件。</li>
-      <li>M2.2e/f像素物理接地“探针可读”≠动作预测准确；按预写双标准仍未达标，不能夸成成功。</li>
+      <li>M2.2e–i像素物理接地“探针可读”≠动作预测准确；按预写双标准仍未达标，不能夸成成功。</li>
     </ul>
     <p><a href="index.html">← 返回项目进度总览</a> · <a href="../../reports/本地实时预览与仿真启动指南.md">本地实时预览/仿真启动指南</a> · <a href="../../执行日志.md">执行日志</a> · <a href="../../学习规划日志.md">学习规划日志</a></p>
   </section>

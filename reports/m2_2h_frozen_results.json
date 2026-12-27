@@ -1,0 +1,414 @@
+{
+  "stage": "M2.2h",
+  "protocol": "reports/M2_2h_实验方案.md",
+  "scope": "Two-stage frozen grounded encoder from M2.2f + newly trained predictor only; no encoder updates; probe uses same M2.2d protocol",
+  "source_checkpoint_prefix": "m2_2f_current_pixel",
+  "config": {
+    "epochs": 200,
+    "batch_size": 128,
+    "hidden": 256,
+    "layers": 1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "Adam",
+    "loss": "normalized latent MSE",
+    "encoder_frozen": true,
+    "train_transitions": 4320,
+    "val_transitions": 1440,
+    "device": "cuda"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 200,
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "predictor_params": 9744,
+      "encoder_trainable": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_2h_frozen_pred_seed0.pt",
+      "checkpoint_bytes": 1818161,
+      "checkpoint_sha256": "04e13bf35c0cdfd8718c52d6cb15e226afc55a5ff573bf50fe4f9c5928c0f68b",
+      "action_nmse": 0.0041834269650280476,
+      "persistence_target_nmse": 0.001703113317489624,
+      "ignore_action_nmse": 0.0016505365492776036,
+      "action_vs_persistence_ratio": 2.456340938719443,
+      "action_vs_ignore_ratio": 2.5345860816344983,
+      "online_latent_std": 0.2415587157011032,
+      "predicted_latent_std": 0.24229246377944946,
+      "train_seconds": 12.850628099999994,
+      "final_train_mse": 0.006031447035424849,
+      "eval_curve": [
+        {
+          "epoch": 1,
+          "train_mse": 0.3439683911993223,
+          "val_action_nmse": 0.012792282737791538
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.013026095187181936,
+          "val_action_nmse": 0.004325042478740215
+        },
+        {
+          "epoch": 20,
+          "train_mse": 0.007970166625455022,
+          "val_action_nmse": 0.004894287325441837
+        },
+        {
+          "epoch": 30,
+          "train_mse": 0.007069170187391779,
+          "val_action_nmse": 0.00476085627451539
+        },
+        {
+          "epoch": 40,
+          "train_mse": 0.006821386118912522,
+          "val_action_nmse": 0.004874411504715681
+        },
+        {
+          "epoch": 50,
+          "train_mse": 0.0066070981625029265,
+          "val_action_nmse": 0.004805545322597027
+        },
+        {
+          "epoch": 60,
+          "train_mse": 0.006509763832368395,
+          "val_action_nmse": 0.00453882897272706
+        },
+        {
+          "epoch": 70,
+          "train_mse": 0.006552280858159065,
+          "val_action_nmse": 0.004650404676795006
+        },
+        {
+          "epoch": 80,
+          "train_mse": 0.006339645246043801,
+          "val_action_nmse": 0.004754566587507725
+        },
+        {
+          "epoch": 90,
+          "train_mse": 0.006335186361170867,
+          "val_action_nmse": 0.004727576859295368
+        },
+        {
+          "epoch": 100,
+          "train_mse": 0.006261284572674948,
+          "val_action_nmse": 0.004534217528998852
+        },
+        {
+          "epoch": 110,
+          "train_mse": 0.006380522377131616,
+          "val_action_nmse": 0.004562782123684883
+        },
+        {
+          "epoch": 120,
+          "train_mse": 0.006132276920492158,
+          "val_action_nmse": 0.004710167646408081
+        },
+        {
+          "epoch": 130,
+          "train_mse": 0.006157821811297361,
+          "val_action_nmse": 0.00449732132256031
+        },
+        {
+          "epoch": 140,
+          "train_mse": 0.00612434302456677,
+          "val_action_nmse": 0.004503786098212004
+        },
+        {
+          "epoch": 150,
+          "train_mse": 0.0061850689406342365,
+          "val_action_nmse": 0.004416556563228369
+        },
+        {
+          "epoch": 160,
+          "train_mse": 0.006199813215062022,
+          "val_action_nmse": 0.004289580509066582
+        },
+        {
+          "epoch": 170,
+          "train_mse": 0.006076557219357175,
+          "val_action_nmse": 0.004247453063726425
+        },
+        {
+          "epoch": 180,
+          "train_mse": 0.0060576079550253995,
+          "val_action_nmse": 0.004393769893795252
+        },
+        {
+          "epoch": 190,
+          "train_mse": 0.005975819836534998,
+          "val_action_nmse": 0.004310043063014746
+        },
+        {
+          "epoch": 200,
+          "train_mse": 0.006031447035424849,
+          "val_action_nmse": 0.0041834269650280476
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "epochs": 200,
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "predictor_params": 9744,
+      "encoder_trainable": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_2h_frozen_pred_seed1.pt",
+      "checkpoint_bytes": 1818161,
+      "checkpoint_sha256": "350ea965184a141731b473319e39d51550db09424e4add41f6a4d186c0b6dad5",
+      "action_nmse": 0.0026233941316604614,
+      "persistence_target_nmse": 0.0015900357393547893,
+      "ignore_action_nmse": 0.0014411915326490998,
+      "action_vs_persistence_ratio": 1.6498963304592087,
+      "action_vs_ignore_ratio": 1.8202952711207772,
+      "online_latent_std": 0.23602962493896484,
+      "predicted_latent_std": 0.2398882508277893,
+      "train_seconds": 12.531634799999665,
+      "final_train_mse": 0.0074951151276336,
+      "eval_curve": [
+        {
+          "epoch": 1,
+          "train_mse": 0.4259768796755987,
+          "val_action_nmse": 0.009761959314346313
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.015767979134312448,
+          "val_action_nmse": 0.002385424915701151
+        },
+        {
+          "epoch": 20,
+          "train_mse": 0.010417062816593577,
+          "val_action_nmse": 0.002622070023790002
+        },
+        {
+          "epoch": 30,
+          "train_mse": 0.009102871737388126,
+          "val_action_nmse": 0.0028407869394868612
+        },
+        {
+          "epoch": 40,
+          "train_mse": 0.008599123780560844,
+          "val_action_nmse": 0.0030788283329457045
+        },
+        {
+          "epoch": 50,
+          "train_mse": 0.008511354188051294,
+          "val_action_nmse": 0.0027705456595867872
+        },
+        {
+          "epoch": 60,
+          "train_mse": 0.008236878236536594,
+          "val_action_nmse": 0.0028006399516016245
+        },
+        {
+          "epoch": 70,
+          "train_mse": 0.00818867058328846,
+          "val_action_nmse": 0.0028300187550485134
+        },
+        {
+          "epoch": 80,
+          "train_mse": 0.007872356526444064,
+          "val_action_nmse": 0.002667328342795372
+        },
+        {
+          "epoch": 90,
+          "train_mse": 0.0080678403541884,
+          "val_action_nmse": 0.0027177922893315554
+        },
+        {
+          "epoch": 100,
+          "train_mse": 0.00787305149852353,
+          "val_action_nmse": 0.0026822728104889393
+        },
+        {
+          "epoch": 110,
+          "train_mse": 0.00766168993569034,
+          "val_action_nmse": 0.002604027511551976
+        },
+        {
+          "epoch": 120,
+          "train_mse": 0.00790254185524057,
+          "val_action_nmse": 0.002768145641312003
+        },
+        {
+          "epoch": 130,
+          "train_mse": 0.007654462995774606,
+          "val_action_nmse": 0.0026390866842120886
+        },
+        {
+          "epoch": 140,
+          "train_mse": 0.007603018955491921,
+          "val_action_nmse": 0.002562067238613963
+        },
+        {
+          "epoch": 150,
+          "train_mse": 0.007439785760224742,
+          "val_action_nmse": 0.002679886994883418
+        },
+        {
+          "epoch": 160,
+          "train_mse": 0.007563289871220203,
+          "val_action_nmse": 0.0024735957849770784
+        },
+        {
+          "epoch": 170,
+          "train_mse": 0.007418308585115215,
+          "val_action_nmse": 0.002646671375259757
+        },
+        {
+          "epoch": 180,
+          "train_mse": 0.0075256656444467164,
+          "val_action_nmse": 0.0026615788228809834
+        },
+        {
+          "epoch": 190,
+          "train_mse": 0.007325927274959052,
+          "val_action_nmse": 0.0025625829584896564
+        },
+        {
+          "epoch": 200,
+          "train_mse": 0.0074951151276336,
+          "val_action_nmse": 0.0026233941316604614
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "epochs": 200,
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "predictor_params": 9744,
+      "encoder_trainable": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_2h_frozen_pred_seed2.pt",
+      "checkpoint_bytes": 1818161,
+      "checkpoint_sha256": "224a69e4850abf0ad8c345b33bf22da193e6ab10e78af2f0a01eb075d726f44e",
+      "action_nmse": 0.0025043929927051067,
+      "persistence_target_nmse": 0.001619143527932465,
+      "ignore_action_nmse": 0.0016954081365838647,
+      "action_vs_persistence_ratio": 1.5467393405839964,
+      "action_vs_ignore_ratio": 1.4771623060340462,
+      "online_latent_std": 0.23909509181976318,
+      "predicted_latent_std": 0.2413334846496582,
+      "train_seconds": 12.853521699999874,
+      "final_train_mse": 0.008379470721325454,
+      "eval_curve": [
+        {
+          "epoch": 1,
+          "train_mse": 0.3971460089087486,
+          "val_action_nmse": 0.011663831770420074
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.01730872304452693,
+          "val_action_nmse": 0.0025011529214680195
+        },
+        {
+          "epoch": 20,
+          "train_mse": 0.011801516609814237,
+          "val_action_nmse": 0.0027196297887712717
+        },
+        {
+          "epoch": 30,
+          "train_mse": 0.010454616975039244,
+          "val_action_nmse": 0.0028017580043524504
+        },
+        {
+          "epoch": 40,
+          "train_mse": 0.010001025368076037,
+          "val_action_nmse": 0.0027609474491328
+        },
+        {
+          "epoch": 50,
+          "train_mse": 0.009554355555926175,
+          "val_action_nmse": 0.002663771156221628
+        },
+        {
+          "epoch": 60,
+          "train_mse": 0.009334359865854768,
+          "val_action_nmse": 0.002720553195104003
+        },
+        {
+          "epoch": 70,
+          "train_mse": 0.009256024653201593,
+          "val_action_nmse": 0.002600802341476083
+        },
+        {
+          "epoch": 80,
+          "train_mse": 0.009119708310155308,
+          "val_action_nmse": 0.0026134138461202383
+        },
+        {
+          "epoch": 90,
+          "train_mse": 0.009333455524242976,
+          "val_action_nmse": 0.002633766271173954
+        },
+        {
+          "epoch": 100,
+          "train_mse": 0.008877545827999711,
+          "val_action_nmse": 0.002467228565365076
+        },
+        {
+          "epoch": 110,
+          "train_mse": 0.008935897090636632,
+          "val_action_nmse": 0.0025590837467461824
+        },
+        {
+          "epoch": 120,
+          "train_mse": 0.008794206797200091,
+          "val_action_nmse": 0.00262058456428349
+        },
+        {
+          "epoch": 130,
+          "train_mse": 0.008500755654976648,
+          "val_action_nmse": 0.002427926054224372
+        },
+        {
+          "epoch": 140,
+          "train_mse": 0.008763309759909617,
+          "val_action_nmse": 0.0025547356344759464
+        },
+        {
+          "epoch": 150,
+          "train_mse": 0.008545410983702716,
+          "val_action_nmse": 0.0025537689216434956
+        },
+        {
+          "epoch": 160,
+          "train_mse": 0.008706426809487097,
+          "val_action_nmse": 0.002487442921847105
+        },
+        {
+          "epoch": 170,
+          "train_mse": 0.008595470791025198,
+          "val_action_nmse": 0.0024581269826740026
+        },
+        {
+          "epoch": 180,
+          "train_mse": 0.008584135431138909,
+          "val_action_nmse": 0.0025274218060076237
+        },
+        {
+          "epoch": 190,
+          "train_mse": 0.008287043091567123,
+          "val_action_nmse": 0.00258220499381423
+        },
+        {
+          "epoch": 200,
+          "train_mse": 0.008379470721325454,
+          "val_action_nmse": 0.0025043929927051067
+        }
+      ]
+    }
+  ],
+  "mean_action_nmse": 0.003103738029797872,
+  "mean_persistence_target_nmse": 0.0016374308615922928,
+  "mean_ignore_action_nmse": 0.0015957120728368561,
+  "all_action_better_than_persistence": false,
+  "all_action_better_than_ignore": false,
+  "wall_seconds_total": 61.4457895000005
+}

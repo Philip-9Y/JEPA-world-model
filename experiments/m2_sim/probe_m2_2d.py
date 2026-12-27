@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 from .reach_baseline import REPORTS_DIR, ROOT
-from .train_m2_2 import ActionStatePredictor, StateEncoder
+from .train_m2_2 import ActionStatePredictor, ResidualActionStatePredictor, StateEncoder
 from .train_m2_2c_pixels import PixelEncoder
 
 
@@ -75,7 +75,9 @@ def _load_pixel_reps(seed: int, images_t: np.ndarray, images_next: np.ndarray, a
     ckpt = torch.load(ROOT / "experiments/m2_sim/runs" / f"{prefix}_seed{seed}.pt", map_location="cpu", weights_only=False)
     enc = PixelEncoder(latent_dim=16).to(device); enc.load_state_dict(ckpt["encoder"]); enc.eval()
     target = PixelEncoder(latent_dim=16).to(device); target.load_state_dict(ckpt["target_encoder"]); target.eval()
-    pred = ActionStatePredictor(latent_dim=16, action_dim=5, hidden=64).to(device); pred.load_state_dict(ckpt["predictor"]); pred.eval()
+    pcfg = ckpt.get("predictor_config", {"hidden": 64, "num_hidden_layers": 1})
+    predictor_cls = ResidualActionStatePredictor if pcfg.get("type") == "residual" else ActionStatePredictor
+    pred = predictor_cls(latent_dim=16, action_dim=5, hidden=pcfg.get("hidden", 64), num_hidden_layers=pcfg.get("num_hidden_layers", 1)).to(device); pred.load_state_dict(ckpt["predictor"]); pred.eval()
     a_norm = ((actions - ckpt["action_mean"].numpy()) / ckpt["action_std"].numpy()).astype(np.float32)
     out = {k: [] for k in REP_NAMES}
     bs = 256

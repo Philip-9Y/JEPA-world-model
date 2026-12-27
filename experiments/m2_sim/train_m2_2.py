@@ -36,12 +36,44 @@ class StateEncoder(nn.Module):
 
 
 class ActionStatePredictor(nn.Module):
-    def __init__(self, latent_dim: int = 16, action_dim: int = 5, hidden: int = 64):
+    def __init__(self, latent_dim: int = 16, action_dim: int = 5, hidden: int = 64, num_hidden_layers: int = 1):
         super().__init__()
-        self.net = nn.Sequential(nn.Linear(latent_dim + action_dim, hidden), nn.SiLU(), nn.Linear(hidden, latent_dim))
+        if num_hidden_layers < 1:
+            raise ValueError("num_hidden_layers must be >= 1")
+        layers = [nn.Linear(latent_dim + action_dim, hidden), nn.SiLU()]
+        for _ in range(num_hidden_layers - 1):
+            layers += [nn.Linear(hidden, hidden), nn.SiLU()]
+        layers.append(nn.Linear(hidden, latent_dim))
+        self.net = nn.Sequential(*layers)
 
     def forward(self, z: torch.Tensor, action: torch.Tensor) -> torch.Tensor:
         return torch.nn.functional.normalize(self.net(torch.cat([z, action], dim=-1)), dim=-1)
+
+
+class ResidualActionStatePredictor(nn.Module):
+    """Predict a small normalized-sphere delta from persistence: normalize(z + net([z,a])).
+
+    Last layer is zero-initialized, so before training the predictor is exactly
+    persistence. This gives the baseline a strong inductive bias while still
+    allowing action-conditioned corrections. Default architecture is unchanged
+    for all earlier stages; only M2.2i opts into this class explicitly.
+    """
+
+    def __init__(self, latent_dim: int = 16, action_dim: int = 5, hidden: int = 128, num_hidden_layers: int = 1):
+        super().__init__()
+        if num_hidden_layers < 1:
+            raise ValueError("num_hidden_layers must be >= 1")
+        layers = [nn.Linear(latent_dim + action_dim, hidden), nn.SiLU()]
+        for _ in range(num_hidden_layers - 1):
+            layers += [nn.Linear(hidden, hidden), nn.SiLU()]
+        last = nn.Linear(hidden, latent_dim)
+        nn.init.zeros_(last.weight); nn.init.zeros_(last.bias)
+        layers.append(last)
+        self.net = nn.Sequential(*layers)
+
+    def forward(self, z: torch.Tensor, action: torch.Tensor) -> torch.Tensor:
+        delta = self.net(torch.cat([z, action], dim=-1))
+        return torch.nn.functional.normalize(z + delta, dim=-1)
 
 
 def _load_data(path: Path):
@@ -86,10 +118,10 @@ def _normalizers(d: dict):
     )
 
 
-def _train_ignore_predictor(target_encoder, z_t_train, z_next_train, epochs: int, seed: int, latent_dim=16, hidden=64):
+def _train_ignore_predictor(target_encoder, z_t_train, z_next_train, epochs: int, seed: int, latent_dim=16, hidden=64, num_hidden_layers: int = 1):
     """Train same predictor WITHOUT action, on the frozen shared target latents."""
     torch.manual_seed(seed + 1000)
-    model = ActionStatePredictor(latent_dim=latent_dim, action_dim=0, hidden=hidden).to(z_t_train.device)
+    model = ActionStatePredictor(latent_dim=latent_dim, action_dim=0, hidden=hidden, num_hidden_layers=num_hidden_layers).to(z_t_train.device)
     opt = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
     n = len(z_t_train)
     for _ in range(epochs):

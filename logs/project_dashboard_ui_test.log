@@ -1,9 +1,9 @@
-PASS | status says M2.2f current-only grounding: probe still high, action still worse than persistence, not met | M2.2f 仅当前latent接地：探针仍高，动作预测仍差于persistence；整体未达标
-PASS | timeline has 13 milestones ending M2.2f | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f
-PASS | cards: R².885; z R².848/RMSE1.68cm; action .003331; persistence .001637; ratio2.03 | 0.885 | R² 0.848 / 1.68cm | 0.003331/0.001637 | 2.03
-PASS | 3seed table exact .004327/.002481/.003185 and all action rows worse than persistence & ignore | 0.004327, 0.002481, 0.003185
-PASS | closing panel updated: latest state resumed, M2.2f not met; no stale paused badge | 最新状态（恢复后）：已推进到 M2.2f——像素折中仍未达标
-PASS | old M2.2e train3/probe8, M2.2d overall6/vars8 tables intact | 3/8/6/8
-PASS | M2.2f report/plan/current/probe/exploratory links present | href count=114
-PASS | embedded data real: formal3 seeds all worse; probe .885/.848; exploratory action/persist and probe .669
-SUMMARY: 8/8 M2.2f-dashboard checks passed
+PASS | status says M2.2g/h/i all three structural attempts not met; numbers included | M2.2g/h/i 结构改进：物理可读仍高，动作预测仍差于persistence/ignore，三种都未达标
+PASS | timeline has 16 milestones ending M2.2i | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i
+PASS | combined table has 3 rows with exact g/h/i metrics | [["M2.2g","加宽预测器 hidden64→256；current-only λ1；联合20ep","0.002947","0.001553","0.001464","0.893","0.848 / 1.69cm","未达标"],["M2.2h","冻结encoder/target；直接预测器hidden256；200ep","0.003104","0.001637","0.001596","0.907","0.877 / 1.51cm","未达标"],["M2.2i","冻结encoder/target；persistence残差hidden128；200ep","0.002990","0.001637","0.001606","0.907","0.874 / 1.52cm","未达标"]]
+PASS | closing updated to M2.2i and all three not met | 最新状态：已推进到 M2.2i——三种结构改进仍未达标
+PASS | old M2.2f train3 / M2.2e train3+probe8 / M2.2d overall6+vars8 intact | 3/3/8/6/8
+PASS | links to g/h/i report, three plans and three result JSONs | hrefs=130
+PASS | embedded g/h/i data real: 3 seeds, all flags false, probe R² .893/.907/.907
+PASS | evidence ledger now has 17 step rows through M2.2i | rows=17
+SUMMARY: 8/8 M2.2g/h/i-dashboard checks passed

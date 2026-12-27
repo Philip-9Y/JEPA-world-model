@@ -1,4 +1,4 @@
-wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m1_toy\project_dashboard_data.js (170369 bytes)
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m1_toy\project_dashboard_data.js (249500 bytes)
 M0=PASS | M1.3 m1_pass=True | models=6 | M1.5 success=True | M1.5 models=6
 M2.0 simulator=MuJoCo 3.17.0 | all_success=True
 M2.1 scripted grasp: 10/10 | rate=1.0
@@ -7,3 +7,6 @@ M2.2c pixel-JEPA: action NMSE=0.001018, persistence=0.001361, all_action_better=
 M2.2d probe mean R2 state/pixel action-pred=0.959/0.348
 M2.2e grounded pixel: JEPA action/persistence=0.004996/0.001669; probe pixel action R2=0.891
 M2.2f current-only grounding: JEPA action/persistence=0.003331/0.001637; probe pixel action R2=0.885; exploratory R2=0.669
+M22G structure attempt: action/persistence=0.002947/0.001553; probe pixel action R2=0.893
+M22H structure attempt: action/persistence=0.003104/0.001637; probe pixel action R2=0.907
+M22I structure attempt: action/persistence=0.002990/0.001637; probe pixel action R2=0.907

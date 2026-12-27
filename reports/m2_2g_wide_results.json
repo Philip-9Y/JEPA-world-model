@@ -1,0 +1,522 @@
+{
+  "stage": "M2.2e",
+  "scope": "pixel JEPA + training-time auxiliary physical readouts; readout heads discarded; RGB+action only at inference; no planner",
+  "protocol": "reports/M2_2e_实验方案.md",
+  "data_summary": "experiments/m2_sim/data/m2_2_trajectories.npz",
+  "config": {
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "ema_target": 0.99,
+    "latent_dim": 16,
+    "aux_lambda": 1.0,
+    "aux_scope": "current",
+    "predictor_hidden": 256,
+    "predictor_layers": 1,
+    "target_indices": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "device": "cuda"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "aux_lambda": 1.0,
+      "aux_scope": "current",
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "checkpoint": "experiments/m2_sim/runs/m2_2g_wide_pixel_seed0.pt",
+      "checkpoint_bytes": 1818545,
+      "checkpoint_sha256": "2b86faba67993e5b4bf72ee3895173ef12b0fc53e22db28a916ab230bb4506b2",
+      "trainable_params_main": 230528,
+      "trainable_params_with_aux_heads": 230664,
+      "action_nmse": 0.003635576693341136,
+      "persistence_target_nmse": 0.0015734790358692408,
+      "ignore_action_nmse": 0.0014800531789660454,
+      "action_vs_persistence_ratio": 2.31053392543786,
+      "action_vs_ignore_ratio": 2.456382476662713,
+      "online_latent_std": 0.23988458514213562,
+      "target_latent_std": 0.2404378056526184,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.28141467612894144,
+          "aux_current": 0.9573745972969953,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.024693811257534167,
+          "aux_current": 0.7851057894089642,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.027986733023734653,
+          "aux_current": 0.6533432971028721,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.0447411039734588,
+          "aux_current": 0.5394081376931247,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.045058812617379075,
+          "aux_current": 0.4587143598233952,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.03484757491113508,
+          "aux_current": 0.38945821716504936,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.03041358122273403,
+          "aux_current": 0.33653927769731073,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.024974651744260508,
+          "aux_current": 0.2897518040502773,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.02210354744730627,
+          "aux_current": 0.2534884788534221,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.02068772865459323,
+          "aux_current": 0.22251705255578547,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.020017764558467793,
+          "aux_current": 0.19729301640216043,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.016827727996689433,
+          "aux_current": 0.1728837994091651,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.015265892643262358,
+          "aux_current": 0.1520825407522566,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.01417263104196857,
+          "aux_current": 0.13561828872736761,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.013262511395356235,
+          "aux_current": 0.12147521578213748,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.01330295788562473,
+          "aux_current": 0.11125513538718224,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.011861586203689085,
+          "aux_current": 0.09837150047807132,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.011456158012151718,
+          "aux_current": 0.08916428761885446,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.011196995482725255,
+          "aux_current": 0.08096980665098219,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.01028751754475867,
+          "aux_current": 0.07335165164926473,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.01028751754475867,
+        "aux_current": 0.07335165164926473,
+        "aux_next": 0.0
+      },
+      "train_seconds": 6.474220399999467,
+      "peak_cuda_memory_bytes": 91280896,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "aux_lambda": 1.0,
+      "aux_scope": "current",
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "checkpoint": "experiments/m2_sim/runs/m2_2g_wide_pixel_seed1.pt",
+      "checkpoint_bytes": 1818545,
+      "checkpoint_sha256": "5d20476b2bcb62eba6eebedf4aa7dea0950712fc6acf86ba9b650a807cb95a47",
+      "trainable_params_main": 230528,
+      "trainable_params_with_aux_heads": 230664,
+      "action_nmse": 0.002172282664105296,
+      "persistence_target_nmse": 0.0014536329545080662,
+      "ignore_action_nmse": 0.0013633600901812315,
+      "action_vs_persistence_ratio": 1.4943818227073926,
+      "action_vs_ignore_ratio": 1.5933300965385708,
+      "online_latent_std": 0.2338748276233673,
+      "target_latent_std": 0.23606915771961212,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.3828615426798077,
+          "aux_current": 1.0280231780865614,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.049839797484524107,
+          "aux_current": 0.9811189805760103,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.019958549836540922,
+          "aux_current": 0.853478829650318,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.020965981899815446,
+          "aux_current": 0.7359809577465057,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.037901071174179804,
+          "aux_current": 0.6472168161588556,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.03762798772796112,
+          "aux_current": 0.5634322578416151,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.030787492335280952,
+          "aux_current": 0.4835250745801365,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.02982274771613233,
+          "aux_current": 0.41417651930276084,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.0250664537991671,
+          "aux_current": 0.3542335138601415,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.028787985608419952,
+          "aux_current": 0.30466557381784215,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.025856849353979614,
+          "aux_current": 0.2624490673051161,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.025777378064744613,
+          "aux_current": 0.22984541645821402,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.025263702551669934,
+          "aux_current": 0.20321743891519659,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.024190565571188927,
+          "aux_current": 0.18241683043101253,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.022104321650284177,
+          "aux_current": 0.16252151394591613,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.02069929987192154,
+          "aux_current": 0.14532939958221772,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.021140792653621995,
+          "aux_current": 0.13198012025917277,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.022477369015926823,
+          "aux_current": 0.12290922223645098,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.01947157413643949,
+          "aux_current": 0.10903539618148524,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.019549805534017438,
+          "aux_current": 0.09962428996668142,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.019549805534017438,
+        "aux_current": 0.09962428996668142,
+        "aux_next": 0.0
+      },
+      "train_seconds": 6.615700000000288,
+      "peak_cuda_memory_bytes": 91280896,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "aux_lambda": 1.0,
+      "aux_scope": "current",
+      "predictor_hidden": 256,
+      "predictor_layers": 1,
+      "checkpoint": "experiments/m2_sim/runs/m2_2g_wide_pixel_seed2.pt",
+      "checkpoint_bytes": 1818545,
+      "checkpoint_sha256": "2c29e600b5c3b49b7a7e4051cee975ac4321f13132583d3b8c6e429aa5cdfbcb",
+      "trainable_params_main": 230528,
+      "trainable_params_with_aux_heads": 230664,
+      "action_nmse": 0.003034233348444104,
+      "persistence_target_nmse": 0.0016314374515786767,
+      "ignore_action_nmse": 0.0015487151686102152,
+      "action_vs_persistence_ratio": 1.8598526995368398,
+      "action_vs_ignore_ratio": 1.9591939240622032,
+      "online_latent_std": 0.23985372483730316,
+      "target_latent_std": 0.2385702133178711,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.32235859372817416,
+          "aux_current": 1.0110259021029753,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.03364459822392639,
+          "aux_current": 0.9684325719580931,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.0160813872318934,
+          "aux_current": 0.8601427025654736,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.013054285061490886,
+          "aux_current": 0.740280873635236,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.016812744687366134,
+          "aux_current": 0.6356083890971016,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.022675058338791132,
+          "aux_current": 0.5522600272122551,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.02912252867484794,
+          "aux_current": 0.4876142003956963,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.02474089542075115,
+          "aux_current": 0.41848021482720094,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.02404788930845611,
+          "aux_current": 0.35915229513364677,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.022778596838607508,
+          "aux_current": 0.3065166109625031,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.021688921815332246,
+          "aux_current": 0.2611125663799398,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.023370413137051987,
+          "aux_current": 0.22242196912274642,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.021687739912201378,
+          "aux_current": 0.19245532155036926,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.0216171760659884,
+          "aux_current": 0.1693515913451419,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.02125045470893383,
+          "aux_current": 0.15024869187789805,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.02033118180492345,
+          "aux_current": 0.1339863256058272,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.018852594774216413,
+          "aux_current": 0.11857269441380221,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.01801177316947895,
+          "aux_current": 0.10687546782633837,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.018777421209961176,
+          "aux_current": 0.09861525915124837,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.017787091077907997,
+          "aux_current": 0.089776941739461,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.017787091077907997,
+        "aux_current": 0.089776941739461,
+        "aux_next": 0.0
+      },
+      "train_seconds": 6.488775700000588,
+      "peak_cuda_memory_bytes": 91280896,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "mean_action_nmse": 0.0029473642352968454,
+  "mean_persistence_target_nmse": 0.001552849813985328,
+  "mean_ignore_action_nmse": 0.0014640428125858307,
+  "all_action_better_than_persistence": false,
+  "all_action_better_than_ignore": false,
+  "wall_seconds_total": 24.788364699999875,
+  "note": "Exploratory follow-up to M2.2c/M2.2d. Auxiliary readout heads use training qpos labels; they are not model inputs and are discarded after training. Checkpoints local only."
+}
