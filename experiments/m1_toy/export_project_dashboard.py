@@ -51,6 +51,10 @@ def main() -> int:
     m23_full = _read("m2_3_full_horizon_results.json")
     m23_sticky = _read("m2_3_sticky_full_horizon_results.json")
     m23_replay = _read("m2_3_replay_meta.json")
+    m24_train = _read("m2_4_skill_policy_results.json")
+    m24_closed = _read("m2_4_policy_closed_loop_results.json")
+    m24_full = _read("m2_4_policy_full_horizon_results.json")
+    m24_replay = _read("m2_4_replay_meta.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -124,6 +128,7 @@ def main() -> int:
         "m22h": {"train": m22h_train, "probe": m22h_probe},
         "m22i": {"train": m22i_train, "probe": m22i_probe},
         "m23": {"main": m23_main, "full_horizon": m23_full, "sticky_full_horizon": m23_sticky, "replay": m23_replay},
+        "m24": {"train": m24_train, "closed_loop": m24_closed, "full_horizon": m24_full, "replay": m24_replay},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -141,6 +146,7 @@ def main() -> int:
     for tag in ("m22g", "m22h", "m22i"):
         print(f"{tag.upper()} structure attempt: action/persistence={payload[tag]['train']['mean_action_nmse']:.6f}/{payload[tag]['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload[tag]['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     print(f"M2.3 state closed-loop pilot: success={payload['m23']['main']['successes']}/{payload['m23']['main']['num_runs']} decisions={payload['m23']['main']['mean_decisions']:.1f} gain={payload['m23']['main']['mean_final_gain_cm']:.2f}cm | full {payload['m23']['full_horizon']['successes']}/{payload['m23']['full_horizon']['num_runs']} | sticky {payload['m23']['sticky_full_horizon']['successes']}/{payload['m23']['sticky_full_horizon']['num_runs']}")
+    print(f"M2.4 live window training + clocked BC policy: mean val_acc={payload['m24']['train']['mean_val_accuracy']*100:.2f}% | from-home success={payload['m24']['closed_loop']['successes']}/{payload['m24']['closed_loop']['num_runs']} gain={payload['m24']['closed_loop']['mean_final_gain_cm']:.2f}cm decisions={payload['m24']['closed_loop']['mean_decisions']:.1f} | full {payload['m24']['full_horizon']['successes']}/{payload['m24']['full_horizon']['num_runs']}")
     return 0
 
 

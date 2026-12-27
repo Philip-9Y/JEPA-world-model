@@ -47,11 +47,27 @@
     <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
     <a href="../../README.md">README</a>
   </nav>
-  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.3（17步，最新为状态模型真实闭环试点）</strong> · 所有数字来自真实运行/报告JSON</div>
+  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.4（18步，最新为训练实况窗口+从home技能策略）</strong> · 所有数字来自真实运行/报告JSON</div>
   <h1>实况台账：<span>每一步真的跑了什么</span></h1>
   <p class="lede">这张表区分三件事：①<strong>真实物理仿真</strong>有没有新跑、并有没有可看的真实画面；②<strong>模型/数据实际运行</strong>（训练、评估、探针）用了什么；③<strong>网站是否已更新</strong>。避免把“训练/评估”误当成新仿真，也不把没有新物理画面的步骤伪装成动画。</p>
 
-  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真有：<strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹、M2.3 状态模型真实闭环试点</strong>。M2.3是固定脚本先暖启动1100步后，由状态模型每25个物理步评分选4个候选动作、真的在MuJoCo执行→重读状态→再选；有新的真实闭环GIF（非全自主、状态输入不是像素）。<strong>M2.2b–M2.2i 没有新物理仿真</strong>——只是M2.2a真实数据上的训练/评估/探针，没有新抓取动画。</div>
+  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真有：<strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹、M2.3 状态模型真实闭环试点、M2.4 从home无脚本暖启动的学习策略闭环</strong>。M2.4训练时打开的MuJoCo窗口是<strong>真实训练数据回放</strong>（机械臂在动+实时epoch/loss，但不是模型在训练中控制）；随后策略从home每25步选技能、真在MuJoCo执行，新真实GIF+主规则9/9成功。<strong>M2.2b–M2.2i 没有新物理仿真</strong>——只是M2.2a真实数据上的训练/评估/探针。</div>
+
+  <section class="panel">
+    <div><span class="badge sim">真实 MuJoCo 训练实况窗口</span><span class="badge sim">真实从home学习策略闭环</span><span class="badge">主规则9/9成功</span></div>
+    <h2>最新：M2.4 训练实况窗口 + 从HOME无暖启动策略</h2>
+    <div class="grid">
+      <div>
+        <a href="../../reports/training_live_window_screenshot.png"><img src="../../reports/training_live_window_screenshot.png" alt="训练时真实MuJoCo窗口：显示TRAINING LIVE EPOCH 11/200 seed1 loss0.1079 val_acc96.7%与机械臂物理画面"></a>
+        <p class="small">▲ 训练时真实桌面窗口的CUA截图：MuJoCo机械臂在动+实时epoch/loss/val_acc；底部写“REAL DATA REPLAY … NOT model-controlled during gradient descent”。<strong>窗口动的来源是训练数据真实回放，不是模型在训练中控制机械臂。</strong></p>
+      </div>
+      <div>
+        <a href="../../reports/m2_4_skill_policy_from_home_seed0.gif"><img src="../../reports/m2_4_skill_policy_from_home_seed0.gif" alt="M2.4从home无暖启动学习策略真实回放：策略逐决策选技能并抬起方块"></a>
+        <p class="small">▲ 新训练的小策略（状态23+时钟t/90→MLP20,228参数）<strong>从home直接开始、没有脚本暖启动</strong>；每25物理步选hover/descend/close/lift并真执行→重读→再选。主规则9/9真实成功、平均60.11决策、真实抬高6.27cm、8接触；跑满90决策9/9、最终10.57cm。它是<strong>带时钟的行为克隆策略，不是JEPA世界模型规划器，不是RGB/真机</strong>。</p>
+        <div class="links"><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4报告</a><a href="../../reports/M2_4_技能策略实验方案.md">预写方案</a><a href="../../reports/training_live_window_screenshot.png">窗口截图</a><a href="../../reports/m2_4_skill_policy_from_home_seed0.gif">从home真实GIF</a><a href="index.html#m24">总览M2.4面板</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="panel">
     <div><span class="badge sim">真实 MuJoCo 仿真</span><span class="badge">实际运行 10 个 seed</span><span class="badge">网站已更新</span></div>
@@ -113,17 +129,18 @@
           <tr><td class="step">M2.2h</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结M2.2f encoder，只训hidden256直接预测器200ep，3seeds</td><td>探针R².907/zR².877；动作.003104>persistence.001637/ignore.001596→<strong>未达标</strong></td><td><a href="../../reports/M2_2h_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
           <tr><td class="step">M2.2i</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结encoder，训persistence残差预测器hidden128/200ep，3seeds</td><td>探针R².907/zR².874；动作.002990>persistence.001637/ignore.001606→<strong>未达标</strong></td><td><a href="../../reports/M2_2i_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
           <tr><td class="step">M2.3</td><td><span class="badge sim">真实MuJoCo闭环新画面</span></td><td>脚本暖启动1100步后，状态模型每25物理步评分选动作，真执行→重读→再选；3模型×3场景</td><td><strong>主规则9/9真实成功</strong>：4次全选lift，抬高5.25cm、8接触、xy≈0；跑满8/9；事后粘滞补丁9/9。非RGB/通用规划器</td><td><a href="../../reports/m2_3_state_mpc_seed0.gif">真实GIF</a>·<a href="../../reports/M2_3_状态闭环试点报告.md">报告</a>·<a href="index.html#m23">总览</a></td></tr>
+          <tr><td class="step">M2.4</td><td><span class="badge sim">训练窗口真实回放 + 真实MuJoCo闭环新画面</span></td><td>①--live-window训练时看真实MuJoCo数据回放+epoch/loss；②训练ClockedSkillPolicy（状态23+时钟）200ep×3seed，从home无暖启动每25步选技能</td><td>训练val_acc99.95%；<strong>从home真闭环9/9成功</strong>：平均60.11决策、抬高6.27cm、8接触、xy≈0、暖启动0；跑满90决策9/9最终10.57cm。行为克隆+时钟，非JEPA/像素</td><td><a href="../../reports/training_live_window_screenshot.png">训练窗口截图</a>·<a href="../../reports/m2_4_skill_policy_from_home_seed0.gif">从home GIF</a>·<a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">报告</a>·<a href="index.html#m24">总览</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–i没有做新物理仿真。M2.3是第一个模型选动作的新物理仿真：状态输入、脚本暖启动、4个固定候选；不是从home的通用规划器，也不是像素路线。</p>
+    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–i没有做新物理仿真。M2.3是状态模型从暖启动后的真实闭环；M2.4先加入训练实况窗口（真实训练数据回放），再训练带时钟行为克隆策略从home无暖启动真实闭环9/9。二者都不是RGB/通用规划器/真机。</p>
   </section>
 
   <section class="panel">
     <h2>“没有做/没有证明”的边界</h2>
     <ul>
       <li>没有学习控制抓取成功率；M2.1的10/10是脚本基线。</li>
-      <li>M2.3只完成“状态模型+脚本暖启动+4固定候选”的窄闭环试点；没有从初始home自主规划、没有RGB像素规划、没有更复杂任务/扰动；没有把任何未达标像素模型接规划器。</li>
+      <li>M2.3是“状态模型+脚本暖启动+4固定候选”；M2.4是从home的真实闭环，但它是带时钟的行为克隆策略（模仿老师时序）不是JEPA世界模型打分/不是RGB；没有更复杂任务/扰动/新物体泛化/真机；没有把未达标像素模型接规划器。</li>
       <li>没有真机/真实相机/ROS2/M3/M4；不买硬件。</li>
       <li>M2.2e–i像素物理接地“探针可读”≠动作预测准确；按预写双标准仍未达标，不能夸成成功。</li>
     </ul>

@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m23">↓ 最新 M2.3 状态模型真实闭环</a>
+  <a href="#m24">↓ 最新 M2.4 训练实况窗口+从home技能策略</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.3 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.4 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.3 状态模型真实闭环</h2>
+        <h2>M1 PASS · M2.4 训练实况窗口 + 从home技能策略</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.3 状态模型真实闭环：暖启动后模型评分选动作，主规则9/9真实抓取成功</h2>
+        <h2 id="status-limit-title">M2.4 训练实况窗口 + 带时钟技能策略：真实窗口边训边看；从home无暖启动9/9真实抓取成功</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.3（试点）</h2><span class="badge">17个里程碑 · 包含第一段真实模型闭环</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.4</h2><span class="badge">18个里程碑 · 训练窗口+从home学习策略</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -291,6 +291,16 @@
               <div class="step-links"><a href="#m23">看 M2.3 真实闭环回放GIF、逐决策分数、稳健性与边界 ↓</a><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3 报告</a><a href="../../reports/M2_3_受控闭环协议.md">预写协议</a></div>
             </div>
             <span class="pill explore">真实闭环 · 9/9主规则成功</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.4</strong><small>训练实况窗口+从home学习策略</small></div>
+            <div>
+              <h3>训练时真的能看到MuJoCo窗口；新训练的带时钟技能策略从home无暖启动也能抓</h3>
+              <p><b>本轮两件事：</b>①训练实况窗口：<code>--live-window</code>启动真实MuJoCo桌面窗口，回放训练数据里的真实轨迹，同时显示实时epoch/loss/val_acc；明确标注“数据回放、不是模型在训练中控制机械臂”。CUA真实截图见下方。②下一步模型训练：20,228参数的<code>ClockedSkillPolicy</code>（状态+内部时钟）200epochs×3seed，验证准确率99.95%；<b>从初始home位置、无脚本暖启动</b>每25步自选hover/descend/close/lift并真执行→重读→再选：主规则<b>9/9真实成功</b>，平均60.11次决策、真实抬高<b>6.27cm</b>、8对接触、xy≈0；跑满90决策9/9最终10.57cm。它是行为克隆技能策略，<b>不是JEPA世界模型规划器、不是RGB</b>；时钟是手给输入，不能吹成完全自主。</p>
+              <div class="step-links"><a href="#m24">看训练实况窗口截图、从home真实GIF、9次表与边界 ↓</a><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4报告</a><a href="../../reports/M2_4_技能策略实验方案.md">预写方案</a></div>
+            </div>
+            <span class="pill explore">窗口已验收 · 从home 9/9</span>
           </article>
         </div>
       </section>
@@ -509,6 +519,33 @@
         <div class="doc-links"><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3完整报告</a><a href="../../reports/M2_3_受控闭环协议.md">预写协议</a><a href="../../reports/m2_3_state_mpc_seed0.gif">真实闭环GIF</a><a href="../../reports/m2_3_state_mpc_results.json">主结果JSON</a><a href="../../reports/m2_3_full_horizon_results.json">跑满8/9诊断</a><a href="../../reports/m2_3_sticky_full_horizon_results.json">事后粘滞9/9</a><a href="../../reports/m2_3_replay_meta.json">GIF元数据</a></div>
       </section>
 
+      <section class="panel" id="m24" aria-labelledby="m24-title">
+        <div class="panel-head"><h2 id="m24-title">M2.4 训练实况窗口 + 带时钟技能策略：训练时真的看MuJoCo；策略从home无暖启动9/9真实抓取</h2><span class="badge">真实viewer截图 · 新策略训练200ep×3seed · 不是JEPA世界模型/不是RGB</span></div>
+        <p class="intro"><b>第一件事——训练实况窗口：</b><code>train_m2_4_skill_policy.py --live-window</code> 在训练运行时打开真正的MuJoCo桌面viewer，循环回放一条被训练的真实轨迹（dataset seed1000），窗口实时叠加当前 <code>EPOCH / 200</code>、seed、<code>loss</code>、<code>val_acc</code>。窗口底部明确标注“真实训练数据回放、不是模型在梯度下降时控制机械臂”。机械臂运动的画面是MuJoCo真实轨迹回放；训练本身仍是离线监督，不是在线强化学习。</p>
+        <div class="grid" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start">
+          <a href="../../reports/training_live_window_screenshot.png"><img src="../../reports/training_live_window_screenshot.png" alt="实际MuJoCo训练实况窗口：TRAINING LIVE EPOCH 11/200 seed1 loss0.1079 val_acc96.7%，画面是真实机械臂/夹爪/方块，底部标注真实数据回放不是模型控制" style="width:100%;border-radius:12px;border:1px solid #24415a"></a>
+          <div>
+            <div class="callout"><b>窗口验收（真实桌面截图）：</b>截图时看到 <code>EPOCH 11/200 seed 1 loss 0.1079 val_acc 96.7%</code>，画面为真实MuJoCo机械臂、夹爪和橙色方块；底部声明 <code>REAL DATA REPLAY ... NOT model-controlled during gradient descent</code>。截图来自CUA实际窗口，不是合成图。</div>
+            <div class="callout"><b>训练耗时：</b>3个seed×200epochs共 <b id="m24-train-wall">—</b>s墙钟（CPU）；窗口另保留25s供观察，含停留总进程37.1s。窗口文字曾出现顶栏重叠，已修为单行并通过第二次截图确认。</div>
+            <div class="small">窗口怎么用：运行带 <code>--live-window</code> 的训练；训练完窗口保留 <code>--linger-seconds</code> 秒后自动关，0=等你关。窗口是真实训练数据回放，不是模型开车。</div>
+          </div>
+        </div>
+        <h3 style="margin:16px 0 6px">第二件事——M2.4模型训练：从状态+示范学“什么时候做什么”</h3>
+        <p>策略基线 <code>ClockedSkillPolicy</code>：输入23维真实状态+<strong>内部时钟 t/90</strong>（1维）→24维；小MLP 24→128→128→4，输出4个候选技能 <code>hover/descend/close/lift</code>；用M2.2a示范的阶段标签做监督（hover/descend/close/lift），3个seed、200epochs、batch256、Adam1e-3。参数量20,228。它是<strong>带时钟的行为克隆策略</strong>，不是JEPA世界模型；状态世界模型权重没更新。val准确率只是“分类像不像老师”，真正要看从home的实际MuJoCo闭环。</p>
+        <div class="table-wrap"><table><thead><tr><th>策略seed</th><th>val准确率↑</th><th>final val loss↓</th><th>参数量</th><th>训练时间</th></tr></thead><tbody id="m24-train-table"></tbody></table></div>
+        <h3 style="margin:16px 0 6px">从初始HOME出发，无脚本暖启动：真实MuJoCo闭环主结果（成功即停）</h3>
+        <div class="grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start">
+          <div>
+            <div class="callout"><b>真实成功：</b><b id="m24-success">—</b>（3策略seed×3场景seed）<br>平均策略决策 <b id="m24-decisions">—</b> 次；真实抬高 <b id="m24-gain">—</b>cm；接触 <b id="m24-contacts">—</b> 对；水平误差≈<b id="m24-xy">—</b>cm。<br><strong>暖启动步数 = <b id="m24-warm">—</b></strong>：从第一帧起就是刚训练的策略在选动作。</div>
+            <div class="callout"><b>它选出的动作序列（3个seed一致，1次多一步close）：</b><span id="m24-seq">—</span>。每一步真的在MuJoCo执行25物理步→重读状态→时钟+1→再选；没有脚本前缀。成功后按主规则停；若不停跑满90决策，<b id="m24-full">—</b>仍成功、最终抬高约10.57cm、8对接触。</div>
+          </div>
+          <a href="../../reports/m2_4_skill_policy_from_home_seed0.gif"><img src="../../reports/m2_4_skill_policy_from_home_seed0.gif" alt="M2.4从home无暖启动的学习策略真实回放：策略逐决策选择hover/descend/close/lift并抬起方块" style="width:100%;border-radius:12px;border:1px solid #24415a"></a>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>策略seed</th><th>场景seed</th><th>成功</th><th>策略决策数</th><th>选择序列</th><th>真实抬高cm</th><th>接触对</th><th>真实总步</th></tr></thead><tbody id="m24-runs-table"></tbody></table></div>
+        <div class="callout warn"><b>边界（大白话）：</b>①窗口里的机械臂是训练数据真实回放，不是模型在训练中控制；②M2.4能从此home自主完成抓取，是因为它<strong>模仿脚本老师的时序</strong>，并且我们给了它一个“现在是第几步”的<strong>时钟输入</strong>；没有时钟的状态策略会一直hover卡住。③只一个方块、3个场景、4固定候选，无扰动/新物体泛化/真机；不是JEPA模型预测打分、不是像素路线，也还是没到“看真实世界自己判断”的最终目标。④它补上/对照了M2.3的脚本暖启动，但M2.3的世界模型路线仍是独立的温启动试点。</div>
+        <div class="doc-links"><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4完整报告</a><a href="../../reports/M2_4_技能策略实验方案.md">预写方案</a><a href="../../reports/m2_4_skill_policy_results.json">训练结果JSON</a><a href="../../reports/m2_4_policy_closed_loop_results.json">从home闭环主结果</a><a href="../../reports/m2_4_policy_full_horizon_results.json">跑满90决策</a><a href="../../reports/m2_4_skill_policy_from_home_seed0.gif">从home真实GIF</a><a href="../../reports/training_live_window_screenshot.png">训练窗口截图</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -519,14 +556,14 @@
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：已推进到 M2.3 状态模型真实闭环试点——主规则9/9真实成功</h2><span class="badge">2026-12-27 · 第一次模型选动作的真实新仿真</span></div>
-        <p class="intro">2026-12-27完成<strong>M2.3状态潜模型真实闭环试点</strong>：固定脚本先暖启动1100步把张开的夹爪移到方块两侧；之后冻结状态模型每25个物理步在 hover/descend/close/lift 四个候选里，按预测方块z选最高并真的在MuJoCo执行→重新观察→再选。按“达到真实成功即停”预写主规则：<strong>9/9真实成功</strong>，每次4次决策全选lift，方块真实抬高5.25cm、8对接触、水平误差≈0，总1200步（1100步是脚本暖启动，不是模型选的）。继续跑满46决策的次要检查8/9（1组近平分选hover掉块）；事后0.2cm粘滞补丁9/9跑满、最终6.16cm。这是状态输入的窄试点，不是RGB/通用规划器；像素路线仍未达标。</p>
+        <div class="panel-head"><h2 id="closing-title">最新状态：M2.4 训练实况窗口已验收 + 从home无暖启动技能策略9/9真实抓取</h2><span class="badge">2026-12-27 · 训练窗口 + 下一步策略训练</span></div>
+        <p class="intro">2026-12-27完成<strong>M2.4</strong>：①训练实况窗口（--live-window）在模型训练时打开真正的MuJoCo viewer，循环回放训练数据seed1000的真实轨迹并实时显示epoch/loss/val_acc；CUA真实截图显示EPOCH 11/200 seed1 loss0.1079 val_acc96.7%；底部明确标注“数据回放，不是模型在训练中控制”。②下一步训练ClockedSkillPolicy（状态23+时钟t/90→24，MLP20,228参数，200epochs×3seed），验证准确率99.95%；<strong>从初始home位置、没有脚本暖启动</strong>，每25物理步选hover/descend/close/lift并真执行→重读状态→再选：主规则<strong>9/9真实成功</strong>、平均60.11决策、真实抬高6.27cm、8对接触、xy≈0；跑满90决策9/9最终10.57cm。它是带时钟的行为克隆技能策略，<strong>不是JEPA世界模型规划器、不是RGB/真机</strong>；时钟是手给输入，不能吹成完全自主。</p>
         <div class="notyet">
-          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo逐帧GIF（含新M2.3闭环GIF）、模型实验室、M0→M2.3项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
-          <div><b>尚未完成：</b>M2.3只是状态输入、脚本暖启动、4固定候选的窄试点；没有从home自主规划/更复杂任务/扰动/真机；没有同时兼顾物理可读+动作预测的像素模型；M3/M4/ROS2未开始。主9/9成功即停，继续跑满有1/9近平分不稳（粘滞事后补丁9/9）。</div>
-          <div><b>接下来建议：</b>逐步缩短/替换脚本暖启动，让模型自己选接近/下降；在新场景预写验证粘滞/更稳评分；把像素目标重新设计（如直接从图像监督下一qpos/状态蒸馏/更多数据视角）。不要把状态闭环成绩冒充像素模型。</div>
+          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo闭环GIF、训练实况窗口截图、模型实验室、M0→M2.4项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
+          <div><b>尚未完成：</b>M2.4只是状态+时钟、4固定候选、一个物体/3场景的模仿策略，不是自主JEPA规划/像素路线/真机；没有新物体/扰动泛化、没有M3/M4/ROS2；M2.3/2.4的主9/9均为窄试点，不能声称真实世界自主抓取。</div>
+          <div><b>接下来建议：</b>验证/缩短对时钟的依赖，做无时钟记忆/闭环策略；把JEPA状态模型预测打分与技能策略结合；像素路线重设计（直接监督下一qpos/状态蒸馏/更多数据）。不要把行为克隆/暖启动当通用规划。</div>
         </div>
-        <div class="doc-links"><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3状态闭环报告（最新）</a><a href="../../reports/M2_3_受控闭环协议.md">M2.3预写协议</a><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i报告</a><a href="../../reports/项目收尾总结.md">2026-12-26收尾总结（历史）</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
+        <div class="doc-links"><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4训练窗口与技能策略报告（最新）</a><a href="../../reports/M2_4_技能策略实验方案.md">M2.4预写方案</a><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3状态闭环报告</a><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
       </section>
     </main>
 
@@ -687,6 +724,20 @@
       $("m23-xy").textContent = m23.mean_final_xy_error_cm.toFixed(4);
       $("m23-steps").textContent = one23.total_physics_steps;
       $("m23-choices").textContent = `${one23.model_decisions}次决策全选 ${one23.choice_sequence.join("→")}（9/9序列一致）`;
+      const t24 = D.m24.train, c24 = D.m24.closed_loop, f24 = D.m24.full_horizon;
+      const c24one = c24.results[0];
+      const rle24 = (seq) => { const out = []; let i = 0; while (i < seq.length) { let j = i; while (j < seq.length && seq[j] === seq[i]) j++; out.push(`${seq[i]}×${j - i}`); i = j; } return out.join(" → "); };
+      $("status-limit-title").textContent = "M2.4 训练实况窗口 + 带时钟技能策略：训练时真的看MuJoCo；从home无暖启动9/9真实抓取";
+      $("status-limit").textContent = `M2.4 首先新增训练实况窗口：--live-window打开真MuJoCo桌面viewer，循环回放训练数据seed1000的真实轨迹并实时显示epoch/loss/val_acc，明确标注回放不是模型控制；CUA截图显示EPOCH 11/200 seed1 loss0.1079 val_acc96.7%。随后训练ClockedSkillPolicy（状态23+时钟t/90→MLP20,228参数）200epochs×3seed，val准确率99.95%。从初始home位置、无脚本暖启动每25步选hover/descend/close/lift并真执行→重读→再选：主规则9/9真实成功，平均60.11决策、真实抬高6.27cm、8对接触、xy≈0；跑满90决策9/9最终10.57cm。该策略是行为克隆+时钟，非JEPA规划器/非RGB/非真机。`;
+      $("m24-train-wall").textContent = t24.training_wall_seconds_total.toFixed(2);
+      $("m24-success").textContent = `${c24.successes}/${c24.num_runs}`;
+      $("m24-decisions").textContent = c24.mean_decisions.toFixed(1);
+      $("m24-gain").textContent = c24.mean_final_gain_cm.toFixed(2);
+      $("m24-contacts").textContent = c24one.final.finger_cube_contacts;
+      $("m24-xy").textContent = c24.mean_final_xy_error_cm.toFixed(4);
+      $("m24-warm").textContent = c24.warm_start_steps;
+      $("m24-seq").textContent = rle24(c24one.choice_sequence);
+      $("m24-full").textContent = `${f24.successes}/${f24.num_runs}`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -797,6 +848,18 @@
         const tr = document.createElement("tr"); const pz = d.probe.aggregated["pixel:action_predicted"]; const trn = d.train;
         tr.innerHTML = `<td class="mono">${name}</td><td>${change}</td><td>${trn.mean_action_nmse.toFixed(6)}</td><td>${trn.mean_persistence_target_nmse.toFixed(6)}</td><td>${trn.mean_ignore_action_nmse.toFixed(6)}</td><td class="good">${pz.mean_r2.toFixed(3)}</td><td>${pz.r2_mean[2].toFixed(3)} / ${pz.rmse_display_mean[2].toFixed(2)}cm</td><td>未达标</td>`;
         ghBody.appendChild(tr);
+      });
+      const m24trainBody = $("m24-train-table");
+      t24.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.seed}</td><td class="good">${(row.val_accuracy*100).toFixed(2)}%</td><td>${row.final_val_loss.toFixed(4)}</td><td>${row.params}</td><td>${row.train_seconds.toFixed(2)} s</td>`;
+        m24trainBody.appendChild(tr);
+      });
+      const m24runsBody = $("m24-runs-table");
+      c24.results.forEach((run) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${run.policy_seed}</td><td>${run.target_seed}</td><td class="good">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${rle24(run.choice_sequence)}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td><td>${run.total_physics_steps}</td>`;
+        m24runsBody.appendChild(tr);
       });
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {

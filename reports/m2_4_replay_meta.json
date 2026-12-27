@@ -1,0 +1,438 @@
+{
+  "policy_seed": 0,
+  "target_seed": 0,
+  "gif": "reports/m2_4_skill_policy_from_home_seed0.gif",
+  "frames": 62,
+  "size": [
+    480,
+    360
+  ],
+  "gif_bytes": 1067279,
+  "warm_start_steps": 0,
+  "success": true,
+  "decisions": [
+    {
+      "decision": 1,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.18869696026998922,
+      "contacts": 0
+    },
+    {
+      "decision": 2,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1294663568252183,
+      "contacts": 0
+    },
+    {
+      "decision": 3,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12080157222366106,
+      "contacts": 0
+    },
+    {
+      "decision": 4,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12013649537539056,
+      "contacts": 0
+    },
+    {
+      "decision": 5,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010262800657562,
+      "contacts": 0
+    },
+    {
+      "decision": 6,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010234698597994,
+      "contacts": 0
+    },
+    {
+      "decision": 7,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010253444689964,
+      "contacts": 0
+    },
+    {
+      "decision": 8,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256255802834,
+      "contacts": 0
+    },
+    {
+      "decision": 9,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256522560353,
+      "contacts": 0
+    },
+    {
+      "decision": 10,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256540792089,
+      "contacts": 0
+    },
+    {
+      "decision": 11,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201025654218181,
+      "contacts": 0
+    },
+    {
+      "decision": 12,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542299355,
+      "contacts": 0
+    },
+    {
+      "decision": 13,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201025654263832,
+      "contacts": 0
+    },
+    {
+      "decision": 14,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201025654353198,
+      "contacts": 0
+    },
+    {
+      "decision": 15,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543057984,
+      "contacts": 0
+    },
+    {
+      "decision": 16,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543453987,
+      "contacts": 0
+    },
+    {
+      "decision": 17,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543461412,
+      "contacts": 0
+    },
+    {
+      "decision": 18,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543074985,
+      "contacts": 0
+    },
+    {
+      "decision": 19,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543674644,
+      "contacts": 0
+    },
+    {
+      "decision": 20,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543134104,
+      "contacts": 0
+    },
+    {
+      "decision": 21,
+      "choice": "hover",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256543330891,
+      "contacts": 0
+    },
+    {
+      "decision": 22,
+      "choice": "hover",
+      "prob": 0.9999998807907104,
+      "actual_after_gain_cm": -0.1201025654357514,
+      "contacts": 0
+    },
+    {
+      "decision": 23,
+      "choice": "hover",
+      "prob": 0.9999963045120239,
+      "actual_after_gain_cm": -0.12010256543047715,
+      "contacts": 0
+    },
+    {
+      "decision": 24,
+      "choice": "hover",
+      "prob": 0.9998952150344849,
+      "actual_after_gain_cm": -0.12010256543648068,
+      "contacts": 0
+    },
+    {
+      "decision": 25,
+      "choice": "hover",
+      "prob": 0.9970692992210388,
+      "actual_after_gain_cm": -0.12010256543222853,
+      "contacts": 0
+    },
+    {
+      "decision": 26,
+      "choice": "hover",
+      "prob": 0.9255006909370422,
+      "actual_after_gain_cm": -0.12010256543220077,
+      "contacts": 0
+    },
+    {
+      "decision": 27,
+      "choice": "descend",
+      "prob": 0.6775348782539368,
+      "actual_after_gain_cm": -0.12010256542620834,
+      "contacts": 0
+    },
+    {
+      "decision": 28,
+      "choice": "descend",
+      "prob": 0.9999865293502808,
+      "actual_after_gain_cm": -0.1201025654243619,
+      "contacts": 0
+    },
+    {
+      "decision": 29,
+      "choice": "descend",
+      "prob": 0.9999971389770508,
+      "actual_after_gain_cm": -0.12010256542429182,
+      "contacts": 0
+    },
+    {
+      "decision": 30,
+      "choice": "descend",
+      "prob": 0.9999997615814209,
+      "actual_after_gain_cm": -0.12010256541936382,
+      "contacts": 0
+    },
+    {
+      "decision": 31,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542295886,
+      "contacts": 0
+    },
+    {
+      "decision": 32,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542731162,
+      "contacts": 0
+    },
+    {
+      "decision": 33,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542506134,
+      "contacts": 0
+    },
+    {
+      "decision": 34,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256541996125,
+      "contacts": 0
+    },
+    {
+      "decision": 35,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542590719,
+      "contacts": 0
+    },
+    {
+      "decision": 36,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542691194,
+      "contacts": 0
+    },
+    {
+      "decision": 37,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542254807,
+      "contacts": 0
+    },
+    {
+      "decision": 38,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542240583,
+      "contacts": 0
+    },
+    {
+      "decision": 39,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542635753,
+      "contacts": 0
+    },
+    {
+      "decision": 40,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12010256542614312,
+      "contacts": 0
+    },
+    {
+      "decision": 41,
+      "choice": "descend",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201025654209327,
+      "contacts": 0
+    },
+    {
+      "decision": 42,
+      "choice": "descend",
+      "prob": 0.9999973773956299,
+      "actual_after_gain_cm": -0.12010256542348483,
+      "contacts": 0
+    },
+    {
+      "decision": 43,
+      "choice": "descend",
+      "prob": 0.9996931552886963,
+      "actual_after_gain_cm": -0.1201025654277342,
+      "contacts": 0
+    },
+    {
+      "decision": 44,
+      "choice": "descend",
+      "prob": 0.962347149848938,
+      "actual_after_gain_cm": -0.12010256542284159,
+      "contacts": 0
+    },
+    {
+      "decision": 45,
+      "choice": "close",
+      "prob": 0.835507333278656,
+      "actual_after_gain_cm": -0.12010285178562646,
+      "contacts": 8
+    },
+    {
+      "decision": 46,
+      "choice": "close",
+      "prob": 0.999984622001648,
+      "actual_after_gain_cm": -0.12013324231778255,
+      "contacts": 8
+    },
+    {
+      "decision": 47,
+      "choice": "close",
+      "prob": 0.9999924898147583,
+      "actual_after_gain_cm": -0.12014090750104012,
+      "contacts": 8
+    },
+    {
+      "decision": 48,
+      "choice": "close",
+      "prob": 0.9999998807907104,
+      "actual_after_gain_cm": -0.12013977883521404,
+      "contacts": 8
+    },
+    {
+      "decision": 49,
+      "choice": "close",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201378573456445,
+      "contacts": 8
+    },
+    {
+      "decision": 50,
+      "choice": "close",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201360411738496,
+      "contacts": 8
+    },
+    {
+      "decision": 51,
+      "choice": "close",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201343140337631,
+      "contacts": 8
+    },
+    {
+      "decision": 52,
+      "choice": "close",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.12013267531650468,
+      "contacts": 8
+    },
+    {
+      "decision": 53,
+      "choice": "close",
+      "prob": 1.0,
+      "actual_after_gain_cm": -0.1201311211108197,
+      "contacts": 8
+    },
+    {
+      "decision": 54,
+      "choice": "close",
+      "prob": 0.9999997615814209,
+      "actual_after_gain_cm": -0.12012964710516674,
+      "contacts": 8
+    },
+    {
+      "decision": 55,
+      "choice": "close",
+      "prob": 0.9999955892562866,
+      "actual_after_gain_cm": -0.12012824917044529,
+      "contacts": 8
+    },
+    {
+      "decision": 56,
+      "choice": "close",
+      "prob": 0.9998965263366699,
+      "actual_after_gain_cm": -0.12012692338327566,
+      "contacts": 8
+    },
+    {
+      "decision": 57,
+      "choice": "close",
+      "prob": 0.9971622824668884,
+      "actual_after_gain_cm": -0.12012566602153038,
+      "contacts": 8
+    },
+    {
+      "decision": 58,
+      "choice": "close",
+      "prob": 0.9195003509521484,
+      "actual_after_gain_cm": -0.12012447355486608,
+      "contacts": 8
+    },
+    {
+      "decision": 59,
+      "choice": "lift",
+      "prob": 0.7428407073020935,
+      "actual_after_gain_cm": 3.1173727799082402,
+      "contacts": 8
+    },
+    {
+      "decision": 60,
+      "choice": "lift",
+      "prob": 0.9999997615814209,
+      "actual_after_gain_cm": 6.2685630755260044,
+      "contacts": 8
+    }
+  ],
+  "final_gain_cm": 6.2685630755260044,
+  "final_contacts": 8,
+  "note": "Actual MuJoCo execution from home; learned clocked behavior-cloning policy chooses 4 candidate skills every 25 physics steps. No scripted warm-start. Not JEPA planner."
+}

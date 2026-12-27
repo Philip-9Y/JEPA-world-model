@@ -1,0 +1,234 @@
+{
+  "stage": "M2.4",
+  "scope": "clocked behavior-cloning skill policy baseline (NOT JEPA world model; NOT from pixels)",
+  "data": "experiments/m2_sim/data/m2_2_trajectories.npz",
+  "config": {
+    "epochs": 200,
+    "batch_size": 256,
+    "hidden": 128,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "cross entropy",
+    "input": [
+      "state(qpos+qvel,23) standardized on train",
+      "decision clock t/90 standardized on train"
+    ],
+    "classes": [
+      "hover",
+      "descend",
+      "close",
+      "lift"
+    ],
+    "phase_label_map": {
+      "approach": 0,
+      "descend": 1,
+      "close": 2,
+      "lift": 3,
+      "hold": 3
+    },
+    "train_transitions": 4320,
+    "val_transitions": 1440,
+    "device": "cpu"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 200,
+      "hidden": 128,
+      "params": 20228,
+      "trainable_params": 20228,
+      "val_accuracy": 0.9993055462837219,
+      "final_val_loss": 0.010711196810007095,
+      "per_class": {
+        "hover": {
+          "correct": 416,
+          "total": 416,
+          "accuracy": 1.0
+        },
+        "descend": {
+          "correct": 288,
+          "total": 288,
+          "accuracy": 1.0
+        },
+        "close": {
+          "correct": 223,
+          "total": 224,
+          "accuracy": 0.9955357142857143
+        },
+        "lift": {
+          "correct": 512,
+          "total": 512,
+          "accuracy": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          416,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          288,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          223,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          512
+        ]
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_4_clock_skill_policy_seed0.pt",
+      "checkpoint_bytes": 84557,
+      "checkpoint_sha256": "896fa0cc49ebd19aa696e3ffd9d6d210c4f4f7df217f62a12bbe7073618cb469",
+      "train_seconds": 3.221120599999267
+    },
+    {
+      "seed": 1,
+      "epochs": 200,
+      "hidden": 128,
+      "params": 20228,
+      "trainable_params": 20228,
+      "val_accuracy": 1.0,
+      "final_val_loss": 0.010944553650915623,
+      "per_class": {
+        "hover": {
+          "correct": 416,
+          "total": 416,
+          "accuracy": 1.0
+        },
+        "descend": {
+          "correct": 288,
+          "total": 288,
+          "accuracy": 1.0
+        },
+        "close": {
+          "correct": 224,
+          "total": 224,
+          "accuracy": 1.0
+        },
+        "lift": {
+          "correct": 512,
+          "total": 512,
+          "accuracy": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          416,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          288,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          224,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          512
+        ]
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_4_clock_skill_policy_seed1.pt",
+      "checkpoint_bytes": 84557,
+      "checkpoint_sha256": "b20b64a5e021e35a0849cb07ac820e17eb135ddfd88f5cdc9f55c889fb922aad",
+      "train_seconds": 3.135346600000048
+    },
+    {
+      "seed": 2,
+      "epochs": 200,
+      "hidden": 128,
+      "params": 20228,
+      "trainable_params": 20228,
+      "val_accuracy": 0.9993055462837219,
+      "final_val_loss": 0.01120063103735447,
+      "per_class": {
+        "hover": {
+          "correct": 416,
+          "total": 416,
+          "accuracy": 1.0
+        },
+        "descend": {
+          "correct": 288,
+          "total": 288,
+          "accuracy": 1.0
+        },
+        "close": {
+          "correct": 224,
+          "total": 224,
+          "accuracy": 1.0
+        },
+        "lift": {
+          "correct": 511,
+          "total": 512,
+          "accuracy": 0.998046875
+        }
+      },
+      "confusion_matrix": [
+        [
+          416,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          288,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          224,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          511
+        ]
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_4_clock_skill_policy_seed2.pt",
+      "checkpoint_bytes": 84557,
+      "checkpoint_sha256": "8b0f962e0aeef24dcdcd5808f58187b3360fb14dbdb6f6fe0aabb275d88ed4ec",
+      "train_seconds": 3.1217859999997017
+    }
+  ],
+  "mean_val_accuracy": 0.9995370308558146,
+  "training_wall_seconds_total": 12.037705700000515,
+  "total_process_seconds_with_linger": 37.09267960000034,
+  "live_window": {
+    "used": true,
+    "replay_seed": 1000,
+    "linger_seconds": 25.0,
+    "note": "viewer replays a real saved training trajectory; arm motion is NOT model-controlled during gradient descent"
+  },
+  "note": "Exploratory follow-up after M2.3. Clock feature is essential for time-based demonstrator phase switches. Policy success must be tested in actual MuJoCo closed loop; high val accuracy alone is not control success."
+}
