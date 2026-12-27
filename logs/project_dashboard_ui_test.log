@@ -1,9 +1,11 @@
-PASS | status says M2.2g/h/i all three structural attempts not met; numbers included | M2.2g/h/i 结构改进：物理可读仍高，动作预测仍差于persistence/ignore，三种都未达标
-PASS | timeline has 16 milestones ending M2.2i | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i
-PASS | combined table has 3 rows with exact g/h/i metrics | [["M2.2g","加宽预测器 hidden64→256；current-only λ1；联合20ep","0.002947","0.001553","0.001464","0.893","0.848 / 1.69cm","未达标"],["M2.2h","冻结encoder/target；直接预测器hidden256；200ep","0.003104","0.001637","0.001596","0.907","0.877 / 1.51cm","未达标"],["M2.2i","冻结encoder/target；persistence残差hidden128；200ep","0.002990","0.001637","0.001606","0.907","0.874 / 1.52cm","未达标"]]
-PASS | closing updated to M2.2i and all three not met | 最新状态：已推进到 M2.2i——三种结构改进仍未达标
-PASS | old M2.2f train3 / M2.2e train3+probe8 / M2.2d overall6+vars8 intact | 3/3/8/6/8
-PASS | links to g/h/i report, three plans and three result JSONs | hrefs=130
-PASS | embedded g/h/i data real: 3 seeds, all flags false, probe R² .893/.907/.907
-PASS | evidence ledger now has 17 step rows through M2.2i | rows=17
-SUMMARY: 8/8 M2.2g/h/i-dashboard checks passed
+PASS | status says M2.3 state model real closed loop 9/9 actual success | M2.3 状态模型真实闭环：脚本暖启动后，模型每25步评分选动作；主规则 9/9 真实抓取成功
+PASS | timeline has 17 milestones ending M2.3 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3
+PASS | summary cards: 9/9,4 decisions,5.25cm,8 contacts,xy~0,1200 steps, choices 4 lift | 9/9 | 4 | 5.25 | 8 | 0.0000 | 1200 | 4次决策全选 lift→lift→lift→lift（9/9序列一致）
+PASS | runs table 9 rows all actual success; first row values | ["0","0","成功","4","lift→lift→lift→lift","5.25","1.1e-5","8","1200"]
+PASS | 4-step predicted scores table matches model seed0/targetseed0 | [["1","4.26","3.82","4.56","8.25","lift","-0.11","8"],["2","3.80","1.44","3.20","6.68","lift","2.18","8"],["3","7.74","4.70","5.67","9.26","lift","4.09","8"],["4","8.34","5.34","6.55","9.97","lift","5.25","8"]]
+PASS | real GIF loaded 480x360 | {"src":"../../reports/m2_3_state_mpc_seed0.gif","w":480,"h":360}
+PASS | closing updated M2.3 and caveats full8/9/sticky | 最新状态：已推进到 M2.3 状态模型真实闭环试点——主规则9/9真实成功
+PASS | links to report/protocol/GIF/main/full/sticky/replay; old tables retained | hrefs=141
+PASS | embedded data actual: main9/9, full8/9, sticky9/9; run choices/final values
+PASS | evidence ledger 18 rows with M2.3 real GIF section/new badge | rows=18 scrollHeight=18407
+SUMMARY: 10/10 M2.3-dashboard checks passed

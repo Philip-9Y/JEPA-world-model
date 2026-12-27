@@ -1,0 +1,11 @@
+device=cuda | warm-start=1100 steps | model decision/25 physics steps | max decisions=46 | candidates=('hover', 'descend', 'close', 'lift')
+model_seed=0 target_seed=0: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=0 target_seed=1: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=0 target_seed=2: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=1 target_seed=0: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=1 target_seed=1: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=1 target_seed=2: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=2 target_seed=0: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=2 target_seed=1: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+model_seed=2 target_seed=2: success=True decisions=46 choice_counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 46} final_gain=6.16cm xy_err=0.00cm contacts=8 reason=max_decisions
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_3_sticky_full_horizon_results.json | 9/9 success | wall=1.1s

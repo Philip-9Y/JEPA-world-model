@@ -47,11 +47,11 @@
     <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
     <a href="../../README.md">README</a>
   </nav>
-  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.2i（16步）</strong> · 所有数字来自真实运行/报告JSON</div>
+  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.3（17步，最新为状态模型真实闭环试点）</strong> · 所有数字来自真实运行/报告JSON</div>
   <h1>实况台账：<span>每一步真的跑了什么</span></h1>
   <p class="lede">这张表区分三件事：①<strong>真实物理仿真</strong>有没有新跑、并有没有可看的真实画面；②<strong>模型/数据实际运行</strong>（训练、评估、探针）用了什么；③<strong>网站是否已更新</strong>。避免把“训练/评估”误当成新仿真，也不把没有新物理画面的步骤伪装成动画。</p>
 
-  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真集中在 <strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹</strong>。之后 <strong>M2.2b–M2.2i 没有新的机器人物理仿真</strong>——它们是在M2.2a真实保存的同一批MuJoCo轨迹上训练、评估、做线性物理探针和物理接地；每一步都有真实代码运行/结果JSON/网站更新，但没有新抓取动画。当前未做规划闭环。</div>
+  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真有：<strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹、M2.3 状态模型真实闭环试点</strong>。M2.3是固定脚本先暖启动1100步后，由状态模型每25个物理步评分选4个候选动作、真的在MuJoCo执行→重读状态→再选；有新的真实闭环GIF（非全自主、状态输入不是像素）。<strong>M2.2b–M2.2i 没有新物理仿真</strong>——只是M2.2a真实数据上的训练/评估/探针，没有新抓取动画。</div>
 
   <section class="panel">
     <div><span class="badge sim">真实 MuJoCo 仿真</span><span class="badge">实际运行 10 个 seed</span><span class="badge">网站已更新</span></div>
@@ -62,6 +62,20 @@
         <p>这是 <strong>MuJoCo 物理状态逐帧渲染</strong>的36帧循环GIF（480×360），不是手画。浅蓝底座、青/蓝两连杆、灰白手掌、粉红两指、橙色自由方块，有重力/摩擦/接触。</p>
         <p><strong>实际结果：</strong>seed0…9 共 <strong>10/10</strong> 成功，方块抬高约 <strong>10.57cm</strong>，最终8对手指-方块接触；但脚本是解析IK+固定相位+已知目标/对齐朝向，<strong>不是JEPA学习控制</strong>。</p>
         <div class="links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1报告</a><a href="../../reports/m2_1_results.json">结果JSON</a><a href="../../reports/M2_1_查看器操作指南.md">官方窗口操作指南</a><a href="index.html#m21">总览M2.1面板</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div><span class="badge sim">真实 MuJoCo 闭环</span><span class="badge">第一次模型选动作</span><span class="badge">主规则 9/9 成功</span></div>
+    <h2>最新：M2.3 状态潜模型真实闭环回放</h2>
+    <div class="grid">
+      <a href="../../reports/m2_3_state_mpc_seed0.gif"><img src="../../reports/m2_3_state_mpc_seed0.gif" alt="M2.3真实闭环：脚本暖启动1100步后模型每25步选择lift，真实方块被抬到5.25cm"></a>
+      <div>
+        <p><strong>前1100步是固定脚本暖启动（不是模型选的）</strong>：张开夹爪移到方块两侧。之后状态模型每25物理步看当前23维真实状态，给 <code>hover / descend / close / lift</code> 四个候选预测下一潜向量，再用train-only线性解码器读方块z，选最高分并真的在MuJoCo执行25步→重读状态→再选。</p>
+        <p><strong>预写主规则“真实成功即停”：9/9成功</strong>（3模型seed×3场景seed），每次4次决策全选<code>lift</code>，真实抬高5.25cm、8对接触、水平误差≈0，总1200步。GIF前段明确标注暖启动，后段逐决策显示4个候选预测z、选择与真实高度；最后一帧是物理引擎真实成功，不是合成。</p>
+        <p><strong>诚实边界：</strong>继续跑满46决策的次要检查8/9（1组近平分错选hover掉落）；事后0.2cm粘滞规则9/9跑满6.16cm（非预写、需新场景验证）。不是从home的通用规划器、不是RGB路线、只一个物体/3场景，无扰动/真机。</p>
+        <div class="links"><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3报告</a><a href="../../reports/M2_3_受控闭环协议.md">预写协议</a><a href="../../reports/m2_3_state_mpc_results.json">主结果JSON</a><a href="index.html#m23">总览M2.3面板</a></div>
       </div>
     </div>
   </section>
@@ -98,17 +112,18 @@
           <tr><td class="step">M2.2g</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>只加宽预测器hidden64→256，current-only λ1，3seeds联合20ep</td><td>探针R².893/zR².848；动作NMSE.002947>persistence.001553/ignore.001464→<strong>未达标</strong></td><td><a href="../../reports/M2_2ghi_结构改进结果报告.md">报告</a>·<a href="index.html#m22i">总览</a></td></tr>
           <tr><td class="step">M2.2h</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结M2.2f encoder，只训hidden256直接预测器200ep，3seeds</td><td>探针R².907/zR².877；动作.003104>persistence.001637/ignore.001596→<strong>未达标</strong></td><td><a href="../../reports/M2_2h_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
           <tr><td class="step">M2.2i</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>冻结encoder，训persistence残差预测器hidden128/200ep，3seeds</td><td>探针R².907/zR².874；动作.002990>persistence.001637/ignore.001606→<strong>未达标</strong></td><td><a href="../../reports/M2_2i_实验方案.md">方案</a>·<a href="index.html#m22i">总览</a></td></tr>
+          <tr><td class="step">M2.3</td><td><span class="badge sim">真实MuJoCo闭环新画面</span></td><td>脚本暖启动1100步后，状态模型每25物理步评分选动作，真执行→重读→再选；3模型×3场景</td><td><strong>主规则9/9真实成功</strong>：4次全选lift，抬高5.25cm、8接触、xy≈0；跑满8/9；事后粘滞补丁9/9。非RGB/通用规划器</td><td><a href="../../reports/m2_3_state_mpc_seed0.gif">真实GIF</a>·<a href="../../reports/M2_3_状态闭环试点报告.md">报告</a>·<a href="index.html#m23">总览</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–i没有做新物理仿真。下一步若要做新的真实仿真，应是在M2.3候选动作评分/闭环中让控制器或模型选择动作后实际执行并记录结果。</p>
+    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–i没有做新物理仿真。M2.3是第一个模型选动作的新物理仿真：状态输入、脚本暖启动、4个固定候选；不是从home的通用规划器，也不是像素路线。</p>
   </section>
 
   <section class="panel">
     <h2>“没有做/没有证明”的边界</h2>
     <ul>
       <li>没有学习控制抓取成功率；M2.1的10/10是脚本基线。</li>
-      <li>没有M2.3候选动作评分/执行→重观测→滚动规划闭环；没有把M2.2f接规划器。</li>
+      <li>M2.3只完成“状态模型+脚本暖启动+4固定候选”的窄闭环试点；没有从初始home自主规划、没有RGB像素规划、没有更复杂任务/扰动；没有把任何未达标像素模型接规划器。</li>
       <li>没有真机/真实相机/ROS2/M3/M4；不买硬件。</li>
       <li>M2.2e–i像素物理接地“探针可读”≠动作预测准确；按预写双标准仍未达标，不能夸成成功。</li>
     </ul>

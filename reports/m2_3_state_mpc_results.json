@@ -1,0 +1,1278 @@
+{
+  "stage": "M2.3-pilot",
+  "protocol": "reports/M2_3_受控闭环协议.md",
+  "scope": "state-input receding-horizon greedy candidate-scoring pilot; scripted approach+descend warm-start; not RGB policy or general planner",
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "target_seeds": [
+    0,
+    1,
+    2
+  ],
+  "candidate_names": [
+    "hover",
+    "descend",
+    "close",
+    "lift"
+  ],
+  "decision_physics_steps": 25,
+  "warm_start_physics_steps": 1100,
+  "max_decisions": 46,
+  "score": "predicted cube_z (cm) decoded from next latent via train-only ridge; deterministic argmax",
+  "success_criterion": "final cube lift >= 0.05m, final cube xy error to target <= 0.05m, >=1 finger-cube contact (same as M2.1)",
+  "num_runs": 9,
+  "successes": 9,
+  "success_rate": 1.0,
+  "mean_decisions": 4.0,
+  "mean_final_gain_cm": 5.250132798601221,
+  "mean_final_xy_error_cm": 8.393535154404717e-06,
+  "wall_seconds_total": 0.4968816999999035,
+  "results": [
+    {
+      "model_seed": 0,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 1.2411539955846874e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.692479,
+          0.241331,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 4.0297441052238254e-11,
+        "finger_right_m": -1.1979611667640755e-11,
+        "lift_m": -0.0012497882490587321
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132870493477,
+        "final_xy_error_m": 1.064644795710689e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6924789424051555,
+          0.2413310187708735,
+          0.08850132870493477
+        ],
+        "cube_z_cm": 8.850132870493477,
+        "finger_left_m": 0.02353117439170012,
+        "finger_right_m": 0.02353117170721438,
+        "lift_m": 0.09483226706855827
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            4.257712621530335,
+            3.824787559622131,
+            4.556949875826163,
+            8.247128683888395
+          ],
+          "pred_cube_z_gain_cm": [
+            0.6577126215303354,
+            0.22478755962213118,
+            0.9569498758261636,
+            4.647128683888395
+          ],
+          "chosen_pred_z_cm": 8.247128683888395,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895557264385,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.8005160670680174,
+            1.4396177331902036,
+            3.2006848829506684,
+            6.684963178359777
+          ],
+          "pred_cube_z_gain_cm": [
+            0.2005160670680177,
+            -2.160382266809796,
+            -0.3993151170493314,
+            3.0849631783597777
+          ],
+          "chosen_pred_z_cm": 6.684963178359777,
+          "actual_before_gain_cm": -0.10668895557264385,
+          "actual_after_gain_cm": 2.1788919949961536,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            7.740475400815286,
+            4.696329458692923,
+            5.665973600952554,
+            9.257638536790417
+          ],
+          "pred_cube_z_gain_cm": [
+            4.140475400815286,
+            1.0963294586929233,
+            2.065973600952554,
+            5.657638536790417
+          ],
+          "chosen_pred_z_cm": 9.257638536790417,
+          "actual_before_gain_cm": 2.1788919949961536,
+          "actual_after_gain_cm": 4.091994402688665,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            8.34398626651841,
+            5.335324035480019,
+            6.548546564702019,
+            9.968615170356475
+          ],
+          "pred_cube_z_gain_cm": [
+            4.7439862665184105,
+            1.7353240354800195,
+            2.9485465647020197,
+            6.368615170356476
+          ],
+          "chosen_pred_z_cm": 9.968615170356475,
+          "actual_before_gain_cm": 4.091994402688665,
+          "actual_after_gain_cm": 5.250132870493477,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.027960099999290833,
+      "warm_start_wall_seconds": 0.02233500000056665
+    },
+    {
+      "model_seed": 0,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228409,
+        "final_xy_error_m": 2.898936618013725e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.468134,
+          0.227096,
+          0.03479897434577159
+        ],
+        "cube_z_cm": 3.479897434577159,
+        "finger_left_m": 3.545266691020969e-13,
+        "finger_right_m": -3.0158604032309307e-14,
+        "lift_m": -0.001249788249172758
+      },
+      "final": {
+        "cube_z_gain_m": 0.0525013277796447,
+        "final_xy_error_m": 1.0482218914322911e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.46813373893499066,
+          0.22709592304802725,
+          0.0885013277796447
+        ],
+        "cube_z_cm": 8.85013277796447,
+        "finger_left_m": 0.023531179392586504,
+        "finger_right_m": 0.023531166712477354,
+        "lift_m": 0.09483226706352584
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.9677725710395144,
+            3.3666594261192313,
+            4.275647035497404,
+            8.058451471266972
+          ],
+          "pred_cube_z_gain_cm": [
+            0.36777257103951455,
+            -0.23334057388076854,
+            0.6756470354974043,
+            4.458451471266971
+          ],
+          "chosen_pred_z_cm": 8.058451471266972,
+          "actual_before_gain_cm": -0.1201025654228409,
+          "actual_after_gain_cm": -0.10668895556060487,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            5.5038116938362425,
+            3.3321496727252535,
+            4.186195160389163,
+            7.575342950436806
+          ],
+          "pred_cube_z_gain_cm": [
+            1.9038116938362424,
+            -0.2678503272747462,
+            0.5861951603891629,
+            3.975342950436806
+          ],
+          "chosen_pred_z_cm": 7.575342950436806,
+          "actual_before_gain_cm": -0.10668895556060487,
+          "actual_after_gain_cm": 2.178891950950797,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            10.081171846565958,
+            7.212113294649157,
+            7.775871460331141,
+            10.670952054306614
+          ],
+          "pred_cube_z_gain_cm": [
+            6.4811718465659585,
+            3.6121132946491574,
+            4.175871460331141,
+            7.070952054306614
+          ],
+          "chosen_pred_z_cm": 10.670952054306614,
+          "actual_before_gain_cm": 2.178891950950797,
+          "actual_after_gain_cm": 4.091994325042378,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            10.020882984380453,
+            7.131743256247031,
+            7.973360237804015,
+            10.831358932704681
+          ],
+          "pred_cube_z_gain_cm": [
+            6.4208829843804525,
+            3.531743256247031,
+            4.3733602378040155,
+            7.231358932704682
+          ],
+          "chosen_pred_z_cm": 10.831358932704681,
+          "actual_before_gain_cm": 4.091994325042378,
+          "actual_after_gain_cm": 5.25013277796447,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.007588200000100187,
+      "warm_start_wall_seconds": 0.02402079999956186
+    },
+    {
+      "model_seed": 0,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 3.4146438431034865e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.640492,
+          0.421625,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 1.7212127962157682e-10,
+        "finger_right_m": -5.552302858221422e-11,
+        "lift_m": -0.0012497882486633197
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132747345714,
+        "final_xy_error_m": 4.051938591784353e-08,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6404923367405507,
+          0.4216249669308291,
+          0.08850132747345714
+        ],
+        "cube_z_cm": 8.850132747345715,
+        "finger_left_m": 0.02353116596313942,
+        "finger_right_m": 0.023531180143925627,
+        "lift_m": 0.09483226706197771
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            5.677062111695635,
+            4.294279584019496,
+            5.3777237444910035,
+            9.442990605033682
+          ],
+          "pred_cube_z_gain_cm": [
+            2.0770621116956356,
+            0.6942795840194964,
+            1.7777237444910035,
+            5.842990605033681
+          ],
+          "chosen_pred_z_cm": 9.442990605033682,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895552345195,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            5.880317810330976,
+            3.182536562668398,
+            4.487104573208266,
+            8.594123432859229
+          ],
+          "pred_cube_z_gain_cm": [
+            2.2803178103309762,
+            -0.41746343733160207,
+            0.8871045732082666,
+            4.99412343285923
+          ],
+          "chosen_pred_z_cm": 8.594123432859229,
+          "actual_before_gain_cm": -0.10668895552345195,
+          "actual_after_gain_cm": 2.1788919364776906,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            9.080542601209771,
+            6.165594707683933,
+            6.702936408011665,
+            10.175160720816327
+          ],
+          "pred_cube_z_gain_cm": [
+            5.480542601209771,
+            2.565594707683934,
+            3.1029364080116646,
+            6.575160720816328
+          ],
+          "chosen_pred_z_cm": 10.175160720816327,
+          "actual_before_gain_cm": 2.1788919364776906,
+          "actual_after_gain_cm": 4.091994299400774,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            9.147838485872573,
+            6.338918369482009,
+            7.264168505710467,
+            10.671575932125151
+          ],
+          "pred_cube_z_gain_cm": [
+            5.547838485872573,
+            2.7389183694820094,
+            3.664168505710467,
+            7.0715759321251515
+          ],
+          "chosen_pred_z_cm": 10.671575932125151,
+          "actual_before_gain_cm": 4.091994299400774,
+          "actual_after_gain_cm": 5.250132747345714,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.006162800000311108,
+      "warm_start_wall_seconds": 0.02291090000016993
+    },
+    {
+      "model_seed": 1,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 1.2411539955846874e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.692479,
+          0.241331,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 4.0297441052238254e-11,
+        "finger_right_m": -1.1979611667640755e-11,
+        "lift_m": -0.0012497882490587321
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132870493477,
+        "final_xy_error_m": 1.064644795710689e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6924789424051555,
+          0.2413310187708735,
+          0.08850132870493477
+        ],
+        "cube_z_cm": 8.850132870493477,
+        "finger_left_m": 0.02353117439170012,
+        "finger_right_m": 0.02353117170721438,
+        "lift_m": 0.09483226706855827
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.267123505459437,
+            3.3804690240894018,
+            2.5480211882818944,
+            7.368147288610105
+          ],
+          "pred_cube_z_gain_cm": [
+            -0.3328764945405627,
+            -0.2195309759105979,
+            -1.0519788117181053,
+            3.7681472886101055
+          ],
+          "chosen_pred_z_cm": 7.368147288610105,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895557264385,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            -1.3363085036342452,
+            -1.526428138000685,
+            0.4561305705686213,
+            3.945964644755996
+          ],
+          "pred_cube_z_gain_cm": [
+            -4.936308503634245,
+            -5.126428138000684,
+            -3.1438694294313785,
+            0.34596464475599653
+          ],
+          "chosen_pred_z_cm": 3.945964644755996,
+          "actual_before_gain_cm": -0.10668895557264385,
+          "actual_after_gain_cm": 2.1788919949961536,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            6.237572551350432,
+            6.230720893204101,
+            6.328989269358932,
+            9.064896251658697
+          ],
+          "pred_cube_z_gain_cm": [
+            2.6375725513504324,
+            2.6307208932041006,
+            2.7289892693589315,
+            5.464896251658697
+          ],
+          "chosen_pred_z_cm": 9.064896251658697,
+          "actual_before_gain_cm": 2.1788919949961536,
+          "actual_after_gain_cm": 4.091994402688665,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            7.258607047563018,
+            7.000808501536948,
+            7.05947222237023,
+            9.521599227101074
+          ],
+          "pred_cube_z_gain_cm": [
+            3.658607047563018,
+            3.4008085015369485,
+            3.459472222370231,
+            5.9215992271010744
+          ],
+          "chosen_pred_z_cm": 9.521599227101074,
+          "actual_before_gain_cm": 4.091994402688665,
+          "actual_after_gain_cm": 5.250132870493477,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.00952899999992951,
+      "warm_start_wall_seconds": 0.022081099999923026
+    },
+    {
+      "model_seed": 1,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228409,
+        "final_xy_error_m": 2.898936618013725e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.468134,
+          0.227096,
+          0.03479897434577159
+        ],
+        "cube_z_cm": 3.479897434577159,
+        "finger_left_m": 3.545266691020969e-13,
+        "finger_right_m": -3.0158604032309307e-14,
+        "lift_m": -0.001249788249172758
+      },
+      "final": {
+        "cube_z_gain_m": 0.0525013277796447,
+        "final_xy_error_m": 1.0482218914322911e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.46813373893499066,
+          0.22709592304802725,
+          0.0885013277796447
+        ],
+        "cube_z_cm": 8.85013277796447,
+        "finger_left_m": 0.023531179392586504,
+        "finger_right_m": 0.023531166712477354,
+        "lift_m": 0.09483226706352584
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            4.230857495822839,
+            3.9021356942447536,
+            2.489782804987356,
+            7.154744834071876
+          ],
+          "pred_cube_z_gain_cm": [
+            0.6308574958228397,
+            0.30213569424475395,
+            -1.1102171950126436,
+            3.554744834071876
+          ],
+          "chosen_pred_z_cm": 7.154744834071876,
+          "actual_before_gain_cm": -0.1201025654228409,
+          "actual_after_gain_cm": -0.10668895556060487,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            -2.31883986454985,
+            0.10547754224280587,
+            -1.0118362558434915,
+            2.024399805880349
+          ],
+          "pred_cube_z_gain_cm": [
+            -5.91883986454985,
+            -3.494522457757194,
+            -4.6118362558434915,
+            -1.575600194119651
+          ],
+          "chosen_pred_z_cm": 2.024399805880349,
+          "actual_before_gain_cm": -0.10668895556060487,
+          "actual_after_gain_cm": 2.178891950950797,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            5.7231420712699625,
+            5.930749656640536,
+            4.819638997945071,
+            8.373227760950549
+          ],
+          "pred_cube_z_gain_cm": [
+            2.123142071269963,
+            2.3307496566405366,
+            1.219638997945071,
+            4.773227760950548
+          ],
+          "chosen_pred_z_cm": 8.373227760950549,
+          "actual_before_gain_cm": 2.178891950950797,
+          "actual_after_gain_cm": 4.091994325042378,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            7.2906968768334925,
+            6.7759049691377555,
+            5.597865994436227,
+            9.110054226618654
+          ],
+          "pred_cube_z_gain_cm": [
+            3.690696876833493,
+            3.175904969137756,
+            1.9978659944362271,
+            5.510054226618656
+          ],
+          "chosen_pred_z_cm": 9.110054226618654,
+          "actual_before_gain_cm": 4.091994325042378,
+          "actual_after_gain_cm": 5.25013277796447,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.007403200000226207,
+      "warm_start_wall_seconds": 0.022711500000696105
+    },
+    {
+      "model_seed": 1,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 3.4146438431034865e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.640492,
+          0.421625,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 1.7212127962157682e-10,
+        "finger_right_m": -5.552302858221422e-11,
+        "lift_m": -0.0012497882486633197
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132747345714,
+        "final_xy_error_m": 4.051938591784353e-08,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6404923367405507,
+          0.4216249669308291,
+          0.08850132747345714
+        ],
+        "cube_z_cm": 8.850132747345715,
+        "finger_left_m": 0.02353116596313942,
+        "finger_right_m": 0.023531180143925627,
+        "lift_m": 0.09483226706197771
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.000699512702312,
+            2.944259440366669,
+            2.2571029437568857,
+            6.751937578442916
+          ],
+          "pred_cube_z_gain_cm": [
+            -0.5993004872976875,
+            -0.6557405596333304,
+            -1.3428970562431142,
+            3.1519375784429156
+          ],
+          "chosen_pred_z_cm": 6.751937578442916,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895552345195,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            -0.360149149453938,
+            -0.5544383658060037,
+            0.5612847661010272,
+            3.6861719473526096
+          ],
+          "pred_cube_z_gain_cm": [
+            -3.9601491494539376,
+            -4.154438365806003,
+            -3.0387152338989725,
+            0.08617194735260972
+          ],
+          "chosen_pred_z_cm": 3.6861719473526096,
+          "actual_before_gain_cm": -0.10668895552345195,
+          "actual_after_gain_cm": 2.1788919364776906,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            6.382398759848782,
+            6.195564554452628,
+            6.136425760690151,
+            8.781167222071689
+          ],
+          "pred_cube_z_gain_cm": [
+            2.782398759848783,
+            2.5955645544526282,
+            2.536425760690151,
+            5.18116722207169
+          ],
+          "chosen_pred_z_cm": 8.781167222071689,
+          "actual_before_gain_cm": 2.1788919364776906,
+          "actual_after_gain_cm": 4.091994299400774,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            7.198662242316865,
+            6.853821226172473,
+            6.760635367660319,
+            9.213291558571038
+          ],
+          "pred_cube_z_gain_cm": [
+            3.5986622423168657,
+            3.253821226172473,
+            3.1606353676603187,
+            5.613291558571039
+          ],
+          "chosen_pred_z_cm": 9.213291558571038,
+          "actual_before_gain_cm": 4.091994299400774,
+          "actual_after_gain_cm": 5.250132747345714,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.006453799999690091,
+      "warm_start_wall_seconds": 0.0230851000005714
+    },
+    {
+      "model_seed": 2,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 1.2411539955846874e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.692479,
+          0.241331,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 4.0297441052238254e-11,
+        "finger_right_m": -1.1979611667640755e-11,
+        "lift_m": -0.0012497882490587321
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132870493477,
+        "final_xy_error_m": 1.064644795710689e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6924789424051555,
+          0.2413310187708735,
+          0.08850132870493477
+        ],
+        "cube_z_cm": 8.850132870493477,
+        "finger_left_m": 0.02353117439170012,
+        "finger_right_m": 0.02353117170721438,
+        "lift_m": 0.09483226706855827
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.797857039894989,
+            3.6754363654056585,
+            3.4893555169408423,
+            8.250570834384366
+          ],
+          "pred_cube_z_gain_cm": [
+            0.1978570398949893,
+            0.07543636540565876,
+            -0.11064448305915728,
+            4.650570834384366
+          ],
+          "chosen_pred_z_cm": 8.250570834384366,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895557264385,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            -1.0323498577517785,
+            0.4424236028950021,
+            2.0554750058458984,
+            3.0811643751853377
+          ],
+          "pred_cube_z_gain_cm": [
+            -4.6323498577517785,
+            -3.1575763971049975,
+            -1.5445249941541013,
+            -0.5188356248146619
+          ],
+          "chosen_pred_z_cm": 3.0811643751853377,
+          "actual_before_gain_cm": -0.10668895557264385,
+          "actual_after_gain_cm": 2.1788919949961536,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            2.4725491228823975,
+            3.202521848413843,
+            4.311673501146338,
+            6.6310791096056265
+          ],
+          "pred_cube_z_gain_cm": [
+            -1.1274508771176022,
+            -0.3974781515861565,
+            0.7116735011463378,
+            3.031079109605627
+          ],
+          "chosen_pred_z_cm": 6.6310791096056265,
+          "actual_before_gain_cm": 2.1788919949961536,
+          "actual_after_gain_cm": 4.091994402688665,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            6.384470463634337,
+            7.432359074032653,
+            7.031619099468093,
+            8.882789266348624
+          ],
+          "pred_cube_z_gain_cm": [
+            2.7844704636343374,
+            3.832359074032653,
+            3.4316190994680937,
+            5.282789266348624
+          ],
+          "chosen_pred_z_cm": 8.882789266348624,
+          "actual_before_gain_cm": 4.091994402688665,
+          "actual_after_gain_cm": 5.250132870493477,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.006950399999368528,
+      "warm_start_wall_seconds": 0.023456199999600358
+    },
+    {
+      "model_seed": 2,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228409,
+        "final_xy_error_m": 2.898936618013725e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.468134,
+          0.227096,
+          0.03479897434577159
+        ],
+        "cube_z_cm": 3.479897434577159,
+        "finger_left_m": 3.545266691020969e-13,
+        "finger_right_m": -3.0158604032309307e-14,
+        "lift_m": -0.001249788249172758
+      },
+      "final": {
+        "cube_z_gain_m": 0.0525013277796447,
+        "final_xy_error_m": 1.0482218914322911e-07,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.46813373893499066,
+          0.22709592304802725,
+          0.0885013277796447
+        ],
+        "cube_z_cm": 8.85013277796447,
+        "finger_left_m": 0.023531179392586504,
+        "finger_right_m": 0.023531166712477354,
+        "lift_m": 0.09483226706352584
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            3.5422191366118474,
+            3.5747439025006953,
+            3.4122085786859873,
+            7.688270222936991
+          ],
+          "pred_cube_z_gain_cm": [
+            -0.057780863388152276,
+            -0.025256097499304353,
+            -0.1877914213140125,
+            4.088270222936991
+          ],
+          "chosen_pred_z_cm": 7.688270222936991,
+          "actual_before_gain_cm": -0.1201025654228409,
+          "actual_after_gain_cm": -0.10668895556060487,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            4.2948246335800215,
+            5.998196608549076,
+            5.706071830656227,
+            6.665513291969202
+          ],
+          "pred_cube_z_gain_cm": [
+            0.6948246335800219,
+            2.398196608549077,
+            2.1060718306562274,
+            3.0655132919692027
+          ],
+          "chosen_pred_z_cm": 6.665513291969202,
+          "actual_before_gain_cm": -0.10668895556060487,
+          "actual_after_gain_cm": 2.178891950950797,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            4.8398144597095625,
+            6.9724828643624015,
+            6.994580793638158,
+            8.298511746744795
+          ],
+          "pred_cube_z_gain_cm": [
+            1.239814459709563,
+            3.372482864362402,
+            3.3945807936381587,
+            4.698511746744796
+          ],
+          "chosen_pred_z_cm": 8.298511746744795,
+          "actual_before_gain_cm": 2.178891950950797,
+          "actual_after_gain_cm": 4.091994325042378,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            8.053635169994955,
+            9.326230741386702,
+            8.364481154064189,
+            9.718772600046584
+          ],
+          "pred_cube_z_gain_cm": [
+            4.453635169994955,
+            5.7262307413867015,
+            4.76448115406419,
+            6.118772600046586
+          ],
+          "chosen_pred_z_cm": 9.718772600046584,
+          "actual_before_gain_cm": 4.091994325042378,
+          "actual_after_gain_cm": 5.25013277796447,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.0069319999993240344,
+      "warm_start_wall_seconds": 0.022917899999811198
+    },
+    {
+      "model_seed": 2,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "model_decisions": 4,
+      "model_physics_steps": 100,
+      "total_physics_steps": 1200,
+      "warm_start_physics_steps": 1100,
+      "warm_start": {
+        "cube_z_gain_m": -0.001201025654228416,
+        "final_xy_error_m": 3.4146438431034865e-07,
+        "finger_cube_contacts": 0,
+        "cube_xyz_m": [
+          0.640492,
+          0.421625,
+          0.03479897434577158
+        ],
+        "cube_z_cm": 3.479897434577158,
+        "finger_left_m": 1.7212127962157682e-10,
+        "finger_right_m": -5.552302858221422e-11,
+        "lift_m": -0.0012497882486633197
+      },
+      "final": {
+        "cube_z_gain_m": 0.05250132747345714,
+        "final_xy_error_m": 4.051938591784353e-08,
+        "finger_cube_contacts": 8,
+        "cube_xyz_m": [
+          0.6404923367405507,
+          0.4216249669308291,
+          0.08850132747345714
+        ],
+        "cube_z_cm": 8.850132747345715,
+        "finger_left_m": 0.02353116596313942,
+        "finger_right_m": 0.023531180143925627,
+        "lift_m": 0.09483226706197771
+      },
+      "chosen_counts": {
+        "hover": 0,
+        "descend": 0,
+        "close": 0,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "lift",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "decisions": [
+        {
+          "decision": 0,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            2.8247181829949133,
+            3.3572328520268875,
+            3.260422545738167,
+            7.050207736036371
+          ],
+          "pred_cube_z_gain_cm": [
+            -0.7752818170050864,
+            -0.24276714797311222,
+            -0.33957745426183295,
+            3.450207736036371
+          ],
+          "chosen_pred_z_cm": 7.050207736036371,
+          "actual_before_gain_cm": -0.12010256542284159,
+          "actual_after_gain_cm": -0.10668895552345195,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 1,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            -1.1419706196575008,
+            0.5615109571910144,
+            1.9123948941215336,
+            2.4800838890607433
+          ],
+          "pred_cube_z_gain_cm": [
+            -4.741970619657501,
+            -3.0384890428089855,
+            -1.687605105878466,
+            -1.1199161109392564
+          ],
+          "chosen_pred_z_cm": 2.4800838890607433,
+          "actual_before_gain_cm": -0.10668895552345195,
+          "actual_after_gain_cm": 2.1788919364776906,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 2,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            2.04047810566604,
+            3.366744182515406,
+            4.559682254524463,
+            6.25401253000016
+          ],
+          "pred_cube_z_gain_cm": [
+            -1.5595218943339595,
+            -0.23325581748459348,
+            0.9596822545244639,
+            2.6540125300001596
+          ],
+          "chosen_pred_z_cm": 6.25401253000016,
+          "actual_before_gain_cm": 2.1788919364776906,
+          "actual_after_gain_cm": 4.091994299400774,
+          "actual_after_contacts": 8
+        },
+        {
+          "decision": 3,
+          "choice": "lift",
+          "chosen_index": 3,
+          "pred_cube_z_cm": [
+            6.162316399102464,
+            7.930828277470939,
+            7.6166861572138895,
+            8.641899359196534
+          ],
+          "pred_cube_z_gain_cm": [
+            2.5623163991024636,
+            4.330828277470939,
+            4.01668615721389,
+            5.0418993591965355
+          ],
+          "chosen_pred_z_cm": 8.641899359196534,
+          "actual_before_gain_cm": 4.091994299400774,
+          "actual_after_gain_cm": 5.250132747345714,
+          "actual_after_contacts": 8
+        }
+      ],
+      "planning_wall_seconds": 0.008541299999706098,
+      "warm_start_wall_seconds": 0.022534900000209745
+    }
+  ],
+  "note": "Pilot only; warm-start uses scripted approach/descend. Actual success is measured by MuJoCo physics/contact, not by model score. No model weights updated."
+}

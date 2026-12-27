@@ -47,6 +47,10 @@ def main() -> int:
     m22h_probe = _read("m2_2h_frozen_probe_results.json")
     m22i_train = _read("m2_2i_residual_results.json")
     m22i_probe = _read("m2_2i_residual_probe_results.json")
+    m23_main = _read("m2_3_state_mpc_results.json")
+    m23_full = _read("m2_3_full_horizon_results.json")
+    m23_sticky = _read("m2_3_sticky_full_horizon_results.json")
+    m23_replay = _read("m2_3_replay_meta.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -119,6 +123,7 @@ def main() -> int:
         "m22g": {"train": m22g_train, "probe": m22g_probe},
         "m22h": {"train": m22h_train, "probe": m22h_probe},
         "m22i": {"train": m22i_train, "probe": m22i_probe},
+        "m23": {"main": m23_main, "full_horizon": m23_full, "sticky_full_horizon": m23_sticky, "replay": m23_replay},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -135,6 +140,7 @@ def main() -> int:
     print(f"M2.2f current-only grounding: JEPA action/persistence={payload['m22f']['train']['mean_action_nmse']:.6f}/{payload['m22f']['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload['m22f']['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}; exploratory R2={payload['m22f']['exploratory_probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     for tag in ("m22g", "m22h", "m22i"):
         print(f"{tag.upper()} structure attempt: action/persistence={payload[tag]['train']['mean_action_nmse']:.6f}/{payload[tag]['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload[tag]['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
+    print(f"M2.3 state closed-loop pilot: success={payload['m23']['main']['successes']}/{payload['m23']['main']['num_runs']} decisions={payload['m23']['main']['mean_decisions']:.1f} gain={payload['m23']['main']['mean_final_gain_cm']:.2f}cm | full {payload['m23']['full_horizon']['successes']}/{payload['m23']['full_horizon']['num_runs']} | sticky {payload['m23']['sticky_full_horizon']['successes']}/{payload['m23']['sticky_full_horizon']['num_runs']}")
     return 0
 
 

@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m22i">↓ 最新 M2.2i 结构改进（仍未达标）</a>
+  <a href="#m23">↓ 最新 M2.3 状态模型真实闭环</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2i 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.3 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.2i 结构改进</h2>
+        <h2>M1 PASS · M2.3 状态模型真实闭环</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.2g/h/i 结构改进：物理可读仍高，动作预测仍差于persistence；三种都未达标</h2>
+        <h2 id="status-limit-title">M2.3 状态模型真实闭环：暖启动后模型评分选动作，主规则9/9真实抓取成功</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2i</h2><span class="badge">16个里程碑 · 每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.3（试点）</h2><span class="badge">17个里程碑 · 包含第一段真实模型闭环</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -281,6 +281,16 @@
               <div class="step-links"><a href="#m22i">看M2.2g/h/i统一结构实验面板 ↓</a><a href="../../reports/M2_2i_实验方案.md">预写方案</a></div>
             </div>
             <span class="pill explore">结构失败 · 探针.907</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.3</strong><small>状态模型真实闭环试点</small></div>
+            <div>
+              <h3>第一次真的让模型选动作：它连续选 lift，MuJoCo 真把方块抬起来了</h3>
+              <p><b>本轮新物理仿真：脚本暖启动后，模型接管评分。</b> 固定脚本先把张开的夹爪降到方块两侧（1100步，明确标为暖启动、不是模型选的）；之后状态模型每25步在4个候选动作中选预测方块z最高的，立刻在MuJoCo执行、重读真实状态再选。主规则（真实成功即停）：<b>9/9成功</b>，每次4次决策全选<code>lift</code>，真实抬高<b>5.25cm</b>、8对接触、水平误差≈0，总1200物理步（1100脚本+100模型）。<b>真回放GIF</b>已入总览；另做继续跑满检查：8/9稳定，1组近平分错选hover掉方块；事后0.2cm粘滞补丁9/9跑满（明确非预写）。这不是完整规划器：状态输入非像素、暖启动为脚本、4个固定候选，不能吹成通用规划。</p>
+              <div class="step-links"><a href="#m23">看 M2.3 真实闭环回放GIF、逐决策分数、稳健性与边界 ↓</a><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3 报告</a><a href="../../reports/M2_3_受控闭环协议.md">预写协议</a></div>
+            </div>
+            <span class="pill explore">真实闭环 · 9/9主规则成功</span>
           </article>
         </div>
       </section>
@@ -478,6 +488,27 @@
         <div class="doc-links"><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i 结果报告</a><a href="../../reports/M2_2g_实验方案.md">M2.2g预写方案</a><a href="../../reports/M2_2h_实验方案.md">M2.2h预写方案</a><a href="../../reports/M2_2i_实验方案.md">M2.2i预写方案</a><a href="../../reports/m2_2g_wide_results.json">g结果JSON</a><a href="../../reports/m2_2h_frozen_results.json">h结果JSON</a><a href="../../reports/m2_2i_residual_results.json">i结果JSON</a></div>
       </section>
 
+      <section class="panel" id="m23" aria-labelledby="m23-title">
+        <div class="panel-head"><h2 id="m23-title">M2.3 状态潜模型真实闭环试点：脚本暖启动后，模型选动作→MuJoCo执行→重看→再选</h2><span class="badge">状态输入 · 第一次真实模型闭环 · 非通用规划器</span></div>
+        <p class="intro"><b>预写协议：</b>先由固定脚本暖启动：接近650步+张开下降450步=1100物理步，把张开的夹爪移到方块两侧（<strong>这一段不是模型选的</strong>）。此后<strong>每25个物理步（0.05s）</strong>，冻结的M2.2b状态模型看真实23维状态，对4个候选舵机目标 <code>hover / descend / close / lift</code> 各预测下一潜向量，用只在train拟合的线性物理解码器读出预测方块z，选最高分的一个，真的在MuJoCo里执行25步并重新观察再选。达到与M2.1一样真实成功标准（抬高≥5cm、水平误差≤5cm、至少1对接触）就停；模型权重不更新。</p>
+        <div class="grid" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start">
+          <a href="../../reports/m2_3_state_mpc_seed0.gif"><img src="../../reports/m2_3_state_mpc_seed0.gif" alt="M2.3真实闭环回放：前1100步脚本暖启动，之后模型4次选择lift，真实抬升方块到5.25cm" style="width:100%;border-radius:12px;border:1px solid #24415a"></a>
+          <div>
+            <div class="callout"><b>主规则真实成功：</b><b id="m23-success">—</b>（3模型seed × 3场景seed）<br>每次模型决策 <b id="m23-decisions">—</b> 次；最终真实抬高 <b id="m23-gain">—</b>cm、接触 <b id="m23-contacts">—</b> 对、水平误差约 <b id="m23-xy">—</b>cm；总物理步 <b id="m23-steps">—</b>（含1100步脚本暖启动）。</div>
+            <div class="callout"><b>模型选了什么：</b><span id="m23-choices">—</span>。真实GIF是模型seed0/场景seed0：前段标注“暖启动(脚本)”，后段每个决策显示4个候选预测z、模型选择和真实抬高；最后一帧是实际物理成功。</div>
+            <div class="small">GIF：480×360、32帧、真实MuJoCo逐帧渲染；完整元数据/逐决策记录见右侧链接。</div>
+          </div>
+        </div>
+        <h3 style="margin:16px 0 6px">9次主规则试跑（真实成功即停）</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型seed</th><th>场景seed</th><th>成功</th><th>模型决策数</th><th>选择</th><th>最终真实抬高cm</th><th>水平误差cm</th><th>接触对</th><th>总物理步</th></tr></thead><tbody id="m23-runs-table"></tbody></table></div>
+        <h3 style="margin:16px 0 6px">模型每一步怎么选（model seed0 / target seed0）：预测方块z（cm）</h3>
+        <div class="table-wrap"><table><thead><tr><th>决策</th><th>预测 hover</th><th>预测 descend</th><th>预测 close</th><th>预测 lift</th><th>模型选择</th><th>执行后真实抬高cm</th><th>真实接触对</th></tr></thead><tbody id="m23-scores-table"></tbody></table></div>
+        <div class="callout"><b>真实结果怎么判：</b>看的是MuJoCo物理引擎的方块body高度/位置与手指-方块接触，不看模型自己的预测分。9次全部在4次决策后达到实际成功线：真实抬高5.25cm、8对接触、水平误差≈0；4次选择全是<code>lift</code>。模型第4步预测z约9.97cm而真实最终5.25cm，绝对读数有偏差，只说明排序够用，不能当精确传感器。</div>
+        <div class="callout warn"><b>继续跑满时的稳健性（不是预写主规则）：</b>若成功后不停、继续到最多46个决策，<b>8/9</b>仍成功保持8接触、最终6.16cm；1次(model seed2/场景seed1)在决策11因 <code>hover=11.5116cm</code> 与 <code>lift=11.5112cm</code> 只差0.0004cm的数值近平分改选<code>hover</code>，张爪把方块放掉，最终接触0。看到失败后加的事后<strong>粘滞规则</strong>“预测改善不到0.2cm就不换上一动作”→9/9跑满成功、6.16cm、8接触（决策11/12保留lift）；阈值/规则是事后选的，需要新场景再验证，不替换主9/9。<strong>所以主结果是成功，但长时间稳定控制还不够可靠。</strong></div>
+        <div class="callout"><b>边界：</b>这是<strong>状态输入</strong>（qpos/qvel，不是RGB）的首次真实闭环；固定脚本暖启动1100步+仅4个固定候选目标（用已知目标解析IK相位常量），只一个物体/3场景，无扰动/泛化/真机。不是从零通用规划器；像素路线仍未达标。此前M2.2b模型只是验证集预测，本轮才第一次真的用它选动作并在MuJoCo产出新轨迹/GIF。</div>
+        <div class="doc-links"><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3完整报告</a><a href="../../reports/M2_3_受控闭环协议.md">预写协议</a><a href="../../reports/m2_3_state_mpc_seed0.gif">真实闭环GIF</a><a href="../../reports/m2_3_state_mpc_results.json">主结果JSON</a><a href="../../reports/m2_3_full_horizon_results.json">跑满8/9诊断</a><a href="../../reports/m2_3_sticky_full_horizon_results.json">事后粘滞9/9</a><a href="../../reports/m2_3_replay_meta.json">GIF元数据</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -488,14 +519,14 @@
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：已推进到 M2.2i——三种结构改进仍未达标</h2><span class="badge">2026-12-27 · 进行中 M2.2i</span></div>
-        <p class="intro">2026-12-27继续训练完成M2.2g/h/i：加宽预测器256（探针R².893、动作NMSE.002947>persistence.001553/ignore.001464）、冻结encoder后直接预测器hidden256训练200epochs（R².907、动作.003104>persistence.001637/ignore.001596）、persistence残差预测器hidden128训练200epochs（R².907、动作.002990>persistence.001637/ignore.001606）。<strong>三种均3/3seed输给persistence与同容量ignore→按预写双标准全部未达标</strong>。物理可读性高≠动作预测准；下一步建议转状态latent的M2.3受控闭环或重新设计像素目标，不再盲扫容量/λ。项目不是“世界模型会抓取”。</p>
+        <div class="panel-head"><h2 id="closing-title">最新状态：已推进到 M2.3 状态模型真实闭环试点——主规则9/9真实成功</h2><span class="badge">2026-12-27 · 第一次模型选动作的真实新仿真</span></div>
+        <p class="intro">2026-12-27完成<strong>M2.3状态潜模型真实闭环试点</strong>：固定脚本先暖启动1100步把张开的夹爪移到方块两侧；之后冻结状态模型每25个物理步在 hover/descend/close/lift 四个候选里，按预测方块z选最高并真的在MuJoCo执行→重新观察→再选。按“达到真实成功即停”预写主规则：<strong>9/9真实成功</strong>，每次4次决策全选lift，方块真实抬高5.25cm、8对接触、水平误差≈0，总1200步（1100步是脚本暖启动，不是模型选的）。继续跑满46决策的次要检查8/9（1组近平分选hover掉块）；事后0.2cm粘滞补丁9/9跑满、最终6.16cm。这是状态输入的窄试点，不是RGB/通用规划器；像素路线仍未达标。</p>
         <div class="notyet">
-          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo GIF/场景XML、模型实验室、M0→M2.2i项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
-          <div><b>尚未完成：</b>同时兼顾“物理可读且动作预测准”的像素模型、M2.3候选动作评分/执行→重观测→滚动规划闭环、M3扩展、M4真机、ROS2、真实相机/机械臂；没有学习控制抓取成功率。</div>
-          <div><b>接下来建议：</b>不要再盲扫λ/容量——g/h/i已排除只加宽、冻结encoder长训、残差初始化。先用已验证状态latent做M2.3候选评分→MuJoCo执行→重观测→新真实轨迹；像素路线重新设计目标（如直接从图像监督下一qpos/状态蒸馏/更多数据）后再谈规划。</div>
+          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo逐帧GIF（含新M2.3闭环GIF）、模型实验室、M0→M2.3项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
+          <div><b>尚未完成：</b>M2.3只是状态输入、脚本暖启动、4固定候选的窄试点；没有从home自主规划/更复杂任务/扰动/真机；没有同时兼顾物理可读+动作预测的像素模型；M3/M4/ROS2未开始。主9/9成功即停，继续跑满有1/9近平分不稳（粘滞事后补丁9/9）。</div>
+          <div><b>接下来建议：</b>逐步缩短/替换脚本暖启动，让模型自己选接近/下降；在新场景预写验证粘滞/更稳评分；把像素目标重新设计（如直接从图像监督下一qpos/状态蒸馏/更多数据视角）。不要把状态闭环成绩冒充像素模型。</div>
         </div>
-        <div class="doc-links"><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i报告（最新）</a><a href="../../reports/M2_2f_物理接地折中报告.md">M2.2f报告</a><a href="../../reports/M2_2e_物理接地报告.md">M2.2e报告</a><a href="../../reports/项目收尾总结.md">2026-12-26收尾总结（历史）</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
+        <div class="doc-links"><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3状态闭环报告（最新）</a><a href="../../reports/M2_3_受控闭环协议.md">M2.3预写协议</a><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i报告</a><a href="../../reports/项目收尾总结.md">2026-12-26收尾总结（历史）</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
       </section>
     </main>
 
@@ -645,6 +676,17 @@
       const giPx = i22.probe.aggregated["pixel:action_predicted"];
       $("status-limit-title").textContent = "M2.2g/h/i 结构改进：物理可读仍高，动作预测仍差于persistence/ignore，三种都未达标";
       $("status-limit").textContent = `M2.2g 加宽预测器256：探针R².893、动作NMSE.002947>persistence.001553/ignore.001464；M2.2h 冻结encoder+直接预测器200ep：探针R².907、动作.003104>persistence.001637/ignore.001596；M2.2i persistence残差预测器200ep：探针R².907、动作.002990>persistence.001637/ignore.001606。三者action vs baseline均3/3seed更差→按预写双标准全部未达标；物理可读≠预测准，下一步建议转状态latent的M2.3受控闭环或重新设计像素目标。`;
+      const n23 = D.m23, m23 = n23.main, rp23 = n23.replay;
+      const one23 = m23.results[0];
+      $("status-limit-title").textContent = "M2.3 状态模型真实闭环：脚本暖启动后，模型每25步评分选动作；主规则 9/9 真实抓取成功";
+      $("status-limit").textContent = `M2.3 状态潜模型真实闭环试点（预写协议）：固定脚本先暖启动1100步把张开的夹爪移到方块两侧；之后冻结状态模型每25个物理步对4个候选动作（hover/descend/close/lift）按预测方块z评分选最高，真的在MuJoCo执行并重读状态再选。主规则“真实成功即停”：9/9成功，每次4次决策全选lift，真实抬高5.25cm、8对接触、水平误差≈0，总1200物理步（1100脚本暖启动+100模型选择）。继续跑满46决策的次要检查8/9（1次hover与lift预测只差0.0004cm近乎平分、错选hover掉落）；事后0.2cm粘滞补丁9/9跑满6.16cm、8接触。这是状态输入+脚本暖启动+4固定候选的小试点，不是RGB/通用规划器；像素路线仍未达标。`;
+      $("m23-success").textContent = `${m23.successes}/${m23.num_runs}`;
+      $("m23-decisions").textContent = m23.mean_decisions.toFixed(0);
+      $("m23-gain").textContent = m23.mean_final_gain_cm.toFixed(2);
+      $("m23-contacts").textContent = one23.final.finger_cube_contacts;
+      $("m23-xy").textContent = m23.mean_final_xy_error_cm.toFixed(4);
+      $("m23-steps").textContent = one23.total_physics_steps;
+      $("m23-choices").textContent = `${one23.model_decisions}次决策全选 ${one23.choice_sequence.join("→")}（9/9序列一致）`;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -755,6 +797,18 @@
         const tr = document.createElement("tr"); const pz = d.probe.aggregated["pixel:action_predicted"]; const trn = d.train;
         tr.innerHTML = `<td class="mono">${name}</td><td>${change}</td><td>${trn.mean_action_nmse.toFixed(6)}</td><td>${trn.mean_persistence_target_nmse.toFixed(6)}</td><td>${trn.mean_ignore_action_nmse.toFixed(6)}</td><td class="good">${pz.mean_r2.toFixed(3)}</td><td>${pz.r2_mean[2].toFixed(3)} / ${pz.rmse_display_mean[2].toFixed(2)}cm</td><td>未达标</td>`;
         ghBody.appendChild(tr);
+      });
+      const m23runs = $("m23-runs-table");
+      m23.results.forEach((run) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${run.model_seed}</td><td>${run.target_seed}</td><td class="${run.success?"good":"warn"}">${run.success?"成功":"失败"}</td><td>${run.model_decisions}</td><td>${run.choice_sequence.join("→")}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${(run.final.final_xy_error_m*100).toExponential(1)}</td><td>${run.final.finger_cube_contacts}</td><td>${run.total_physics_steps}</td>`;
+        m23runs.appendChild(tr);
+      });
+      const m23scores = $("m23-scores-table");
+      one23.decisions.forEach((d) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${d.decision+1}</td><td>${d.pred_cube_z_cm[0].toFixed(2)}</td><td>${d.pred_cube_z_cm[1].toFixed(2)}</td><td>${d.pred_cube_z_cm[2].toFixed(2)}</td><td>${d.pred_cube_z_cm[3].toFixed(2)}</td><td><b>${d.choice}</b></td><td>${d.actual_after_gain_cm.toFixed(2)}</td><td>${d.actual_after_contacts}</td>`;
+        m23scores.appendChild(tr);
       });
     })();
   </script>

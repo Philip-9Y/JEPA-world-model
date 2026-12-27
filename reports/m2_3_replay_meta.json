@@ -1,0 +1,79 @@
+{
+  "model_seed": 0,
+  "target_seed": 0,
+  "gif": "reports/m2_3_state_mpc_seed0.gif",
+  "frames": 32,
+  "size": [
+    480,
+    360
+  ],
+  "gif_bytes": 547256,
+  "warm_start_steps": 1100,
+  "warm_start_is_scripted": true,
+  "decisions": [
+    {
+      "decision": 1,
+      "choice": "lift",
+      "pred_cube_z_cm": [
+        4.257712621530335,
+        3.824787559622131,
+        4.556949875826163,
+        8.247128683888395
+      ],
+      "actual_before_gain_cm": -0.12010256542284159,
+      "actual_after_gain_cm": -0.10668895557264385
+    },
+    {
+      "decision": 2,
+      "choice": "lift",
+      "pred_cube_z_cm": [
+        3.8005160670680174,
+        1.4396177331902036,
+        3.2006848829506684,
+        6.684963178359777
+      ],
+      "actual_before_gain_cm": -0.10668895557264385,
+      "actual_after_gain_cm": 2.1788919949961536
+    },
+    {
+      "decision": 3,
+      "choice": "lift",
+      "pred_cube_z_cm": [
+        7.740475400815286,
+        4.696329458692923,
+        5.665973600952554,
+        9.257638536790417
+      ],
+      "actual_before_gain_cm": 2.1788919949961536,
+      "actual_after_gain_cm": 4.091994402688665
+    },
+    {
+      "decision": 4,
+      "choice": "lift",
+      "pred_cube_z_cm": [
+        8.34398626651841,
+        5.335324035480019,
+        6.548546564702019,
+        9.968615170356475
+      ],
+      "actual_before_gain_cm": 4.091994402688665,
+      "actual_after_gain_cm": 5.250132870493477
+    }
+  ],
+  "success": true,
+  "final": {
+    "cube_z_gain_m": 0.05250132870493477,
+    "final_xy_error_m": 1.064644795710689e-07,
+    "finger_cube_contacts": 8,
+    "cube_xyz_m": [
+      0.6924789424051555,
+      0.2413310187708735,
+      0.08850132870493477
+    ],
+    "cube_z_cm": 8.850132870493477,
+    "finger_left_m": 0.02353117439170012,
+    "finger_right_m": 0.02353117170721438,
+    "lift_m": 0.09483226706855827
+  },
+  "title_note": "Warm-start scripted; model decides every25 physics steps after warm-start; every frame is an actual MuJoCo render of the executed state."
+}
