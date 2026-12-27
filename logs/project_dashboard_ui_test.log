@@ -1,10 +1,8 @@
-PASS | status says M2.5 counterfactual model, prediction better but from-home planning0/9 | M2.5 反击事实状态世界模型：预测更准了，但简单JEPA从home规划仍0/9——预测准≠会规划
-PASS | timeline19 last M2.5 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4 → M2.5
-PASS | dataset cards23040/17280/5760 | 23,040/17,280/5,760
-PASS | means .000347<<.085548/.099142 and training rows exact | [["0","0.000307","0.089446","0.111780","0.0034"],["1","0.000367","0.085512","0.100182","0.0043"],["2","0.000367","0.081684","0.085464","0.0045"]]
-PASS | greedy cards0/9,90 decisions,-0.12cm,0 contacts | 0/9/90/-0.12/0
-PASS | greedy table9 rows all失败; seed0 all lift90; seed1[1]0/29/2/59; seed2 last23/14/53 | ["2","2","失败","90","0 / 23 / 14 / 53","-0.12","0"]
-PASS | closing M2.5 caveat prediction accuracy != planning | 最新状态：M2.5 反击事实世界模型训练完成，但简单JEPA从home规划0/9——预测准≠会规划
-PASS | links report/plans/data/train/greedy; evidence20 rows real branch badge | hrefs=162 evidenceRows=20
-PASS | embedded m25 real:23040, 3seeds, greedy0/9, mean gain-0.12
-SUMMARY: 9/9 M2.5-dashboard checks passed
+PASS | status says M2.6 gated JEPA 0/9->2/9 partial; hand gates not learned value | M2.6 安全门控JEPA从home规划：纯JEPA 0/9→手写门控2/9；门控太粗、合爪后无恢复，仍未解决自主规划
+PASS | timeline20 last M2.6 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4 → M2.5 → M2.6
+PASS | cards2/9,74.3,1.06 | 2/9/74.3/1.06
+PASS | 9-row gate table: two successes at seed1 target1/2 with22/17 decisions and5.10/5.41 | ["1","1","成功","22","5 / 9 / 6 / 2","5.10","4"]
+PASS | closing updated M2.6 partial and boundary | 最新状态：M2.6 安全门控JEPA从home——纯0/9提高到2/9，仍是部分改善
+PASS | links report/protocol/result/old M2.5; evidence21 rows with M2.6 | hrefs=169 evidenceRows=21
+PASS | embedded m26 real:2/9, mean_decisions74.3, mean_gain1.06, success trace22/17
+SUMMARY: 7/7 M2.6-dashboard checks passed

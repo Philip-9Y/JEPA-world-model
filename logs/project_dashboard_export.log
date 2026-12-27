@@ -1,4 +1,4 @@
-wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m1_toy\project_dashboard_data.js (1300337 bytes)
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m1_toy\project_dashboard_data.js (1473381 bytes)
 M0=PASS | M1.3 m1_pass=True | models=6 | M1.5 success=True | M1.5 models=6
 M2.0 simulator=MuJoCo 3.17.0 | all_success=True
 M2.1 scripted grasp: 10/10 | rate=1.0
@@ -13,3 +13,4 @@ M22I structure attempt: action/persistence=0.002990/0.001637; probe pixel action
 M2.3 state closed-loop pilot: success=9/9 decisions=4.0 gain=5.25cm | full 8/9 | sticky 9/9
 M2.4 live window training + clocked BC policy: mean val_acc=99.95% | from-home success=9/9 gain=6.27cm decisions=60.1 | full 9/9
 M2.5 counterfactual state world model: branches=23040 actionNMSE=0.000347 vs persistence=0.085548; simple greedy from-home=0/9
+M2.6 safety-gated JEPA from-home planner: 2/9 success; mean decisions=74.3; mean gain=1.06cm

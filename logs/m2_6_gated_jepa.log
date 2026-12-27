@@ -1,0 +1,11 @@
+M2.6 safety-gated state-JEPA planner from home | no clock, no BC/warm-start, hand-written gates | JEPA scores allowed candidates
+model_seed=0 target_seed=0: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 7, 'descend': 2, 'close': 0, 'lift': 81} reason=max_decisions
+model_seed=0 target_seed=1: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 8, 'descend': 2, 'close': 0, 'lift': 80} reason=max_decisions
+model_seed=0 target_seed=2: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 6, 'descend': 3, 'close': 0, 'lift': 81} reason=max_decisions
+model_seed=1 target_seed=0: success=False decisions=90 final_gain=-0.26cm contacts=5 counts={'hover': 5, 'descend': 85, 'close': 0, 'lift': 0} reason=max_decisions
+model_seed=1 target_seed=1: success=True decisions=22 final_gain=5.10cm contacts=4 counts={'hover': 5, 'descend': 9, 'close': 6, 'lift': 2} reason=actual_success
+model_seed=1 target_seed=2: success=True decisions=17 final_gain=5.41cm contacts=8 counts={'hover': 3, 'descend': 9, 'close': 3, 'lift': 2} reason=actual_success
+model_seed=2 target_seed=0: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 3, 'close': 0, 'lift': 87} reason=max_decisions
+model_seed=2 target_seed=1: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 3, 'close': 0, 'lift': 87} reason=max_decisions
+model_seed=2 target_seed=2: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 3, 'close': 1, 'lift': 86} reason=max_decisions
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_6_gated_jepa_results.json | 2/9 success | mean_decisions=74.3 | mean_gain=1.06cm | wall=1.83s
