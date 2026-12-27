@@ -1,0 +1,47 @@
+{
+  "stage": "M2.5a",
+  "protocol": "reports/M2_5_反击事实状态世界模型方案.md",
+  "dataset": "experiments/m2_sim/data/m2_5_counterfactual_transitions.npz",
+  "dataset_bytes": 1640420,
+  "dataset_sha256": "99a59c60cf12c0a7be1503a535f7879febb5c8a1d5538a7054da4fe7ff228c3e",
+  "num_episodes": 64,
+  "decisions_per_episode": 90,
+  "actions": [
+    "hover",
+    "descend",
+    "close",
+    "lift"
+  ],
+  "branches_per_state": 4,
+  "total_transitions": 23040,
+  "train_transitions": 17280,
+  "val_transitions": 5760,
+  "action_counts_train": {
+    "hover": 4320,
+    "descend": 4320,
+    "close": 4320,
+    "lift": 4320
+  },
+  "cube_gain_stats_by_action": {
+    "hover": {
+      "mean_m": -0.0028023195918649435,
+      "max_m": 0.027446776628494263
+    },
+    "descend": {
+      "mean_m": -0.004058070480823517,
+      "max_m": 0.023195846006274223
+    },
+    "close": {
+      "mean_m": -0.009281203150749207,
+      "max_m": 0.0005923056742176414
+    },
+    "lift": {
+      "mean_m": 0.005492969881743193,
+      "max_m": 0.03380000218749046
+    }
+  },
+  "observation_definition": "qpos(12)+qvel(11); true next state after 25 mj_step from recorded state and candidate controls",
+  "seed_splits": "train seeds1000-1047 / val seeds2000-2015 inherited from M2.2a",
+  "wall_seconds": 15.375423399998908,
+  "note": "Real MuJoCo counterfactual branch executions; raw file local ignored. This is dynamics data, not policy supervision."
+}

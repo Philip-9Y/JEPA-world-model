@@ -1,0 +1,10 @@
+episodes 8/64 seed=1007 wall=1.9s
+episodes 16/64 seed=1015 wall=3.8s
+episodes 24/64 seed=1023 wall=5.8s
+episodes 32/64 seed=1031 wall=7.7s
+episodes 40/64 seed=1039 wall=9.6s
+episodes 48/64 seed=1047 wall=11.5s
+episodes 56/64 seed=2007 wall=13.4s
+episodes 64/64 seed=2015 wall=15.3s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m2_sim\data\m2_5_counterfactual_transitions.npz | transitions=23040 | train=17280 val=5760 | bytes=1640420 | wall=15.4s
+cube gain mean by action: {'hover': {'mean_m': -0.0028023195918649435, 'max_m': 0.027446776628494263}, 'descend': {'mean_m': -0.004058070480823517, 'max_m': 0.023195846006274223}, 'close': {'mean_m': -0.009281203150749207, 'max_m': 0.0005923056742176414}, 'lift': {'mean_m': 0.005492969881743193, 'max_m': 0.03380000218749046}}

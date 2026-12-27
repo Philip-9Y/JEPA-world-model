@@ -1,11 +1,10 @@
-PASS | status says M2.4 live window + from-home 9/9; clock caveat | M2.4 训练实况窗口 + 带时钟技能策略：训练时真的看MuJoCo；从home无暖启动9/9真实抓取
-PASS | timeline has 18 milestones ending M2.4 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4
-PASS | training table 3 seeds: val_acc 99.93/100.00/99.93, wall12.04s | [["0","99.93%","0.0107","20228","3.22 s"],["1","100.00%","0.0109","20228","3.14 s"],["2","99.93%","0.0112","20228","3.12 s"]]
-PASS | summary cards: 9/9,60.1,6.27,8,xy~0,warm0,seq,full9/9 | 9/9 | 60.1 | 6.27 | 8 | 0.0000 | 0 | hover×26 → descend×18 → close×14 → lift×2 | 9/9
-PASS | runs table9 rows all real success; 8x60 decisions, 1x61; warmstart0 implied | ["0","0","成功","60","hover×26 → descend×18 → close×14 → lift×2","6.27","8","1500"]
-PASS | real images loaded: live-window screenshot1610x1042 and fromhome GIF480x360 | [{"src":"../../reports/training_live_window_screenshot.png","w":1610,"h":1042},{"src":"../../reports/m2_4_skill_policy_from_home_seed0.gif","w":480,"h":360}]
-PASS | closing updated M2.4 with window-replay caveat + clock BC caveat | 最新状态：M2.4 训练实况窗口已验收 + 从home无暖启动技能策略9/9真实抓取
-PASS | links to report/plan/train JSON/closed-loop/full GIF/screenshot; evidence19 rows | hrefs=153 evidenceRows=19
-PASS | embedded m24 data real: val99.95, main9/9 warm0, full9/9, valtrain window used
-PASS | closing scrollHeight and page loaded | scrollHeight=21907
-SUMMARY: 10/10 M2.4-dashboard checks passed
+PASS | status says M2.5 counterfactual model, prediction better but from-home planning0/9 | M2.5 反击事实状态世界模型：预测更准了，但简单JEPA从home规划仍0/9——预测准≠会规划
+PASS | timeline19 last M2.5 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4 → M2.5
+PASS | dataset cards23040/17280/5760 | 23,040/17,280/5,760
+PASS | means .000347<<.085548/.099142 and training rows exact | [["0","0.000307","0.089446","0.111780","0.0034"],["1","0.000367","0.085512","0.100182","0.0043"],["2","0.000367","0.081684","0.085464","0.0045"]]
+PASS | greedy cards0/9,90 decisions,-0.12cm,0 contacts | 0/9/90/-0.12/0
+PASS | greedy table9 rows all失败; seed0 all lift90; seed1[1]0/29/2/59; seed2 last23/14/53 | ["2","2","失败","90","0 / 23 / 14 / 53","-0.12","0"]
+PASS | closing M2.5 caveat prediction accuracy != planning | 最新状态：M2.5 反击事实世界模型训练完成，但简单JEPA从home规划0/9——预测准≠会规划
+PASS | links report/plans/data/train/greedy; evidence20 rows real branch badge | hrefs=162 evidenceRows=20
+PASS | embedded m25 real:23040, 3seeds, greedy0/9, mean gain-0.12
+SUMMARY: 9/9 M2.5-dashboard checks passed

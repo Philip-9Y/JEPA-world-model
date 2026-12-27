@@ -1,0 +1,20 @@
+device=cuda | train=17280 val=5760 | hidden=128 epochs=80 seeds=[0, 1, 2] | counterfactual branches
+seed 0 epoch 1/80: loss=0.54926
+seed 0 epoch 20/80: loss=0.08120
+seed 0 epoch 40/80: loss=0.07923
+seed 0 epoch 60/80: loss=0.07841
+seed 0 epoch 80/80: loss=0.07865
+seed 0: action=0.000307 persist=0.089446 ignore=0.111780 ratio_p=0.003 per_action=[0.00033, 0.00033, 0.00023, 0.00034] train=15.7s
+seed 1 epoch 1/80: loss=0.50678
+seed 1 epoch 20/80: loss=0.08197
+seed 1 epoch 40/80: loss=0.07924
+seed 1 epoch 60/80: loss=0.07902
+seed 1 epoch 80/80: loss=0.07885
+seed 1: action=0.000367 persist=0.085512 ignore=0.100182 ratio_p=0.004 per_action=[0.00034, 0.00025, 0.00028, 0.00059] train=15.6s
+seed 2 epoch 1/80: loss=0.56013
+seed 2 epoch 20/80: loss=0.08096
+seed 2 epoch 40/80: loss=0.07942
+seed 2 epoch 60/80: loss=0.08110
+seed 2 epoch 80/80: loss=0.07933
+seed 2: action=0.000367 persist=0.081684 ignore=0.085464 ratio_p=0.004 per_action=[0.00035, 0.00031, 0.00026, 0.00055] train=15.0s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_5_counterfactual_state_results.json | mean action=0.000347 persist=0.085548 ignore=0.099142 | wall=75.0s

@@ -1,0 +1,101 @@
+{
+  "stage": "M2.5b",
+  "protocol": "reports/M2_5_反击事实状态世界模型方案.md",
+  "data": "experiments/m2_sim/data/m2_5_counterfactual_transitions.npz",
+  "scope": "State JEPA retrained on real counterfactual skill branches; state input 23, action5, hidden128, latent16; NOT a policy or planner",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 80,
+      "hidden": 128,
+      "trainable_params": 10016,
+      "action_nmse": 0.0003070966340601444,
+      "persistence_target_nmse": 0.08944566547870636,
+      "persistence_online_nmse": 0.0893762931227684,
+      "ignore_action_nmse": 0.11177951097488403,
+      "action_vs_persistence_ratio": 0.0034333316479517114,
+      "action_vs_ignore_ratio": 0.0027473427945944994,
+      "online_latent_std": 0.2481069713830948,
+      "per_action_nmse": {
+        "0": 0.0003346713201608509,
+        "1": 0.00032548699527978897,
+        "2": 0.0002302255597896874,
+        "3": 0.00033800271921791136
+      },
+      "early_decisions_action_nmse": 0.0001431929849786684,
+      "early_decisions_persistence_nmse": 0.09788361191749573,
+      "train_seconds": 15.676822400000674,
+      "first_train_loss": 0.5492646470665932,
+      "last_train_loss": 0.07864883629714742,
+      "checkpoint": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed0.pt",
+      "checkpoint_bytes": 66291,
+      "checkpoint_sha256": "4177d5cfc27b5b8ef806cf9d138a59eaa1a0d9b7eb00ce9c436f661b0216e101"
+    },
+    {
+      "seed": 1,
+      "epochs": 80,
+      "hidden": 128,
+      "trainable_params": 10016,
+      "action_nmse": 0.0003668897261377424,
+      "persistence_target_nmse": 0.08551248908042908,
+      "persistence_online_nmse": 0.08550437539815903,
+      "ignore_action_nmse": 0.10018240660429001,
+      "action_vs_persistence_ratio": 0.004290481192667225,
+      "action_vs_ignore_ratio": 0.0036622171354589064,
+      "online_latent_std": 0.24841837584972382,
+      "per_action_nmse": {
+        "0": 0.0003407275944482535,
+        "1": 0.00025028077652677894,
+        "2": 0.00028285596636123955,
+        "3": 0.0005936946254223585
+      },
+      "early_decisions_action_nmse": 0.0002237166918348521,
+      "early_decisions_persistence_nmse": 0.09434714913368225,
+      "train_seconds": 15.584203100001105,
+      "first_train_loss": 0.5067821732338738,
+      "last_train_loss": 0.07884965957525898,
+      "checkpoint": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed1.pt",
+      "checkpoint_bytes": 66291,
+      "checkpoint_sha256": "aa0d2110d7d9b7408450c3b6b61f173ffa5413f3a8ba02154cdf255bbe17a89c"
+    },
+    {
+      "seed": 2,
+      "epochs": 80,
+      "hidden": 128,
+      "trainable_params": 10016,
+      "action_nmse": 0.00036707185790874064,
+      "persistence_target_nmse": 0.08168438076972961,
+      "persistence_online_nmse": 0.08191582560539246,
+      "ignore_action_nmse": 0.0854640007019043,
+      "action_vs_persistence_ratio": 0.0044937827091268,
+      "action_vs_ignore_ratio": 0.004295046509571621,
+      "online_latent_std": 0.24783319234848022,
+      "per_action_nmse": {
+        "0": 0.00034723171847872436,
+        "1": 0.0003115964645985514,
+        "2": 0.0002577274281065911,
+        "3": 0.000551731965970248
+      },
+      "early_decisions_action_nmse": 0.0002607322239782661,
+      "early_decisions_persistence_nmse": 0.0737147256731987,
+      "train_seconds": 15.047497999999905,
+      "first_train_loss": 0.5601314764250728,
+      "last_train_loss": 0.07933411571909399,
+      "checkpoint": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed2.pt",
+      "checkpoint_bytes": 66291,
+      "checkpoint_sha256": "e9797768cc4c2ad631a76359c9837a713f86faeda3c192c17ac53663e32262f3"
+    }
+  ],
+  "mean_action_nmse": 0.0003470194060355425,
+  "mean_persistence_target_nmse": 0.08554751177628835,
+  "mean_ignore_action_nmse": 0.09914197276035945,
+  "all_action_better_than_persistence": true,
+  "all_action_better_than_ignore": true,
+  "wall_seconds_total": 75.01826829999845,
+  "note": "Validation on held-out-seed branch transitions. Better NMSE alone does not prove planning success; from-home planner must be tested separately without teacher clock or BC policy."
+}

@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m24">↓ 最新 M2.4 训练实况窗口+从home技能策略</a>
+  <a href="#m25">↓ 最新 M2.5 反击事实世界模型（规划仍0/9）</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.4 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.5 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.4 训练实况窗口 + 从home技能策略</h2>
+        <h2>M1 PASS · M2.5 反击事实状态世界模型</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.4 训练实况窗口 + 带时钟技能策略：真实窗口边训边看；从home无暖启动9/9真实抓取成功</h2>
+        <h2 id="status-limit-title">M2.5 反事实世界模型：分支预测准确，但从home简单JEPA规划仍0/9——预测准不等于会规划</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.4</h2><span class="badge">18个里程碑 · 训练窗口+从home学习策略</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.5</h2><span class="badge">19个里程碑 · 反事实世界模型训练完成，从home JEPA规划待攻</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -301,6 +301,16 @@
               <div class="step-links"><a href="#m24">看训练实况窗口截图、从home真实GIF、9次表与边界 ↓</a><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4报告</a><a href="../../reports/M2_4_技能策略实验方案.md">预写方案</a></div>
             </div>
             <span class="pill explore">窗口已验收 · 从home 9/9</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.5</strong><small>反事实世界模型训练，规划仍0/9</small></div>
+            <div>
+              <h3>给状态世界模型补了23,040条“如果做别的动作会怎样”的真实数据：预测变准了，但自己从home规划还是0/9</h3>
+              <p><b>预写负结果/进步并存。</b> 采了64条轨迹中5760决策状态×4候选的真实MuJoCo分支：23,040条（train17,280/val5,760）；重训状态JEPA（hidden128，3seeds×80epochs）验证动作NMSE <b>.000347</b> vs persistence .085548/ignore .099142，反事实预测大幅变好。但正式简单JEPA从home规划（无暖启动、无时钟、无BC策略，每25步只选预测方块z最高）：<b>0/9成功</b>；全部跑满90决策，最终抬高-0.12cm/接触0；从没选hover，贪心反复选lift/descend/close，无法做长期信用分配。这轮**没有实现JEPA自己从home规划成功**；下一步需要目标/价值/长期奖励学习。</p>
+              <div class="step-links"><a href="#m25">看M2.5分支数据/模型/0/9失败表与下一步 ↓</a><a href="../../reports/M2_5_反击事实状态世界模型报告.md">M2.5报告</a><a href="../../reports/M2_5_简单JEPA规划测试协议.md">预写规划测试协议</a></div>
+            </div>
+            <span class="pill explore">预测更准 · 规划0/9</span>
           </article>
         </div>
       </section>
@@ -546,6 +556,26 @@
         <div class="doc-links"><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4完整报告</a><a href="../../reports/M2_4_技能策略实验方案.md">预写方案</a><a href="../../reports/m2_4_skill_policy_results.json">训练结果JSON</a><a href="../../reports/m2_4_policy_closed_loop_results.json">从home闭环主结果</a><a href="../../reports/m2_4_policy_full_horizon_results.json">跑满90决策</a><a href="../../reports/m2_4_skill_policy_from_home_seed0.gif">从home真实GIF</a><a href="../../reports/training_live_window_screenshot.png">训练窗口截图</a></div>
       </section>
 
+      <section class="panel" id="m25" aria-labelledby="m25-title">
+        <div class="panel-head"><h2 id="m25-title">M2.5 反击事实状态世界模型：预测更准了，但简单JEPA从home规划仍0/9——预测准≠会规划</h2><span class="badge">真实分支采集 · 3seeds×80epochs · 正式简单JEPA规划0/9（负结果）</span></div>
+        <p class="intro"><b>为什么做：</b>M2.2b旧状态世界模型只见过老师动作，从home遇到“直接合爪抬升”等错误候选会预测失真。M2.5给世界模型补反事实课：从M2.2a的64条轨迹、每轨迹90个决策状态（5760状态）出发，在真实MuJoCo里从该状态分别执行 <code>hover / descend / close / lift</code> 四个候选动作25物理步，记录真实下一状态与方块高度/接触。总计 <b id="m25-data-count">—</b> 条真实分支转移（train <b id="m25-data-train">—</b> / val <b id="m25-data-val">—</b>），按原seeds划分不放宽；原始数据本地ignored。</p>
+        <h3 style="margin:12px 0 6px">模型训练：State JEPA hidden128，3seeds×80epochs，在新分支val上评估</h3>
+        <div class="table-wrap"><table><thead><tr><th>模型seed</th><th>动作条件潜NMSE↓</th><th>target persistence↓</th><th>ignore-action↓</th><th>action/persist</th></tr></thead><tbody id="m25-train-table"></tbody></table></div>
+        <div class="callout"><b>训练结果：</b>动作条件NMSE均值 <b id="m25-mean-action">—</b>，远低于persistence <b id="m25-mean-persist">—</b> 和ignore <b id="m25-mean-ignore">—</b>。真实分支四动作都可预测；训练与数据采集实际完成。但这是“下一步状态预测”指标，不是目标/价值/策略；<strong>低NMSE不等于会规划</strong>。</div>
+        <h3 style="margin:16px 0 6px">正式简单JEPA从HOME规划基线（预写，无暖启动/无时钟/无BC策略）</h3>
+        <p>3模型seed×3目标seed0/1/2=9次；从初始home、暖启动0，每25物理步对4候选用新世界模型预测下一潜向量→train-only线性物理解码→选预测方块z最高的，真的在MuJoCo执行→重读状态→再选；最多90决策/2250物理步。匹配M2.1真实成功判据。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>实际成功：</b><b id="m25-success">—</b>（3模型×3场景）</div>
+          <div class="callout"><b>平均决策数：</b><b id="m25-decisions">—</b>（全部跑满90）</div>
+          <div class="callout"><b>最终真实抬高：</b><b id="m25-gain">—</b>cm</div>
+          <div class="callout"><b>最终接触：</b><b id="m25-contacts">—</b> 对（方块仍在原位）</div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>模型seed</th><th>场景seed</th><th>成功</th><th>决策数</th><th>动作计数 hover/descend/close/lift</th><th>最终真实抬高cm</th><th>接触</th></tr></thead><tbody id="m25-greedy-table"></tbody></table></div>
+        <div class="callout warn"><b>失败怎么发生的（诚实）：</b>9次没有一次在home先选hover；模型seed0三次都选lift×90；seed1约descend30→close1–2→lift59；seed2是descend/close/lift混合。它们能预测“这一小步的物理后果”，却不知道“现在错过hover→后续会一直抓不到”的长期后果；只看一步预测方块z会贪心错选。长视野纯潜/解码滚动诊断也漂移（非正式成绩）。<strong>所以M2.5训练完成了，但“JEPA世界模型自己从home规划”没有成功；不能把M2.4带时钟行为克隆9/9冒充JEPA规划。</strong></div>
+        <div class="callout"><b>下一步：</b>需要目标条件价值/奖励/长期Q或强化学习目标，让模型在早期就懂得“先hover再descend”的价值；同时处理世界模型长视野漂移与OOD不确定性。若继续，新的规划器必须同一预写协议、无时钟/无暖启动/无BC策略、真实MuJoCo成功判据验证。</div>
+        <div class="doc-links"><a href="../../reports/M2_5_反击事实状态世界模型报告.md">M2.5完整报告</a><a href="../../reports/M2_5_反击事实状态世界模型方案.md">预写方案</a><a href="../../reports/M2_5_简单JEPA规划测试协议.md">预写规划测试协议</a><a href="../../reports/m2_5_counterfactual_dataset.json">反事实数据汇总</a><a href="../../reports/m2_5_counterfactual_state_results.json">模型训练结果JSON</a><a href="../../reports/m2_5_jepa_greedy_from_home_results.json">从home规划0/9结果JSON</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -556,14 +586,14 @@
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：M2.4 训练实况窗口已验收 + 从home无暖启动技能策略9/9真实抓取</h2><span class="badge">2026-12-27 · 训练窗口 + 下一步策略训练</span></div>
-        <p class="intro">2026-12-27完成<strong>M2.4</strong>：①训练实况窗口（--live-window）在模型训练时打开真正的MuJoCo viewer，循环回放训练数据seed1000的真实轨迹并实时显示epoch/loss/val_acc；CUA真实截图显示EPOCH 11/200 seed1 loss0.1079 val_acc96.7%；底部明确标注“数据回放，不是模型在训练中控制”。②下一步训练ClockedSkillPolicy（状态23+时钟t/90→24，MLP20,228参数，200epochs×3seed），验证准确率99.95%；<strong>从初始home位置、没有脚本暖启动</strong>，每25物理步选hover/descend/close/lift并真执行→重读状态→再选：主规则<strong>9/9真实成功</strong>、平均60.11决策、真实抬高6.27cm、8对接触、xy≈0；跑满90决策9/9最终10.57cm。它是带时钟的行为克隆技能策略，<strong>不是JEPA世界模型规划器、不是RGB/真机</strong>；时钟是手给输入，不能吹成完全自主。</p>
+        <div class="panel-head"><h2 id="closing-title">最新状态：M2.5 反击事实世界模型训练完成，但简单JEPA从home规划0/9——预测准≠会规划</h2><span class="badge">2026-12-27 · 世界模型补课成功，规划下一步</span></div>
+        <p class="intro">2026-12-27完成<strong>M2.5</strong>：从64轨迹5760决策状态×4候选在真实MuJoCo执行=23040条反击事实分支（train17280/val5760）；重训状态JEPA hidden128（hidden128）3seeds×80epochs，验证动作NMSE均值.000347远低于persistence .085548/ignore .099142。反事实预测大幅变准，但正式简单JEPA从home规划（无暖启动/无时钟/无BC策略，每25步选预测方块z最高）<strong>0/9成功</strong>，全部90决策、最终真实抬高-0.12cm/接触0，从未选hover；预测准≠会规划。下一步需要目标条件价值/奖励/长期学习+处理长视野漂移，仍未实现JEPA从home自主规划；M2.4带时钟BC从home9/9不能冒充。</p>
         <div class="notyet">
-          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo闭环GIF、训练实况窗口截图、模型实验室、M0→M2.4项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
-          <div><b>尚未完成：</b>M2.4只是状态+时钟、4固定候选、一个物体/3场景的模仿策略，不是自主JEPA规划/像素路线/真机；没有新物体/扰动泛化、没有M3/M4/ROS2；M2.3/2.4的主9/9均为窄试点，不能声称真实世界自主抓取。</div>
-          <div><b>接下来建议：</b>验证/缩短对时钟的依赖，做无时钟记忆/闭环策略；把JEPA状态模型预测打分与技能策略结合；像素路线重设计（直接监督下一qpos/状态蒸馏/更多数据）。不要把行为克隆/暖启动当通用规划。</div>
+          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo闭环GIF、训练实况窗口截图、模型实验室、M0→M2.5项目总览网页；本地ignored数据集/分支数据/checkpoints保留，不提交二进制。</div>
+          <div><b>尚未完成：</b>完整JEPA世界模型从home自主规划（M2.5简单规划0/9）、目标/价值模型、像素路线、M3/M4/真机/ROS2；M2.3/M2.4的9/9都是窄试点，不能声称真实世界自主抓取。</div>
+          <div><b>接下来建议：</b>做目标条件价值/奖励或Q学习，让早期就懂得先hover；用真实分支结果学习长期回报；解决长视野漂移/OOD不确定性；新规划器必须无时钟/无暖启动/无BC策略预写并由MuJoCo真实成功判定。</div>
         </div>
-        <div class="doc-links"><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4训练窗口与技能策略报告（最新）</a><a href="../../reports/M2_4_技能策略实验方案.md">M2.4预写方案</a><a href="../../reports/M2_3_状态闭环试点报告.md">M2.3状态闭环报告</a><a href="../../reports/M2_2ghi_结构改进结果报告.md">M2.2g/h/i报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
+        <div class="doc-links"><a href="../../reports/M2_5_反击事实状态世界模型报告.md">M2.5反击事实世界模型报告（最新）</a><a href="../../reports/M2_5_反击事实状态世界模型方案.md">M2.5预写方案</a><a href="../../reports/M2_5_简单JEPA规划测试协议.md">M2.5预写规划协议</a><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4训练窗口与技能策略报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
       </section>
     </main>
 
@@ -738,6 +768,19 @@
       $("m24-warm").textContent = c24.warm_start_steps;
       $("m24-seq").textContent = rle24(c24one.choice_sequence);
       $("m24-full").textContent = `${f24.successes}/${f24.num_runs}`;
+      const n25 = D.m25, d25 = n25.dataset, t25 = n25.train, g25 = n25.greedy;
+      $("status-limit-title").textContent = "M2.5 反击事实状态世界模型：预测更准了，但简单JEPA从home规划仍0/9——预测准≠会规划";
+      $("status-limit").textContent = `M2.5 从64条轨迹的5760个决策状态真实MuJoCo执行4候选分支=23040条反事实转移（train17280/val5760）；重训状态JEPA hidden128（3seeds×80epochs）验证动作NMSE均值${t25.mean_action_nmse.toFixed(6)} << persistence ${t25.mean_persistence_target_nmse.toFixed(6)}/ignore ${t25.mean_ignore_action_nmse.toFixed(6)}，反事实预测大幅变准。但正式简单JEPA从home规划（无暖启动/无时钟/无BC策略，每25步选预测方块z最高）${g25.successes}/${g25.num_runs}成功，全部90决策、最终抬高${g25.mean_final_gain_cm.toFixed(2)}cm/接触0；从未选hover。预测准≠会规划；仍未实现JEPA从home自主规划；下一步需价值/长期目标/RL。`;
+      $("m25-data-count").textContent = d25.total_transitions.toLocaleString();
+      $("m25-data-train").textContent = d25.train_transitions.toLocaleString();
+      $("m25-data-val").textContent = d25.val_transitions.toLocaleString();
+      $("m25-mean-action").textContent = t25.mean_action_nmse.toFixed(6);
+      $("m25-mean-persist").textContent = t25.mean_persistence_target_nmse.toFixed(6);
+      $("m25-mean-ignore").textContent = t25.mean_ignore_action_nmse.toFixed(6);
+      $("m25-success").textContent = `${g25.successes}/${g25.num_runs}`;
+      $("m25-decisions").textContent = g25.mean_decisions.toFixed(0);
+      $("m25-gain").textContent = g25.mean_final_gain_cm.toFixed(2);
+      const g25one = g25.results[0]; $("m25-contacts").textContent = g25one.final.finger_cube_contacts;
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -860,6 +903,19 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `<td>${run.policy_seed}</td><td>${run.target_seed}</td><td class="good">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${rle24(run.choice_sequence)}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td><td>${run.total_physics_steps}</td>`;
         m24runsBody.appendChild(tr);
+      });
+      const m25trainBody = $("m25-train-table");
+      t25.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.seed}</td><td class="good">${row.action_nmse.toFixed(6)}</td><td>${row.persistence_target_nmse.toFixed(6)}</td><td>${row.ignore_action_nmse.toFixed(6)}</td><td>${row.action_vs_persistence_ratio.toFixed(4)}</td>`;
+        m25trainBody.appendChild(tr);
+      });
+      const m25greedyBody = $("m25-greedy-table");
+      g25.results.forEach((run) => {
+        const tr = document.createElement("tr");
+        const cc = run.choice_counts;
+        tr.innerHTML = `<td>${run.model_seed}</td><td>${run.target_seed}</td><td class="${run.success?"good":"warn"}">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${cc.hover} / ${cc.descend} / ${cc.close} / ${cc.lift}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td>`;
+        m25greedyBody.appendChild(tr);
       });
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {

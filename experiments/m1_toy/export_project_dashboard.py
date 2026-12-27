@@ -55,6 +55,9 @@ def main() -> int:
     m24_closed = _read("m2_4_policy_closed_loop_results.json")
     m24_full = _read("m2_4_policy_full_horizon_results.json")
     m24_replay = _read("m2_4_replay_meta.json")
+    m25_data = _read("m2_5_counterfactual_dataset.json")
+    m25_train = _read("m2_5_counterfactual_state_results.json")
+    m25_greedy = _read("m2_5_jepa_greedy_from_home_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -129,6 +132,7 @@ def main() -> int:
         "m22i": {"train": m22i_train, "probe": m22i_probe},
         "m23": {"main": m23_main, "full_horizon": m23_full, "sticky_full_horizon": m23_sticky, "replay": m23_replay},
         "m24": {"train": m24_train, "closed_loop": m24_closed, "full_horizon": m24_full, "replay": m24_replay},
+        "m25": {"dataset": m25_data, "train": m25_train, "greedy": m25_greedy},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -147,6 +151,7 @@ def main() -> int:
         print(f"{tag.upper()} structure attempt: action/persistence={payload[tag]['train']['mean_action_nmse']:.6f}/{payload[tag]['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload[tag]['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     print(f"M2.3 state closed-loop pilot: success={payload['m23']['main']['successes']}/{payload['m23']['main']['num_runs']} decisions={payload['m23']['main']['mean_decisions']:.1f} gain={payload['m23']['main']['mean_final_gain_cm']:.2f}cm | full {payload['m23']['full_horizon']['successes']}/{payload['m23']['full_horizon']['num_runs']} | sticky {payload['m23']['sticky_full_horizon']['successes']}/{payload['m23']['sticky_full_horizon']['num_runs']}")
     print(f"M2.4 live window training + clocked BC policy: mean val_acc={payload['m24']['train']['mean_val_accuracy']*100:.2f}% | from-home success={payload['m24']['closed_loop']['successes']}/{payload['m24']['closed_loop']['num_runs']} gain={payload['m24']['closed_loop']['mean_final_gain_cm']:.2f}cm decisions={payload['m24']['closed_loop']['mean_decisions']:.1f} | full {payload['m24']['full_horizon']['successes']}/{payload['m24']['full_horizon']['num_runs']}")
+    print(f"M2.5 counterfactual state world model: branches={payload['m25']['dataset']['total_transitions']} actionNMSE={payload['m25']['train']['mean_action_nmse']:.6f} vs persistence={payload['m25']['train']['mean_persistence_target_nmse']:.6f}; simple greedy from-home={payload['m25']['greedy']['successes']}/{payload['m25']['greedy']['num_runs']}")
     return 0
 
 

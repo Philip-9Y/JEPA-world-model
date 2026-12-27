@@ -1,0 +1,11 @@
+M2.5 simple greedy JEPA planner from home | no warm-start, no clock, no BC policy | score=predicted cube z; torch device cuda
+model_seed=0 target_seed=0: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 90} reason=max_decisions
+model_seed=0 target_seed=1: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 90} reason=max_decisions
+model_seed=0 target_seed=2: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 0, 'close': 0, 'lift': 90} reason=max_decisions
+model_seed=1 target_seed=0: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 30, 'close': 1, 'lift': 59} reason=max_decisions
+model_seed=1 target_seed=1: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 29, 'close': 2, 'lift': 59} reason=max_decisions
+model_seed=1 target_seed=2: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 30, 'close': 1, 'lift': 59} reason=max_decisions
+model_seed=2 target_seed=0: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 27, 'close': 2, 'lift': 61} reason=max_decisions
+model_seed=2 target_seed=1: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 38, 'close': 2, 'lift': 50} reason=max_decisions
+model_seed=2 target_seed=2: success=False decisions=90 final_gain=-0.12cm contacts=0 counts={'hover': 0, 'descend': 23, 'close': 14, 'lift': 53} reason=max_decisions
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_5_jepa_greedy_from_home_results.json | 0/9 success | mean_decisions=90.0 | mean_gain=-0.12cm | wall=1.3s
