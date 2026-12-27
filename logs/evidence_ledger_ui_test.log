@@ -1,0 +1,6 @@
+PASS | evidence ledger loads real images (GIF & dataset preview) | [{"src":"../../reports/m2_1_grasp_replay_seed0.gif","w":480,"h":360},{"src":"../../reports/m2_2_dataset_preview.png","w":1208,"h":208}]
+PASS | 14 stage rows M0 through M2.2f | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2a → M2.2b → M2.2c → M2.2d → M2.2e → M2.2f
+PASS | honest warning: M2.2b–f no new physical sim, no new grasp animation
+PASS | real MuJoCo evidence: M2.1 10/10, lift10.57cm, script not learned control; M2.2a 64 trajectories/5760
+PASS | links include GIF, dataset report, M2.2f report and overview anchors
+SUMMARY: 5/5 evidence-ledger checks passed

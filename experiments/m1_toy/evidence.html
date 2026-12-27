@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEPA-Grasp 实况台账：每一步真的跑了什么</title>
+  <style>
+    :root { --bg:#07111d; --panel:#0b1b2c; --line:#24415a; --text:#e5f2ff; --muted:#9bb5cc; --accent:#5eead4; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(1000px 500px at 10% -10%,#12324a 0,transparent 60%),var(--bg); color:var(--text); font-family:"Microsoft YaHei","Segoe UI",sans-serif; line-height:1.7; }
+    .page { max-width:1280px; margin:0 auto; padding:24px 20px 52px; }
+    .topnav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+    .topnav a { color:#a8bfd3; text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; border:1px solid transparent; }
+    .topnav a:hover { background:#10283d; border-color:#2b4c65; color:var(--text); }
+    .topnav a.active { background:linear-gradient(135deg,#5eead4,#2dd4bf); color:#042f2e; }
+    h1 { font-size:clamp(28px,4vw,46px); line-height:1.25; margin:12px 0 8px; }
+    h1 span { color:var(--accent); }
+    .lede { color:var(--muted); max-width:980px; font-size:15px; }
+    .panel { background:linear-gradient(180deg,rgba(15,36,56,.96),rgba(9,24,40,.96)); border:1px solid var(--line); border-radius:18px; padding:20px 22px; margin-top:18px; }
+    .callout { border:1px solid rgba(94,234,212,.32); background:rgba(94,234,212,.06); border-radius:12px; padding:12px 14px; margin:12px 0; }
+    .callout.warn { border-color:rgba(251,191,36,.36); background:rgba(251,191,36,.065); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#15324a; color:#aee8dd; border:1px solid #2a5960; margin-right:6px; }
+    .badge.sim { background:rgba(94,234,212,.12); color:#7ff3e1; border-color:rgba(94,234,212,.38); }
+    .badge.no-sim { background:rgba(251,191,36,.1); color:#f5d27a; border-color:rgba(251,191,36,.3); }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+    .grid img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); background:#071321; }
+    .mono { font-family:Consolas,monospace; font-size:12px; color:#bbd6ea; }
+    a { color:#7fe8df; }
+    .table-wrap { overflow-x:auto; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; vertical-align:top; padding:10px 10px; border-bottom:1px solid #1c354b; }
+    th { color:#a7c3d8; font-weight:700; white-space:nowrap; }
+    td.step { white-space:nowrap; font-weight:700; color:#e8f8ff; }
+    .links { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:10px; font-size:13px; }
+    .small { color:var(--muted); font-size:13px; }
+    ul { margin:8px 0 0; padding-left:22px; }
+    @media (max-width:840px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav class="topnav" aria-label="项目页面导航">
+    <a href="index.html">← 项目进度总览</a>
+    <a class="active" href="evidence.html">实况台账</a>
+    <a href="model_lab.html">M1.2 模型实验室</a>
+    <a href="viewer.html">M1.1 世界查看器</a>
+    <a href="../../README.md">README</a>
+  </nav>
+  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.2f（13步）</strong> · 所有数字来自真实运行/报告JSON</div>
+  <h1>实况台账：<span>每一步真的跑了什么</span></h1>
+  <p class="lede">这张表区分三件事：①<strong>真实物理仿真</strong>有没有新跑、并有没有可看的真实画面；②<strong>模型/数据实际运行</strong>（训练、评估、探针）用了什么；③<strong>网站是否已更新</strong>。避免把“训练/评估”误当成新仿真，也不把没有新物理画面的步骤伪装成动画。</p>
+
+  <div class="callout warn"><strong>最重要的实话：</strong>真正新跑并且有新画面/新轨迹的物理仿真集中在 <strong>M2.0 到达、M2.1 脚本抓取、M2.2a 采集64条轨迹</strong>。之后 <strong>M2.2b–M2.2f 没有新的机器人物理仿真</strong>——它们是在M2.2a真实保存的同一批MuJoCo轨迹上训练、评估、做线性物理探针和物理接地；每一步都有真实代码运行/结果JSON/网站更新，但没有新抓取动画。当前未做规划闭环。</div>
+
+  <section class="panel">
+    <div><span class="badge sim">真实 MuJoCo 仿真</span><span class="badge">实际运行 10 个 seed</span><span class="badge">网站已更新</span></div>
+    <h2>最近一次真实物理画面：M2.1 两指夹爪脚本拾取</h2>
+    <div class="grid">
+      <a href="../../reports/m2_1_grasp_replay_seed0.gif"><img src="../../reports/m2_1_grasp_replay_seed0.gif" alt="M2.1 seed0 真实MuJoCo抓取过程：下降、合爪、夹住橙色方块并抬起"></a>
+      <div>
+        <p>这是 <strong>MuJoCo 物理状态逐帧渲染</strong>的36帧循环GIF（480×360），不是手画。浅蓝底座、青/蓝两连杆、灰白手掌、粉红两指、橙色自由方块，有重力/摩擦/接触。</p>
+        <p><strong>实际结果：</strong>seed0…9 共 <strong>10/10</strong> 成功，方块抬高约 <strong>10.57cm</strong>，最终8对手指-方块接触；但脚本是解析IK+固定相位+已知目标/对齐朝向，<strong>不是JEPA学习控制</strong>。</p>
+        <div class="links"><a href="../../reports/M2_1_抓取基线报告.md">M2.1报告</a><a href="../../reports/m2_1_results.json">结果JSON</a><a href="../../reports/M2_1_查看器操作指南.md">官方窗口操作指南</a><a href="index.html#m21">总览M2.1面板</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div><span class="badge sim">真实 MuJoCo 采集数据</span><span class="badge">64条轨迹 · 5760转移</span></div>
+    <h2>M2.2a真实仿真轨迹预览（验证 seed2000）</h2>
+    <img src="../../reports/m2_2_dataset_preview.png" alt="M2.2数据集中验证seed2000的6个真实MuJoCo阶段帧" style="max-width:1100px;width:100%;border-radius:12px;border:1px solid #24415a">
+    <p class="small">▲ 这是M2.2a实际采集时保存的64×64 RGB帧（放大成6格）：开始→接近→下降→合爪→抬起→保持。64条轨迹包含48训练/16验证，带变化的夹爪闭合/抓取高度，55/64成功、9失败也保留。文件 <span class="mono">experiments/m2_sim/data/m2_2_trajectories.npz</span> 本地ignored。</p>
+    <p>之后 M2.2b–f 的训练/评估/探针都使用这批<strong>真实保存数据</strong>，没有重新生成假数据；但它们自身不是新的物理抓取过程。</p>
+    <div class="links"><a href="../../reports/M2_2_轨迹与潜动力学报告.md">M2.2数据/状态潜模型报告</a><a href="../../reports/m2_2_dataset.json">数据摘要JSON</a><a href="index.html#m22">总览M2.2面板</a></div>
+  </section>
+
+  <section class="panel">
+    <h2>逐阶段实况索引（M0 → M2.2f）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>阶段</th><th>真实物理仿真/新画面？</th><th>实际运行了什么</th><th>结果/当前状态</th><th>网站/证据</th></tr></thead>
+        <tbody>
+          <tr><td class="step">M0</td><td><span class="badge no-sim">环境检查</span></td><td>PyTorch/CUDA真实矩阵乘/autograd/GPU检测</td><td>PASS；RTX4060 Laptop</td><td><a href="../../README.md">README</a></td></tr>
+          <tr><td class="step">M1.1</td><td><span class="badge no-sim">8×8玩具规则</span></td><td>生成train1024条/val256条轨迹、预览</td><td>数据通过</td><td><a href="index.html#m11">总览</a></td></tr>
+          <tr><td class="step">M1.2</td><td><span class="badge no-sim">玩具规则训练</span></td><td>seed0训练+交互预测实验室</td><td>val NMSE .00631；单种子管线通过</td><td><a href="model_lab.html">模型实验室</a>·<a href="index.html#m12">总览</a></td></tr>
+          <tr><td class="step">M1.3</td><td><span class="badge no-sim">玩具规则训练</span></td><td>3 seeds action/ignore真实训练+基线对比</td><td><strong>M1冻结门槛PASS</strong></td><td><a href="../../reports/M1_3_正式基线报告.md">报告</a>·<a href="index.html#baseline">总览</a></td></tr>
+          <tr><td class="step">M1.4</td><td><span class="badge no-sim">不重训诊断</span></td><td>测试时范数校准多步诊断</td><td>探索性；h5仍不全面胜ignore</td><td><a href="../../reports/M1_4_多步稳定性诊断.md">报告</a>·<a href="index.html#multistep">总览</a></td></tr>
+          <tr><td class="step">M1.5</td><td><span class="badge no-sim">玩具规则训练</span></td><td>6个新模型（action/ignore×3seed）单位球训练</td><td>预注册标准全通过</td><td><a href="../../reports/M1_5_实验报告.md">报告</a>·<a href="index.html#m15">总览</a></td></tr>
+          <tr><td class="step">M2.0</td><td><span class="badge sim">真实MuJoCo新画面</span></td><td>2连杆臂脚本IK到达seed0/1/2</td><td>3/3到达；有真实帧GIF</td><td><a href="../../reports/m2_0_replay_seed0.gif">GIF</a>·<a href="../../reports/M2_0_仿真器落地报告.md">报告</a>·<a href="index.html#m20">总览</a></td></tr>
+          <tr><td class="step">M2.1</td><td><span class="badge sim">真实MuJoCo新画面</span></td><td>两指夹爪脚本拾取seed0…9</td><td><strong>脚本10/10</strong>，抬高10.57cm；真实GIF</td><td><a href="../../reports/m2_1_grasp_replay_seed0.gif">GIF</a>·<a href="../../reports/M2_1_抓取基线报告.md">报告</a>·<a href="index.html#m21">总览</a></td></tr>
+          <tr><td class="step">M2.2a</td><td><span class="badge sim">真实MuJoCo采集</span></td><td>采集64条轨迹（48/16，5760转移，RGB/状态/动作/结果）</td><td>55/64成功；9失败保留。真实预览</td><td><a href="../../reports/M2_2_轨迹与潜动力学报告.md">报告</a>·<a href="index.html#m22">总览</a></td></tr>
+          <tr><td class="step">M2.2b</td><td><span class="badge no-sim">用已有真实数据训练</span></td><td>状态潜JEPA，3seeds</td><td>动作NMSE.000395↓86.5%/82.7%；探针R².959</td><td><a href="index.html#m22">总览M2.2</a>·<a href="index.html#m22d">探针</a></td></tr>
+          <tr><td class="step">M2.2c</td><td><span class="badge no-sim">用已有真实数据训练</span></td><td>64×64 RGB像素JEPA，3seeds</td><td>动作NMSE.001018胜基线；但探针只.348、z R².018</td><td><a href="../../reports/M2_2c_像素编码器报告.md">报告</a>·<a href="index.html#m22c">总览</a></td></tr>
+          <tr><td class="step">M2.2d</td><td><span class="badge no-sim">冻结模型探针</span></td><td>线性岭回归读8个物理量；无权重更新</td><td>状态R².959 vs 像素.348；像素z R².018</td><td><a href="../../reports/M2_2d_物理探针报告.md">报告</a>·<a href="index.html#m22d">总览</a></td></tr>
+          <tr><td class="step">M2.2e</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>像素JEPA加两个物理读出头，3seeds</td><td>探针R².891/z R².843，但动作NMSE.004996差于persistence→<strong>未达标</strong></td><td><a href="../../reports/M2_2e_物理接地报告.md">报告</a>·<a href="index.html#m22e">总览</a></td></tr>
+          <tr><td class="step">M2.2f</td><td><span class="badge no-sim">新模型训练+探针</span></td><td>只当前latent接地（去掉readout_next），3seeds</td><td>探针R².885/zR².848；动作NMSE.003331仍差于persistence.001637→<strong>未达标</strong></td><td><a href="../../reports/M2_2f_物理接地折中报告.md">报告</a>·<a href="index.html#m22f">总览</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">以上每一步均有真实执行日志/结果文件/网页面板。模型训练与探针实际运行在GPU/CPU上；M2.2b–f没有做新物理仿真。下一步若要做新的真实仿真，应是在M2.3候选动作评分/闭环中让控制器或模型选择动作后实际执行并记录结果。</p>
+  </section>
+
+  <section class="panel">
+    <h2>“没有做/没有证明”的边界</h2>
+    <ul>
+      <li>没有学习控制抓取成功率；M2.1的10/10是脚本基线。</li>
+      <li>没有M2.3候选动作评分/执行→重观测→滚动规划闭环；没有把M2.2f接规划器。</li>
+      <li>没有真机/真实相机/ROS2/M3/M4；不买硬件。</li>
+      <li>M2.2e/f像素物理接地“探针可读”≠动作预测准确；按预写双标准仍未达标，不能夸成成功。</li>
+    </ul>
+    <p><a href="index.html">← 返回项目进度总览</a> · <a href="../../执行日志.md">执行日志</a> · <a href="../../学习规划日志.md">学习规划日志</a></p>
+  </section>
+</div>
+</body>
+</html>
