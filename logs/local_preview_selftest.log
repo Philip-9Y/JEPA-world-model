@@ -1,0 +1,17 @@
+JEPA-Grasp local live preview self-test (2026-12-27, Windows)
+command: .venv\Scripts\python.exe scripts\serve_preview.py --port <free port>
+server ready: True
+GET / -> HTTP/1.0 302 Found | Location: /experiments/m1_toy/index.html
+GET /experiments/m1_toy/index.html -> 200, injected data-jepa-live-reload=True, disk untouched=True
+version before touch: 57424a0718ae8864
+touch reports/m2_2f_current_results.json mtime (content unchanged)
+server stdout:
+  [preview] reports JSON changed -> re-exporting project_dashboard_data.js ...
+  [preview] dashboard re-export OK
+  [preview] change detected -> live reload version 33d87dea80732162
+version after touch: 33d87dea80732162 changed=True
+git diff after touch: only project_dashboard_data.js generatedAt changed (expected exporter refresh)
+static artifact test: python scripts/build_preview_site.py --out _site_preview --commit local-preview-test
+  built preview ... | files=202 | commit=local-p | built_at=2026-12-27 06:15 UTC
+  required files present: index.html, deploy-info.json, experiments/m1_toy/index.html, evidence.html, project_dashboard_data.js, reports/M2_2f_物理接地折中报告.md, reports/m2_1_grasp_replay_seed0.gif, README.md
+  artifact bytes: 16,986,748

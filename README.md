@@ -6,6 +6,13 @@
 
 GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
+## 公网实时预览与本地打开
+
+- **公网实时网站（任何人可访问）：** <https://philip-9y.github.io/JEPA-world-model/> · [直接看最新 M2.2f 面板](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/index.html#m22f) · [实况台账](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/evidence.html)
+- **自动更新：** 每次推送到 `main`，GitHub Actions（`.github/workflows/pages.yml`）运行 `export_project_dashboard` → `scripts/build_preview_site.py` → 部署 GitHub Pages。部署通常几十秒到约2分钟；首页显示本次构建的 `commit`/`built_at (UTC)`。运行记录：[Actions](https://github.com/Philip-9Y/JEPA-world-model/actions)。
+- **本机实时预览：** 双击 [打开实时预览.bat](打开实时预览.bat)，或运行 `.\.venv\Scripts\python.exe scripts\serve_preview.py --open`。打开后修改报告/网页，自动重新导出仪表盘数据并刷新浏览器；详见 [本地实时预览与仿真启动指南](reports/本地实时预览与仿真启动指南.md)。
+- **自己打开真实 MuJoCo 仿真：** 双击 [打开M2.1仿真.bat](打开M2.1仿真.bat)，或运行 `.\.venv\Scripts\python.exe -m experiments.m2_sim.watch_m2_1 --seed 0 --speed 0.75`。出现真实桌面窗口，关窗/Ctrl+Q退出；这是脚本基线不是学习控制。完整键位/排错见 [本地实时预览与仿真启动指南](reports/本地实时预览与仿真启动指南.md) 与 [M2.1查看器操作指南](reports/M2_1_查看器操作指南.md)。
+
 项目愿景、范围边界与 M0–M4 阶段门槛见 [项目立项书](JEPA机械臂抓取项目立项书.md)。
 
 ## 打开本地网站（UI）
