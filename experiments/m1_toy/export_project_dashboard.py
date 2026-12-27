@@ -37,6 +37,10 @@ def main() -> int:
     m22d = _read("m2_2d_probe_results.json")
     m22e_train = _read("m2_2e_grounded_results.json")
     m22e_probe = _read("m2_2e_probe_results.json")
+    m22f_train = _read("m2_2f_current_results.json")
+    m22f_probe = _read("m2_2f_probe_results.json")
+    m22f_l01_train = _read("m2_2f_l01_exploratory_results.json")
+    m22f_l01_probe = _read("m2_2f_l01_exploratory_probe_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -105,6 +109,7 @@ def main() -> int:
         "m22c": m22c,
         "m22d": m22d,
         "m22e": {"train": m22e_train, "probe": m22e_probe},
+        "m22f": {"train": m22f_train, "probe": m22f_probe, "exploratory_train": m22f_l01_train, "exploratory_probe": m22f_l01_probe},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -118,6 +123,7 @@ def main() -> int:
     print(f"M2.2c pixel-JEPA: action NMSE={payload['m22c']['mean_action_nmse']:.6f}, persistence={payload['m22c']['mean_persistence_target_nmse']:.6f}, all_action_better={payload['m22c']['all_action_better_than_persistence']}")
     print(f"M2.2d probe mean R2 state/pixel action-pred={payload['m22d']['aggregated']['state:action_predicted']['mean_r2']:.3f}/{payload['m22d']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     print(f"M2.2e grounded pixel: JEPA action/persistence={payload['m22e']['train']['mean_action_nmse']:.6f}/{payload['m22e']['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload['m22e']['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
+    print(f"M2.2f current-only grounding: JEPA action/persistence={payload['m22f']['train']['mean_action_nmse']:.6f}/{payload['m22f']['train']['mean_persistence_target_nmse']:.6f}; probe pixel action R2={payload['m22f']['probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}; exploratory R2={payload['m22f']['exploratory_probe']['aggregated']['pixel:action_predicted']['mean_r2']:.3f}")
     return 0
 
 

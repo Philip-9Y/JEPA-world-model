@@ -1,9 +1,9 @@
-PASS | status says M2.2e probe R² improved but action prediction regressed; overall did not meet criterion | M2.2e 物理接地：像素探针R²大幅升，但动作预测退步；整体未达标
-PASS | timeline has 12 milestones ending M2.2e | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e
-PASS | cards: R² .891, cube z R².843/1.69cm, JEPA .004996, persistence .001669, ratio 3.0 | 0.891 | R² 0.843 / 1.69cm | 0.004996/0.001669 | 3.0
-PASS | training table 3 seeds: .005347/.003442/.006199; each action > persistence and ignore | 0.005347, 0.003442, 0.006199
-PASS | probe table 8 rows: cube z old .018→new .843, RMSE4.28→1.69; lift .035→.931; fingers .115→.851 | z 0.018/0.843/4.28/1.69; lift 0.931; finger 0.851
-PASS | M2.2e report/plan/train JSON/probe JSON/training code links present | hrefs=99
-PASS | old M2.2d overall6/vars8 and M2.2c3 tables intact | 6/8/3
-PASS | embedded data real: train 3 seeds/all fail baseline flags; probe pixel action R2 .891; aux λ=1; params223504
-SUMMARY: 8/8 M2.2e-dashboard checks passed
+PASS | status says M2.2f current-only grounding: probe still high, action still worse than persistence, not met | M2.2f 仅当前latent接地：探针仍高，动作预测仍差于persistence；整体未达标
+PASS | timeline has 13 milestones ending M2.2f | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f
+PASS | cards: R².885; z R².848/RMSE1.68cm; action .003331; persistence .001637; ratio2.03 | 0.885 | R² 0.848 / 1.68cm | 0.003331/0.001637 | 2.03
+PASS | 3seed table exact .004327/.002481/.003185 and all action rows worse than persistence & ignore | 0.004327, 0.002481, 0.003185
+PASS | closing panel updated: latest state resumed, M2.2f not met; no stale paused badge | 最新状态（恢复后）：已推进到 M2.2f——像素折中仍未达标
+PASS | old M2.2e train3/probe8, M2.2d overall6/vars8 tables intact | 3/8/6/8
+PASS | M2.2f report/plan/current/probe/exploratory links present | href count=114
+PASS | embedded data real: formal3 seeds all worse; probe .885/.848; exploratory action/persist and probe .669
+SUMMARY: 8/8 M2.2f-dashboard checks passed

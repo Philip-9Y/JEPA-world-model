@@ -92,33 +92,33 @@
   <a class="active" href="index.html">项目进度总览</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m22e">↓ 最新 M2.2e 物理接地像素JEPA</a>
+  <a href="#m22f">↓ 最新 M2.2f 解耦折中</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
 
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2e 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.2f 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.2e 物理接地像素JEPA</h2>
+        <h2>M1 PASS · M2.2f 解耦折中</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.2e 物理接地：像素探针R²大幅升，但动作预测退步；整体未达标</h2>
+        <h2 id="status-limit-title">M2.2f 仅当前latent接地：探针仍高，动作预测仍差于persistence；整体未达标</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2e</h2><span class="badge">每一步都有报告/数字/入口</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.2f</h2><span class="badge">每一步都有报告/数字/入口</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -239,6 +239,16 @@
               <div class="step-links"><a href="#m22e">看 M2.2e 训练/探针双结果与下一步 ↓</a><a href="../../reports/M2_2e_物理接地报告.md">M2.2e 报告</a><a href="../../reports/M2_2e_实验方案.md">预写方案</a></div>
             </div>
             <span class="pill explore">部分成功 · 预测退步</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.2f</strong><small>只当前latent接地</small></div>
+            <div>
+              <h3>去掉预测器的辅助读头：探针仍高，动作预测仍未追回persistence</h3>
+              <p><b>预写折中实验，仍未达标。</b> 只在训练时用当前在线z_t→当前qpos做物理接地（λ=1，去掉readout_next对预测器的直接梯度；推理仍只RGB+动作）。同一探针：像素action-predicted平均R² <b id="m22f-tl-r2">—</b>（M2.2c旧0.348、M2.2e旧0.891），方块z R²≈0.848/RMSE1.68cm保持可读。但JEPA动作条件NMSE均值 <b id="m22f-tl-action">—</b>，仍高于 persistence <b id="m22f-tl-persist">—</b> 和ignore-action，3/3seed更差。<strong>探针可读与预测准确仍未兼顾；只是把两边的差距缩小，不能接规划器。</strong>另试λ=.1（探索性）将差距缩到约4%，但探针z/手指R²也降到.47/.35，仍两头都没达标。</p>
+              <div class="step-links"><a href="#m22f">看 M2.2f 正式结果、λ=.1折中曲线与下一步 ↓</a><a href="../../reports/M2_2f_物理接地折中报告.md">M2.2f 报告</a><a href="../../reports/M2_2f_实验方案.md">预写方案</a></div>
+            </div>
+            <span class="pill explore">折中仍失败 · 探针.885</span>
           </article>
         </div>
       </section>
@@ -405,6 +415,22 @@
         <div class="doc-links"><a href="../../reports/M2_2e_物理接地报告.md">M2.2e 完整报告</a><a href="../../reports/M2_2e_实验方案.md">预写实验方案</a><a href="../../reports/m2_2e_grounded_results.json">训练/JEPA结果 JSON</a><a href="../../reports/m2_2e_probe_results.json">M2.2e探针 JSON</a><a href="../../experiments/m2_sim/train_m2_2e_grounded.py">训练代码</a><a href="../../experiments/m2_sim/probe_m2_2d.py">探针代码</a></div>
       </section>
 
+      <section class="panel" id="m22f" aria-labelledby="m22f-title">
+        <div class="panel-head"><h2 id="m22f-title">M2.2f 只当前latent接地：探针仍高（R².885），但动作NMSE仍差于persistence，未达标</h2><span class="badge">预写折中 · 3seeds · 未达标</span></div>
+        <p class="intro"><b>唯一改动：</b>在M2.2e上删掉 <code>readout_next</code>（预测输出→下一qpos头），只保留 <code>readout_current</code>（当前在线z_t→当前qpos8量，λ=1.0）；总loss=JEPA+0.1var+1.0×aux_current。预测器只受JEPA主损失训练，读出头训练后丢弃、推理仍只RGB+动作。其余同M2.2c/M2.2e：同一64条轨迹/train4320-val1440/20epochs/3seeds；主参数223,232（含单个aux头223,368），GPU每seed约5.5–6.4s，总23.5s。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>像素action-predicted探针R²：</b><b id="m22f-r2">—</b>（M2.2c旧.348 / M2.2e旧.891）</div>
+          <div class="callout"><b>方块z R² / RMSE：</b><span id="m22f-z">—</span></div>
+          <div class="callout"><b>JEPA动作NMSE↓：</b><b id="m22f-action">—</b>（persistence <b id="m22f-persist">—</b>）</div>
+          <div class="callout"><b>动作 / persistence：</b><b id="m22f-ratio">—</b>×（仍>1，未胜）</div>
+        </div>
+        <h3 style="margin:14px 0 6px">正式结果（预写：aux_scope=current, λ=1.0, 20epochs, 3seeds）</h3>
+        <div class="table-wrap"><table><thead><tr><th>seed</th><th>动作NMSE↓</th><th>persistence↓</th><th>ignore-action↓</th><th>online std</th><th>训练墙钟</th></tr></thead><tbody id="m22f-train-table"></tbody></table></div>
+        <div class="callout"><b>两面结果：</b>A. <strong>物理可读性高：</strong>action-predicted平均R²0.885（oracle0.825/persist0.809），方块z R²0.848/RMSE1.68cm、升降R²0.935、左右指R²≈0.79；三seed动作探针R².889/.896/.870。B. <strong>动作预测仍差：</strong>均值NMSE.003331 > persistence.001637（约2.03×）> ignore.001966（约1.69×），3/3seed更差；std.236–.242健康。相比M2.2e .004996有所缓解（↓约33%），但预写双标准“探针升且动作预测胜基线”仍第二项失败→<strong>未达标</strong>。</div>
+        <div class="callout warn"><b>探索性后续（非预写主实验，全3seed）：</b>λ=0.1 current-only：动作均值.001152 vs persistence.001103（约高4.4%，均值仍差；好于ignore .001256均值，但非3/3seed）；探针平均R².669、方块z R².470/RMSE3.05cm、升降.746、左右指.351/.342。它展示了清楚的折中曲线：<strong>λ越小动作预测越接近基线，但物理可读性下降；仍没有一个λ同时达标。</strong>未替换正式λ=1结果。下一步M2.2g可试更宽/分层预测器、冻结接地encoder后单训predictor、或M2.2c教师蒸馏；另一路线是先用已探针验证的状态latent做M2.3候选动作评分受控起点。当前没有规划器/控制闭环。</div>
+        <div class="doc-links"><a href="../../reports/M2_2f_物理接地折中报告.md">M2.2f 完整报告</a><a href="../../reports/M2_2f_实验方案.md">预写方案</a><a href="../../reports/m2_2f_current_results.json">正式训练结果 JSON</a><a href="../../reports/m2_2f_probe_results.json">正式探针结果 JSON</a><a href="../../reports/m2_2f_l01_exploratory_results.json">λ=.1探索训练JSON</a><a href="../../reports/m2_2f_l01_exploratory_probe_results.json">λ=.1探索探针JSON</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -415,14 +441,14 @@
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">收尾总结：停在这里——证据、限制与恢复路线</h2><span class="badge">2026-12-26 · 暂停于 M2.2e</span></div>
-        <p class="intro">这次阶段已收尾，不是“世界模型已经会抓取”的宣布。M1玩具世界的目标条件预测与M1.5尺度修复已按门槛完成；M2.0/2.1是<strong>脚本基线</strong>（到达3/3、脚本拾取10/10）；M2.2b状态潜模型与探针说明状态latent保留关键物理量；M2.2c像素JEPA潜NMSE胜过基线，但M2.2d探针发现它读不出高度/夹爪；M2.2e物理接地把像素探针平均R²从0.348升到0.891、方块z R²0.018→0.843，却让动作预测NMSE退步到0.004996（差于persistence0.001669与ignore0.002075），<strong>整体未达标</strong>。</p>
+        <div class="panel-head"><h2 id="closing-title">最新状态（恢复后）：已推进到 M2.2f——像素折中仍未达标</h2><span class="badge">2026-12-27 · 进行中 M2.2f</span></div>
+        <p class="intro">2026-12-26曾收尾于M2.2e；用户要求继续后已完成M2.2f。M2.2f去掉预测器辅助读头、只让当前latent物理接地（λ=1）：像素探针平均R²保持<strong>0.885</strong>、方块z R²0.848/RMSE1.68cm，但JEPA动作条件NMSE<strong>0.003331</strong>仍高于persistence0.001637（约2.03×）与ignore0.001966，3/3seed更差→<strong>未达标</strong>。探索λ=.1更平衡（动作.001152仅比persistence.001103高4.4%；探针R².669/z R².470/手指.35），仍无一λ双达标。项目仍是进行中，不是“世界模型会抓取”。</p>
         <div class="notyet">
-          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo GIF/场景XML、模型实验室、M0→M2.2e项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
+          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo GIF/场景XML、模型实验室、M0→M2.2f项目总览网页；本地ignored数据集与checkpoints保留，不提交二进制。</div>
           <div><b>尚未完成：</b>同时兼顾“物理可读且动作预测准”的像素模型、M2.3候选动作评分/执行→重观测→滚动规划闭环、M3扩展、M4真机、ROS2、真实相机/机械臂；没有学习控制抓取成功率。</div>
-          <div><b>恢复后建议先做：</b>M2.2f：只对当前latent做物理接地（取消readout_next对预测器直接梯度）、JEPA加权/warmup、冻结M2.2c预测器蒸馏；同一探针/同一val双达标后再进M2.3。也可先用状态latent做M2.3候选评分受控起点，但不能冒充像素成绩。</div>
+          <div><b>接下来建议：</b>M2.2g：更宽/分层预测器、冻结物理接地encoder后单训predictor、或M2.2c教师蒸馏；用同一探针/同一val要求“关键量可读且动作预测胜persistence/ignore”双达标后再进M2.3。也可先用状态latent做M2.3候选评分受控起点，但不能冒充像素成绩。</div>
         </div>
-        <div class="doc-links"><a href="../../reports/项目收尾总结.md">项目收尾总结（完整）</a><a href="../../reports/M2_2e_物理接地报告.md">M2.2e报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志 #29</a></div>
+        <div class="doc-links"><a href="../../reports/M2_2f_物理接地折中报告.md">M2.2f报告（最新）</a><a href="../../reports/M2_2f_实验方案.md">M2.2f预写方案</a><a href="../../reports/M2_2e_物理接地报告.md">M2.2e报告</a><a href="../../reports/项目收尾总结.md">2026-12-26收尾总结（历史）</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
       </section>
     </main>
 
@@ -554,6 +580,20 @@
       $("m22e-persist").textContent = et22.mean_persistence_target_nmse.toFixed(6);
       $("m22e-ratio").textContent = eRatio.toFixed(1);
       $("m22e-probe-note").textContent = `M2.2c 0.348 → M2.2e ${epx22.mean_r2.toFixed(3)}`;
+      const f22 = D.m22f;
+      const ft22 = f22.train;
+      const fpx22 = f22.probe.aggregated["pixel:action_predicted"];
+      const fRatio = ft22.mean_action_nmse / ft22.mean_persistence_target_nmse;
+      $("status-limit-title").textContent = "M2.2f 仅当前latent接地：探针仍高，动作预测仍差于persistence；整体未达标";
+      $("status-limit").textContent = `M2.2f 去掉readout_next、只让当前在线latent接地：像素action-predicted探针平均R² ${fpx22.mean_r2.toFixed(3)}（M2.2c旧.348/M2.2e旧.891），方块z R² ${fpx22.r2_mean[2].toFixed(3)}、RMSE ${fpx22.rmse_display_mean[2].toFixed(2)}cm，升降R²${fpx22.r2_mean[5].toFixed(3)}、手指≈.79仍可读。但JEPA动作条件NMSE ${ft22.mean_action_nmse.toFixed(6)} 仍高于persistence ${ft22.mean_persistence_target_nmse.toFixed(6)}（约${fRatio.toFixed(2)}×）与ignore ${ft22.mean_ignore_action_nmse.toFixed(6)}，3/3seed更差。探索λ=.1动作均值.001152仍略高于persistence.001103、探针R²0.669/z R²0.470；仍无一λ双达标→不能接规划器。`;
+      $("m22f-tl-r2").textContent = fpx22.mean_r2.toFixed(3);
+      $("m22f-tl-action").textContent = ft22.mean_action_nmse.toFixed(6);
+      $("m22f-tl-persist").textContent = ft22.mean_persistence_target_nmse.toFixed(6);
+      $("m22f-r2").textContent = fpx22.mean_r2.toFixed(3);
+      $("m22f-z").textContent = `R² ${fpx22.r2_mean[2].toFixed(3)} / ${fpx22.rmse_display_mean[2].toFixed(2)}cm`;
+      $("m22f-action").textContent = ft22.mean_action_nmse.toFixed(6);
+      $("m22f-persist").textContent = ft22.mean_persistence_target_nmse.toFixed(6);
+      $("m22f-ratio").textContent = fRatio.toFixed(2);
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -652,6 +692,12 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `<td>${name}（${d22d.display_units[i]}）</td><td>${px22d.r2_mean[i].toFixed(3)}</td><td class="good">${epx22.r2_mean[i].toFixed(3)}</td><td>${px22d.rmse_display_mean[i].toFixed(2)}</td><td>${epx22.rmse_display_mean[i].toFixed(2)}</td>`;
         m22eProbe.appendChild(tr);
+      });
+      const m22fTrain = $("m22f-train-table");
+      ft22.results.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.seed}</td><td>${row.action_nmse.toFixed(6)}</td><td>${row.persistence_target_nmse.toFixed(6)}</td><td>${row.ignore_action_nmse.toFixed(6)}</td><td>${row.online_latent_std.toFixed(3)}</td><td>${row.train_seconds.toFixed(1)} s</td>`;
+        m22fTrain.appendChild(tr);
       });
     })();
   </script>

@@ -1,0 +1,514 @@
+{
+  "stage": "M2.2e",
+  "scope": "pixel JEPA + training-time auxiliary physical readouts; readout heads discarded; RGB+action only at inference; no planner",
+  "protocol": "reports/M2_2e_实验方案.md",
+  "data_summary": "experiments/m2_sim/data/m2_2_trajectories.npz",
+  "config": {
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "ema_target": 0.99,
+    "latent_dim": 16,
+    "aux_lambda": 0.1,
+    "aux_scope": "current",
+    "target_indices": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "device": "cuda"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "aux_lambda": 0.1,
+      "aux_scope": "current",
+      "checkpoint": "experiments/m2_sim/runs/m2_2f_l01_pixel_seed0.pt",
+      "checkpoint_bytes": 1789233,
+      "checkpoint_sha256": "4c00ee2149aa83a7a007c25cba9f5f7d5d73714262cc3be1e5f4e255a618917e",
+      "trainable_params_main": 223232,
+      "trainable_params_with_aux_heads": 223368,
+      "action_nmse": 0.001261456054635346,
+      "persistence_target_nmse": 0.0013182826805859804,
+      "ignore_action_nmse": 0.0015332573093473911,
+      "action_vs_persistence_ratio": 0.9568934441849947,
+      "action_vs_ignore_ratio": 0.8227295229215418,
+      "online_latent_std": 0.23986917734146118,
+      "target_latent_std": 0.23856933414936066,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.547465917380417,
+          "aux_current": 1.0266775296014898,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.05594494243097656,
+          "aux_current": 1.0074982134734882,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.008465924026334988,
+          "aux_current": 1.0008260327226974,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.005066252245074686,
+          "aux_current": 0.9896616181906532,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.007447541759842459,
+          "aux_current": 0.9169075050774742,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.008767487221013974,
+          "aux_current": 0.8141704114044414,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.00992900281048873,
+          "aux_current": 0.7445736667689156,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.01996621286825222,
+          "aux_current": 0.7123837383354411,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.01556051051353707,
+          "aux_current": 0.6730380216065575,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.013199391993967927,
+          "aux_current": 0.652956543599858,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.011698393671609023,
+          "aux_current": 0.6369567986796884,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.011228576110785498,
+          "aux_current": 0.6202502478571499,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.010450121097485809,
+          "aux_current": 0.5970670545802397,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.010231441516867456,
+          "aux_current": 0.561564672519179,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.010138231548754609,
+          "aux_current": 0.5170684728552314,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.011009856346337235,
+          "aux_current": 0.47709236425511975,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.011171089156585582,
+          "aux_current": 0.4460395635927425,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.012586328146212241,
+          "aux_current": 0.41881007832639355,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.012990105048041134,
+          "aux_current": 0.39779648009468527,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.01442143359385869,
+          "aux_current": 0.3801140837809619,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.01442143359385869,
+        "aux_current": 0.3801140837809619,
+        "aux_next": 0.0
+      },
+      "train_seconds": 6.085252599999876,
+      "peak_cuda_memory_bytes": 91166208,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "aux_lambda": 0.1,
+      "aux_scope": "current",
+      "checkpoint": "experiments/m2_sim/runs/m2_2f_l01_pixel_seed1.pt",
+      "checkpoint_bytes": 1789233,
+      "checkpoint_sha256": "c85c7107e532357bb8a80b47315794ad0e1b6f2afa44fcfe51112ddd325ddedb",
+      "trainable_params_main": 223232,
+      "trainable_params_with_aux_heads": 223368,
+      "action_nmse": 0.0009567615343257785,
+      "persistence_target_nmse": 0.0008499196846969426,
+      "ignore_action_nmse": 0.000928832683712244,
+      "action_vs_persistence_ratio": 1.1257081716691062,
+      "action_vs_ignore_ratio": 1.0300687638401267,
+      "online_latent_std": 0.24326077103614807,
+      "target_latent_std": 0.24187640845775604,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.9203508180730483,
+          "aux_current": 1.0287479232339298,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.06095900939887061,
+          "aux_current": 1.0734741477405323,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.018452807740472695,
+          "aux_current": 1.0338829650598413,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.008660575963885468,
+          "aux_current": 1.003433148650562,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.007693448638105217,
+          "aux_current": 0.9900356425958521,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.0068336009486194916,
+          "aux_current": 0.9618040971896228,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.009689446771517396,
+          "aux_current": 0.8856488010462593,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.009042363463188796,
+          "aux_current": 0.8213425927302417,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.007792086614405408,
+          "aux_current": 0.7897618360379163,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.007244637907099198,
+          "aux_current": 0.7674499399521771,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.007488054620540317,
+          "aux_current": 0.7417394501321456,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.00809593643883572,
+          "aux_current": 0.7104471536243663,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.010130138697979204,
+          "aux_current": 0.685596672927632,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.009308823850005865,
+          "aux_current": 0.6625557191231671,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.009539008441874209,
+          "aux_current": 0.6420504293021034,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.010316159288563272,
+          "aux_current": 0.6229750373784233,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.01047198464820052,
+          "aux_current": 0.6028890101348653,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.009924838346812655,
+          "aux_current": 0.5819875194745905,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.009293696500689667,
+          "aux_current": 0.5570952962426579,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.009292546632316183,
+          "aux_current": 0.5275621046038235,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.009292546632316183,
+        "aux_current": 0.5275621046038235,
+        "aux_next": 0.0
+      },
+      "train_seconds": 5.582424799999899,
+      "peak_cuda_memory_bytes": 91166208,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "aux_lambda": 0.1,
+      "aux_scope": "current",
+      "checkpoint": "experiments/m2_sim/runs/m2_2f_l01_pixel_seed2.pt",
+      "checkpoint_bytes": 1789233,
+      "checkpoint_sha256": "7d64fac60813cd522dcacb593d0b1433806768c90d77f8eb9db8ef493c4af948",
+      "trainable_params_main": 223232,
+      "trainable_params_with_aux_heads": 223368,
+      "action_nmse": 0.0012363545829430223,
+      "persistence_target_nmse": 0.0011411728337407112,
+      "ignore_action_nmse": 0.0013052152935415506,
+      "action_vs_persistence_ratio": 1.0834069532572992,
+      "action_vs_ignore_ratio": 0.9472418757738558,
+      "online_latent_std": 0.24278438091278076,
+      "target_latent_std": 0.24083863198757172,
+      "history": [
+        {
+          "epoch": 1,
+          "jepa": 0.6249436902649262,
+          "aux_current": 1.0278720627812779,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 2,
+          "jepa": 0.06504624326001196,
+          "aux_current": 1.0208310186862946,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 3,
+          "jepa": 0.007236777750008246,
+          "aux_current": 0.9986170968588661,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 4,
+          "jepa": 0.011831537875182489,
+          "aux_current": 0.9444799405686995,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 5,
+          "jepa": 0.009998390286722603,
+          "aux_current": 0.8534413751433877,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 6,
+          "jepa": 0.009407538797377664,
+          "aux_current": 0.7873119256075691,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 7,
+          "jepa": 0.008941479301189674,
+          "aux_current": 0.7374648241435781,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 8,
+          "jepa": 0.00955568758003852,
+          "aux_current": 0.7030556675265817,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 9,
+          "jepa": 0.009995053823599043,
+          "aux_current": 0.6741630242151373,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 10,
+          "jepa": 0.011138259515385418,
+          "aux_current": 0.6482282175737268,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 11,
+          "jepa": 0.01244886197588023,
+          "aux_current": 0.6240116287680233,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 12,
+          "jepa": 0.01272528774707633,
+          "aux_current": 0.5937937550684985,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 13,
+          "jepa": 0.013167334638316841,
+          "aux_current": 0.5513263467480155,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 14,
+          "jepa": 0.013923632638419376,
+          "aux_current": 0.4928752113791073,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 15,
+          "jepa": 0.015299995128503618,
+          "aux_current": 0.43528957402004914,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 16,
+          "jepa": 0.013470392975517931,
+          "aux_current": 0.3857654490891625,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 17,
+          "jepa": 0.013718046138391775,
+          "aux_current": 0.35282739120371204,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 18,
+          "jepa": 0.012800767031662604,
+          "aux_current": 0.3305011900032268,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 19,
+          "jepa": 0.013491526026936138,
+          "aux_current": 0.3142575682962642,
+          "aux_next": 0.0
+        },
+        {
+          "epoch": 20,
+          "jepa": 0.01350521419526023,
+          "aux_current": 0.3010717420017018,
+          "aux_next": 0.0
+        }
+      ],
+      "last_train": {
+        "epoch": 20,
+        "jepa": 0.01350521419526023,
+        "aux_current": 0.3010717420017018,
+        "aux_next": 0.0
+      },
+      "train_seconds": 5.492295000000013,
+      "peak_cuda_memory_bytes": 91166208,
+      "checkpoint_target_indices": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "mean_action_nmse": 0.0011515240573013823,
+  "mean_persistence_target_nmse": 0.0011031250663412113,
+  "mean_ignore_action_nmse": 0.0012557684288670619,
+  "all_action_better_than_persistence": false,
+  "all_action_better_than_ignore": false,
+  "wall_seconds_total": 22.229985099999794,
+  "note": "Exploratory follow-up to M2.2c/M2.2d. Auxiliary readout heads use training qpos labels; they are not model inputs and are discarded after training. Checkpoints local only."
+}

@@ -35,7 +35,9 @@ def _norm_imgs(x: torch.Tensor, device) -> torch.Tensor:
     return x.to(device).float().div_(255.0).sub_(0.5).div_(0.5)
 
 
-def run_seed(seed: int, ds: dict, train_mask: np.ndarray, epochs: int = 20, batch: int = 128, aux_lambda: float = AUX_LAMBDA, ckpt_prefix: str = "m2_2e_grounded_pixel") -> dict:
+def run_seed(seed: int, ds: dict, train_mask: np.ndarray, epochs: int = 20, batch: int = 128, aux_lambda: float = AUX_LAMBDA, ckpt_prefix: str = "m2_2e_grounded_pixel", aux_scope: str = "both") -> dict:
+    if aux_scope not in ("both", "current"):
+        raise ValueError("aux_scope must be 'both' or 'current'")
     torch.manual_seed(seed)
     np.random.seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -58,13 +60,17 @@ def run_seed(seed: int, ds: dict, train_mask: np.ndarray, epochs: int = 20, batc
         p.requires_grad_(False)
     predictor = ActionStatePredictor(latent_dim=16, action_dim=5, hidden=64).to(device)
     readout_current = nn.Linear(16, len(TARGET_INDICES)).to(device)
-    readout_next = nn.Linear(16, len(TARGET_INDICES)).to(device)
-    params = list(encoder.parameters()) + list(predictor.parameters()) + list(readout_current.parameters()) + list(readout_next.parameters())
+    readout_next = nn.Linear(16, len(TARGET_INDICES)).to(device) if aux_scope == "both" else None
+    params = list(encoder.parameters()) + list(predictor.parameters()) + list(readout_current.parameters())
+    if readout_next is not None:
+        params += list(readout_next.parameters())
     optimizer = torch.optim.Adam(params, lr=1e-3, weight_decay=1e-4)
     started = time.perf_counter()
     history = []
     for epoch in range(epochs):
-        encoder.train(); predictor.train(); readout_current.train(); readout_next.train()
+        encoder.train(); predictor.train(); readout_current.train()
+        if readout_next is not None:
+            readout_next.train()
         perm = train_idx[torch.randperm(len(train_idx), device=device)]
         ep_jepa, ep_auxc, ep_auxn = [], [], []
         for i in range(0, len(perm), batch):
@@ -78,8 +84,12 @@ def run_seed(seed: int, ds: dict, train_mask: np.ndarray, epochs: int = 20, batc
             pred_z = predictor(z, acts[idx])
             jepa_loss = normalized_mse(pred_z, target_z)
             aux_c = torch.nn.functional.mse_loss(readout_current(z), y_t[idx])
-            aux_n = torch.nn.functional.mse_loss(readout_next(pred_z), y_next[idx])
-            loss = jepa_loss + 0.1 * variance_regularizer(z) + aux_lambda * (aux_c + aux_n)
+            if readout_next is not None:
+                aux_n = torch.nn.functional.mse_loss(readout_next(pred_z), y_next[idx])
+                loss = jepa_loss + 0.1 * variance_regularizer(z) + aux_lambda * (aux_c + aux_n)
+            else:
+                aux_n = torch.zeros((), device=device)
+                loss = jepa_loss + 0.1 * variance_regularizer(z) + aux_lambda * aux_c
             optimizer.zero_grad(); loss.backward(); optimizer.step()
             with torch.no_grad():
                 for tp, op in zip(target_encoder.parameters(), encoder.parameters()):
@@ -124,12 +134,12 @@ def run_seed(seed: int, ds: dict, train_mask: np.ndarray, epochs: int = 20, batc
     torch.save(
         {"encoder": encoder.state_dict(), "target_encoder": target_encoder.state_dict(), "predictor": predictor.state_dict(),
          "action_mean": a_mean.cpu(), "action_std": a_std.cpu(),
-         "config": {"latent_dim": 16, "image_size": 64, "channels": 3, "aux_lambda": aux_lambda, "target_indices": TARGET_INDICES},
+        "config": {"latent_dim": 16, "image_size": 64, "channels": 3, "aux_lambda": aux_lambda, "aux_scope": aux_scope, "target_indices": TARGET_INDICES},
          "y_mean": y_mean_np, "y_std": y_std_np, "seed": seed},
         ckpt_path,
     )
     return {
-        "seed": seed, "epochs": epochs, "aux_lambda": aux_lambda,
+        "seed": seed, "epochs": epochs, "aux_lambda": aux_lambda, "aux_scope": aux_scope,
         "checkpoint": str(ckpt_path.relative_to(ROOT)).replace("\\", "/"),
         "checkpoint_bytes": ckpt_path.stat().st_size,
         "checkpoint_sha256": hashlib.sha256(ckpt_path.read_bytes()).hexdigest(),
@@ -155,6 +165,7 @@ def main() -> int:
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--aux-lambda", type=float, default=AUX_LAMBDA)
+    parser.add_argument("--aux-scope", choices=("both", "current"), default="both")
     parser.add_argument("--ckpt-prefix", default="m2_2e_grounded_pixel")
     parser.add_argument("--json", type=Path, default=REPORTS_DIR / "m2_2e_grounded_results.json")
     args = parser.parse_args()
@@ -177,7 +188,7 @@ def main() -> int:
     started = time.perf_counter()
     rows = []
     for seed in args.seeds:
-        row = run_seed(seed, ds, train_mask, epochs=args.epochs, aux_lambda=args.aux_lambda, ckpt_prefix=args.ckpt_prefix)
+        row = run_seed(seed, ds, train_mask, epochs=args.epochs, aux_lambda=args.aux_lambda, ckpt_prefix=args.ckpt_prefix, aux_scope=args.aux_scope)
         rows.append(row)
         print(f"seed {seed}: action={row['action_nmse']:.6f} | persistence={row['persistence_target_nmse']:.6f} | ignore={row['ignore_action_nmse']:.6f} | std={row['online_latent_std']:.3f} | train={row['train_seconds']:.1f}s | last_jepa={row['last_train']['jepa']:.4f}", flush=True)
     payload = {
@@ -185,7 +196,7 @@ def main() -> int:
         "scope": "pixel JEPA + training-time auxiliary physical readouts; readout heads discarded; RGB+action only at inference; no planner",
         "protocol": "reports/M2_2e_实验方案.md",
         "data_summary": str(args.data.relative_to(ROOT)).replace("\\", "/"),
-        "config": {"epochs": args.epochs, "batch_size": 128, "learning_rate": 1e-3, "ema_target": 0.99, "latent_dim": 16, "aux_lambda": args.aux_lambda, "target_indices": TARGET_INDICES, "device": "cuda" if torch.cuda.is_available() else "cpu"},
+        "config": {"epochs": args.epochs, "batch_size": 128, "learning_rate": 1e-3, "ema_target": 0.99, "latent_dim": 16, "aux_lambda": args.aux_lambda, "aux_scope": args.aux_scope, "target_indices": TARGET_INDICES, "device": "cuda" if torch.cuda.is_available() else "cpu"},
         "seeds": args.seeds,
         "results": rows,
         "mean_action_nmse": float(np.mean([r["action_nmse"] for r in rows])),

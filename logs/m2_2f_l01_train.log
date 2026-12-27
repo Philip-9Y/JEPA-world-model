@@ -1,0 +1,20 @@
+device=cuda | train=4320 val=1440 | auxλ=1.0 | targets=[0, 1, 2, 7, 8, 9, 10, 11]
+seed 0 epoch 1/20: jepa=0.54747 aux_cur=1.02668 aux_next=0.00000
+seed 0 epoch 5/20: jepa=0.00745 aux_cur=0.91691 aux_next=0.00000
+seed 0 epoch 10/20: jepa=0.01320 aux_cur=0.65296 aux_next=0.00000
+seed 0 epoch 15/20: jepa=0.01014 aux_cur=0.51707 aux_next=0.00000
+seed 0 epoch 20/20: jepa=0.01442 aux_cur=0.38011 aux_next=0.00000
+seed 0: action=0.001261 | persistence=0.001318 | ignore=0.001533 | std=0.240 | train=6.1s | last_jepa=0.0144
+seed 1 epoch 1/20: jepa=0.92035 aux_cur=1.02875 aux_next=0.00000
+seed 1 epoch 5/20: jepa=0.00769 aux_cur=0.99004 aux_next=0.00000
+seed 1 epoch 10/20: jepa=0.00724 aux_cur=0.76745 aux_next=0.00000
+seed 1 epoch 15/20: jepa=0.00954 aux_cur=0.64205 aux_next=0.00000
+seed 1 epoch 20/20: jepa=0.00929 aux_cur=0.52756 aux_next=0.00000
+seed 1: action=0.000957 | persistence=0.000850 | ignore=0.000929 | std=0.243 | train=5.6s | last_jepa=0.0093
+seed 2 epoch 1/20: jepa=0.62494 aux_cur=1.02787 aux_next=0.00000
+seed 2 epoch 5/20: jepa=0.01000 aux_cur=0.85344 aux_next=0.00000
+seed 2 epoch 10/20: jepa=0.01114 aux_cur=0.64823 aux_next=0.00000
+seed 2 epoch 15/20: jepa=0.01530 aux_cur=0.43529 aux_next=0.00000
+seed 2 epoch 20/20: jepa=0.01351 aux_cur=0.30107 aux_next=0.00000
+seed 2: action=0.001236 | persistence=0.001141 | ignore=0.001305 | std=0.243 | train=5.5s | last_jepa=0.0135
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\_m2_2f_l01_probe.json | total wall=22.2s
