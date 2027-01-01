@@ -1,0 +1,20 @@
+M2.12a latent-action prior | device=cuda train=653 val=335 action classes=[251, 173, 71, 158] | latent=16 frozen JEPA target | params expected=5508
+prior seed0 epoch 001/120: train_loss=1.3726 val_acc=45.37% macro_recall=44.19% per_class_recall=[28.2, 62.0, 0.0, 86.6]
+prior seed0 epoch 030/120: train_loss=0.5162 val_acc=70.45% macro_recall=66.38% per_class_recall=[78.6, 76.1, 51.1, 59.7]
+prior seed0 epoch 060/120: train_loss=0.3153 val_acc=73.43% macro_recall=72.65% per_class_recall=[80.2, 68.5, 77.8, 64.2]
+prior seed0 epoch 090/120: train_loss=0.2509 val_acc=77.31% macro_recall=77.62% per_class_recall=[80.9, 75.0, 88.9, 65.7]
+prior seed0 epoch 120/120: train_loss=0.2265 val_acc=78.51% macro_recall=78.71% per_class_recall=[80.9, 79.3, 88.9, 65.7]
+prior seed0 final: val_acc=78.51% macro_recall=78.71% params=5508 train=1.64s
+prior seed1 epoch 001/120: train_loss=1.3575 val_acc=53.73% macro_recall=41.07% per_class_recall=[74.0, 90.2, 0.0, 0.0]
+prior seed1 epoch 030/120: train_loss=0.4089 val_acc=75.52% macro_recall=74.99% per_class_recall=[76.3, 77.2, 73.3, 73.1]
+prior seed1 epoch 060/120: train_loss=0.2583 val_acc=78.51% macro_recall=78.79% per_class_recall=[76.3, 80.4, 77.8, 80.6]
+prior seed1 epoch 090/120: train_loss=0.2112 val_acc=77.31% macro_recall=78.00% per_class_recall=[74.0, 82.6, 82.2, 73.1]
+prior seed1 epoch 120/120: train_loss=0.1778 val_acc=82.99% macro_recall=83.05% per_class_recall=[83.2, 87.0, 88.9, 73.1]
+prior seed1 final: val_acc=82.99% macro_recall=83.05% params=5508 train=1.57s
+prior seed2 epoch 001/120: train_loss=1.3704 val_acc=42.39% macro_recall=41.10% per_class_recall=[10.7, 100.0, 0.0, 53.7]
+prior seed2 epoch 030/120: train_loss=0.4805 val_acc=71.64% macro_recall=68.04% per_class_recall=[76.3, 78.3, 48.9, 68.7]
+prior seed2 epoch 060/120: train_loss=0.2664 val_acc=79.70% macro_recall=81.05% per_class_recall=[76.3, 85.9, 93.3, 68.7]
+prior seed2 epoch 090/120: train_loss=0.1851 val_acc=81.19% macro_recall=83.02% per_class_recall=[76.3, 84.8, 93.3, 77.6]
+prior seed2 epoch 120/120: train_loss=0.1611 val_acc=82.39% macro_recall=83.68% per_class_recall=[78.6, 85.9, 91.1, 79.1]
+prior seed2 final: val_acc=82.39% macro_recall=83.68% params=5508 train=1.56s
+wrote D:\deepseek harness workplace\usually\涓栫晫妯″瀷JEPA-Grasp\reports\m2_12_latent_action_results.json | mean val_acc=81.29% macro_recall=81.81% accept>=70%=True | wall=7.9s

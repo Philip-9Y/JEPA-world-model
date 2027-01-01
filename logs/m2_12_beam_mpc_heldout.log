@@ -1,0 +1,14 @@
+M2.12 multi-step JEPA beam MPC | horizon=3 beam=8 lam_v=1.0 | first action prior SkillGate(real state), future prior LatentActionPrior(pred latent), value=goal V, dynamics=M2.11 fine-tuned predictor | no hand-written phase gates/clock/warm start
+seed=0 target=8: success=True decisions=24 gain=6.60cm contacts=8 changed_from_gate=1/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} nodes=1248 reason=actual_success
+seed=0 target=9: success=True decisions=19 gain=6.50cm contacts=8 changed_from_gate=3/19 counts={'hover': 8, 'descend': 4, 'close': 1, 'lift': 6} nodes=988 reason=actual_success
+seed=0 target=10: success=True decisions=30 gain=6.61cm contacts=8 changed_from_gate=0/30 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} nodes=1560 reason=actual_success
+seed=0 target=11: success=True decisions=30 gain=6.55cm contacts=8 changed_from_gate=0/30 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} nodes=1560 reason=actual_success
+seed=1 target=8: success=True decisions=24 gain=6.60cm contacts=8 changed_from_gate=0/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} nodes=1248 reason=actual_success
+seed=1 target=9: success=True decisions=23 gain=5.07cm contacts=8 changed_from_gate=0/23 counts={'hover': 9, 'descend': 6, 'close': 1, 'lift': 7} nodes=1196 reason=actual_success
+seed=1 target=10: success=True decisions=23 gain=5.06cm contacts=8 changed_from_gate=0/23 counts={'hover': 9, 'descend': 6, 'close': 1, 'lift': 7} nodes=1196 reason=actual_success
+seed=1 target=11: success=True decisions=30 gain=6.55cm contacts=8 changed_from_gate=0/30 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} nodes=1560 reason=actual_success
+seed=2 target=8: success=True decisions=24 gain=6.60cm contacts=8 changed_from_gate=0/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} nodes=1248 reason=actual_success
+seed=2 target=9: success=True decisions=24 gain=6.63cm contacts=8 changed_from_gate=0/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} nodes=1248 reason=actual_success
+seed=2 target=10: success=True decisions=30 gain=6.61cm contacts=8 changed_from_gate=0/30 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} nodes=1560 reason=actual_success
+seed=2 target=11: success=True decisions=30 gain=6.55cm contacts=8 changed_from_gate=0/30 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} nodes=1560 reason=actual_success
+wrote reports\m2_12_beam_mpc_heldout_results.json | 12/12 success | mean decisions=25.917 | mean gain=6.326cm | changed from gate=4/311 | nodes=16172 | wall=3.34s
