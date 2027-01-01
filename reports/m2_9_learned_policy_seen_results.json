@@ -1,0 +1,3663 @@
+{
+  "stage": "M2.9c",
+  "protocol": "reports/M2_9_学习四动作技能策略方案.md",
+  "scope": "from-home learned SkillGateNet 4-action policy distilled from M2.8 teacher; state23 only, no hand-coded phase/readiness gates at deployment; BC not JEPA/RL; no clock/warm-start",
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "target_seeds": [
+    0,
+    1,
+    2
+  ],
+  "num_runs": 9,
+  "successes": 9,
+  "mean_decisions": 27.11111111111111,
+  "mean_final_gain_cm": 6.290229436528763,
+  "wall_seconds_total": 0.46477949999825796,
+  "results": [
+    {
+      "policy_seed": 0,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 21,
+      "total_physics_steps": 525,
+      "final": {
+        "cube_z_gain_m": 0.06603790203541932,
+        "final_xy_error_m": 0.0007283035806502538,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 9,
+        "descend": 5,
+        "close": 3,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "hover",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.999998927116394,
+            1.0455488563820836e-06,
+            3.1593713756272734e-10,
+            1.6428058566275716e-11
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.877081349636198e-24,
+            3.621750939236261e-21,
+            2.0474162987283084e-24
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.043595714504091e-28,
+            1.6106933366594805e-24,
+            3.7475390044418205e-28
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            4.623059775418307e-20,
+            3.5489559660225175e-18,
+            6.792908164481332e-21
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.000327850749551e-13,
+            1.307372992417205e-13,
+            1.0605668827626757e-15
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            0.9999998807907104,
+            6.985814593463147e-08,
+            4.682040866121895e-10,
+            1.9289738209526952e-11
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.9831693172454834,
+            0.016829950734972954,
+            6.255169182622922e-07,
+            1.2550273709166504e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.01366349682211876,
+            0.986335039138794,
+            1.0247607633573352e-06,
+            5.200718646847236e-07
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            1.1655777676367052e-08,
+            0.9999922513961792,
+            7.4451959335419815e-06,
+            2.835451766713959e-07
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            1.1534712029970251e-07,
+            0.03019247017800808,
+            0.9586732983589172,
+            0.011134148575365543
+          ],
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "choice": "hover",
+          "prob": [
+            0.9238757491111755,
+            1.389282289210314e-07,
+            0.0005853245966136456,
+            0.0755387544631958
+          ],
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "choice": "descend",
+          "prob": [
+            7.912017395417248e-12,
+            0.9927167296409607,
+            1.8432346848840098e-07,
+            0.007283092476427555
+          ],
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "close",
+          "prob": [
+            4.8190695878247425e-09,
+            0.12408284097909927,
+            0.6748329401016235,
+            0.2010841965675354
+          ],
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "choice": "lift",
+          "prob": [
+            0.0814608559012413,
+            9.006487289298093e-08,
+            0.00030552982934750617,
+            0.9182335734367371
+          ],
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "choice": "hover",
+          "prob": [
+            0.8258551359176636,
+            1.962562734547646e-08,
+            8.402361828530047e-08,
+            0.17414475977420807
+          ],
+          "actual_gain_cm": 4.415343310325339,
+          "actual_xy_error_cm": 0.06104523137136902,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "descend",
+          "prob": [
+            6.347784020731934e-16,
+            0.9999998807907104,
+            6.726891043978486e-14,
+            8.46438794610549e-08
+          ],
+          "actual_gain_cm": 3.8997710934042686,
+          "actual_xy_error_cm": 0.07245885111696591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 17,
+          "choice": "descend",
+          "prob": [
+            1.438974536315668e-13,
+            0.9999656677246094,
+            2.579991587481345e-06,
+            3.1691568437963724e-05
+          ],
+          "actual_gain_cm": 0.9316988764832002,
+          "actual_xy_error_cm": 0.0844332752190775,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "close",
+          "prob": [
+            9.644850768194234e-15,
+            1.2499479229433064e-09,
+            0.9999980926513672,
+            1.9562753550417256e-06
+          ],
+          "actual_gain_cm": -0.63231583598319,
+          "actual_xy_error_cm": 0.09735025946778904,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 19,
+          "choice": "lift",
+          "prob": [
+            0.2650861144065857,
+            7.592600326233878e-09,
+            0.00012167030945420265,
+            0.7347922325134277
+          ],
+          "actual_gain_cm": 2.2786264127692455,
+          "actual_xy_error_cm": 0.09411721024926306,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 20,
+          "choice": "lift",
+          "prob": [
+            0.059559669345617294,
+            3.490068678502212e-08,
+            8.131726758620061e-08,
+            0.9404401779174805
+          ],
+          "actual_gain_cm": 4.959106418305231,
+          "actual_xy_error_cm": 0.08745354959307289,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.012350215576589108,
+            2.0486868379521184e-05,
+            1.7216828496202652e-07,
+            0.9876291751861572
+          ],
+          "actual_gain_cm": 6.603790203541932,
+          "actual_xy_error_cm": 0.07283035806502539,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.09860319999643252
+    },
+    {
+      "policy_seed": 0,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 29,
+      "total_physics_steps": 725,
+      "final": {
+        "cube_z_gain_m": 0.05178176513963579,
+        "final_xy_error_m": 0.003567802106630019,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 12,
+        "descend": 8,
+        "close": 4,
+        "lift": 5
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "hover",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.222886124643054e-10,
+            1.4737523701402466e-11,
+            2.3712182526747574e-14
+          ],
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.7531402074021293e-28,
+            5.477728246844849e-24,
+            1.9798678995216094e-28
+          ],
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.1488225426277428e-36,
+            2.987476198660022e-30,
+            2.614767797259173e-35
+          ],
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.1362438985556756e-29,
+            5.869751786225913e-25,
+            4.4372405777664496e-29
+          ],
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            7.423445165651917e-21,
+            1.5704661892366662e-18,
+            5.780940835495695e-22
+          ],
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.934639034772452e-16,
+            9.440260971213272e-15,
+            1.2729484100939768e-17
+          ],
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.614321641975948e-08,
+            8.051666000596924e-10,
+            7.178181660183469e-12
+          ],
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "hover",
+          "prob": [
+            0.985039234161377,
+            0.01495877094566822,
+            1.923572426676401e-06,
+            5.4686907446921396e-08
+          ],
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            0.03855502977967262,
+            0.9614354372024536,
+            9.042669262271374e-06,
+            4.932209662911191e-07
+          ],
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "descend",
+          "prob": [
+            6.034857502612567e-09,
+            0.9923323392868042,
+            0.007662710268050432,
+            4.999793418392073e-06
+          ],
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "choice": "close",
+          "prob": [
+            3.599283371347184e-11,
+            1.098465236282209e-05,
+            0.9996544122695923,
+            0.0003345500444993377
+          ],
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "choice": "lift",
+          "prob": [
+            0.01574414037168026,
+            2.047445990527308e-09,
+            0.0007042582146823406,
+            0.983551561832428
+          ],
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "choice": "hover",
+          "prob": [
+            0.9999949932098389,
+            2.713484547733208e-13,
+            1.5825457264084797e-11,
+            5.014385806134669e-06
+          ],
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            4.542651460410206e-16,
+            0.9999997615814209,
+            4.551643892521107e-13,
+            2.8688199904536305e-07
+          ],
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "descend",
+          "prob": [
+            2.788970751799137e-15,
+            0.9957211017608643,
+            0.0041029080748558044,
+            0.00017589596973266453
+          ],
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "close",
+          "prob": [
+            3.9730919462296816e-20,
+            6.84033938432721e-13,
+            1.0,
+            6.397923080214696e-09
+          ],
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "choice": "lift",
+          "prob": [
+            0.02865348383784294,
+            6.290507004180768e-11,
+            0.00010290779755450785,
+            0.9712436199188232
+          ],
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "choice": "hover",
+          "prob": [
+            0.9403928518295288,
+            2.4180579760724186e-10,
+            3.7191245638723558e-09,
+            0.05960715189576149
+          ],
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            2.1625227599435118e-16,
+            0.999997615814209,
+            3.735070792151157e-13,
+            2.360065991524607e-06
+          ],
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "descend",
+          "prob": [
+            4.44183484617092e-15,
+            0.9979133009910583,
+            0.0010758290300145745,
+            0.0010108405258506536
+          ],
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "choice": "close",
+          "prob": [
+            5.996188316426856e-19,
+            2.9562873416627555e-12,
+            0.9999997615814209,
+            2.506334624285955e-07
+          ],
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "hover",
+          "prob": [
+            0.7552145719528198,
+            2.692273487481245e-11,
+            8.589278877479956e-05,
+            0.24469953775405884
+          ],
+          "actual_gain_cm": -0.1851613640477985,
+          "actual_xy_error_cm": 0.360742777838738,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "choice": "lift",
+          "prob": [
+            7.378425127824162e-13,
+            0.004835322964936495,
+            4.050931693200255e-06,
+            0.9951606392860413
+          ],
+          "actual_gain_cm": -0.11731782880579494,
+          "actual_xy_error_cm": 0.35897776970727174,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "choice": "hover",
+          "prob": [
+            0.9999995231628418,
+            5.31521644731546e-15,
+            2.871279429494944e-11,
+            4.454434190392931e-07
+          ],
+          "actual_gain_cm": -0.11700891031151128,
+          "actual_xy_error_cm": 0.35883548646398855,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "choice": "descend",
+          "prob": [
+            3.827178082336667e-17,
+            1.0,
+            7.912530494095377e-14,
+            5.1185022442723493e-08
+          ],
+          "actual_gain_cm": -0.11966234807888887,
+          "actual_xy_error_cm": 0.35892479071095756,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 26,
+          "choice": "descend",
+          "prob": [
+            2.3938498752706927e-12,
+            0.9982957243919373,
+            0.0014971429482102394,
+            0.00020721237524412572
+          ],
+          "actual_gain_cm": -0.1200610289473554,
+          "actual_xy_error_cm": 0.3589411773690716,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 27,
+          "choice": "close",
+          "prob": [
+            2.0692967738628054e-12,
+            1.9250942386861425e-06,
+            0.9985515475273132,
+            0.0014465136919170618
+          ],
+          "actual_gain_cm": -0.12122786098363314,
+          "actual_xy_error_cm": 0.3588466443214875,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 28,
+          "choice": "lift",
+          "prob": [
+            0.21638862788677216,
+            3.6162553507246287e-10,
+            0.0006104172789491713,
+            0.7830009460449219
+          ],
+          "actual_gain_cm": 2.554410747079731,
+          "actual_xy_error_cm": 0.3572576266789243,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 29,
+          "choice": "lift",
+          "prob": [
+            0.1952420175075531,
+            2.2125121734717368e-09,
+            1.472050659145907e-08,
+            0.8047579526901245
+          ],
+          "actual_gain_cm": 5.178176513963579,
+          "actual_xy_error_cm": 0.3567802106630019,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.030600299996876856
+    },
+    {
+      "policy_seed": 0,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 33,
+      "total_physics_steps": 825,
+      "final": {
+        "cube_z_gain_m": 0.06610802969837734,
+        "final_xy_error_m": 0.013501158354516356,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 11,
+        "descend": 10,
+        "close": 5,
+        "lift": 7
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.9999966621398926,
+            3.3549379168107407e-06,
+            1.053200637812779e-09,
+            2.8182397387999103e-11
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.391239320382146e-22,
+            9.987780027809315e-20,
+            1.2232784015728087e-22
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.4202481485392013e-27,
+            1.0812987425345879e-23,
+            5.411259172097573e-27
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.2288928637272215e-19,
+            4.724579794168608e-18,
+            1.4050675677346126e-20
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.087463367309375e-13,
+            1.0152122198459068e-13,
+            8.091885739621623e-16
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            0.9999998807907104,
+            7.138667967865331e-08,
+            6.870030100358804e-10,
+            2.3734205573111566e-11
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.9674439430236816,
+            0.03255405277013779,
+            1.7227761190952151e-06,
+            2.1588051879462e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.0043549248948693275,
+            0.9956433773040771,
+            1.3812501720167347e-06,
+            3.3822016121121123e-07
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            6.311815958781608e-09,
+            0.9999215602874756,
+            7.786966307321563e-05,
+            6.515883796964772e-07
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            4.746049331316726e-09,
+            0.00200938549824059,
+            0.9959526062011719,
+            0.0020379810594022274
+          ],
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "choice": "lift",
+          "prob": [
+            2.7496560505824164e-05,
+            1.4918342117198335e-09,
+            0.00016139431681949645,
+            0.9998111128807068
+          ],
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            7.558620927554407e-17,
+            1.2543945835182899e-17,
+            1.8450477257125897e-11
+          ],
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "descend",
+          "prob": [
+            2.090104754852093e-13,
+            1.0,
+            1.7205368652503796e-16,
+            6.594895740619222e-10
+          ],
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            2.200980134148267e-06,
+            0.9999978542327881,
+            3.0176310339413703e-09,
+            2.804123469882236e-12
+          ],
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "close",
+          "prob": [
+            6.82220252512522e-11,
+            1.2302243135309254e-07,
+            0.9999990463256836,
+            8.042798640417459e-07
+          ],
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "choice": "lift",
+          "prob": [
+            0.0022116738837212324,
+            1.70519118825041e-08,
+            0.0004289774806238711,
+            0.9973593354225159
+          ],
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "choice": "hover",
+          "prob": [
+            0.7136634588241577,
+            4.995658997586361e-08,
+            2.8992852207920805e-07,
+            0.2863362729549408
+          ],
+          "actual_gain_cm": 3.762713108292325,
+          "actual_xy_error_cm": 2.2934843792339406,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "descend",
+          "prob": [
+            1.114305791193558e-13,
+            1.0,
+            9.016525454865962e-14,
+            9.389914401580768e-10
+          ],
+          "actual_gain_cm": 3.1410421090409346,
+          "actual_xy_error_cm": 2.2345205608081917,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            1.024558923486997e-13,
+            0.9999997615814209,
+            4.8585473422235737e-08,
+            2.3710316554570454e-07
+          ],
+          "actual_gain_cm": 0.10822493982525494,
+          "actual_xy_error_cm": 2.1627522103669623,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "close",
+          "prob": [
+            1.6567299395081622e-17,
+            1.4978228435325036e-08,
+            0.9999983310699463,
+            1.6652743397571612e-06
+          ],
+          "actual_gain_cm": -0.42630932566606605,
+          "actual_xy_error_cm": 1.6507694007156422,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.1763143092393875,
+            1.8281596680935763e-08,
+            0.0012568851234391332,
+            0.822428822517395
+          ],
+          "actual_gain_cm": 2.3066978223121324,
+          "actual_xy_error_cm": 1.5883494743064732,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "hover",
+          "prob": [
+            0.9277316331863403,
+            9.51236689417101e-09,
+            5.25148742269721e-08,
+            0.07226835191249847
+          ],
+          "actual_gain_cm": 4.312871297929748,
+          "actual_xy_error_cm": 1.5512659770126074,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "choice": "descend",
+          "prob": [
+            4.691983170487792e-17,
+            0.9999998807907104,
+            1.2643656737906794e-13,
+            1.7342077285320556e-07
+          ],
+          "actual_gain_cm": 3.8665447735473624,
+          "actual_xy_error_cm": 1.5145378333004558,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "choice": "descend",
+          "prob": [
+            6.716343789719276e-14,
+            0.99873286485672,
+            0.001198053010739386,
+            6.90513988956809e-05
+          ],
+          "actual_gain_cm": 0.9677182491649776,
+          "actual_xy_error_cm": 1.478191531471591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "choice": "close",
+          "prob": [
+            4.2424452491509484e-17,
+            8.814237534293667e-12,
+            1.0,
+            2.0190873417647026e-09
+          ],
+          "actual_gain_cm": -0.618175484936211,
+          "actual_xy_error_cm": 1.460838424073222,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "choice": "lift",
+          "prob": [
+            0.03228903189301491,
+            4.102456596655202e-09,
+            0.00020296232833061367,
+            0.9675080180168152
+          ],
+          "actual_gain_cm": 2.280968022276305,
+          "actual_xy_error_cm": 1.4402874188868218,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "choice": "hover",
+          "prob": [
+            0.8910453915596008,
+            8.72721450662084e-09,
+            5.971811845029151e-08,
+            0.10895447432994843
+          ],
+          "actual_gain_cm": 4.326245636959538,
+          "actual_xy_error_cm": 1.4281083756659974,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 28,
+          "choice": "descend",
+          "prob": [
+            1.2444203602827867e-15,
+            1.0,
+            9.871034653725907e-14,
+            4.918473806014845e-08
+          ],
+          "actual_gain_cm": 3.9190232516427717,
+          "actual_xy_error_cm": 1.4164019284189417,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 29,
+          "choice": "descend",
+          "prob": [
+            8.36412509348447e-14,
+            0.9999582767486572,
+            5.462609351525316e-06,
+            3.619923518272117e-05
+          ],
+          "actual_gain_cm": 1.0593008663260053,
+          "actual_xy_error_cm": 1.4051798886791087,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 30,
+          "choice": "close",
+          "prob": [
+            1.0521399637286794e-15,
+            6.647514205759819e-10,
+            0.999995231628418,
+            4.773331056640018e-06
+          ],
+          "actual_gain_cm": -0.624634634491392,
+          "actual_xy_error_cm": 1.3542902444661977,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 31,
+          "choice": "lift",
+          "prob": [
+            0.1461254507303238,
+            6.2370402176270545e-09,
+            0.000394193921238184,
+            0.8534803986549377
+          ],
+          "actual_gain_cm": 2.2769612914635764,
+          "actual_xy_error_cm": 1.3512876128972424,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 32,
+          "choice": "lift",
+          "prob": [
+            0.2193099558353424,
+            3.951156557491231e-08,
+            1.2152777628671174e-07,
+            0.7806898951530457
+          ],
+          "actual_gain_cm": 4.963281825635029,
+          "actual_xy_error_cm": 1.3517595642462978,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 33,
+          "choice": "lift",
+          "prob": [
+            0.018422700464725494,
+            3.09117094730027e-05,
+            2.2607444805089472e-07,
+            0.9815462231636047
+          ],
+          "actual_gain_cm": 6.610802969837734,
+          "actual_xy_error_cm": 1.3501158354516356,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.03374029999758932
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 21,
+      "total_physics_steps": 525,
+      "final": {
+        "cube_z_gain_m": 0.06603790203541932,
+        "final_xy_error_m": 0.0007283035806502538,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 9,
+        "descend": 5,
+        "close": 3,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "hover",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.9999938011169434,
+            6.144391136331251e-06,
+            1.8430956760795425e-10,
+            2.3918808600420505e-10
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.0793536482005844e-23,
+            2.968617377156193e-23,
+            3.4364390307673925e-23
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.860990887988605e-27,
+            3.716620779930809e-26,
+            5.757490839696657e-26
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            9.022833388964376e-19,
+            7.758047865988771e-19,
+            4.728922802577241e-19
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.1522614419844377e-12,
+            4.10728512290591e-14,
+            2.056498925957686e-14
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            0.9999996423721313,
+            3.3329038728879823e-07,
+            1.756190332047325e-10,
+            1.2396331183772702e-10
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.963649332523346,
+            0.036350369453430176,
+            1.1869062888081316e-07,
+            1.2902719959129172e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.01038386207073927,
+            0.9896159172058105,
+            1.0151345719577876e-07,
+            1.362902963819579e-07
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            5.0924406913566145e-09,
+            0.9999809265136719,
+            1.802745828172192e-05,
+            1.048842705131392e-06
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            7.17527868232537e-08,
+            0.025769704952836037,
+            0.9591166973114014,
+            0.015113484114408493
+          ],
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "choice": "hover",
+          "prob": [
+            0.8120126724243164,
+            7.042722700134618e-06,
+            0.0011698697926476598,
+            0.18681037425994873
+          ],
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "choice": "descend",
+          "prob": [
+            4.919238905110035e-10,
+            0.9894910454750061,
+            6.830622396591934e-07,
+            0.010508263483643532
+          ],
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "close",
+          "prob": [
+            1.0442034792390587e-08,
+            0.10858239233493805,
+            0.7046272158622742,
+            0.18679043650627136
+          ],
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "choice": "lift",
+          "prob": [
+            0.019499940797686577,
+            1.5800595065229572e-05,
+            0.0009086655336432159,
+            0.9795756936073303
+          ],
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "choice": "hover",
+          "prob": [
+            0.7409948110580444,
+            2.8653866479544376e-07,
+            1.2650197334096447e-07,
+            0.2590048015117645
+          ],
+          "actual_gain_cm": 4.415343310325339,
+          "actual_xy_error_cm": 0.06104523137136902,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "descend",
+          "prob": [
+            5.434087780583708e-15,
+            0.9999998807907104,
+            1.963012619547234e-15,
+            6.693890242104317e-08
+          ],
+          "actual_gain_cm": 3.8997710934042686,
+          "actual_xy_error_cm": 0.07245885111696591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 17,
+          "choice": "descend",
+          "prob": [
+            5.441417173616958e-13,
+            0.9997636675834656,
+            1.7093419955926947e-05,
+            0.00021926240879110992
+          ],
+          "actual_gain_cm": 0.9316988764832002,
+          "actual_xy_error_cm": 0.0844332752190775,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "close",
+          "prob": [
+            1.2652087765050585e-13,
+            3.6926198987430325e-08,
+            0.9999494552612305,
+            5.051751941209659e-05
+          ],
+          "actual_gain_cm": -0.63231583598319,
+          "actual_xy_error_cm": 0.09735025946778904,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 19,
+          "choice": "lift",
+          "prob": [
+            0.19623784720897675,
+            1.7215610341736465e-06,
+            0.0002840956731233746,
+            0.8034763336181641
+          ],
+          "actual_gain_cm": 2.2786264127692455,
+          "actual_xy_error_cm": 0.09411721024926306,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 20,
+          "choice": "lift",
+          "prob": [
+            0.04234350100159645,
+            4.163170785886905e-07,
+            1.7816114450397436e-07,
+            0.9576559066772461
+          ],
+          "actual_gain_cm": 4.959106418305231,
+          "actual_xy_error_cm": 0.08745354959307289,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.013529486954212189,
+            1.651511774980463e-05,
+            6.70860700324738e-08,
+            0.9864539504051208
+          ],
+          "actual_gain_cm": 6.603790203541932,
+          "actual_xy_error_cm": 0.07283035806502539,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.024809900001855567
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 29,
+      "total_physics_steps": 725,
+      "final": {
+        "cube_z_gain_m": 0.05178176513963579,
+        "final_xy_error_m": 0.003567802106630019,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 12,
+        "descend": 8,
+        "close": 4,
+        "lift": 5
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "hover",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.386076696809681e-10,
+            6.445150945062761e-13,
+            4.963583797451543e-13
+          ],
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            7.333015818888316e-28,
+            3.2532881805927075e-27,
+            6.493548600669602e-27
+          ],
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.1004337559812554e-35,
+            4.581593465618005e-34,
+            2.562436074457511e-33
+          ],
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.3959110385004547e-27,
+            1.6188411851266689e-26,
+            4.5855640092809797e-26
+          ],
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.9453303748902016e-19,
+            1.936131899719148e-19,
+            3.6427043773486383e-19
+          ],
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.295835157929498e-15,
+            5.639141963378002e-16,
+            9.175676042336525e-16
+          ],
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.765633138641533e-08,
+            2.3370078441886655e-11,
+            2.068918820985477e-11
+          ],
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "hover",
+          "prob": [
+            0.9847554564476013,
+            0.015244410373270512,
+            8.451304722711939e-08,
+            4.4125755493951146e-08
+          ],
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            0.02355135604739189,
+            0.9764477610588074,
+            7.127667345230293e-07,
+            2.728573349486396e-07
+          ],
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "descend",
+          "prob": [
+            5.901925614892889e-10,
+            0.9980639815330505,
+            0.0019307954935356975,
+            5.251810762274545e-06
+          ],
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "choice": "close",
+          "prob": [
+            3.855842381494945e-11,
+            3.381296119187027e-05,
+            0.999200165271759,
+            0.0007660507690161467
+          ],
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "choice": "lift",
+          "prob": [
+            0.015561684966087341,
+            1.3339918041310739e-06,
+            0.0016334477113559842,
+            0.9828035831451416
+          ],
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "choice": "hover",
+          "prob": [
+            0.9999904632568359,
+            3.1472944909960443e-12,
+            2.3101642127043576e-11,
+            9.505402886134107e-06
+          ],
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            2.8734328962444836e-14,
+            0.9999992847442627,
+            5.304968026280041e-14,
+            6.823024705226999e-07
+          ],
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "descend",
+          "prob": [
+            2.5075675178865345e-14,
+            0.9920071363449097,
+            0.0071998052299022675,
+            0.000793042010627687
+          ],
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "close",
+          "prob": [
+            1.932583217343113e-18,
+            2.2442650168819078e-11,
+            0.9999997615814209,
+            1.830916147582684e-07
+          ],
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "choice": "lift",
+          "prob": [
+            0.02847215346992016,
+            1.821805568624768e-07,
+            0.00032621450372971594,
+            0.9712013602256775
+          ],
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "choice": "hover",
+          "prob": [
+            0.9138790369033813,
+            8.419314689867008e-10,
+            2.8489728354230692e-09,
+            0.08612102270126343
+          ],
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            4.753880936906457e-15,
+            0.999997615814209,
+            7.0046401777566335e-15,
+            2.385402694926597e-06
+          ],
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "descend",
+          "prob": [
+            1.4033004901332913e-14,
+            0.9978101849555969,
+            0.0006280227680690587,
+            0.0015617890749126673
+          ],
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "choice": "close",
+          "prob": [
+            2.87653679289316e-17,
+            1.9431570241756901e-10,
+            0.9999971389770508,
+            2.916646053563454e-06
+          ],
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "hover",
+          "prob": [
+            0.551314115524292,
+            7.678681868128479e-08,
+            0.00022348457423504442,
+            0.4484623670578003
+          ],
+          "actual_gain_cm": -0.1851613640477985,
+          "actual_xy_error_cm": 0.360742777838738,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "choice": "lift",
+          "prob": [
+            3.2071770239561204e-10,
+            0.006401824299246073,
+            1.4272736734710634e-05,
+            0.9935838580131531
+          ],
+          "actual_gain_cm": -0.11731782880579494,
+          "actual_xy_error_cm": 0.35897776970727174,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "choice": "hover",
+          "prob": [
+            0.9999992847442627,
+            6.071118813840565e-14,
+            4.129565439603411e-11,
+            7.019633017080196e-07
+          ],
+          "actual_gain_cm": -0.11700891031151128,
+          "actual_xy_error_cm": 0.35883548646398855,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "choice": "descend",
+          "prob": [
+            1.0986706598949104e-15,
+            1.0,
+            8.124703501767399e-16,
+            9.878927675899263e-10
+          ],
+          "actual_gain_cm": -0.11966234807888887,
+          "actual_xy_error_cm": 0.35892479071095756,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 26,
+          "choice": "descend",
+          "prob": [
+            1.8136348542766023e-12,
+            0.9995865225791931,
+            0.00034859124571084976,
+            6.495481648016721e-05
+          ],
+          "actual_gain_cm": -0.1200610289473554,
+          "actual_xy_error_cm": 0.3589411773690716,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 27,
+          "choice": "close",
+          "prob": [
+            6.751607519589475e-12,
+            7.1061576818465255e-06,
+            0.9977485537528992,
+            0.0022443134803324938
+          ],
+          "actual_gain_cm": -0.12122786098363314,
+          "actual_xy_error_cm": 0.3588466443214875,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 28,
+          "choice": "lift",
+          "prob": [
+            0.31917688250541687,
+            3.270343142958154e-07,
+            0.00075766711961478,
+            0.6800651550292969
+          ],
+          "actual_gain_cm": 2.554410747079731,
+          "actual_xy_error_cm": 0.3572576266789243,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 29,
+          "choice": "lift",
+          "prob": [
+            0.20423507690429688,
+            5.734827279724186e-09,
+            1.266025773105639e-08,
+            0.7957648634910583
+          ],
+          "actual_gain_cm": 5.178176513963579,
+          "actual_xy_error_cm": 0.3567802106630019,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.02848209999865503
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 33,
+      "total_physics_steps": 825,
+      "final": {
+        "cube_z_gain_m": 0.06610802969837734,
+        "final_xy_error_m": 0.013501158354516356,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 11,
+        "descend": 10,
+        "close": 5,
+        "lift": 7
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.9999896287918091,
+            1.0365281013946515e-05,
+            2.8196944779068644e-10,
+            1.9471751988575647e-10
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.326125889475467e-22,
+            4.461970450675957e-22,
+            6.995846204311616e-22
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            7.156622398990817e-27,
+            9.609192339992502e-26,
+            2.459190795112423e-25
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            8.742628024413569e-19,
+            5.279400126497858e-19,
+            5.7755932057318e-19
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            4.659415214769425e-13,
+            1.2539945854438388e-14,
+            1.0414517420112221e-14
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            0.9999998807907104,
+            1.1067599103853354e-07,
+            1.291810824977091e-10,
+            9.744405282674506e-11
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.9699969291687012,
+            0.03000275045633316,
+            2.085726151790368e-07,
+            1.2173117625025043e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.0053849974647164345,
+            0.9946146607398987,
+            1.8360185549681773e-07,
+            7.361734333244385e-08
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            6.842113542404604e-10,
+            0.9999507665634155,
+            4.8896268708631396e-05,
+            3.538841326644615e-07
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            2.3118027492330384e-09,
+            0.0074788364581763744,
+            0.9908889532089233,
+            0.0016322131268680096
+          ],
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "choice": "lift",
+          "prob": [
+            0.0007138782530091703,
+            1.779444801286445e-06,
+            0.0002918521931860596,
+            0.9989925026893616
+          ],
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            8.96097246020711e-15,
+            1.2380700748678824e-16,
+            3.0865232591992253e-10
+          ],
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "descend",
+          "prob": [
+            1.3183553138063075e-09,
+            0.9999995231628418,
+            7.094850033672164e-15,
+            4.6989370616756787e-07
+          ],
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            2.1556772935582558e-06,
+            0.9999977350234985,
+            1.2155412321135373e-07,
+            1.695242346499981e-08
+          ],
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "close",
+          "prob": [
+            2.0898146060877032e-11,
+            1.6188320159926661e-06,
+            0.9999746084213257,
+            2.3767201128066517e-05
+          ],
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "choice": "lift",
+          "prob": [
+            0.006045657675713301,
+            2.5492836357443593e-06,
+            0.0005762535147368908,
+            0.9933754801750183
+          ],
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "choice": "hover",
+          "prob": [
+            0.615755021572113,
+            2.2389174603176798e-07,
+            4.0699241310449e-08,
+            0.3842447102069855
+          ],
+          "actual_gain_cm": 3.762713108292325,
+          "actual_xy_error_cm": 2.2934843792339406,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "descend",
+          "prob": [
+            1.9094809843137094e-15,
+            1.0,
+            5.024166827652144e-19,
+            1.053767208041012e-12
+          ],
+          "actual_gain_cm": 3.1410421090409346,
+          "actual_xy_error_cm": 2.2345205608081917,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            1.9785438156680888e-15,
+            0.9999995231628418,
+            2.819551809807308e-07,
+            2.571671302575851e-07
+          ],
+          "actual_gain_cm": 0.10822493982525494,
+          "actual_xy_error_cm": 2.1627522103669623,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "close",
+          "prob": [
+            2.439654031824857e-18,
+            2.170909896292983e-09,
+            0.9999967813491821,
+            3.260412540839752e-06
+          ],
+          "actual_gain_cm": -0.42630932566606605,
+          "actual_xy_error_cm": 1.6507694007156422,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.0686996728181839,
+            1.06323877844261e-05,
+            0.002859140047803521,
+            0.9284305572509766
+          ],
+          "actual_gain_cm": 2.3066978223121324,
+          "actual_xy_error_cm": 1.5883494743064732,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "hover",
+          "prob": [
+            0.9478656053543091,
+            7.318534755995643e-08,
+            8.230019687971435e-08,
+            0.05213417857885361
+          ],
+          "actual_gain_cm": 4.312871297929748,
+          "actual_xy_error_cm": 1.5512659770126074,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "choice": "descend",
+          "prob": [
+            6.127839739878739e-16,
+            0.9999995231628418,
+            6.745235744736941e-14,
+            4.3613428601929627e-07
+          ],
+          "actual_gain_cm": 3.8665447735473624,
+          "actual_xy_error_cm": 1.5145378333004558,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "choice": "descend",
+          "prob": [
+            5.530592531253348e-14,
+            0.9990426898002625,
+            0.0008687720983289182,
+            8.850089943734929e-05
+          ],
+          "actual_gain_cm": 0.9677182491649776,
+          "actual_xy_error_cm": 1.478191531471591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "choice": "close",
+          "prob": [
+            3.4782846819670287e-16,
+            3.441946727633649e-09,
+            0.9999997615814209,
+            2.5937657710528583e-07
+          ],
+          "actual_gain_cm": -0.618175484936211,
+          "actual_xy_error_cm": 1.460838424073222,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "choice": "lift",
+          "prob": [
+            0.03891921788454056,
+            3.093733766945661e-06,
+            0.0006017802515998483,
+            0.9604758620262146
+          ],
+          "actual_gain_cm": 2.280968022276305,
+          "actual_xy_error_cm": 1.4402874188868218,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "choice": "hover",
+          "prob": [
+            0.8786349296569824,
+            3.735919662517517e-08,
+            3.748046140117367e-08,
+            0.12136498838663101
+          ],
+          "actual_gain_cm": 4.326245636959538,
+          "actual_xy_error_cm": 1.4281083756659974,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 28,
+          "choice": "descend",
+          "prob": [
+            2.5205294936717776e-15,
+            1.0,
+            1.0740267656901385e-15,
+            2.044978053561408e-08
+          ],
+          "actual_gain_cm": 3.9190232516427717,
+          "actual_xy_error_cm": 1.4164019284189417,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 29,
+          "choice": "descend",
+          "prob": [
+            4.055176672430362e-14,
+            0.99991774559021,
+            1.592006992723327e-05,
+            6.6314336436335e-05
+          ],
+          "actual_gain_cm": 1.0593008663260053,
+          "actual_xy_error_cm": 1.4051798886791087,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 30,
+          "choice": "close",
+          "prob": [
+            4.916125015755335e-15,
+            2.1721165310850665e-08,
+            0.9999722242355347,
+            2.771800609480124e-05
+          ],
+          "actual_gain_cm": -0.624634634491392,
+          "actual_xy_error_cm": 1.3542902444661977,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 31,
+          "choice": "lift",
+          "prob": [
+            0.19481737911701202,
+            3.1151801067608176e-06,
+            0.0008232017862610519,
+            0.8043563365936279
+          ],
+          "actual_gain_cm": 2.2769612914635764,
+          "actual_xy_error_cm": 1.3512876128972424,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 32,
+          "choice": "lift",
+          "prob": [
+            0.26001277565956116,
+            2.1731784727307968e-07,
+            1.8380909239112952e-07,
+            0.7399868369102478
+          ],
+          "actual_gain_cm": 4.963281825635029,
+          "actual_xy_error_cm": 1.3517595642462978,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 33,
+          "choice": "lift",
+          "prob": [
+            0.0314742848277092,
+            9.81937500910135e-06,
+            6.102264649143763e-08,
+            0.9685158133506775
+          ],
+          "actual_gain_cm": 6.610802969837734,
+          "actual_xy_error_cm": 1.3501158354516356,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.034856299997045426
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 21,
+      "total_physics_steps": 525,
+      "final": {
+        "cube_z_gain_m": 0.06603790203541932,
+        "final_xy_error_m": 0.0007283035806502538,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 9,
+        "descend": 5,
+        "close": 3,
+        "lift": 4
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "hover",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.999997615814209,
+            2.4003770704439376e-06,
+            6.84361508435094e-12,
+            1.529813428713389e-11
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.1360945494292432e-25,
+            1.4202564962899522e-23,
+            1.3816146378857667e-24
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.5427413586817828e-30,
+            1.1500297773199724e-26,
+            7.030818632797001e-28
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            4.428581818199169e-22,
+            2.0741009406903047e-20,
+            1.9119389266755676e-21
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.9889939400515667e-14,
+            8.489159861993414e-15,
+            1.4424354875271607e-15
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.3655065461980485e-08,
+            1.4576005680222437e-10,
+            5.246756501486871e-11
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.9888400435447693,
+            0.011159488931298256,
+            2.825728984134912e-07,
+            2.514144625820336e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.013833446428179741,
+            0.9861651659011841,
+            5.002290208722115e-07,
+            7.953714202812989e-07
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            2.1786094706044423e-08,
+            0.9999947547912598,
+            5.094724201626377e-06,
+            1.581782100856799e-07
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            2.7448436412669253e-06,
+            0.02405952848494053,
+            0.9672845602035522,
+            0.008653120137751102
+          ],
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "choice": "hover",
+          "prob": [
+            0.8262066841125488,
+            1.7169345056800012e-08,
+            0.0011260126484557986,
+            0.1726672649383545
+          ],
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "choice": "descend",
+          "prob": [
+            7.559715631266783e-10,
+            0.9953095316886902,
+            1.3824175937315886e-07,
+            0.004690349102020264
+          ],
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "close",
+          "prob": [
+            3.488418940378324e-07,
+            0.12296322733163834,
+            0.6742013692855835,
+            0.2028350979089737
+          ],
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "choice": "lift",
+          "prob": [
+            0.04640490189194679,
+            4.0434460224503255e-09,
+            0.00034398987190797925,
+            0.9532511234283447
+          ],
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "choice": "hover",
+          "prob": [
+            0.6831172704696655,
+            1.9544307860996923e-07,
+            5.304816568241222e-07,
+            0.3168818950653076
+          ],
+          "actual_gain_cm": 4.415343310325339,
+          "actual_xy_error_cm": 0.06104523137136902,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "descend",
+          "prob": [
+            1.2694340902481534e-15,
+            1.0,
+            2.3136827774028566e-15,
+            1.9589093014360515e-08
+          ],
+          "actual_gain_cm": 3.8997710934042686,
+          "actual_xy_error_cm": 0.07245885111696591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 17,
+          "choice": "descend",
+          "prob": [
+            8.253864714098669e-13,
+            0.999995231628418,
+            5.350480023480486e-07,
+            4.314496436563786e-06
+          ],
+          "actual_gain_cm": 0.9316988764832002,
+          "actual_xy_error_cm": 0.0844332752190775,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "close",
+          "prob": [
+            1.5186269125902485e-12,
+            1.1077598560671476e-10,
+            0.9999984502792358,
+            1.5236915942296037e-06
+          ],
+          "actual_gain_cm": -0.63231583598319,
+          "actual_xy_error_cm": 0.09735025946778904,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 19,
+          "choice": "lift",
+          "prob": [
+            0.07387056946754456,
+            1.6635687272170685e-09,
+            0.00015857703692745417,
+            0.9259708523750305
+          ],
+          "actual_gain_cm": 2.2786264127692455,
+          "actual_xy_error_cm": 0.09411721024926306,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 20,
+          "choice": "lift",
+          "prob": [
+            0.02555345930159092,
+            2.027116039471366e-07,
+            3.5538610632102063e-07,
+            0.9744459986686707
+          ],
+          "actual_gain_cm": 4.959106418305231,
+          "actual_xy_error_cm": 0.08745354959307289,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.0032217686530202627,
+            3.4797851640178123e-06,
+            9.214794260969938e-08,
+            0.9967747330665588
+          ],
+          "actual_gain_cm": 6.603790203541932,
+          "actual_xy_error_cm": 0.07283035806502539,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.021096099997521378
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 24,
+      "total_physics_steps": 600,
+      "final": {
+        "cube_z_gain_m": 0.06611932380692714,
+        "final_xy_error_m": 0.0036176541710156184,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 10,
+        "descend": 6,
+        "close": 3,
+        "lift": 5
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.9290724512520683e-08,
+            2.97539098394195e-12,
+            2.915066191905291e-12
+          ],
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.87020437149476e-27,
+            1.9158128032777764e-24,
+            1.661561454410847e-25
+          ],
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.1235218884815955e-34,
+            1.2604450141833318e-29,
+            5.409927809828939e-31
+          ],
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.2048392100592727e-29,
+            4.305293192790983e-25,
+            2.4052577000622644e-26
+          ],
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            9.878308005175464e-21,
+            9.866003402758053e-19,
+            8.185911173734888e-20
+          ],
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            6.303770071210233e-16,
+            2.5376505706346288e-14,
+            2.4702131955060304e-15
+          ],
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.469897791319454e-08,
+            1.0185600141099371e-09,
+            2.2085709650010443e-10
+          ],
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "hover",
+          "prob": [
+            0.9795436263084412,
+            0.02045353874564171,
+            1.9515562144079013e-06,
+            7.99952204033616e-07
+          ],
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            0.024376967921853065,
+            0.975615918636322,
+            4.3198142520850524e-06,
+            2.8073345674783923e-06
+          ],
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "descend",
+          "prob": [
+            1.2100485946575645e-07,
+            0.9978848099708557,
+            0.0021098239812999964,
+            5.219090780883562e-06
+          ],
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "choice": "close",
+          "prob": [
+            3.3540889177174904e-08,
+            1.454444009141298e-05,
+            0.998970627784729,
+            0.001014891779050231
+          ],
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "choice": "lift",
+          "prob": [
+            0.006408344954252243,
+            2.578905144989818e-10,
+            0.000565797439776361,
+            0.9930258989334106
+          ],
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "choice": "hover",
+          "prob": [
+            0.9999951124191284,
+            1.1074612364311842e-12,
+            1.1826396806302597e-10,
+            4.904019533569226e-06
+          ],
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            7.935951632713316e-15,
+            0.9999997615814209,
+            1.3159236883757836e-13,
+            2.045725864263659e-07
+          ],
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "descend",
+          "prob": [
+            5.2492502532197616e-12,
+            0.9963282942771912,
+            0.0034721207339316607,
+            0.00019952472939621657
+          ],
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "choice": "close",
+          "prob": [
+            2.6304813582472006e-15,
+            9.731126156069768e-15,
+            1.0,
+            3.1019951052257966e-08
+          ],
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "choice": "lift",
+          "prob": [
+            0.008128714747726917,
+            2.309782400067295e-11,
+            0.00011055883805966005,
+            0.9917607307434082
+          ],
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "choice": "hover",
+          "prob": [
+            0.7913607358932495,
+            3.0288178631820983e-09,
+            1.132218443444799e-07,
+            0.20863918960094452
+          ],
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            5.006176052993255e-15,
+            0.999996542930603,
+            1.2357722809462623e-13,
+            3.4947101994475815e-06
+          ],
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "descend",
+          "prob": [
+            3.819572696323048e-12,
+            0.9964010715484619,
+            0.0008926231530494988,
+            0.0027062767185270786
+          ],
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "choice": "close",
+          "prob": [
+            9.192269206015e-15,
+            7.522160113760182e-14,
+            0.9999980926513672,
+            1.8756418285192922e-06
+          ],
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "lift",
+          "prob": [
+            0.41136765480041504,
+            3.758634722905718e-11,
+            0.0002786364930216223,
+            0.5883537530899048
+          ],
+          "actual_gain_cm": 2.2704255659963395,
+          "actual_xy_error_cm": 0.3627613365204201,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 23,
+          "choice": "lift",
+          "prob": [
+            0.18139483034610748,
+            4.6923593899350635e-09,
+            1.835893925772325e-07,
+            0.8186050057411194
+          ],
+          "actual_gain_cm": 4.960915635746389,
+          "actual_xy_error_cm": 0.36251743909936796,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 24,
+          "choice": "lift",
+          "prob": [
+            0.0005423887632787228,
+            1.1495549756546097e-07,
+            3.140162263548518e-08,
+            0.9994574189186096
+          ],
+          "actual_gain_cm": 6.611932380692714,
+          "actual_xy_error_cm": 0.36176541710156185,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.026988100002199644
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "warm_start_steps": 0,
+      "decisions": 33,
+      "total_physics_steps": 825,
+      "final": {
+        "cube_z_gain_m": 0.06610802969837734,
+        "final_xy_error_m": 0.013501158354516356,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 11,
+        "descend": 10,
+        "close": 5,
+        "lift": 7
+      },
+      "choice_sequence": [
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "hover",
+        "descend",
+        "descend",
+        "close",
+        "lift",
+        "lift",
+        "lift"
+      ],
+      "trace": [
+        {
+          "decision": 1,
+          "choice": "hover",
+          "prob": [
+            0.9999911785125732,
+            8.77349611982936e-06,
+            4.931649186246112e-11,
+            8.256910433157572e-11
+          ],
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            8.107213137555171e-23,
+            3.975621471005217e-21,
+            5.7556139828170315e-22
+          ],
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.6675086644493565e-28,
+            4.1030334475158747e-25,
+            3.880599385776596e-26
+          ],
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.9374366651988814e-21,
+            8.436068039311969e-20,
+            1.422378583874272e-20
+          ],
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            3.893277844210785e-14,
+            1.7216086954478793e-14,
+            4.2696766701909045e-15
+          ],
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            2.2611247985082628e-08,
+            2.9754226860134736e-10,
+            1.3263455611589592e-10
+          ],
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "choice": "hover",
+          "prob": [
+            0.9830801486968994,
+            0.016918376088142395,
+            7.882690624683164e-07,
+            6.348923875520995e-07
+          ],
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "choice": "descend",
+          "prob": [
+            0.00517351645976305,
+            0.994825005531311,
+            7.250160365401825e-07,
+            8.304268135361781e-07
+          ],
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "choice": "descend",
+          "prob": [
+            1.5500697614356795e-08,
+            0.9999837875366211,
+            1.6000010873540305e-05,
+            2.2856750092614675e-07
+          ],
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "choice": "close",
+          "prob": [
+            6.887245831421751e-07,
+            0.00733640231192112,
+            0.9888293147087097,
+            0.0038335679564625025
+          ],
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "choice": "lift",
+          "prob": [
+            7.483497938665096e-06,
+            1.0434969555106477e-09,
+            0.00018085645569954067,
+            0.9998117089271545
+          ],
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "choice": "hover",
+          "prob": [
+            1.0,
+            1.1246336854923001e-17,
+            1.6496191640904114e-17,
+            2.461579551304993e-10
+          ],
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "choice": "descend",
+          "prob": [
+            2.055599180456058e-12,
+            1.0,
+            3.2334945094034756e-18,
+            1.0495370794671999e-08
+          ],
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "choice": "descend",
+          "prob": [
+            0.0004440458142198622,
+            0.9995558857917786,
+            4.922702800946865e-10,
+            1.1718622516809774e-08
+          ],
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "choice": "close",
+          "prob": [
+            2.6382050322126815e-08,
+            8.583535271444731e-11,
+            0.9999910593032837,
+            8.924533176468685e-06
+          ],
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "choice": "lift",
+          "prob": [
+            0.0011638483265414834,
+            2.2453292558566318e-08,
+            0.0008432981558144093,
+            0.9979928731918335
+          ],
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "choice": "hover",
+          "prob": [
+            0.5922412276268005,
+            1.4877932130730187e-07,
+            9.85763335847878e-07,
+            0.4077576696872711
+          ],
+          "actual_gain_cm": 3.762713108292325,
+          "actual_xy_error_cm": 2.2934843792339406,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "choice": "descend",
+          "prob": [
+            9.201373116132089e-15,
+            1.0,
+            3.965243711585289e-15,
+            7.571562266051046e-10
+          ],
+          "actual_gain_cm": 3.1410421090409346,
+          "actual_xy_error_cm": 2.2345205608081917,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "choice": "descend",
+          "prob": [
+            7.549359574976489e-12,
+            0.99997878074646,
+            2.0435576516319998e-05,
+            7.91468494298897e-07
+          ],
+          "actual_gain_cm": 0.10822493982525494,
+          "actual_xy_error_cm": 2.1627522103669623,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "choice": "close",
+          "prob": [
+            3.507336836326008e-13,
+            2.313791953173494e-12,
+            0.9999998807907104,
+            7.954742642368728e-08
+          ],
+          "actual_gain_cm": -0.42630932566606605,
+          "actual_xy_error_cm": 1.6507694007156422,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 21,
+          "choice": "lift",
+          "prob": [
+            0.08144138753414154,
+            2.060712267493159e-09,
+            0.0004908783012069762,
+            0.9180677533149719
+          ],
+          "actual_gain_cm": 2.3066978223121324,
+          "actual_xy_error_cm": 1.5883494743064732,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "choice": "hover",
+          "prob": [
+            0.8599054217338562,
+            6.15749442545166e-08,
+            4.016960417629889e-07,
+            0.14009413123130798
+          ],
+          "actual_gain_cm": 4.312871297929748,
+          "actual_xy_error_cm": 1.5512659770126074,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "choice": "descend",
+          "prob": [
+            7.271498331305574e-16,
+            0.9999998807907104,
+            5.367337772691806e-15,
+            7.759436471133085e-08
+          ],
+          "actual_gain_cm": 3.8665447735473624,
+          "actual_xy_error_cm": 1.5145378333004558,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "choice": "descend",
+          "prob": [
+            1.105008771117022e-12,
+            0.9999772310256958,
+            8.245312528742943e-06,
+            1.4511881090584211e-05
+          ],
+          "actual_gain_cm": 0.9677182491649776,
+          "actual_xy_error_cm": 1.478191531471591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "choice": "close",
+          "prob": [
+            2.7782439434957673e-13,
+            8.914955579308881e-12,
+            0.9999998807907104,
+            1.2224153067563748e-07
+          ],
+          "actual_gain_cm": -0.618175484936211,
+          "actual_xy_error_cm": 1.460838424073222,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "choice": "lift",
+          "prob": [
+            0.016203122213482857,
+            8.747135793463201e-10,
+            0.00016040686750784516,
+            0.9836364388465881
+          ],
+          "actual_gain_cm": 2.280968022276305,
+          "actual_xy_error_cm": 1.4402874188868218,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "choice": "hover",
+          "prob": [
+            0.7677263617515564,
+            1.8106463528511085e-07,
+            8.075628556980519e-07,
+            0.232272669672966
+          ],
+          "actual_gain_cm": 4.326245636959538,
+          "actual_xy_error_cm": 1.4281083756659974,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 28,
+          "choice": "descend",
+          "prob": [
+            1.8243139390496576e-15,
+            1.0,
+            4.706993428111195e-15,
+            1.4032227824145593e-08
+          ],
+          "actual_gain_cm": 3.9190232516427717,
+          "actual_xy_error_cm": 1.4164019284189417,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 29,
+          "choice": "descend",
+          "prob": [
+            7.277891397178271e-13,
+            0.9999940395355225,
+            1.2839551573051722e-06,
+            4.655353222915437e-06
+          ],
+          "actual_gain_cm": 1.0593008663260053,
+          "actual_xy_error_cm": 1.4051798886791087,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 30,
+          "choice": "close",
+          "prob": [
+            4.1449450208924654e-13,
+            6.890091969191658e-11,
+            0.9999982118606567,
+            1.7692109395284206e-06
+          ],
+          "actual_gain_cm": -0.624634634491392,
+          "actual_xy_error_cm": 1.3542902444661977,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 31,
+          "choice": "lift",
+          "prob": [
+            0.06455311179161072,
+            1.8053303296738932e-09,
+            0.0003006828192155808,
+            0.935146152973175
+          ],
+          "actual_gain_cm": 2.2769612914635764,
+          "actual_xy_error_cm": 1.3512876128972424,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 32,
+          "choice": "lift",
+          "prob": [
+            0.10755342990159988,
+            2.4516444341315946e-07,
+            8.168292424670653e-07,
+            0.8924455642700195
+          ],
+          "actual_gain_cm": 4.963281825635029,
+          "actual_xy_error_cm": 1.3517595642462978,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 33,
+          "choice": "lift",
+          "prob": [
+            0.004137542564421892,
+            4.103902938368265e-06,
+            1.5793514762663108e-07,
+            0.9958581328392029
+          ],
+          "actual_gain_cm": 6.610802969837734,
+          "actual_xy_error_cm": 1.3501158354516356,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.032812000001285924
+    }
+  ]
+}

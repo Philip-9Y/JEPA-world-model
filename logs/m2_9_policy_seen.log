@@ -1,0 +1,11 @@
+M2.9 learned SkillGateNet MLP from home | state23 -> argmax4 actions | NO hand-written phase gates/readiness at deployment | no clock/warm-start
+policy_seed=0 target_seed=0: success=True decisions=21 gain=6.60cm contacts=8 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+policy_seed=0 target_seed=1: success=True decisions=29 gain=5.18cm contacts=8 counts={'hover': 12, 'descend': 8, 'close': 4, 'lift': 5} reason=actual_success
+policy_seed=0 target_seed=2: success=True decisions=33 gain=6.61cm contacts=8 counts={'hover': 11, 'descend': 10, 'close': 5, 'lift': 7} reason=actual_success
+policy_seed=1 target_seed=0: success=True decisions=21 gain=6.60cm contacts=8 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+policy_seed=1 target_seed=1: success=True decisions=29 gain=5.18cm contacts=8 counts={'hover': 12, 'descend': 8, 'close': 4, 'lift': 5} reason=actual_success
+policy_seed=1 target_seed=2: success=True decisions=33 gain=6.61cm contacts=8 counts={'hover': 11, 'descend': 10, 'close': 5, 'lift': 7} reason=actual_success
+policy_seed=2 target_seed=0: success=True decisions=21 gain=6.60cm contacts=8 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+policy_seed=2 target_seed=1: success=True decisions=24 gain=6.61cm contacts=8 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+policy_seed=2 target_seed=2: success=True decisions=33 gain=6.61cm contacts=8 counts={'hover': 11, 'descend': 10, 'close': 5, 'lift': 7} reason=actual_success
+wrote reports\m2_9_learned_policy_seen_results.json | 9/9 success | mean decisions=27.1 | mean gain=6.29cm | wall=0.46s

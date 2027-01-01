@@ -1,0 +1,26 @@
+device=cuda train=653 val=335 | train_counts=[251, 173, 71, 158] val_counts=[131, 92, 45, 67] | MLP 23->64->64->4 CrossEntropy | epochs=120 batch=64 seeds=[0, 1, 2]
+seed 0 epoch 001/120: train_loss=1.3428 val_loss=1.3014 val_acc=0.4985 macro_recall=0.3961
+seed 0 epoch 020/120: train_loss=0.2056 val_loss=0.4215 val_acc=0.8209 macro_recall=0.8272
+seed 0 epoch 040/120: train_loss=0.1412 val_loss=0.4414 val_acc=0.8478 macro_recall=0.8553
+seed 0 epoch 060/120: train_loss=0.1028 val_loss=0.5100 val_acc=0.8567 macro_recall=0.8610
+seed 0 epoch 080/120: train_loss=0.0915 val_loss=0.5780 val_acc=0.8567 macro_recall=0.8501
+seed 0 epoch 100/120: train_loss=0.0717 val_loss=0.6547 val_acc=0.8418 macro_recall=0.8365
+seed 0 epoch 120/120: train_loss=0.0562 val_loss=0.7420 val_acc=0.8478 macro_recall=0.8403
+seed 0 final: acc=0.8478 macro_recall=0.8403 per_class={'hover': {'support': 131, 'correct': 114, 'recall': 0.8702290076335878}, 'descend': {'support': 92, 'correct': 78, 'recall': 0.8478260869565217}, 'close': {'support': 45, 'correct': 37, 'recall': 0.8222222222222222}, 'lift': {'support': 67, 'correct': 55, 'recall': 0.8208955223880597}} confusion=[[114, 1, 0, 16], [0, 78, 6, 8], [0, 0, 37, 8], [4, 3, 5, 55]] params=5956 train=1.47s
+seed 1 epoch 001/120: train_loss=1.3453 val_loss=1.3144 val_acc=0.5910 macro_recall=0.5268
+seed 1 epoch 020/120: train_loss=0.2273 val_loss=0.4302 val_acc=0.8149 macro_recall=0.8197
+seed 1 epoch 040/120: train_loss=0.1384 val_loss=0.4338 val_acc=0.8388 macro_recall=0.8485
+seed 1 epoch 060/120: train_loss=0.1059 val_loss=0.5052 val_acc=0.8507 macro_recall=0.8580
+seed 1 epoch 080/120: train_loss=0.0962 val_loss=0.5642 val_acc=0.8328 macro_recall=0.8332
+seed 1 epoch 100/120: train_loss=0.0978 val_loss=0.6384 val_acc=0.8418 macro_recall=0.8389
+seed 1 epoch 120/120: train_loss=0.0637 val_loss=0.7101 val_acc=0.8388 macro_recall=0.8362
+seed 1 final: acc=0.8388 macro_recall=0.8362 per_class={'hover': {'support': 131, 'correct': 109, 'recall': 0.8320610687022901}, 'descend': {'support': 92, 'correct': 80, 'recall': 0.8695652173913043}, 'close': {'support': 45, 'correct': 37, 'recall': 0.8222222222222222}, 'lift': {'support': 67, 'correct': 55, 'recall': 0.8208955223880597}} confusion=[[109, 4, 0, 18], [0, 80, 3, 9], [0, 0, 37, 8], [4, 3, 5, 55]] params=5956 train=1.37s
+seed 2 epoch 001/120: train_loss=1.2874 val_loss=1.2521 val_acc=0.6478 macro_recall=0.5465
+seed 2 epoch 020/120: train_loss=0.2079 val_loss=0.4209 val_acc=0.8149 macro_recall=0.8227
+seed 2 epoch 040/120: train_loss=0.1377 val_loss=0.4553 val_acc=0.8209 macro_recall=0.8302
+seed 2 epoch 060/120: train_loss=0.1061 val_loss=0.5024 val_acc=0.8537 macro_recall=0.8567
+seed 2 epoch 080/120: train_loss=0.0868 val_loss=0.6055 val_acc=0.8388 macro_recall=0.8447
+seed 2 epoch 100/120: train_loss=0.0708 val_loss=0.7034 val_acc=0.8299 macro_recall=0.8365
+seed 2 epoch 120/120: train_loss=0.0691 val_loss=0.8415 val_acc=0.8269 macro_recall=0.8237
+seed 2 final: acc=0.8269 macro_recall=0.8237 per_class={'hover': {'support': 131, 'correct': 111, 'recall': 0.8473282442748091}, 'descend': {'support': 92, 'correct': 74, 'recall': 0.8043478260869565}, 'close': {'support': 45, 'correct': 37, 'recall': 0.8222222222222222}, 'lift': {'support': 67, 'correct': 55, 'recall': 0.8208955223880597}} confusion=[[111, 1, 0, 19], [1, 74, 6, 11], [0, 0, 37, 8], [4, 3, 5, 55]] params=5956 train=1.44s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_9_policy_train_results.json | mean val acc=0.8378 macro_recall=0.8334 | wall=6.9s

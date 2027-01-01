@@ -1,0 +1,384 @@
+{
+  "stage": "M2.9a",
+  "protocol": "reports/M2_9_学习四动作技能策略方案.md",
+  "dataset": "experiments/m2_sim/data/m2_9_policy_bc_dataset.npz",
+  "dataset_bytes": 52453,
+  "dataset_sha256": "262370d4a0f56397f82e2eb6617d97f48969bf209a38d9c7d2eb054486904988",
+  "scope": "behavior cloning: real state23 -> entire action chosen by M2.8 teacher; teacher = learned absolute-success LiftReadinessNet + hand-written motion gates",
+  "actions": [
+    "hover",
+    "descend",
+    "close",
+    "lift"
+  ],
+  "train_targets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "val_targets": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "teacher_seeds": [
+    0,
+    1,
+    2
+  ],
+  "teacher_runs": 36,
+  "teacher_successes": 32,
+  "teacher_val_successes": 10,
+  "teacher_val_runs": 12,
+  "train": {
+    "n": 653,
+    "class_counts": {
+      "hover": 251,
+      "descend": 173,
+      "close": 71,
+      "lift": 158
+    }
+  },
+  "val": {
+    "n": 335,
+    "class_counts": {
+      "hover": 131,
+      "descend": 92,
+      "close": 45,
+      "lift": 67
+    }
+  },
+  "teacher_results": [
+    {
+      "teacher_seed": 0,
+      "target_seed": 0,
+      "split": "train",
+      "success": true,
+      "decisions": 23,
+      "final_gain_cm": 0.050836935753842925,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 1,
+      "split": "train",
+      "success": true,
+      "decisions": 29,
+      "final_gain_cm": 0.05178176513963579,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 2,
+      "split": "train",
+      "success": true,
+      "decisions": 27,
+      "final_gain_cm": 0.052271594814811424,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 3,
+      "split": "train",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06592918609990109,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 4,
+      "split": "train",
+      "success": true,
+      "decisions": 53,
+      "final_gain_cm": 0.06585959887356066,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 5,
+      "split": "train",
+      "success": true,
+      "decisions": 17,
+      "final_gain_cm": 0.05003650573014582,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 6,
+      "split": "train",
+      "success": true,
+      "decisions": 21,
+      "final_gain_cm": 0.06635292055159281,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 7,
+      "split": "train",
+      "success": false,
+      "decisions": 90,
+      "final_gain_cm": 0.010487944565200177,
+      "contacts": 0
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 8,
+      "split": "val",
+      "success": true,
+      "decisions": 29,
+      "final_gain_cm": 0.058718305957611065,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 9,
+      "split": "val",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06625642265625273,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 10,
+      "split": "val",
+      "success": true,
+      "decisions": 42,
+      "final_gain_cm": 0.05096479021994175,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 0,
+      "target_seed": 11,
+      "split": "val",
+      "success": false,
+      "decisions": 90,
+      "final_gain_cm": 0.00542088439568527,
+      "contacts": 4
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 0,
+      "split": "train",
+      "success": true,
+      "decisions": 26,
+      "final_gain_cm": 0.05466679524680746,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 1,
+      "split": "train",
+      "success": true,
+      "decisions": 29,
+      "final_gain_cm": 0.05178176513963579,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 2,
+      "split": "train",
+      "success": true,
+      "decisions": 33,
+      "final_gain_cm": 0.06610802969837734,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 3,
+      "split": "train",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06592918609990109,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 4,
+      "split": "train",
+      "success": true,
+      "decisions": 53,
+      "final_gain_cm": 0.06585959887356066,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 5,
+      "split": "train",
+      "success": true,
+      "decisions": 17,
+      "final_gain_cm": 0.05003650573014582,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 6,
+      "split": "train",
+      "success": true,
+      "decisions": 21,
+      "final_gain_cm": 0.06635292055159281,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 7,
+      "split": "train",
+      "success": true,
+      "decisions": 53,
+      "final_gain_cm": 0.0658728303442489,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 8,
+      "split": "val",
+      "success": true,
+      "decisions": 29,
+      "final_gain_cm": 0.058718305957611065,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 9,
+      "split": "val",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06625642265625273,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 10,
+      "split": "val",
+      "success": true,
+      "decisions": 42,
+      "final_gain_cm": 0.05096479021994175,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 1,
+      "target_seed": 11,
+      "split": "val",
+      "success": true,
+      "decisions": 58,
+      "final_gain_cm": 0.05204376326589135,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 0,
+      "split": "train",
+      "success": true,
+      "decisions": 21,
+      "final_gain_cm": 0.06603790203541932,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 1,
+      "split": "train",
+      "success": true,
+      "decisions": 29,
+      "final_gain_cm": 0.05178176513963579,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 2,
+      "split": "train",
+      "success": true,
+      "decisions": 38,
+      "final_gain_cm": 0.06579229163493361,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 3,
+      "split": "train",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06592918609990109,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 4,
+      "split": "train",
+      "success": true,
+      "decisions": 53,
+      "final_gain_cm": 0.06585959887356066,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 5,
+      "split": "train",
+      "success": true,
+      "decisions": 17,
+      "final_gain_cm": 0.05003650573014582,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 6,
+      "split": "train",
+      "success": true,
+      "decisions": 21,
+      "final_gain_cm": 0.06635292055159281,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 7,
+      "split": "train",
+      "success": false,
+      "decisions": 90,
+      "final_gain_cm": 0.010487944565200177,
+      "contacts": 0
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 8,
+      "split": "val",
+      "success": true,
+      "decisions": 21,
+      "final_gain_cm": 0.05929942335973968,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 9,
+      "split": "val",
+      "success": true,
+      "decisions": 24,
+      "final_gain_cm": 0.06625642265625273,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 10,
+      "split": "val",
+      "success": true,
+      "decisions": 42,
+      "final_gain_cm": 0.05096479021994175,
+      "contacts": 8
+    },
+    {
+      "teacher_seed": 2,
+      "target_seed": 11,
+      "split": "val",
+      "success": false,
+      "decisions": 90,
+      "final_gain_cm": 0.00542088439568527,
+      "contacts": 4
+    }
+  ],
+  "wall_seconds": 1.70463280000331
+}

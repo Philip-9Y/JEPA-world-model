@@ -65,6 +65,10 @@ def main() -> int:
     m28_dataset = _read("m2_8_absolute_readiness_dataset.json")
     m28_train = _read("m2_8_absolute_readiness_results.json")
     m28_closed = _read("m2_8_absolute_readiness_closed_loop_results.json")
+    m29_dataset = _read("m2_9_policy_dataset.json")
+    m29_train = _read("m2_9_policy_train_results.json")
+    m29_heldout = _read("m2_9_learned_policy_heldout_results.json")
+    m29_seen = _read("m2_9_learned_policy_seen_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -143,6 +147,7 @@ def main() -> int:
         "m26": {"gated": m26_gated},
         "m27": {"dataset": m27_readiness_data, "train": m27_readiness_train, "closed_loop": m27_readiness_closed},
         "m28": {"dataset": m28_dataset, "train": m28_train, "closed_loop": m28_closed},
+        "m29": {"dataset": m29_dataset, "train": m29_train, "heldout": m29_heldout, "seen": m29_seen},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -165,6 +170,7 @@ def main() -> int:
     print(f"M2.6 safety-gated JEPA from-home planner: {payload['m26']['gated']['successes']}/{payload['m26']['gated']['num_runs']} success; mean decisions={payload['m26']['gated']['mean_decisions']:.1f}; mean gain={payload['m26']['gated']['mean_final_gain_cm']:.2f}cm")
     print(f"M2.7 LiftReadinessNet MLP: train_pos={payload['m27']['dataset']['train']['positives']}/{payload['m27']['dataset']['train']['n']} val_acc={payload['m27']['train']['mean_val_accuracy']*100:.2f}% AUC={payload['m27']['train']['mean_val_roc_auc']:.4f}; from-home learned gate={payload['m27']['closed_loop']['successes']}/{payload['m27']['closed_loop']['num_runs']} decisions={payload['m27']['closed_loop']['mean_decisions']:.1f} gain={payload['m27']['closed_loop']['mean_final_gain_cm']:.2f}cm")
     print(f"M2.8 absolute-success readiness: train_pos={payload['m28']['dataset']['train']['positives']}/{payload['m28']['dataset']['train']['n']} val_acc={payload['m28']['train']['mean_val_accuracy']*100:.2f}%; from-home={payload['m28']['closed_loop']['successes']}/{payload['m28']['closed_loop']['num_runs']} decisions={payload['m28']['closed_loop']['mean_decisions']:.1f} gain={payload['m28']['closed_loop']['mean_final_gain_cm']:.2f}cm")
+    print(f"M2.9 SkillGateNet MLP state23->4 actions: train_n={payload['m29']['dataset']['train']['n']} val_acc={payload['m29']['train']['mean_val_accuracy']*100:.2f}%; held-out positions={payload['m29']['heldout']['successes']}/{payload['m29']['heldout']['num_runs']} seen={payload['m29']['seen']['successes']}/{payload['m29']['seen']['num_runs']}")
     return 0
 
 

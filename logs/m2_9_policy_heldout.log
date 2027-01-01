@@ -1,0 +1,14 @@
+M2.9 learned SkillGateNet MLP from home | state23 -> argmax4 actions | NO hand-written phase gates/readiness at deployment | no clock/warm-start
+policy_seed=0 target_seed=8: success=True decisions=29 gain=5.18cm contacts=8 counts={'hover': 12, 'descend': 8, 'close': 4, 'lift': 5} reason=actual_success
+policy_seed=0 target_seed=9: success=True decisions=24 gain=6.63cm contacts=8 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+policy_seed=0 target_seed=10: success=True decisions=30 gain=6.61cm contacts=8 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} reason=actual_success
+policy_seed=0 target_seed=11: success=True decisions=30 gain=6.55cm contacts=8 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} reason=actual_success
+policy_seed=1 target_seed=8: success=True decisions=24 gain=6.60cm contacts=8 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+policy_seed=1 target_seed=9: success=True decisions=23 gain=5.07cm contacts=8 counts={'hover': 9, 'descend': 6, 'close': 1, 'lift': 7} reason=actual_success
+policy_seed=1 target_seed=10: success=True decisions=23 gain=5.06cm contacts=8 counts={'hover': 9, 'descend': 6, 'close': 1, 'lift': 7} reason=actual_success
+policy_seed=1 target_seed=11: success=True decisions=30 gain=6.55cm contacts=8 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} reason=actual_success
+policy_seed=2 target_seed=8: success=True decisions=24 gain=6.60cm contacts=8 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+policy_seed=2 target_seed=9: success=True decisions=24 gain=6.63cm contacts=8 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+policy_seed=2 target_seed=10: success=True decisions=30 gain=6.61cm contacts=8 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} reason=actual_success
+policy_seed=2 target_seed=11: success=True decisions=30 gain=6.55cm contacts=8 counts={'hover': 11, 'descend': 8, 'close': 3, 'lift': 8} reason=actual_success
+wrote reports\m2_9_learned_policy_heldout_results.json | 12/12 success | mean decisions=26.8 | mean gain=6.22cm | wall=0.54s
