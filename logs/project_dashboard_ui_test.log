@@ -1,7 +1,7 @@
-PASS | status M2.7 99.79% 7/9, 5,761 params,15.1s,validation-high not equal control-correct | M2.7 学习“现在lift能否稳抬”的LiftReadinessNet：验证99.79%，从home学习就绪门控7/9（部分成功，2次失败）
-PASS | timeline21 ending M2.7 | M2.5 → M2.6 → M2.7
-PASS | mean metrics acc99.79 AUC1.0000 TPR99.96 TNR99.76; train3 rows | 99.79% | 1.0000 | 99.96% | 99.76%
-PASS | closed-loop7/9,42.0,4.85; two exact failures | 7/9/42.0/4.85
-PASS | real code + training log shown; links/evidence22 | pre=2 rows=22
-PASS | embedded real data5761/3seeds/7of9/pos2860+940; closing partial
-SUMMARY: 6/6 M2.7-dashboard checks passed
+PASS | status JS overridden to M2.8 99.66% 9/9 | M2.8 把标签改成“整局绝对成功”：LiftReadinessNet验证99.66%，从home真实MuJoCo闭环9/9
+PASS | timeline22 endingM2.8 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4 → M2.5 → M2.6 → M2.7 → M2.8
+PASS | M2.8 panel+9table rows+one real console screenshot loaded | [{"src":"../../reports/m2_8_agent_live_closed_loop.jpg","w":1499,"h":770}]
+PASS | closing M2.8; evidence23 rows M2.8 | 最新状态：M2.8 修正绝对成功标签后，从home真实MuJoCo闭环9/9（窄试点）
+PASS | embedded m28 dataset/train/closed real values
+PASS | links to report/protocol/result/realconsole screenshot
+SUMMARY: 6/6 M2.8 UI checks; scrollHeight=33907
