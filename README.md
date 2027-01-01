@@ -6,6 +6,8 @@
 
 GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
+> **2027-01-01 完整项目总盘点（逐项回答/证据/命令/JEPA现状/差距/路线/真机风险）：** [reports/项目完整总盘点_2027-01-01.md](reports/项目完整总盘点_2027-01-01.md)
+
 ## 公网实时预览与本地打开
 
 - **公网实时网站（任何人可访问）：** <https://philip-9y.github.io/JEPA-world-model/> · [直接看最新 M2.9 面板](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/index.html#m29) · [实况台账](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/evidence.html)
