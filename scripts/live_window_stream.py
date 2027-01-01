@@ -55,7 +55,7 @@ class SharedFrame:
             return self.jpeg, {"hwnd": self.hwnd, "title": self.title, "width": self.width, "height": self.height, "frames": self.frames, "last_at": self.last_at, "last_error": self.last_error}
 
 
-def capture_loop(shared: SharedFrame, title_substr: str, fps: float, quality: int):
+def capture_loop(shared: SharedFrame, title_substr: str, fps: float, quality: int, x: int = 1010, y: int = 70, width: int = 0, height: int = 0):
     global frame_count
     user32 = ctypes.windll.user32
     user32.SetProcessDPIAware()
@@ -75,7 +75,12 @@ def capture_loop(shared: SharedFrame, title_substr: str, fps: float, quality: in
             # Put our own console on the right side and keep it above other
             # apps while shared; the left side of the desktop stays available
             # for the user's browser viewing this loopback stream.
-            user32.SetWindowPos(hwnd, -1, 1010, 70, 0, 0, 0x0001)
+            # Configurable position/size lets two loopback streams show a
+            # training console on the left and real MuJoCo on the right
+            # without one window covering the other (still topmost, still only
+            # each target window's own bbox is grabbed, never the whole desktop).
+            flags = 0x0001 if (width <= 0 or height <= 0) else 0  # SWP_NOSIZE for default; 0 = topmost + move + resize
+            user32.SetWindowPos(hwnd, -1, x, y, width if width > 0 else 0, height if height > 0 else 0, flags)
             rect = wintypes.RECT()
             user32.GetWindowRect(hwnd, ctypes.byref(rect))
             x, y = max(0, rect.left), max(0, rect.top)
@@ -123,10 +128,12 @@ def main():
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--fps", type=float, default=5.0)
     ap.add_argument("--quality", type=int, default=72)
+    ap.add_argument("--x", type=int, default=1010); ap.add_argument("--y", type=int, default=70)
+    ap.add_argument("--width", type=int, default=0); ap.add_argument("--height", type=int, default=0)
     ap.add_argument("--evidence", default="")
     args = ap.parse_args()
     shared = SharedFrame()
-    threading.Thread(target=capture_loop, args=(shared, args.title, args.fps, args.quality), daemon=True, name="real-window-capture").start()
+    threading.Thread(target=capture_loop, args=(shared, args.title, args.fps, args.quality, args.x, args.y, args.width, args.height), daemon=True, name="real-window-capture").start()
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *a): pass
         def do_GET(self):

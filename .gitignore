@@ -31,3 +31,14 @@ reports/_agent_live_plan.json
 logs/agent_live_console.pid
 logs/stop_agent_live.txt
 experiments/m2_sim/runs/live_console_demo/
+
+# Local live-viewer demo runs (not official results/weights)
+reports/_live_demo_*
+logs/live_demo_*
+logs/live_training_tk.*.log
+reports/live_training_console_latest.jpg
+
+# Live viewer runtime logs/pids
+logs/mujoco_live_replay.*
+logs/live_training_tk.pid
+logs/live_demo_train_console.pid
