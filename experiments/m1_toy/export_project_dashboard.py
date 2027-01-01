@@ -74,6 +74,9 @@ def main() -> int:
     m210_value = _read("m2_10_value_results.json")
     m210_heldout = _read("m2_10_jepa_assisted_heldout_results.json")
     m210_seen = _read("m2_10_jepa_assisted_seen_results.json")
+    m211_multistep = _read("m2_11_multistep_results.json")
+    m211_heldout = _read("m2_11_multistep_jepa_heldout_results.json")
+    m211_seen = _read("m2_11_multistep_jepa_seen_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -155,6 +158,7 @@ def main() -> int:
         "m29": {"dataset": m29_dataset, "train": m29_train, "heldout": m29_heldout, "seen": m29_seen},
         "m28_audit": {"audit": m28_audit, "closed_loop": m28_audit_loop},
         "m210": {"value": m210_value, "heldout": m210_heldout, "seen": m210_seen},
+        "m211": {"multistep": m211_multistep, "heldout": m211_heldout, "seen": m211_seen},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -179,6 +183,7 @@ def main() -> int:
     print(f"M2.8 absolute-success readiness: train_pos={payload['m28']['dataset']['train']['positives']}/{payload['m28']['dataset']['train']['n']} val_acc={payload['m28']['train']['mean_val_accuracy']*100:.2f}%; from-home={payload['m28']['closed_loop']['successes']}/{payload['m28']['closed_loop']['num_runs']} decisions={payload['m28']['closed_loop']['mean_decisions']:.1f} gain={payload['m28']['closed_loop']['mean_final_gain_cm']:.2f}cm")
     print(f"M2.9 SkillGateNet MLP state23->4 actions: train_n={payload['m29']['dataset']['train']['n']} val_acc={payload['m29']['train']['mean_val_accuracy']*100:.2f}%; held-out positions={payload['m29']['heldout']['successes']}/{payload['m29']['heldout']['num_runs']} seen={payload['m29']['seen']['successes']}/{payload['m29']['seen']['num_runs']}")
     print(f"M2.8 independent audit: {sum(payload['m28_audit']['audit']['checks'].values())}/{len(payload['m28_audit']['audit']['checks'])} checks passed; fresh from-home loop={payload['m28_audit']['closed_loop']['successes']}/{payload['m28_audit']['closed_loop']['num_runs']}")
+    print(f"M2.11 multistep predictor: hgt1_all_improved={payload['m211']['multistep']['all_horizons_gt1_improved_all_seeds']} one_step_threshold_passed={payload['m211']['multistep']['one_step_not_degraded_gt_1p5x_all_seeds']} heldout={payload['m211']['heldout']['successes']}/{payload['m211']['heldout']['num_runs']} seen={payload['m211']['seen']['successes']}/{payload['m211']['seen']['num_runs']} total_decisions={payload['m211']['heldout']['total_decisions']+payload['m211']['seen']['total_decisions']}")
     print(f"M2.10 JEPA-assisted candidate scoring: value_acc={payload['m210']['value']['mean_val_accuracy']*100:.2f}% heldout={payload['m210']['heldout']['successes']}/{payload['m210']['heldout']['num_runs']} changed={payload['m210']['heldout']['jepa_changed_decisions_total']}/{payload['m210']['heldout']['total_decisions']} seen={payload['m210']['seen']['successes']}/{payload['m210']['seen']['num_runs']}")
     return 0
 

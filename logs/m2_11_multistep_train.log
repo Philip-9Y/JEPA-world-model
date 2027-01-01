@@ -1,0 +1,17 @@
+M2.11a fine-tune predictor ONLY | device=cuda frozen online/target encoders | M2.2 real trajectories episodes train=48 val=16 states=5824 | branch train=17280 | epochs=30 batch=128 lr=0.0001 traj_weight=1.0
+JEPAseed 0 epoch 01/30: one_step_nmse=0.002954 multistep_rollout_nmse=0.045904
+JEPAseed 0 epoch 10/30: one_step_nmse=0.010765 multistep_rollout_nmse=0.014276
+JEPAseed 0 epoch 20/30: one_step_nmse=0.009157 multistep_rollout_nmse=0.011015
+JEPAseed 0 epoch 30/30: one_step_nmse=0.008654 multistep_rollout_nmse=0.009092
+JEPAseed 0 final: one-step orig=0.004914 new=0.019427 persist=1.430021; rollout orig/new: h1=0.11499/0.00803 h2=0.18017/0.01150 h3=0.25302/0.01474 h5=0.29641/0.02165 h8=0.39504/0.03027 train=115.4s
+JEPAseed 1 epoch 01/30: one_step_nmse=0.003055 multistep_rollout_nmse=0.066186
+JEPAseed 1 epoch 10/30: one_step_nmse=0.011310 multistep_rollout_nmse=0.014826
+JEPAseed 1 epoch 20/30: one_step_nmse=0.009847 multistep_rollout_nmse=0.010067
+JEPAseed 1 epoch 30/30: one_step_nmse=0.009405 multistep_rollout_nmse=0.008541
+JEPAseed 1 final: one-step orig=0.005870 new=0.018217 persist=1.368070; rollout orig/new: h1=0.18517/0.00981 h2=0.18172/0.01009 h3=0.25634/0.01160 h5=0.36828/0.01374 h8=0.44960/0.01580 train=115.9s
+JEPAseed 2 epoch 01/30: one_step_nmse=0.003471 multistep_rollout_nmse=0.103867
+JEPAseed 2 epoch 10/30: one_step_nmse=0.013321 multistep_rollout_nmse=0.019763
+JEPAseed 2 epoch 20/30: one_step_nmse=0.012238 multistep_rollout_nmse=0.014629
+JEPAseed 2 epoch 30/30: one_step_nmse=0.011745 multistep_rollout_nmse=0.012795
+JEPAseed 2 final: one-step orig=0.005873 new=0.019975 persist=1.310653; rollout orig/new: h1=0.21509/0.01494 h2=0.33778/0.01770 h3=0.41412/0.02298 h5=0.54072/0.03609 h8=0.60100/0.05899 train=125.2s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_11_multistep_results.json | horizons>1 all improved=True; one-step no>1.5x degrade=False; one-step better persistence=True | wall=420.0s

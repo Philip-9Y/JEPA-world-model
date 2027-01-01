@@ -68,6 +68,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="M2.10 JEPA-predicted-next-latent value-assisted planning")
     ap.add_argument("--model-seeds", type=int, nargs="+", default=[0, 1, 2]); ap.add_argument("--target-seeds", type=int, nargs="+", default=[8, 9, 10, 11])
     ap.add_argument("--lam", type=float, default=1.0)
+    ap.add_argument("--jepa-dir", type=Path, default=ROOT / "experiments/m2_sim/runs")
     ap.add_argument("--policy-dir", type=Path, default=ROOT / "experiments/m2_sim/runs/m2_9_skill_policy")
     ap.add_argument("--value-dir", type=Path, default=ROOT / "experiments/m2_sim/runs")
     ap.add_argument("--out", type=Path, default=REPORTS_DIR / "m2_10_jepa_assisted_heldout_results.json")
@@ -75,7 +76,7 @@ def main() -> int:
     print(f"M2.10 JEPA-assisted planner from home | score=log gate_policy + {args.lam}*JepaGoalValue( Predictor(z_online, action) ) | NO hand-written phase/readiness gates | no clock/warm-start", flush=True)
     rows = []; total_changes = 0; total_decisions = 0; t0 = time.perf_counter()
     for s in args.model_seeds:
-        gate, gmean, gstd = load_policy(s, device, args.policy_dir); jm = load_jepa_and_value(s, device, ROOT / "experiments/m2_sim/runs", args.value_dir)
+        gate, gmean, gstd = load_policy(s, device, args.policy_dir); jm = load_jepa_and_value(s, device, args.jepa_dir, args.value_dir)
         for ts in args.target_seeds:
             r = run_episode(s, ts, gate, gmean, gstd, jm, device, args.lam); rows.append(r); total_changes += r["jepa_changed_decisions"]; total_decisions += r["decisions"]
             print(f"JEPAseed/value/policy={s} target={ts}: success={r['success']} decisions={r['decisions']} gain={r['final']['cube_z_gain_m']*100:.2f}cm contacts={r['final']['finger_cube_contacts']} JEPA_changed={r['jepa_changed_decisions']}/{r['decisions']} counts={r['choice_counts']} reason={r['stop_reason']}", flush=True)
