@@ -1,0 +1,3718 @@
+{
+  "stage": "M2.15",
+  "protocol": "reports/M2_15_双模式JEPA预测器方案.md",
+  "scope": "dual-mode JEPA predictor: depth0 one-step head M2.5, future-depth multi-step head M2.11; true multi-step beam search with SkillGate first-step prior, LatentActionPrior future prior, M2.10 value; real MuJoCo re-observe/replan; NOT single shared-head two-in-one, CEM, RL or pure-JEPA without priors",
+  "horizon": 3,
+  "beam": 8,
+  "lam_v": 1.0,
+  "jepa_dir": "experiments/m2_sim/runs/m2_11_multistep_jepa",
+  "one_step_dir": "experiments/m2_sim/runs",
+  "mode_routing": "depth0 predicts next latent with M2.5 one-step predictor; depth1..H-1 use M2.11 multi-step predictor; same frozen encoder/target; value/prior shared",
+  "prior": "M2.12a LatentActionPriorNet 16->64->64->4 (5508 params), frozen JEPA target latent trained on M2.9 teacher actions",
+  "value": "M2.10 JepaGoalValueNet 16->64->64->1 on frozen target latent",
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "target_seeds": [
+    0,
+    1,
+    2
+  ],
+  "num_runs": 9,
+  "successes": 9,
+  "mean_decisions": 23.88888888888889,
+  "mean_final_gain_cm": 5.804733803354269,
+  "changed_from_gate_total": 5,
+  "total_decisions": 215,
+  "changed_from_gate_rate": 0.023255813953488372,
+  "expand_nodes_total": 11180,
+  "wall_seconds_total": 2.114058600000135,
+  "results": [
+    {
+      "policy_seed": 0,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 21,
+      "changed_from_gate": 0,
+      "changed_from_gate_rate": 0.0,
+      "expand_nodes": 1092,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.06603790203541932,
+        "final_xy_error_m": 0.0007283035806502538,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 9,
+        "descend": 5,
+        "close": 3,
+        "lift": 4
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.1920923270736239e-06,
+          "best_terminal_v": 4.1009785925743546e-20,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -3.576278118089249e-07,
+          "best_terminal_v": 2.762136235591731e-19,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.00042846560245379806,
+          "best_terminal_v": 4.613513012550194e-19,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.03965066745877266,
+          "best_terminal_v": 1.811895704815248e-19,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.4447980523109436,
+          "best_terminal_v": 7.528308402868913e-20,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.5930622220039368,
+          "best_terminal_v": 1.1905204720987693e-19,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.4884195029735565,
+          "best_terminal_v": 6.428948533399286e-19,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.9486929178237915,
+          "best_terminal_v": 0.9988442659378052,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.8465981483459473,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.2870192527770996,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.5204617977142334,
+          "best_terminal_v": 0.9999170303344727,
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.0883868932724,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.7616517543792725,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.255347967147827,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 1.3626289367675781,
+          "best_terminal_v": 6.263300988962328e-11,
+          "actual_gain_cm": 4.415343310325339,
+          "actual_xy_error_cm": 0.06104523137136902,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 1.3234939575195312,
+          "best_terminal_v": 0.9999752044677734,
+          "actual_gain_cm": 3.8997710934042686,
+          "actual_xy_error_cm": 0.07245885111696591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 17,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.8557913303375244,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.9316988764832002,
+          "actual_xy_error_cm": 0.0844332752190775,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.825502634048462,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.63231583598319,
+          "actual_xy_error_cm": 0.09735025946778904,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 19,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.8240373134613037,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.2786264127692455,
+          "actual_xy_error_cm": 0.09411721024926306,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 20,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.7451188564300537,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 4.959106418305231,
+          "actual_xy_error_cm": 0.08745354959307289,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 21,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.9086387157440186,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 6.603790203541932,
+          "actual_xy_error_cm": 0.07283035806502539,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.3115711000027659
+    },
+    {
+      "policy_seed": 0,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 29,
+      "changed_from_gate": 0,
+      "changed_from_gate_rate": 0.0,
+      "expand_nodes": 1508,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.05178176513963579,
+        "final_xy_error_m": 0.003567802106630019,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 12,
+        "descend": 8,
+        "close": 4,
+        "lift": 5
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.1920928244535389e-07,
+          "best_terminal_v": 1.441134613458228e-19,
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 7.116965830660041e-19,
+          "best_terminal_v": 3.952896590068141e-19,
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -2.3841855067985307e-07,
+          "best_terminal_v": 4.429821530908426e-19,
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -7.736384577583522e-05,
+          "best_terminal_v": 1.2330062778170828e-19,
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.0023506677243858576,
+          "best_terminal_v": 3.569631048165248e-20,
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.0655224621295929,
+          "best_terminal_v": 1.3757533854249843e-20,
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.39064475893974304,
+          "best_terminal_v": 9.068545037512933e-21,
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.5807120203971863,
+          "best_terminal_v": 2.1456875096578592e-19,
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.8498047590255737,
+          "best_terminal_v": 0.9999469518661499,
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.69917631149292,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.176666021347046,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.219801902770996,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 1.464738368988037,
+          "best_terminal_v": 2.737874094105308e-10,
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 1.5612592697143555,
+          "best_terminal_v": 0.9999997615814209,
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.814965009689331,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.839768409729004,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.9931596517562866,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 1.1538333892822266,
+          "best_terminal_v": 6.279976538792198e-11,
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 1.4907867908477783,
+          "best_terminal_v": 0.9999997615814209,
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.8162543773651123,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.8157403469085693,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.3555965423583984,
+          "best_terminal_v": 0.9999990463256836,
+          "actual_gain_cm": -0.1851613640477985,
+          "actual_xy_error_cm": 0.360742777838738,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.6357779502868652,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.11731782880579494,
+          "actual_xy_error_cm": 0.35897776970727174,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 0.2839261293411255,
+          "best_terminal_v": 0.9999834299087524,
+          "actual_gain_cm": -0.11700891031151128,
+          "actual_xy_error_cm": 0.35883548646398855,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 0.3285302519798279,
+          "best_terminal_v": 0.9999948740005493,
+          "actual_gain_cm": -0.11966234807888887,
+          "actual_xy_error_cm": 0.35892479071095756,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 26,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.7651886940002441,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.1200610289473554,
+          "actual_xy_error_cm": 0.3589411773690716,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 27,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.1475307941436768,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12122786098363314,
+          "actual_xy_error_cm": 0.3588466443214875,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 28,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.1027743816375732,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.554410747079731,
+          "actual_xy_error_cm": 0.3572576266789243,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 29,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.622108221054077,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 5.178176513963579,
+          "actual_xy_error_cm": 0.3567802106630019,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.24108440000054543
+    },
+    {
+      "policy_seed": 0,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 27,
+      "changed_from_gate": 1,
+      "changed_from_gate_rate": 0.037037037037037035,
+      "expand_nodes": 1404,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.052271594814811424,
+        "final_xy_error_m": 0.017905511333540156,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 10,
+        "descend": 8,
+        "close": 3,
+        "lift": 6
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -3.695482519106008e-06,
+          "best_terminal_v": 1.7413002339308514e-19,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -9.536738616588991e-07,
+          "best_terminal_v": 1.1426312124265298e-18,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.004541322123259306,
+          "best_terminal_v": 1.3467080432767843e-18,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.21327979862689972,
+          "best_terminal_v": 3.950183437658967e-19,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.30841168761253357,
+          "best_terminal_v": 3.5859424682334253e-19,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.5506821274757385,
+          "best_terminal_v": 1.027041407218676e-18,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.0774778202176094,
+          "best_terminal_v": 6.767851151204738e-19,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.8175112009048462,
+          "best_terminal_v": 0.9775922894477844,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.5952452421188354,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.1958670616149902,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.5316578149795532,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 1.0194976329803467,
+          "best_terminal_v": 4.5948269494777705e-11,
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.3705573081970215,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.7075303792953491,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.898130178451538,
+          "best_terminal_v": 0.9999990463256836,
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.521937847137451,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "gate_choice": "hover",
+          "chosen": "lift",
+          "changed_from_gate": true,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.6344776153564453,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 4.5177928511096965,
+          "actual_xy_error_cm": 2.299149241354221,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.859490692615509,
+          "best_terminal_v": 2.004514176173755e-12,
+          "actual_gain_cm": 5.3438849796464005,
+          "actual_xy_error_cm": 2.2311417097765376,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.7342532873153687,
+          "best_terminal_v": 0.9999984502792358,
+          "actual_gain_cm": 3.717477108183103,
+          "actual_xy_error_cm": 2.1641692246408355,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.8628828525543213,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.26847636224726773,
+          "actual_xy_error_cm": 2.0511680468161635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": -0.3728349506855011,
+          "best_terminal_v": 3.4307412022371864e-08,
+          "actual_gain_cm": -0.4286633372628267,
+          "actual_xy_error_cm": 1.7870906305372767,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 0.820882260799408,
+          "best_terminal_v": 0.6940205693244934,
+          "actual_gain_cm": -0.11937476863853116,
+          "actual_xy_error_cm": 1.7912022898420996,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 0.7869018316268921,
+          "best_terminal_v": 0.9996657371520996,
+          "actual_gain_cm": -0.11872523030785481,
+          "actual_xy_error_cm": 1.793059498901692,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.641785979270935,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.11990819993082588,
+          "actual_xy_error_cm": 1.792127935698598,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.1963160037994385,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12140919050049534,
+          "actual_xy_error_cm": 1.7916294172563088,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.284593105316162,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.5729441592636273,
+          "actual_xy_error_cm": 1.7886639959332014,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.776191234588623,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 5.227159481481142,
+          "actual_xy_error_cm": 1.7905511333540156,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.22668800000246847
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 15,
+      "changed_from_gate": 1,
+      "changed_from_gate_rate": 0.06666666666666667,
+      "expand_nodes": 780,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.050858254092487266,
+        "final_xy_error_m": 0.00041884681922643024,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 8,
+        "descend": 3,
+        "close": 2,
+        "lift": 2
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -6.198863957251888e-06,
+          "best_terminal_v": 2.928039003280348e-23,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 2.487740845491829e-21,
+          "best_terminal_v": 1.3597855747393303e-23,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -7.426462980220094e-05,
+          "best_terminal_v": 5.895743826141381e-23,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.019819099456071854,
+          "best_terminal_v": 4.655494060380265e-22,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.5017475485801697,
+          "best_terminal_v": 4.744312174756363e-21,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.3236698508262634,
+          "best_terminal_v": 7.413688958067766e-19,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.30543091893196106,
+          "best_terminal_v": 1.6727421709337187e-17,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.05333629623055458,
+          "best_terminal_v": 0.11549822986125946,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.0558440685272217,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.4706089496612549,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": -0.7720078825950623,
+          "best_terminal_v": 4.142572436194314e-07,
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.171057939529419,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.2689058780670166,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.6841590404510498,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "gate_choice": "hover",
+          "chosen": "lift",
+          "changed_from_gate": true,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.0760676860809326,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 5.085825409248726,
+          "actual_xy_error_cm": 0.041884681922643024,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.12594670000180486
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 24,
+      "changed_from_gate": 1,
+      "changed_from_gate_rate": 0.041666666666666664,
+      "expand_nodes": 1248,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.06611932380692714,
+        "final_xy_error_m": 0.0036176541710156184,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 10,
+        "descend": 6,
+        "close": 3,
+        "lift": 5
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 7.609517840335717e-15,
+          "best_terminal_v": 1.2810967248658097e-27,
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 4.595749648168916e-21,
+          "best_terminal_v": 3.9935605696187515e-27,
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 2.4251161948304345e-25,
+          "best_terminal_v": 6.906314522648257e-26,
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.3708974620385561e-05,
+          "best_terminal_v": 8.396876077748542e-25,
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.001114344922825694,
+          "best_terminal_v": 1.4597945204039914e-23,
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.04662454128265381,
+          "best_terminal_v": 7.55908796814737e-23,
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.6870137453079224,
+          "best_terminal_v": 1.4897004582019734e-22,
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.668939471244812,
+          "best_terminal_v": 3.8661033718263073e-19,
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.44775572419166565,
+          "best_terminal_v": 0.529033899307251,
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.5319032669067383,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.136378765106201,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.0026748180389404,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.02882355824112892,
+          "best_terminal_v": 1.2032452241062199e-19,
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": -0.11824551224708557,
+          "best_terminal_v": 0.3243679702281952,
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.7128381729125977,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.9123952388763428,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.020155191421509,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.8631952404975891,
+          "best_terminal_v": 4.912825504788424e-17,
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.9295780658721924,
+          "best_terminal_v": 0.9839350581169128,
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.941211462020874,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.9456074237823486,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "hover",
+          "chosen": "lift",
+          "changed_from_gate": true,
+          "best_sequence": [
+            "lift",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": 0.9963985085487366,
+          "best_terminal_v": 3.4660981939617545e-17,
+          "actual_gain_cm": 2.2704255659963395,
+          "actual_xy_error_cm": 0.3627613365204201,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 23,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.2290802001953125,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 4.960915635746389,
+          "actual_xy_error_cm": 0.36251743909936796,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 24,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.7674362659454346,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 6.611932380692714,
+          "actual_xy_error_cm": 0.36176541710156185,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.2111073000014585
+    },
+    {
+      "policy_seed": 1,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 27,
+      "changed_from_gate": 1,
+      "changed_from_gate_rate": 0.037037037037037035,
+      "expand_nodes": 1404,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.052271594814811424,
+        "final_xy_error_m": 0.017905511333540156,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 10,
+        "descend": 8,
+        "close": 3,
+        "lift": 6
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.0371154530730564e-05,
+          "best_terminal_v": 2.5191698310737607e-26,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 6.066721538738984e-23,
+          "best_terminal_v": 8.265429417706729e-26,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -5.006664650863968e-05,
+          "best_terminal_v": 1.125385575286403e-23,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.0122577715665102,
+          "best_terminal_v": 1.8198589418761405e-22,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.4084973931312561,
+          "best_terminal_v": 3.87673259423e-21,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.3158961534500122,
+          "best_terminal_v": 6.197253175871652e-19,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.2257721722126007,
+          "best_terminal_v": 2.739714005823621e-17,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": -0.1373225748538971,
+          "best_terminal_v": 0.007986313663423061,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 0.6948525309562683,
+          "best_terminal_v": 0.9999998807907104,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.1881710290908813,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 1.186855673789978,
+          "best_terminal_v": 1.7500947522772203e-14,
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.012468445114791393,
+          "best_terminal_v": 2.9142059501331775e-26,
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": 0.6236051321029663,
+          "best_terminal_v": 1.2329451439999363e-19,
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 0.38219237327575684,
+          "best_terminal_v": 0.9999998807907104,
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.0872117280960083,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.929965615272522,
+          "best_terminal_v": 3.259549406229189e-19,
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "gate_choice": "hover",
+          "chosen": "lift",
+          "changed_from_gate": true,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.6013802289962769,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 4.5177928511096965,
+          "actual_xy_error_cm": 2.299149241354221,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.9492225646972656,
+          "best_terminal_v": 1.5755975834871236e-17,
+          "actual_gain_cm": 5.3438849796464005,
+          "actual_xy_error_cm": 2.2311417097765376,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 0.5451104640960693,
+          "best_terminal_v": 0.9999678134918213,
+          "actual_gain_cm": 3.717477108183103,
+          "actual_xy_error_cm": 2.1641692246408355,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.6871681213378906,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.26847636224726773,
+          "actual_xy_error_cm": 2.0511680468161635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "descend"
+          ],
+          "best_sequence_score": 1.1375759840011597,
+          "best_terminal_v": 0.004008113406598568,
+          "actual_gain_cm": -0.4286633372628267,
+          "actual_xy_error_cm": 1.7870906305372767,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -6.460936856456101e-05,
+          "best_terminal_v": 5.786319690369014e-31,
+          "actual_gain_cm": -0.11937476863853116,
+          "actual_xy_error_cm": 1.7912022898420996,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.5553133487701416,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.11872523030785481,
+          "actual_xy_error_cm": 1.793059498901692,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.5374691486358643,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.11990819993082588,
+          "actual_xy_error_cm": 1.792127935698598,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.2691829204559326,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12140919050049534,
+          "actual_xy_error_cm": 1.7916294172563088,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.662353277206421,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.5729441592636273,
+          "actual_xy_error_cm": 1.7886639959332014,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.535141944885254,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 5.227159481481142,
+          "actual_xy_error_cm": 1.7905511333540156,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.21526380000068457
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 0,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 15,
+      "changed_from_gate": 1,
+      "changed_from_gate_rate": 0.06666666666666667,
+      "expand_nodes": 780,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.050858254092487266,
+        "final_xy_error_m": 0.00041884681922643024,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 8,
+        "descend": 3,
+        "close": 2,
+        "lift": 2
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -2.3841830625315197e-06,
+          "best_terminal_v": 1.3912373843044102e-28,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.4305104514278355e-06,
+          "best_terminal_v": 4.215235473348118e-30,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -3.5166282032150775e-05,
+          "best_terminal_v": 2.9482465667493517e-31,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.0025857659056782722,
+          "best_terminal_v": 5.32650109496012e-31,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.13240113854408264,
+          "best_terminal_v": 1.0067826055753214e-30,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.27119380235671997,
+          "best_terminal_v": 1.7402173346748357e-27,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.12234869599342346,
+          "best_terminal_v": 4.179494333096294e-24,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.5516928434371948,
+          "best_terminal_v": 0.9971811771392822,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.7464724779129028,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 1.2411539955846874e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.8229050636291504,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12302558198265603,
+          "actual_xy_error_cm": 0.01099091762875947,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 11,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.706334114074707,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.13802927947299537,
+          "actual_xy_error_cm": 0.05520886440795635,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 12,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.1410696506500244,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12400415927339425,
+          "actual_xy_error_cm": 0.06417281388081564,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.5688328742980957,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12637925289435553,
+          "actual_xy_error_cm": 0.057972216908119746,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 14,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.8156979084014893,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.478415527246406,
+          "actual_xy_error_cm": 0.05057354514170935,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 15,
+          "gate_choice": "hover",
+          "chosen": "lift",
+          "changed_from_gate": true,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "descend"
+          ],
+          "best_sequence_score": 1.6314140558242798,
+          "best_terminal_v": 0.9804639220237732,
+          "actual_gain_cm": 5.085825409248726,
+          "actual_xy_error_cm": 0.041884681922643024,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.11964069999885396
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 1,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 24,
+      "changed_from_gate": 0,
+      "changed_from_gate_rate": 0.0,
+      "expand_nodes": 1248,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.06611932380692714,
+        "final_xy_error_m": 0.0036176541710156184,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 10,
+        "descend": 6,
+        "close": 3,
+        "lift": 5
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 2.895123374021002e-28,
+          "best_terminal_v": 2.317843522533309e-30,
+          "actual_gain_cm": -0.18869696026998853,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 2.4605537088982785e-31,
+          "best_terminal_v": 4.710525083929551e-33,
+          "actual_gain_cm": -0.1294663568252176,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": 7.941289022560051e-34,
+          "best_terminal_v": 2.1501436105892718e-35,
+          "actual_gain_cm": -0.12080157222366036,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -2.3841856489070778e-07,
+          "best_terminal_v": 8.989948910461056e-35,
+          "actual_gain_cm": -0.12013649537538987,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -4.208016616757959e-05,
+          "best_terminal_v": 5.367880259350591e-34,
+          "actual_gain_cm": -0.12010262800657492,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.016065416857600212,
+          "best_terminal_v": 1.6941320092966812e-33,
+          "actual_gain_cm": -0.12010234698597924,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.9484552145004272,
+          "best_terminal_v": 4.621600772999768e-33,
+          "actual_gain_cm": -0.12010253444689895,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.30389153957366943,
+          "best_terminal_v": 1.4659194201288069e-26,
+          "actual_gain_cm": -0.12010256255802765,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.584823727607727,
+          "best_terminal_v": 0.9402337074279785,
+          "actual_gain_cm": -0.12010256522560145,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.4053689241409302,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256540792019,
+          "actual_xy_error_cm": 2.8989366180137248e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 11,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.62687087059021,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12922551819805062,
+          "actual_xy_error_cm": 0.014581614738223003,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 12,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.89373779296875,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.24561645168217,
+          "actual_xy_error_cm": 0.17412726989392752,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 13,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.1424284130334854,
+          "best_terminal_v": 3.598278677997523e-17,
+          "actual_gain_cm": 4.029644112014518,
+          "actual_xy_error_cm": 0.19397803222559765,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.925581693649292,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.3611717723468653,
+          "actual_xy_error_cm": 0.28582647407775497,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.7053099870681763,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.24019943267921257,
+          "actual_xy_error_cm": 0.4031478575082997,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 16,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.9561080932617188,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.4768444678256281,
+          "actual_xy_error_cm": 0.4113865211388617,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 17,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.701342821121216,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.396130913511373,
+          "actual_xy_error_cm": 0.3986489646034437,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 18,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.7629119753837585,
+          "best_terminal_v": 1.5614018411547192e-10,
+          "actual_gain_cm": 4.428763568702125,
+          "actual_xy_error_cm": 0.3891081938060928,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.6387301087379456,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 4.008896223892877,
+          "actual_xy_error_cm": 0.380547717409196,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.7366209030151367,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.1365288790836279,
+          "actual_xy_error_cm": 0.3730350294467345,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 21,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.622488260269165,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.6421332800348934,
+          "actual_xy_error_cm": 0.3644770319698655,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.7198269367218018,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.2704255659963395,
+          "actual_xy_error_cm": 0.3627613365204201,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 23,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "descend"
+          ],
+          "best_sequence_score": 1.7803025245666504,
+          "best_terminal_v": 0.9931938648223877,
+          "actual_gain_cm": 4.960915635746389,
+          "actual_xy_error_cm": 0.36251743909936796,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 24,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.9890948534011841,
+          "best_terminal_v": 1.7177408800916893e-11,
+          "actual_gain_cm": 6.611932380692714,
+          "actual_xy_error_cm": 0.36176541710156185,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.19822890000068583
+    },
+    {
+      "policy_seed": 2,
+      "target_seed": 2,
+      "success": true,
+      "stop_reason": "actual_success",
+      "decisions": 33,
+      "changed_from_gate": 0,
+      "changed_from_gate_rate": 0.0,
+      "expand_nodes": 1716,
+      "horizon": 3,
+      "beam": 8,
+      "lam_v": 1.0,
+      "final": {
+        "cube_z_gain_m": 0.06610802969837734,
+        "final_xy_error_m": 0.013501158354516356,
+        "finger_cube_contacts": 8
+      },
+      "choice_counts": {
+        "hover": 11,
+        "descend": 10,
+        "close": 5,
+        "lift": 7
+      },
+      "trace": [
+        {
+          "decision": 1,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -8.821448318485636e-06,
+          "best_terminal_v": 2.2693001423121474e-26,
+          "actual_gain_cm": -0.18869696026998922,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 2,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -1.9073468138230965e-06,
+          "best_terminal_v": 2.378929611795259e-28,
+          "actual_gain_cm": -0.1294663568252183,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 3,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.0002407803403912112,
+          "best_terminal_v": 6.526641800737228e-30,
+          "actual_gain_cm": -0.12080157222366106,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 4,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "hover"
+          ],
+          "best_sequence_score": -0.03635438159108162,
+          "best_terminal_v": 4.295390270221084e-30,
+          "actual_gain_cm": -0.12013649537539056,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 5,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.254260778427124,
+          "best_terminal_v": 6.627026716209315e-28,
+          "actual_gain_cm": -0.12010262800657562,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 6,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.3851448893547058,
+          "best_terminal_v": 5.198347832449718e-25,
+          "actual_gain_cm": -0.12010234698597994,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 7,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": -0.04136127978563309,
+          "best_terminal_v": 2.2632940018988275e-24,
+          "actual_gain_cm": -0.12010253444689964,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 8,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.9028185606002808,
+          "best_terminal_v": 0.9884412288665771,
+          "actual_gain_cm": -0.12010256255802904,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 9,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.5954123735427856,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.12010256522560284,
+          "actual_xy_error_cm": 3.4146438431034866e-05,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 10,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.255171537399292,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.10971361285693343,
+          "actual_xy_error_cm": 0.14478649442783267,
+          "actual_contacts": 1
+        },
+        {
+          "decision": 11,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.8848061561584473,
+          "best_terminal_v": 1.1695567088037417e-28,
+          "actual_gain_cm": 1.611169452171049,
+          "actual_xy_error_cm": 0.615219286673341,
+          "actual_contacts": 9
+        },
+        {
+          "decision": 12,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 0.9866739511489868,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.2378448662100356,
+          "actual_xy_error_cm": 1.2844459316787755,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 13,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.8590197563171387,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.41202028024902,
+          "actual_xy_error_cm": 1.9962271441047705,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 14,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.9969897270202637,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.5012410793060147,
+          "actual_xy_error_cm": 2.5867189461598485,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 15,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 0.7044594883918762,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.3306268002535265,
+          "actual_xy_error_cm": 2.570255197203096,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 16,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": -0.39849570393562317,
+          "best_terminal_v": 1.048653062093306e-26,
+          "actual_gain_cm": 1.9318841075437159,
+          "actual_xy_error_cm": 2.357001627408632,
+          "actual_contacts": 6
+        },
+        {
+          "decision": 17,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.1424551010131836,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.762713108292325,
+          "actual_xy_error_cm": 2.2934843792339406,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 18,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.7913082838058472,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.1410421090409346,
+          "actual_xy_error_cm": 2.2345205608081917,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 19,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.1883898973464966,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.10822493982525494,
+          "actual_xy_error_cm": 2.1627522103669623,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 20,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 0.8148208856582642,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.42630932566606605,
+          "actual_xy_error_cm": 1.6507694007156422,
+          "actual_contacts": 4
+        },
+        {
+          "decision": 21,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 0.8102954030036926,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.3066978223121324,
+          "actual_xy_error_cm": 1.5883494743064732,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 22,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.7632942199707031,
+          "best_terminal_v": 3.5085768925607885e-12,
+          "actual_gain_cm": 4.312871297929748,
+          "actual_xy_error_cm": 1.5512659770126074,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 23,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "lift"
+          ],
+          "best_sequence_score": 0.4659055471420288,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.8665447735473624,
+          "actual_xy_error_cm": 1.5145378333004558,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 24,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.7279596328735352,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 0.9677182491649776,
+          "actual_xy_error_cm": 1.478191531471591,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 25,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.6449503898620605,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.618175484936211,
+          "actual_xy_error_cm": 1.460838424073222,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 26,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "hover",
+            "descend"
+          ],
+          "best_sequence_score": 0.9031128287315369,
+          "best_terminal_v": 8.185209454669717e-12,
+          "actual_gain_cm": 2.280968022276305,
+          "actual_xy_error_cm": 1.4402874188868218,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 27,
+          "gate_choice": "hover",
+          "chosen": "hover",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "hover",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.7263297438621521,
+          "best_terminal_v": 5.7920543361511534e-11,
+          "actual_gain_cm": 4.326245636959538,
+          "actual_xy_error_cm": 1.4281083756659974,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 28,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "descend",
+            "close"
+          ],
+          "best_sequence_score": 0.73137366771698,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 3.9190232516427717,
+          "actual_xy_error_cm": 1.4164019284189417,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 29,
+          "gate_choice": "descend",
+          "chosen": "descend",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "descend",
+            "close",
+            "lift"
+          ],
+          "best_sequence_score": 1.6918768882751465,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 1.0593008663260053,
+          "actual_xy_error_cm": 1.4051798886791087,
+          "actual_contacts": 0
+        },
+        {
+          "decision": 30,
+          "gate_choice": "close",
+          "chosen": "close",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "close",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 2.201012134552002,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": -0.624634634491392,
+          "actual_xy_error_cm": 1.3542902444661977,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 31,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "lift",
+            "lift"
+          ],
+          "best_sequence_score": 1.7620714902877808,
+          "best_terminal_v": 1.0,
+          "actual_gain_cm": 2.2769612914635764,
+          "actual_xy_error_cm": 1.3512876128972424,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 32,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.8867274522781372,
+          "best_terminal_v": 5.856773199752752e-08,
+          "actual_gain_cm": 4.963281825635029,
+          "actual_xy_error_cm": 1.3517595642462978,
+          "actual_contacts": 8
+        },
+        {
+          "decision": 33,
+          "gate_choice": "lift",
+          "chosen": "lift",
+          "changed_from_gate": false,
+          "best_sequence": [
+            "lift",
+            "descend",
+            "descend"
+          ],
+          "best_sequence_score": 0.9968185424804688,
+          "best_terminal_v": 1.305471147849957e-10,
+          "actual_gain_cm": 6.610802969837734,
+          "actual_xy_error_cm": 1.3501158354516356,
+          "actual_contacts": 8
+        }
+      ],
+      "wall_seconds": 0.29265830000076676
+    }
+  ],
+  "baseline_note": "M2.12 all-M2.11 heldout12/12 total311/mean25.917 seen9/9 total175/mean19.444 total486; M2.11 total543; M2.9 total565"
+}
