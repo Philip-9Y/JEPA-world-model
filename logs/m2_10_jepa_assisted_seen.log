@@ -1,0 +1,11 @@
+M2.10 JEPA-assisted planner from home | score=log gate_policy + 1.0*JepaGoalValue( Predictor(z_online, action) ) | NO hand-written phase/readiness gates | no clock/warm-start
+JEPAseed/value/policy=0 target=0: success=True decisions=21 gain=6.60cm contacts=8 JEPA_changed=0/21 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+JEPAseed/value/policy=0 target=1: success=True decisions=29 gain=5.18cm contacts=8 JEPA_changed=0/29 counts={'hover': 12, 'descend': 8, 'close': 4, 'lift': 5} reason=actual_success
+JEPAseed/value/policy=0 target=2: success=True decisions=33 gain=6.61cm contacts=8 JEPA_changed=0/33 counts={'hover': 11, 'descend': 10, 'close': 5, 'lift': 7} reason=actual_success
+JEPAseed/value/policy=1 target=0: success=True decisions=21 gain=6.60cm contacts=8 JEPA_changed=0/21 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+JEPAseed/value/policy=1 target=1: success=True decisions=24 gain=6.61cm contacts=8 JEPA_changed=1/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+JEPAseed/value/policy=1 target=2: success=True decisions=33 gain=6.61cm contacts=8 JEPA_changed=0/33 counts={'hover': 11, 'descend': 10, 'close': 5, 'lift': 7} reason=actual_success
+JEPAseed/value/policy=2 target=0: success=True decisions=21 gain=6.60cm contacts=8 JEPA_changed=0/21 counts={'hover': 9, 'descend': 5, 'close': 3, 'lift': 4} reason=actual_success
+JEPAseed/value/policy=2 target=1: success=True decisions=24 gain=6.61cm contacts=8 JEPA_changed=0/24 counts={'hover': 10, 'descend': 6, 'close': 3, 'lift': 5} reason=actual_success
+JEPAseed/value/policy=2 target=2: success=True decisions=27 gain=5.23cm contacts=8 JEPA_changed=1/27 counts={'hover': 10, 'descend': 8, 'close': 3, 'lift': 6} reason=actual_success
+wrote reports\m2_10_jepa_assisted_seen_results.json | 9/9 success | mean decisions=25.89 | mean gain=6.30cm | JEPA changed 2/233 decisions (0.9%) | wall=1.049s

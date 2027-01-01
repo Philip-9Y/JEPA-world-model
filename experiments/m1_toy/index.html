@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m29">↓ 最新 M2.9 SkillGateNet：全部动作学习化，未见位置12/12</a>
+  <a href="#m210">↓ 最新 M2.10：JEPA预测+价值头真参与候选评分</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.9 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.10 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.9 学习四动作SkillGateNet：未见位置12/12</h2>
+        <h2>M1 PASS · M2.10 JEPA潜空间价值+辅助规划</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.9 SkillGateNet四动作BC：未见目标位置12/12；另M2.8 LiftReadinessNet独立验收17/17检查通过、从home重跑9/9；当前9/9/12/12均非JEPA规划</h2>
+        <h2 id="status-limit-title">M2.10 JEPA真的参与候选评分：冻结M2.5本体 + 新5313参数价值头；JEPA预测下一潜→打分四动作；辅助从home 12/12+9/9，改判3步全成功</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.9</h2><span class="badge">23个里程碑 · 四动作策略学习化：未见目标位置12/12（行为克隆窄试点）</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.10</h2><span class="badge">24个里程碑 · JEPA预测下一潜→价值头→四候选评分真参与，辅助闭环21/21</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -351,6 +351,16 @@
               <div class="step-links"><a href="#m29">看M2.9数据/训练/12胜9胜表/真实控制台 ↓</a><a href="../../reports/M2_9_学习四动作技能策略报告.md">M2.9报告</a><a href="../../reports/M2_9_学习四动作技能策略方案.md">预写方案</a></div>
             </div>
             <span class="pill explore">四动作学习化 · 未见12/12</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.10</strong><small>JEPA预测+价值头真参与候选评分</small></div>
+            <div>
+              <h3>把“预言家”JEPA接回当前动作循环：冻结本体，只训练5313参数价值头；四候选动作都用JEPA预测下一潜向量打分，改判3步全部省步且仍成功</h3>
+              <p><b>真接入了：</b>冻结M2.5 state JEPA（online encoder/EMA target/predictor全不改）；用其16维target潜向量训练新<code>JepaGoalValueNet</code> 16→64→64→1、5313参数BCE，验证均值acc <b>98.72%</b>、AUC <b>.99924</b>。规划时每25物理步：SkillGate给基础log概率 → M2.5 predictor对四候选真实动作分别预测下一16维潜向量 → 价值头给V(下一步lift-ready概率) → <code>score=logπ+1.0·V</code> → argmax → 真MuJoCo执行→重读。无手写阶段/时钟/暖启动。<b>真MuJoCo：</b>held-out目标8–11×3配对seed=<b>12/12成功</b>，平均26.33决策(M2.9基线26.75)，JEPA改判1/316步；已见0–2=<b>9/9成功</b>，平均25.89(基线27.11)，改判2/233步。共21/21成功，改判3次都是<strong>hover→lift</strong>且仍成功，总决策565→549少16步(2.8%)。说明JEPA预测与价值已实际改变少量决策并略加速；但大部分仍由SkillGate先验决定，是单步预测+价值，不是多步CEM/MPC/RL，不能称JEPA独立规划通用成功。</p>
+              <div class="step-links"><a href="#m210">看新价值头/候选评分/真实控制台/对比 ↓</a><a href="../../reports/M2_10_JEPA辅助候选规划报告.md">M2.10报告</a><a href="../../reports/M2_10_JEPA辅助候选规划方案.md">预写方案</a></div>
+            </div>
+            <span class="pill explore">JEPA真评分 · 改判3步全成功</span>
           </article>
         </div>
       </section>
@@ -738,6 +748,24 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
         <div class="doc-links"><a href="../../reports/项目完整总盘点_2027-01-01.md">★完整项目总盘点（技术版）</a><a href="../../reports/项目完整总盘点_大白话版_2027-01-01.md">★大白话版总盘点（小白入门）</a><a href="../../reports/M2_9_学习四动作技能策略报告.md">M2.9完整报告</a><a href="../../reports/M2_9_学习四动作技能策略方案.md">预写方案</a><a href="../../reports/m2_9_policy_dataset.json">老师数据汇总</a><a href="../../reports/m2_9_policy_train_results.json">训练结果</a><a href="../../reports/m2_9_learned_policy_heldout_results.json">held-out12/12结果</a><a href="../../reports/m2_9_learned_policy_seen_results.json">已见9/9结果</a></div>
       </section>
 
+      <section class="panel" id="m210" aria-labelledby="m210-title">
+        <div class="panel-head"><h2 id="m210-title">M2.10 JEPA潜空间价值 + 辅助规划：冻结M2.5本体、新5313参数价值头，让JEPA预测四候选后果并实际改判</h2><span class="badge">单步预测+价值+BC先验 · 与M2.9和M2.8对照 · 不是CEM/MPC/RL</span></div>
+        <p class="intro"><b>为什么是里程碑：</b>M2.8的9/9是学习lift就绪p+手写运动门控；M2.9的12/12是模仿M2.8的四动作BC；二者的成功闭环都没加载JEPA。M2.10保持M2.5 state JEPA权重完全冻结，新增一个只读其16维target潜向量的<code>JepaGoalValueNet</code>，并让M2.5动作条件predictor在真闭环每一步对<code>hover/descend/close/lift</code>四个真实候选动作分别预测下一潜向量，再算下一步就绪价值。</p>
+        <div class="table-wrap"><table><thead><tr><th>组件</th><th>输入</th><th>输出</th><th>训练状态</th></tr></thead><tbody>
+          <tr><td>冻结M2.5状态JEPA</td><td>真实state23；候选动作5（5舵机位置）</td><td>当前16维z→各候选下一16维潜向量</td><td>已训练/本轮不改权重（3seed）</td></tr>
+          <tr><td>新JepaGoalValueNet</td><td>预测的下一16维潜向量</td><td>logit→lift-ready价值概率V</td><td>新训练3seed×80epoch，5313参数，37.5s</td></tr>
+          <tr><td>SkillGateNet(M2.9先验)</td><td>真实state23</td><td>四动作log概率</td><td>行为克隆M2.8，本轮冻结</td></tr>
+        </tbody></table></div>
+        <div class="callout"><b>新价值头验证（5,760 val，标签=M2.8绝对成功就绪）：</b>seed0 99.39%/AUC .9994/TPR98.89%/TNR99.69%；seed1 97.40%/.9988/99.35%/96.23%；seed2 99.36%/.9995/99.58%/99.22%。均值 <b>accuracy98.72%</b>、ROC-AUC .99924、TPR99.27%、TNR98.38%。只是价值头，不是新世界模型；JEPA本体冻结。</div>
+        <p><b>预写融合评分：</b><code>score(a)=logπ_SkillGate(a|state) + 1.0 × V( JEPA_Predictor(z_online(state), action_a) )</code>；argmax四候选；执行25物理步→重读→再算；无手写运动阶段/时钟/暖启动。每步对四个真实候选都产生预测潜向量与V值，并记录JEPA是否改变基础策略argmax。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><div class="callout"><b>held-out真实：</b><b>12/12</b>（target8–11×3）</div><div class="callout"><b>已见回归：</b><b>9/9</b>（target0–2×3）</div><div class="callout"><b>JEPA实际改判：</b><b>3步</b>（hover→lift，全部成功）</div><div class="callout"><b>总决策：</b><b>565→549</b>（少16步/2.8%）</div></div>
+        <div class="callout"><b>对比基线M2.9 SkillGate（无JEPA）：</b>held-out 12/12，mean26.75决策，总321；M2.10 held-out12/12 mean26.333，总316，少5；改判1/316步：seed0/target8第22步原hover，JEPA对四候选V=[hover0,descend0,close1,lift1]，改选lift；该局29→24步成功。已见M2.9 9/9 mean27.111总244；M2.10 9/9 mean25.889总233，少11；改判2/233：seed1/t1第22步hover→lift（29→24），seed2/t2第17步hover→lift（33→27）。21次全成功。其余546/549步策略先验与JEPA一致。说明辅助评分真实参与且略加速，但成功上限本已100%，不能夸成大幅提升；不是JEPA独立规划。</div>
+        <div class="callout warn"><b>调试与边界：</b>第一次规划报<code>log_softmax(dim=1) IndexError</code>，因SkillGate单状态少batch维度；修为<code>gate(x.unsqueeze(0))</code>后重跑，没有改λ/规则/挑seed。最终是<strong>单步JEPA预测 + 冻结潜向量价值头 + SkillGate行为克隆先验</strong>；没有多步rollout/CEM/MPC/RL、没有RGB/真机/新物体泛化；21次同一简化MuJoCo小样本。不能把JEPA价值头/先验成功称为世界模型自主规划解决。</div>
+        <div class="callout"><b>真实控制台：</b><a href="../../reports/m2_10_agent_live_progress.jpg">STEP1训练JEPA潜空间价值头的真实控制台画面</a> · <a href="../../reports/m2_10_agent_live_closed_loop.jpg">修复后最终真实MuJoCo辅助闭环画面</a>。全流程真PyTorch/真MuJoCo；本机127.0.0.1:8765查看器为回环屏幕，不公网上传。</div>
+        <figure style="margin:10px 0"><a href="../../reports/m2_10_agent_live_closed_loop.jpg"><img src="../../reports/m2_10_agent_live_closed_loop.jpg" alt="M2.10 JEPA辅助真实MuJoCo闭环控制台" style="width:100%;border-radius:10px;border:1px solid #26364f"></a><figcaption>真实PowerShell控制台：M2.10 JEPA价值头训练和修复后JEPA辅助MuJoCo闭环；JEPA改判3步全成功、总决策少16步。</figcaption></figure>
+        <div class="doc-links"><a href="../../reports/M2_10_JEPA辅助候选规划报告.md">M2.10完整报告（含逐run/改判明细/边界）</a><a href="../../reports/M2_10_JEPA辅助候选规划方案.md">预写方案</a><a href="../../reports/m2_10_value_results.json">价值头结果</a><a href="../../reports/m2_10_jepa_assisted_heldout_results.json">JEPA辅助held-out12/12</a><a href="../../reports/m2_10_jepa_assisted_seen_results.json">JEPA辅助已见9/9</a><a href="../../reports/m2_9_learned_policy_heldout_results.json">M2.9基线12/12</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -748,7 +776,7 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：M2.9 SkillGateNet四动作策略学习化——未见目标位置真实MuJoCo 12/12（行为克隆窄试点）</h2><span class="badge">2027-01-01 · 真正新训练MLP 5,761参数 + 学习就绪/恢复门控</span></div>
+        <div class="panel-head"><h2 id="closing-title">最新状态：M2.10 JEPA潜空间价值头+辅助候选评分——JEPA真参与，改判3步全成功少16步</h2><span class="badge">2027-01-01 · 真正新训练MLP 5,761参数 + 学习就绪/恢复门控</span></div>
         <p class="intro">2027-01-01完成<strong>M2.9</strong>：用M2.8老师真MuJoCo成功轨迹训练新<code>SkillGateNet</code> MLP 23→64→SiLU→64→SiLU→4（5956参数，CrossEntropyLoss，120epochs×3seeds，6.9s）。老师成功率32/36；按位置分train0–7/held-out8–11，监督train653/val335。部署只输入真实state23→argmax四动作，不再用q1/q2/高度阈值/手写阶段/readiness概率/时钟/暖启动。离线val acc83.78%、macro recall83.34%；但真MuJoCo从home：<strong>held-out 8–11 ×3策略=12/12成功</strong>（平均26.8决策、6.22cm、全8接触），已见回归9/9。离线acc≠闭环；是模仿M2.8的行为克隆策略，不是JEPA预测规划/RL；窄仿真，非真机/通用。全过程真实PowerShell控制台实时显示。</p>
         <div class="notyet">
           <div><b>已经可交付：</b>可复现代码（MLP结构/训练循环/逐轮日志/从home逐决策p）、真实结果JSON、报告、实况窗口截图、真实MuJoCo闭环GIF、模型实验室、M0→M2.7总览；本地ignored数据/标签/checkpoints保留。</div>
@@ -1121,6 +1149,9 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
       const h29 = D.m29;
       $("status-limit-title").textContent = "M2.9 SkillGateNet四动作BC：未见目标位置12/12；另M2.8 LiftReadinessNet独立验收17/17检查通过、从home重跑9/9；当前9/9/12/12均非JEPA规划";
       $("status-limit").textContent = `M2.9 把M2.8的“学习lift就绪+手写运动阶段”蒸馏成5956参数SkillGateNet MLP：23→64→SiLU→64→SiLU→4，CrossEntropyLoss、Adam、120epochs×3seeds。真MuJoCo老师成功${h29.dataset.teacher_successes}/${h29.dataset.teacher_runs}（失败4轨迹如实弃用）；按目标位置严格分train seeds0–7/held-out8–11，supervised train${h29.dataset.train.n}/val${h29.dataset.val.n}。离线val均值acc${(h29.train.mean_val_accuracy*100).toFixed(2)}%、macro recall${(h29.train.mean_val_macro_recall*100).toFixed(2)}%（数据小/未见位置，离线正确率有限）。真MuJoCo从home只输入state23直接argmax4动作，不再有手写阶段门控/阈值/readiness/时钟/暖启动：held-out ${h29.heldout.successes}/${h29.heldout.num_runs}真实成功（mean ${h29.heldout.mean_decisions.toFixed(1)}决策、${h29.heldout.mean_final_gain_cm.toFixed(2)}cm、全8接触）；已见回归${h29.seen.successes}/${h29.seen.num_runs}（mean${h29.seen.mean_decisions.toFixed(1)}、${h29.seen.mean_final_gain_cm.toFixed(2)}cm）。是新训练的行为克隆策略，不是JEPA世界模型规划/RL；离线acc≠闭环成功率；仍仿真窄试点，非真机。`;
+      const h210 = D.m210;
+      $("status-limit-title").textContent = "M2.10 JEPA真的参与候选评分：冻结M2.5本体 + 新5313参数价值头；JEPA预测下一潜→打分四动作；辅助从home 12/12+9/9，改判3步全成功";
+      $("status-limit").textContent = `M2.10 把“预言家”JEPA真接进当前动作循环：冻结M2.5 state JEPA（encoder/target/predictor不改），用其16维target潜向量新训练JepaGoalValueNet 16→64→64→1、5313参数BCE，val均值acc${(h210.value.mean_val_accuracy*100).toFixed(2)}%、AUC${h210.value.mean_val_roc_auc.toFixed(4)}、TPR${(h210.value.mean_val_tpr_recall*100).toFixed(2)}%、TNR${(h210.value.mean_val_tnr_specificity*100).toFixed(2)}%。规划每25步：SkillGate给logπ → M2.5 predictor对四候选动作分别预测下一潜 → 新价值头V → score=logπ+1.0·V → argmax → 真MuJoCo执行重读；无手写阶段/时钟/暖启动。真MuJoCo held-out目标8–11×3=${h210.heldout.successes}/${h210.heldout.num_runs}成功（mean${h210.heldout.mean_decisions.toFixed(1)}决策，M2.9基线26.75；总决策${h210.heldout.total_decisions}，JEPA改判${h210.heldout.jepa_changed_decisions_total}/${h210.heldout.total_decisions}）；已见0–2=${h210.seen.successes}/${h210.seen.num_runs}（mean${h210.seen.mean_decisions.toFixed(1)}，基线27.11；改判${h210.seen.jepa_changed_decisions_total}/${h210.seen.total_decisions}）。共21/21成功；改判3次全为hover→lift、仍成功，总决策565→549少16(2.8%)。多数动作仍由SkillGate先验决定；这是单步JEPA预测+价值，不是多步CEM/MPC/RL/真机；不能把辅助加速说成JEPA独立规划解决。`;
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {
         const tr = document.createElement("tr");

@@ -1,0 +1,20 @@
+M2.10a frozen JEPA target-latent value heads | device=cuda states=23040 train=17280 val=5760 positives train/val=7611/2155
+JEPAseed 0 value epoch 01/80: train_loss=0.5928 val_loss=0.4385 val_acc=0.7472 auc=0.9179 TPR=0.8858 TNR=0.6644
+JEPAseed 0 value epoch 20/80: train_loss=0.0365 val_loss=0.0502 val_acc=0.9887 auc=0.9989 TPR=0.9856 TNR=0.9906
+JEPAseed 0 value epoch 40/80: train_loss=0.0271 val_loss=0.0405 val_acc=0.9924 auc=0.9992 TPR=0.9926 TNR=0.9922
+JEPAseed 0 value epoch 60/80: train_loss=0.0244 val_loss=0.0365 val_acc=0.9941 auc=0.9993 TPR=0.9903 TNR=0.9964
+JEPAseed 0 value epoch 80/80: train_loss=0.0240 val_loss=0.0349 val_acc=0.9939 auc=0.9994 TPR=0.9889 TNR=0.9969
+JEPAseed 0 value final: acc=0.9939 balanced=0.9929 auc=0.9994 TPR=0.9889 TNR=0.9969 params=5313 train=11.14s
+JEPAseed 1 value epoch 01/80: train_loss=0.5926 val_loss=0.4505 val_acc=0.7448 auc=0.8329 TPR=0.9856 TNR=0.6008
+JEPAseed 1 value epoch 20/80: train_loss=0.0412 val_loss=0.0563 val_acc=0.9839 auc=0.9984 TPR=0.9731 TNR=0.9903
+JEPAseed 1 value epoch 40/80: train_loss=0.0406 val_loss=0.0477 val_acc=0.9851 auc=0.9986 TPR=0.9828 TNR=0.9864
+JEPAseed 1 value epoch 60/80: train_loss=0.0381 val_loss=0.0456 val_acc=0.9847 auc=0.9988 TPR=0.9842 TNR=0.9850
+JEPAseed 1 value epoch 80/80: train_loss=0.0359 val_loss=0.0582 val_acc=0.9740 auc=0.9988 TPR=0.9935 TNR=0.9623
+JEPAseed 1 value final: acc=0.9740 balanced=0.9779 auc=0.9988 TPR=0.9935 TNR=0.9623 params=5313 train=10.83s
+JEPAseed 2 value epoch 01/80: train_loss=0.5716 val_loss=0.4160 val_acc=0.8210 auc=0.8957 TPR=0.9847 TNR=0.7232
+JEPAseed 2 value epoch 20/80: train_loss=0.0275 val_loss=0.0364 val_acc=0.9910 auc=0.9993 TPR=0.9903 TNR=0.9914
+JEPAseed 2 value epoch 40/80: train_loss=0.0230 val_loss=0.0292 val_acc=0.9931 auc=0.9994 TPR=0.9912 TNR=0.9942
+JEPAseed 2 value epoch 60/80: train_loss=0.0193 val_loss=0.0264 val_acc=0.9943 auc=0.9995 TPR=0.9958 TNR=0.9933
+JEPAseed 2 value epoch 80/80: train_loss=0.0174 val_loss=0.0245 val_acc=0.9936 auc=0.9995 TPR=0.9958 TNR=0.9922
+JEPAseed 2 value final: acc=0.9936 balanced=0.9940 auc=0.9995 TPR=0.9958 TNR=0.9922 params=5313 train=10.62s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_10_value_results.json | mean val acc=0.9872 AUC=0.9992 TPR=0.9927 TNR=0.9838 | wall=37.5s
