@@ -1,0 +1,294 @@
+{
+  "stage": "M2.8-independent-verification",
+  "read_only": true,
+  "checks": {
+    "label_source_seed_array_equals_branch": true,
+    "label_split_mask_equals_branch": true,
+    "branch_rows_by_m2_2_episode_train_seeds": true,
+    "no_train_val_seed_overlap": true,
+    "all_rows_use_known_episode_seeds": true,
+    "source_episode_sets_disjoint": true,
+    "train_source_seed_count_48": true,
+    "val_source_seed_count_16": true,
+    "train_rows_17280_val_rows_5760": true,
+    "each_episode_360_rows_in_one_split": true,
+    "no_identical_state_vector_cross_split": true,
+    "states_are_next_states_from_branch_data": true,
+    "all_checkpoint_hashes_match_json": true,
+    "all_checkpoint_configs_params_match": true,
+    "all_checkpoints_use_train_only_mean_and_std": true,
+    "all_recomputed_validation_metrics_match_json": true,
+    "results_train_val_counts_match": true
+  },
+  "all_checks_passed": true,
+  "dataset": {
+    "train_n": 17280,
+    "val_n": 5760,
+    "train_positives": 7611,
+    "val_positives": 2155,
+    "train_source_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047
+    ],
+    "val_source_seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "train_source_seed_count": 48,
+    "val_source_seed_count": 16,
+    "train_val_source_seed_intersection": [],
+    "rows_per_episode": {
+      "min": 360,
+      "max": 360
+    },
+    "unique_train_rows": 17280,
+    "unique_val_rows": 5760,
+    "identical_state_overlap_train_val": 0,
+    "label_source_arrays_aligned": true
+  },
+  "normalization": {
+    "train_only_mean_first3": [
+      0.5889595150947571,
+      0.006720816716551781,
+      0.06251295655965805
+    ],
+    "train_only_std_first3": [
+      0.08865158259868622,
+      0.20410044491291046,
+      0.04043833538889885
+    ],
+    "all_data_mean_first3": [
+      0.5830618143081665,
+      0.012137244455516338,
+      0.06120581552386284
+    ],
+    "all_data_std_first3": [
+      0.08818763494491577,
+      0.20973870158195496,
+      0.03967177867889404
+    ],
+    "note": "checkpoint stats equal train-only stats and differ from all-data stats"
+  },
+  "results_json": {
+    "path": "reports/m2_8_absolute_readiness_results.json",
+    "sha256": "2eee0c278f1d3f402ed340caa9075f2afaed28b9794b153caa484ecb9e556dcf",
+    "saved_mean_val_accuracy": 0.9965856481481481,
+    "recomputed_mean_val_accuracy": 0.9965856481481481,
+    "saved_mean_val_roc_auc": 0.99996721919908,
+    "recomputed_mean_val_roc_auc": 0.99996721919908
+  },
+  "checkpoints": [
+    {
+      "seed": 0,
+      "checkpoint": "experiments/m2_sim/runs/m2_8_abs_readiness/m2_7_lift_readiness_seed0.pt",
+      "checkpoint_sha256": "4c37764ce6303925b5ad9a0f061016369e414e9944680e2eb8bf6389b0bf35fb",
+      "checkpoint_sha256_matches_results_json": true,
+      "checkpoint_bytes_matches": true,
+      "config_matches": true,
+      "config": {
+        "in_dim": 23,
+        "hidden": 64
+      },
+      "param_count": 5761,
+      "normalization_mean_matches_train_only": true,
+      "normalization_std_matches_train_only": true,
+      "normalization_differs_from_all_data_mean": true,
+      "normalization_differs_from_all_data_std": true,
+      "recomputed_val_metrics": {
+        "accuracy": 0.9956597222222222,
+        "balanced_accuracy": 0.9949461144131475,
+        "roc_auc": 0.9999276591225772,
+        "tpr_recall": 0.9921113689095128,
+        "tnr_specificity": 0.9977808599167822,
+        "precision": 0.9962721342031687,
+        "f1": 0.99418739827947,
+        "confusion": {
+          "tp": 2138,
+          "tn": 3597,
+          "fp": 8,
+          "fn": 17
+        }
+      },
+      "saved_val_metrics_match_recomputed": {
+        "accuracy": true,
+        "balanced_accuracy": true,
+        "roc_auc": true,
+        "tpr_recall": true,
+        "tnr_specificity": true,
+        "precision": true,
+        "f1": true,
+        "confusion": true
+      },
+      "val_rows_recomputed": 5760
+    },
+    {
+      "seed": 1,
+      "checkpoint": "experiments/m2_sim/runs/m2_8_abs_readiness/m2_7_lift_readiness_seed1.pt",
+      "checkpoint_sha256": "06c6ca5081bf630b973bc49a49256552857eda68be0ad8ca41f24e008e9cd060",
+      "checkpoint_sha256_matches_results_json": true,
+      "checkpoint_bytes_matches": true,
+      "config_matches": true,
+      "config": {
+        "in_dim": 23,
+        "hidden": 64
+      },
+      "param_count": 5761,
+      "normalization_mean_matches_train_only": true,
+      "normalization_std_matches_train_only": true,
+      "normalization_differs_from_all_data_mean": true,
+      "normalization_differs_from_all_data_std": true,
+      "recomputed_val_metrics": {
+        "accuracy": 0.9982638888888888,
+        "balanced_accuracy": 0.9980531036102861,
+        "roc_auc": 0.9999877715598663,
+        "tpr_recall": 0.997215777262181,
+        "tnr_specificity": 0.9988904299583912,
+        "precision": 0.9981421272642824,
+        "f1": 0.9976787372330549,
+        "confusion": {
+          "tp": 2149,
+          "tn": 3601,
+          "fp": 4,
+          "fn": 6
+        }
+      },
+      "saved_val_metrics_match_recomputed": {
+        "accuracy": true,
+        "balanced_accuracy": true,
+        "roc_auc": true,
+        "tpr_recall": true,
+        "tnr_specificity": true,
+        "precision": true,
+        "f1": true,
+        "confusion": true
+      },
+      "val_rows_recomputed": 5760
+    },
+    {
+      "seed": 2,
+      "checkpoint": "experiments/m2_sim/runs/m2_8_abs_readiness/m2_7_lift_readiness_seed2.pt",
+      "checkpoint_sha256": "287c8bf6b731464e784fbe17d5150dd29f8bcf2dde31a949381b24a04e861b5e",
+      "checkpoint_sha256_matches_results_json": true,
+      "checkpoint_bytes_matches": true,
+      "config_matches": true,
+      "config": {
+        "in_dim": 23,
+        "hidden": 64
+      },
+      "param_count": 5761,
+      "normalization_mean_matches_train_only": true,
+      "normalization_std_matches_train_only": true,
+      "normalization_differs_from_all_data_mean": true,
+      "normalization_differs_from_all_data_std": true,
+      "recomputed_val_metrics": {
+        "accuracy": 0.9958333333333333,
+        "balanced_accuracy": 0.9964846452626057,
+        "roc_auc": 0.9999862269147968,
+        "tpr_recall": 0.9990719257540603,
+        "tnr_specificity": 0.9938973647711512,
+        "precision": 0.9898850574712643,
+        "f1": 0.9944572748267898,
+        "confusion": {
+          "tp": 2153,
+          "tn": 3583,
+          "fp": 22,
+          "fn": 2
+        }
+      },
+      "saved_val_metrics_match_recomputed": {
+        "accuracy": true,
+        "balanced_accuracy": true,
+        "roc_auc": true,
+        "tpr_recall": true,
+        "tnr_specificity": true,
+        "precision": true,
+        "f1": true,
+        "confusion": true
+      },
+      "val_rows_recomputed": 5760
+    }
+  ],
+  "jepa_world_model_checkpoints_not_used_by_readiness_gate": [
+    {
+      "seed": 0,
+      "path": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed0.pt",
+      "exists": true,
+      "bytes": 66291,
+      "sha256": "4177d5cfc27b5b8ef806cf9d138a59eaa1a0d9b7eb00ce9c436f661b0216e101"
+    },
+    {
+      "seed": 1,
+      "path": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed1.pt",
+      "exists": true,
+      "bytes": 66291,
+      "sha256": "aa0d2110d7d9b7408450c3b6b61f173ffa5413f3a8ba02154cdf255bbe17a89c"
+    },
+    {
+      "seed": 2,
+      "path": "experiments/m2_sim/runs/m2_5_counterfactual_state_jepa_seed2.pt",
+      "exists": true,
+      "bytes": 66291,
+      "sha256": "e9797768cc4c2ad631a76359c9837a713f86faeda3c192c17ac53663e32262f3"
+    }
+  ]
+}

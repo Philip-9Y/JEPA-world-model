@@ -1,0 +1,7 @@
+seed 0: sha256_ok=True bytes_ok=True cfg_ok=True params=5761 mean_train_only=True std_train_only=True val_acc_saved=0.99565972 val_acc_recomputed=0.99565972 all_metrics_match=True
+seed 1: sha256_ok=True bytes_ok=True cfg_ok=True params=5761 mean_train_only=True std_train_only=True val_acc_saved=0.99826389 val_acc_recomputed=0.99826389 all_metrics_match=True
+seed 2: sha256_ok=True bytes_ok=True cfg_ok=True params=5761 mean_train_only=True std_train_only=True val_acc_saved=0.99583333 val_acc_recomputed=0.99583333 all_metrics_match=True
+CHECKS 17 passed 17 all True
+split seeds 48 16 overlap [] rows per ep 360 360 identical-state overlap 0
+mean accuracy saved/recomputed 0.9965856481481481 0.9965856481481481
+wrote reports\m2_8_independent_verification.json

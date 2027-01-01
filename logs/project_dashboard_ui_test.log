@@ -1,7 +1,6 @@
-PASS | JS status M2.9 12/12/9of9/83.78% | M2.9 SkillGateNet：把4动作选择学进5956参数MLP；未见目标位置真实MuJoCo 12/12（行为克隆，非JEPA规划）
-PASS | timeline23 endsM2.9 | M2.7 → M2.8 → M2.9
-PASS | M2.9 panel and real screenshot loaded1499x770 | [{"src":"../../reports/m2_9_agent_live_closed_loop.jpg","w":1499,"h":770}]
-PASS | closing M2.9; evidence24 rows | 最新状态：M2.9 SkillGateNet四动作策略学习化——未见目标位置真实MuJoCo 12/12（行为克隆窄试点）
-PASS | embedded m29 real:train653/val335,params5956,heldout12,seen9
-PASS | links M2.9 report/plan/results
-SUMMARY: 6/6 M2.9 UI checks; scrollHeight=35907
+PASS | status title includes M2.8 audit17/17 + rerun9/9 | M2.9 SkillGateNet四动作BC：未见目标位置12/12；另M2.8 LiftReadinessNet独立验收17/17检查通过、从home重跑9/9；当前9/9/12/12均非JEPA规划
+PASS | timeline23, M2.8 panel audit callout + links
+PASS | embedded audit:17/17 passed, split48/16, no overlap, fresh9/9
+PASS | evidence25 rows contains M2.8验收
+PASS | closing still M2.9 latest; no false latest regression
+SUMMARY: 5/5 audit UI checks; scroll=36907

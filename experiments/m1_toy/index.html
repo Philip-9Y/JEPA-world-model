@@ -113,7 +113,7 @@
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.9 SkillGateNet：把4动作选择学进5956参数MLP；未见目标位置真实MuJoCo 12/12（行为克隆，非JEPA规划）</h2>
+        <h2 id="status-limit-title">M2.9 SkillGateNet四动作BC：未见目标位置12/12；另M2.8 LiftReadinessNet独立验收17/17检查通过、从home重跑9/9；当前9/9/12/12均非JEPA规划</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
@@ -720,6 +720,7 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
         <div class="callout"><b>实时项目工作真实控制台截图（不是仪表盘）：</b>本次M2.8整个过程在一个真实可见PowerShell控制台执行，本机 http://127.0.0.1:8765/ 约5fps实时抓这个控制台窗口。截图：<a href="../../reports/m2_8_agent_live_code_view.jpg">展示新代码</a>、<a href="../../reports/m2_8_agent_live_collect.jpg">真实标签采集中间进度</a>、<a href="../../reports/m2_8_agent_live_train.jpg">真实训练</a>、<a href="../../reports/m2_8_agent_live_closed_loop.jpg">真实9/9闭环输出</a>。仅回环，只抓本次控制台，不抓整屏/不上传。</div>
         <figure style="margin:10px 0"><a href="../../reports/m2_8_agent_live_closed_loop.jpg"><img src="../../reports/m2_8_agent_live_closed_loop.jpg" alt="M2.8真实控制台9/9闭环输出" style="width:100%;border-radius:10px;border:1px solid #26364f"></a><figcaption>真实PowerShell控制台最后显示9行 success=True、平均值9/9、mean decisions=28.3、mean gain=5.68cm、wall=0.45s。</figcaption></figure>
         <div class="callout warn"><b>边界：</b>9/9是“学习的lift就绪MLP+简单手写运动阶段门控/恢复”的从home窄试点，不是JEPA端到端自主规划，不是完整长期价值、不是RGB/真机；一个方块、3目标场景、4候选、无扰动泛化。旧M2.5纯JEPA0/9、M2.6手写门控2/9是独立对照；M2.7旧7/9保留。</div>
+        <div class="callout"><b>独立验收（2027-01-01新增，只读不重训）：</b> <a href="../../reports/M2_8_独立验收报告.md">M2.8独立验收报告</a> · <a href="../../reports/m2_8_independent_verification.json">审计JSON</a> · <a href="../../reports/m2_8_independent_verification_closed_loop_results.json">独立重跑9/9</a>。保存的3个checkpoint SHA256/字节/config/5761参数与结果JSON一致；从保存权重对5760验证状态重算全8项指标与JSON一致；按源episode seed严格隔离48train/16val无交集、每源360行只在一边、train/val无相同state、checkpoint mean/std只等于train统计且不同于全量；17/17检查通过。用保存权重重新从home真MuJoCo9次=9/9（mean28.333决策、5.678cm、全8接触，逐次与正式一致）。<strong>当前JEPA世界模型本体(M2.5反事实state JEPA)不在这9次的执行闭环里</strong>：M2.8控制只用LiftReadinessNet+手写运动门控+MuJoCo；JEPA在M2.3暖启动/M2.5纯规划0/9/M2.6门控内评分，详见验收报告第5节。M2.9 SkillGateNet也仍未加载JEPA。</div>
         <div class="doc-links"><a href="../../reports/M2_8_绝对成功就绪价值报告.md">M2.8完整报告</a><a href="../../reports/M2_8_绝对成功就绪价值方案.md">预写方案</a><a href="../../reports/m2_8_absolute_readiness_dataset.json">新标签汇总</a><a href="../../reports/m2_8_absolute_readiness_results.json">训练结果</a><a href="../../reports/m2_8_absolute_readiness_closed_loop_results.json">9/9闭环结果</a><a href="../../reports/M2_7_真实桌面实时共享说明.md">实时屏幕说明</a></div>
       </section>
 
@@ -1118,7 +1119,7 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
       $("status-limit-title").textContent = "M2.8 把标签改成“整局绝对成功”：LiftReadinessNet验证99.66%，从home真实MuJoCo闭环9/9";
       $("status-limit").textContent = `M2.8 修正M2.7标签参考点：同一23,040状态真MuJoCo执行lift，标签改为最终方块高度相对该场景初始home高度≥5cm、xy≤5cm、≥1接触 = 整局绝对成功（train正${h28.dataset.train.positives}/${h28.dataset.train.n}=${(h28.dataset.train.positive_rate*100).toFixed(2)}%、val正${h28.dataset.val.positives}/${h28.dataset.val.n}=${(h28.dataset.val.positive_rate*100).toFixed(2)}%）。同LiftReadinessNet 23→64→64→1、5,761参数、BCE、Adam、40epochs×3seeds只换标签重训：val均值acc${(h28.train.mean_val_accuracy*100).toFixed(2)}%、AUC${h28.train.mean_val_roc_auc.toFixed(5)}、TPR${(h28.train.mean_val_tpr_recall*100).toFixed(2)}%、TNR${(h28.train.mean_val_tnr_specificity*100).toFixed(2)}%。从home无时钟/无暖启动/无BC动作：${h28.closed_loop.successes}/${h28.closed_loop.num_runs}真实成功（M2.7旧7/9），平均决策${h28.closed_loop.mean_decisions.toFixed(1)}（旧42.0）、平均真实抬高${h28.closed_loop.mean_final_gain_cm.toFixed(2)}cm（旧4.85），全部8接触；旧失败seed0/t0、seed1/t0这次23/26决策都成功。仍是学习lift就绪+手写运动阶段门控，非JEPA端到端自主规划/真机。`;
       const h29 = D.m29;
-      $("status-limit-title").textContent = "M2.9 SkillGateNet：把4动作选择学进5956参数MLP；未见目标位置真实MuJoCo 12/12（行为克隆，非JEPA规划）";
+      $("status-limit-title").textContent = "M2.9 SkillGateNet四动作BC：未见目标位置12/12；另M2.8 LiftReadinessNet独立验收17/17检查通过、从home重跑9/9；当前9/9/12/12均非JEPA规划";
       $("status-limit").textContent = `M2.9 把M2.8的“学习lift就绪+手写运动阶段”蒸馏成5956参数SkillGateNet MLP：23→64→SiLU→64→SiLU→4，CrossEntropyLoss、Adam、120epochs×3seeds。真MuJoCo老师成功${h29.dataset.teacher_successes}/${h29.dataset.teacher_runs}（失败4轨迹如实弃用）；按目标位置严格分train seeds0–7/held-out8–11，supervised train${h29.dataset.train.n}/val${h29.dataset.val.n}。离线val均值acc${(h29.train.mean_val_accuracy*100).toFixed(2)}%、macro recall${(h29.train.mean_val_macro_recall*100).toFixed(2)}%（数据小/未见位置，离线正确率有限）。真MuJoCo从home只输入state23直接argmax4动作，不再有手写阶段门控/阈值/readiness/时钟/暖启动：held-out ${h29.heldout.successes}/${h29.heldout.num_runs}真实成功（mean ${h29.heldout.mean_decisions.toFixed(1)}决策、${h29.heldout.mean_final_gain_cm.toFixed(2)}cm、全8接触）；已见回归${h29.seen.successes}/${h29.seen.num_runs}（mean${h29.seen.mean_decisions.toFixed(1)}、${h29.seen.mean_final_gain_cm.toFixed(2)}cm）。是新训练的行为克隆策略，不是JEPA世界模型规划/RL；离线acc≠闭环成功率；仍仿真窄试点，非真机。`;
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {
