@@ -1,0 +1,28 @@
+{
+  "stage": "M2 stage wrap-up",
+  "date": "2027-01-01",
+  "current_best": {
+    "method": "M2.12 multi-step JEPA beam MPC (H=3, beam=8, lambda_v=1.0)",
+    "successes": 21,
+    "num_runs": 21,
+    "total_decisions": 486,
+    "heldout": {"successes": 12, "num_runs": 12, "total_decisions": 311, "mean_decisions": 25.916666666666668, "mean_final_gain_cm": 6.326, "changed_from_gate": 4},
+    "seen": {"successes": 9, "num_runs": 9, "total_decisions": 175, "mean_decisions": 19.444444444444443, "mean_final_gain_cm": 5.552, "changed_from_gate": 11}
+  },
+  "baseline_decisions": {"M2.9_skillgate_no_jepa": 565, "M2.10_one_step_assisted": 549, "M2.11_multistep_assisted": 543, "M2.12_beam_mpc": 486, "M2.13b_conservative_beam": 525, "M2.15_dual_mode_beam": 536},
+  "predictor_tradeoff": {
+    "M2.5_one_step_raw_mse": [0.000307, 0.000367, 0.000367],
+    "M2.11_one_step_ratio": [3.95, 3.10, 3.40],
+    "M2.13a_one_step_ratio": [2.685, 1.975, 2.203],
+    "M2.13b_one_step_ratio": [2.084, 1.578, 1.841],
+    "M2.14_one_step_ratio": [1.550, 1.226, 1.479],
+    "M2.14_prewritten_threshold_passed": false,
+    "M2.16_one_step_ratio": [1.0, 1.0, 1.0],
+    "M2.16_all_horizons_beat_M2.11": false,
+    "M2.17_all_within_1.10x_M2.11": false,
+    "status": "unresolved: shared predictor one-step vs multi-step tradeoff; M2.12 + M2.5 dual-role is current pragmatic choice; no pure-JEPA/auto-planning claim"
+  },
+  "unresolved": ["single unified predictor passes both one-step<=1.5x and multi-step>=M2.11", "more unseen targets/perturbations and complete ablations", "independent audit for M2.12/13/14/16/17", "RGB/depth/pointcloud/multi-object", "upright/six-axis arm M3.0", "real robot/sim2real", "one-click packaging/presentation/competition package"],
+  "not_claimed": ["pure JEPA no-prior planning", "CEM", "RL/long-horizon return", "real robot", "generalization", "competition submission"],
+  "deliverables": ["reports/M2_12_多步束搜索潜空间MPC报告.md", "reports/阶段收尾总结_2027-01-01.md", "目录指南.md", "reports/实时训练与仿真可见工作流.md"]
+}
