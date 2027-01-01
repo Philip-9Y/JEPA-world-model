@@ -654,6 +654,19 @@ seed 0 epoch 40/40: train_loss=0.0061 val_loss=0.0085 val_acc=0.9965 auc=0.9999 
 seed 1 epoch 01/40: train_loss=0.4305 val_loss=0.1706 val_acc=0.9635 auc=0.9892 recall=0.8766
 seed 1 epoch 40/40: train_loss=0.0051 val_loss=0.0075 val_acc=0.9993 auc=1.0000 recall=0.9989
 seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 recall=1.0000</pre>
+        <h3 style="margin:14px 0 6px">真实训练实时窗口（新增 --live-window；不是回放，不是机器人控制）</h3>
+        <p>训练时打开真实 Tk 仪表盘：每个 epoch 的真实前向/BCE/反向/Adam 更新和验证完成后，立刻刷新当前 seed、epoch、train_loss、val_loss、val_acc、val_auc、TPR、TNR、loss 曲线、验证曲线、网络结构图和总进度。两张是桌面工具在<strong>同一个训练窗口的不同时刻</strong>实际截到的画面：</p>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0">
+          <figure style="margin:0"><a href="../../reports/m2_7_live_training_screenshot_seed0_epoch04.png"><img src="../../reports/m2_7_live_training_screenshot_seed0_epoch04.png" alt="M2.7训练实时窗口：seed0 epoch4/40，TRAINING LIVE" style="width:100%;border-radius:10px;border:1px solid #26364f"></a><figcaption>seed0 / epoch4/40 / 总进度4/120：train_loss .0219、val_loss .0225、val_acc 99.18%、AUC .9996、TPR 99.89%、TNR 99.05%——真实计算出的当前值。</figcaption></figure>
+          <figure style="margin:0"><a href="../../reports/m2_7_live_training_screenshot_seed1_epoch01.png"><img src="../../reports/m2_7_live_training_screenshot_seed1_epoch01.png" alt="M2.7训练实时窗口：seed1 epoch1/40，总进度41/120" style="width:100%;border-radius:10px;border:1px solid #26364f"></a><figcaption>稍后同一窗口已切换到 seed1 / epoch1/40 / 总进度41/120：train_loss .4305、val_loss .1706、val_acc 96.35%、AUC .9892——seed/epoch/指标在变，证明是实时更新而不是静态图。</figcaption></figure>
+        </div>
+        <p>自己运行（会弹真实桌面窗口；<code>--epoch-delay 0.4</code>只是放慢给你看，不改训练数学；<code>--checkpoint-dir</code>写单独demo目录，不覆盖正式权重）：</p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111827;color:#e5e7eb;padding:12px;border-radius:10px;font-size:13px;line-height:1.55">.\.venv\Scripts\python.exe -m experiments.m2_sim.train_m2_7_readiness `
+  --epochs 40 --batch 256 --hidden 64 --seeds 0 1 2 `
+  --checkpoint-dir experiments\m2_sim\runs\my_live_demo `
+  --out reports\_my_live_demo_results.json `
+  --live-window --epoch-delay 0.4 --linger-seconds 8</pre>
+        <p>与 M2.4 窗口不同：M2.4里机械臂画面是真实训练数据回放；这个窗口显示当前MLP真实训练指标，桌面上没有机器人。演示结果JSON与正式验证指标/逐轮history一致；两张截图和真实演示结果已提交仓库，见<a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">报告第8节</a>。</p>
         <h3 style="margin:14px 0 6px">验证集5,760结果（阈值0.5；正类16%，不能只看准确率）</h3>
         <div class="table-wrap"><table><thead><tr><th>seed</th><th>val accuracy</th><th>balanced acc</th><th>ROC-AUC</th><th>正类召回TPR</th><th>负类TNR</th><th>precision</th><th>F1</th><th>TP/TN/FP/FN</th></tr></thead><tbody id="m27-train-table"></tbody></table></div>
         <div class="callout"><b>训练指标：</b>均值acc <b id="m27-mean-acc">—</b>、AUC <b id="m27-mean-auc">—</b>、TPR <b id="m27-mean-tpr">—</b>、TNR <b id="m27-mean-tnr">—</b>。它确实学会了给定标签的分类；但验证分高≠控制一定成功——下面闭环证明。</div>
