@@ -1,0 +1,32 @@
+{
+  "stage": "M2.8a",
+  "protocol": "reports/M2_8_绝对成功就绪价值方案.md",
+  "dataset": "experiments/m2_sim/data/m2_8_absolute_readiness_labels.npz",
+  "dataset_bytes": 53930,
+  "dataset_sha256": "3d9d55c07906310249d8e9f8f55b4de1c2e7f54d61992640e4c574ec45d92860",
+  "inputs": "same 23,040 M2.5 counterfactual next states; train/val inherited",
+  "label": "1 iff real MuJoCo lift from this state reaches ABSOLUTE success within <=3 lift decisions: final cube_z - scene initial home cube_z >=5cm, xy<=5cm, >=1 finger contact; else 0",
+  "base_z_source": "first recorded real obs of each source episode in m2_2_trajectories.npz",
+  "n_total": 23040,
+  "train": {
+    "n": 17280,
+    "positives": 7611,
+    "positive_rate": 0.4404513888888889,
+    "mean_max_abs_gain_cm": 3.564107894897461,
+    "max_abs_gain_cm": 11.377137184143066
+  },
+  "val": {
+    "n": 5760,
+    "positives": 2155,
+    "positive_rate": 0.3741319444444444,
+    "mean_max_abs_gain_cm": 3.1054985523223877,
+    "max_abs_gain_cm": 11.377137184143066
+  },
+  "positive_by_used_lift_decisions": {
+    "1": 6269,
+    "2": 2376,
+    "3": 1121
+  },
+  "wall_seconds": 38.99880359999952,
+  "fix_note": "M2.7 used current-state relative gain; new M2.8 labels can remain positive when cube is already held in mid-air above absolute goal."
+}

@@ -1,0 +1,10 @@
+rows 2500/23040 positive so far=1214 wall=4.3s
+rows 5000/23040 positive so far=2356 wall=8.5s
+rows 7500/23040 positive so far=3523 wall=12.6s
+rows 10000/23040 positive so far=4567 wall=16.8s
+rows 12500/23040 positive so far=5618 wall=20.9s
+rows 15000/23040 positive so far=6578 wall=25.2s
+rows 17500/23040 positive so far=7649 wall=29.4s
+rows 20000/23040 positive so far=8467 wall=33.8s
+rows 22500/23040 positive so far=9481 wall=38.1s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m2_sim\data\m2_8_absolute_readiness_labels.npz | train {'n': 17280, 'positives': 7611, 'positive_rate': 0.4404513888888889, 'mean_max_abs_gain_cm': 3.564107894897461, 'max_abs_gain_cm': 11.377137184143066} | val {'n': 5760, 'positives': 2155, 'positive_rate': 0.3741319444444444, 'mean_max_abs_gain_cm': 3.1054985523223877, 'max_abs_gain_cm': 11.377137184143066} | wall 39.0

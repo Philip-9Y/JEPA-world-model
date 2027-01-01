@@ -22,8 +22,9 @@ from .reach_baseline import REPORTS_DIR, ROOT
 from .train_m2_7_readiness import LiftReadinessNet
 
 
-def load_readiness(seed: int, device):
-    ck = torch.load(ROOT / "experiments/m2_sim/runs" / f"m2_7_lift_readiness_seed{seed}.pt", map_location="cpu", weights_only=False)
+def load_readiness(seed: int, device, readiness_dir: Path | None = None):
+    ckdir = readiness_dir if readiness_dir is not None else ROOT / "experiments/m2_sim/runs"
+    ck = torch.load(ckdir / f"m2_7_lift_readiness_seed{seed}.pt", map_location="cpu", weights_only=False)
     m = LiftReadinessNet(ck["config"]["in_dim"], ck["config"]["hidden"]).to(device); m.load_state_dict(ck["state_dict"]); m.eval()
     return m, ck["state_mean"].to(device), ck["state_std"].to(device)
 
@@ -77,12 +78,13 @@ def main() -> int:
     ap.add_argument("--model-seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--target-seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--out", type=Path, default=REPORTS_DIR / "m2_7_learned_readiness_closed_loop_results.json")
+    ap.add_argument("--readiness-dir", type=Path, default=None, help="directory containing m2_7_lift_readiness_seed*.pt checkpoints (default: official runs)")
     args = ap.parse_args()
     torch.set_num_threads(4); device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("M2.7 learned readiness controller from home | no clock/no warm-start/no BC policy | p>=0.5 decides lift, low p recovers", flush=True)
     rows = []; started = time.perf_counter()
     for s in args.model_seeds:
-        rm, mean, std = load_readiness(s, device)
+        rm, mean, std = load_readiness(s, device, args.readiness_dir)
         for ts in args.target_seeds:
             r = run_episode(s, ts, rm, mean, std, device); rows.append(r)
             print(f"readiness_seed={s} target_seed={ts}: success={r['success']} decisions={r['decisions']} gain={r['final']['cube_z_gain_m']*100:.2f}cm contacts={r['final']['finger_cube_contacts']} counts={r['choice_counts']} reason={r['stop_reason']}", flush=True)

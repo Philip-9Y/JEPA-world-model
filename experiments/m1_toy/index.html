@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m27">↓ 最新 M2.7 学习“现在能不能稳抬”MLP（7/9）</a>
+  <a href="#m28">↓ 最新 M2.8 修正绝对成功标签：从home 9/9</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.7 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.8 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.7 学习就绪价值模型 LiftReadinessNet</h2>
+        <h2>M1 PASS · M2.8 绝对成功就绪价值：从home 9/9</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.7 学习“现在lift能否稳抬”的LiftReadinessNet：验证99.79%，从home学习就绪门控7/9（部分成功，2次失败）</h2>
+        <h2 id="status-limit-title">M2.8 把标签改成“整局绝对成功”：LiftReadinessNet验证99.66%，从home真实MuJoCo闭环9/9</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.7</h2><span class="badge">21个里程碑 · LiftReadinessNet MLP训练+学习门控从home7/9</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.8</h2><span class="badge">22个里程碑 · 修正标签后学习就绪门控从home9/9（窄试点）</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -331,6 +331,16 @@
               <div class="step-links"><a href="#m27">看真实标签/MLP代码/逐轮训练日志/7胜2负表/失败分析 ↓</a><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">M2.7报告（含D2L对照）</a><a href="../../reports/M2_7_学习可抬起价值就绪模型方案.md">预写方案</a></div>
             </div>
             <span class="pill explore">学习就绪 · 7/9</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.8</strong><small>标签改成“整局绝对成功”：从home 9/9</small></div>
+            <div>
+              <h3>修对标签定义：旧7/9的两次半空误恢复消失，同配置重训后从home真实MuJoCo闭环9/9</h3>
+              <p><b>控制变量只改标签：</b>旧M2.7标签是“相对当前方块高度再抬≥5cm”，半空已抬2.37cm且8接触时标签会变0→控制器误hover掉块。M2.8对同一23,040状态执行lift，改以<b>相对该场景初始home方块高度≥5cm、xy≤5cm、≥1接触</b>的整局绝对成功作标签：train正7,611/17,280=44.05%、val正2,155/5,760=37.41%。同LiftReadinessNet MLP/40epochs×3seeds只换标签重训：val均值acc99.66%、AUC.99997、TPR99.61%、TNR99.69%。同一从home控制器（无时钟/无暖启动/无BC动作；运动阶段仍手写）<b>9/9真实成功</b>（旧7/9）；平均决策28.3（旧42.0）、平均真实抬高5.68cm（旧4.85）、全部8接触；旧失败两组seed0/target0、seed1/target0都成功（23/26决策、5.08/5.47cm）。仍是学习的lift就绪门控+手写运动阶段，不是JEPA端到端自主规划/真机。</p>
+              <div class="step-links"><a href="#m28">看M2.8新标签/9次表/真实控制台截图 ↓</a><a href="../../reports/M2_8_绝对成功就绪价值报告.md">M2.8报告</a><a href="../../reports/M2_8_绝对成功就绪价值方案.md">预写方案</a></div>
+            </div>
+            <span class="pill explore">绝对成功标签 · 9/9</span>
           </article>
         </div>
       </section>
@@ -685,6 +695,24 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
         <div class="doc-links"><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">M2.7完整报告（代码/日志/D2L对照）</a><a href="../../reports/M2_7_学习可抬起价值就绪模型方案.md">预写方案</a><a href="../../reports/m2_7_lift_readiness_dataset.json">标签汇总JSON</a><a href="../../reports/m2_7_readiness_results.json">训练结果JSON（含逐轮history）</a><a href="../../reports/m2_7_learned_readiness_closed_loop_results.json">从home 7/9结果JSON（逐决策p/动作）</a><a href="../../logs/m2_7_readiness_train.log">完整训练日志</a></div>
       </section>
 
+      <section class="panel" id="m28" aria-labelledby="m28-title">
+        <div class="panel-head"><h2 id="m28-title">M2.8 绝对成功就绪价值：把“相对当前再抬5cm”改成“整局绝对成功≥5cm”，从home 9/9</h2><span class="badge">只改标签 · MLP同配置重训 · 无时钟/无暖启动/无BC动作 · 9/9真实成功（窄试点）</span></div>
+        <p class="intro"><b>修的问题：</b>M2.7旧标签相对当前z，半空已抬2.37cm/8接触时p=0→误hover松开→掉回→循环。M2.8重新采23,040状态真实标签：<code>最终cube_z − 场景初始home cube_z ≥5cm & xy≤5cm & ≥1接触</code>，初始高度用M2.2每episode第一帧真实值；train正7,611/17,280=44.05%、val2,155/5,760=37.41%（旧16.55%/16.32%），真实采集39.0s。</p>
+        <p><b>训练：</b>同LiftReadinessNet 23→64→SiLU→64→SiLU→1、5,761参数、BCEWithLogitsLoss、Adam lr1e-3/wd1e-4、batch256、40epochs×3seeds，只换labels/独立checkpoint目录；训练13.9s。val均值 acc99.66%、AUC.99997、TPR99.61%、TNR99.69%、precision99.48%、F1.9954。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>真实成功：</b><b>9/9</b>（旧M2.7 7/9）</div><div class="callout"><b>平均决策：</b><b>28.3</b>（旧42.0）</div><div class="callout"><b>平均最终真实抬高：</b><b>5.68cm</b>（旧4.85）</div><div class="callout"><b>全部成功例接触：</b><b>8对</b></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>readiness seed</th><th>场景seed</th><th>成功</th><th>决策数</th><th>最终真实抬高</th><th>接触</th></tr></thead><tbody>
+          <tr><td>0</td><td>0</td><td>是</td><td>23</td><td>5.08cm</td><td>8</td></tr><tr><td>0</td><td>1</td><td>是</td><td>29</td><td>5.18cm</td><td>8</td></tr><tr><td>0</td><td>2</td><td>是</td><td>27</td><td>5.23cm</td><td>8</td></tr>
+          <tr><td>1</td><td>0</td><td>是</td><td>26</td><td>5.47cm</td><td>8</td></tr><tr><td>1</td><td>1</td><td>是</td><td>29</td><td>5.18cm</td><td>8</td></tr><tr><td>1</td><td>2</td><td>是</td><td>33</td><td>6.61cm</td><td>8</td></tr>
+          <tr><td>2</td><td>0</td><td>是</td><td>21</td><td>6.60cm</td><td>8</td></tr><tr><td>2</td><td>1</td><td>是</td><td>29</td><td>5.18cm</td><td>8</td></tr><tr><td>2</td><td>2</td><td>是</td><td>38</td><td>6.58cm</td><td>8</td></tr>
+        </tbody></table></div>
+        <div class="callout"><b>实时项目工作真实控制台截图（不是仪表盘）：</b>本次M2.8整个过程在一个真实可见PowerShell控制台执行，本机 http://127.0.0.1:8765/ 约5fps实时抓这个控制台窗口。截图：<a href="../../reports/m2_8_agent_live_code_view.jpg">展示新代码</a>、<a href="../../reports/m2_8_agent_live_collect.jpg">真实标签采集中间进度</a>、<a href="../../reports/m2_8_agent_live_train.jpg">真实训练</a>、<a href="../../reports/m2_8_agent_live_closed_loop.jpg">真实9/9闭环输出</a>。仅回环，只抓本次控制台，不抓整屏/不上传。</div>
+        <figure style="margin:10px 0"><a href="../../reports/m2_8_agent_live_closed_loop.jpg"><img src="../../reports/m2_8_agent_live_closed_loop.jpg" alt="M2.8真实控制台9/9闭环输出" style="width:100%;border-radius:10px;border:1px solid #26364f"></a><figcaption>真实PowerShell控制台最后显示9行 success=True、平均值9/9、mean decisions=28.3、mean gain=5.68cm、wall=0.45s。</figcaption></figure>
+        <div class="callout warn"><b>边界：</b>9/9是“学习的lift就绪MLP+简单手写运动阶段门控/恢复”的从home窄试点，不是JEPA端到端自主规划，不是完整长期价值、不是RGB/真机；一个方块、3目标场景、4候选、无扰动泛化。旧M2.5纯JEPA0/9、M2.6手写门控2/9是独立对照；M2.7旧7/9保留。</div>
+        <div class="doc-links"><a href="../../reports/M2_8_绝对成功就绪价值报告.md">M2.8完整报告</a><a href="../../reports/M2_8_绝对成功就绪价值方案.md">预写方案</a><a href="../../reports/m2_8_absolute_readiness_dataset.json">新标签汇总</a><a href="../../reports/m2_8_absolute_readiness_results.json">训练结果</a><a href="../../reports/m2_8_absolute_readiness_closed_loop_results.json">9/9闭环结果</a><a href="../../reports/M2_7_真实桌面实时共享说明.md">实时屏幕说明</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -695,8 +723,8 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：M2.7 学习“lift能否稳抬”的MLP训练完成——验证99.79%，从home 7/9（部分成功）</h2><span class="badge">2027-01-01 · 真正新训练MLP 5,761参数 + 学习就绪/恢复门控</span></div>
-        <p class="intro">2027-01-01完成<strong>M2.7</strong>：新训练LiftReadinessNet二分类MLP（23→64→SiLU→64→SiLU→1，5761参数，BCEWithLogitsLoss，Adam lr1e-3/wd1e-4，batch256，40epochs×3seeds，CUDA15.1s）。标签来自真实MuJoCo：对23040个反事实下一状态各真的执行lift最多3次决策，以真成功判据得能否稳抬（train2860/17280=16.55%，val940/5760=16.32%）。验证均值acc99.79%、AUC1.0000、正类召回99.96%、负类TNR99.76%。把学习p接回从home（无时钟/无暖启动/无M2.4动作）：p≥0.5才lift，p低close或hover恢复，<strong>7/9真实成功</strong>（M2.6手写门控2/9）；平均决策42.0、平均最终真实抬高4.85cm。2次失败：lift到半空2.37cm且8接触时，因标签“相对当前再抬≥5cm”给p=0，被误当未就绪→hover松开→掉回→循环。<strong>高验证分≠控制会用对；标签/闭环目标不一致+半空OOD。7/9是部分成功，运动阶段仍手写，不是JEPA端到端自主规划。</strong></p>
+        <div class="panel-head"><h2 id="closing-title">最新状态：M2.8 修正绝对成功标签后，从home真实MuJoCo闭环9/9（窄试点）</h2><span class="badge">2027-01-01 · 真正新训练MLP 5,761参数 + 学习就绪/恢复门控</span></div>
+        <p class="intro">2027-01-01完成<strong>M2.8</strong>：M2.7旧标签“相对当前再抬5cm”会让半空状态误恢复；新标签改为最终cube高度相对场景初始home高度≥5cm、xy≤5cm、≥1接触=整局绝对成功。同23,040状态真实采集train正7611/17280=44.05%、val正2155/5760=37.41%；同LiftReadinessNet 5761参数MLP只换标签重训，val acc99.66%、AUC.99997、TPR99.61%、TNR99.69%。从home无时钟/无暖启动/无BC动作，学习lift就绪+简单手写运动阶段门控：<strong>9/9真实成功</strong>（旧M2.7 7/9），平均决策28.3、平均最终抬高5.68cm、全部8接触。仍是窄试点，不是JEPA端到端自主规划/通用抓取/真机。整个M2.8写代码/采标签/训练/闭环在一个真实PowerShell控制台执行，本机 http://127.0.0.1:8765/ 约5fps实时显示真实屏幕。</p>
         <div class="notyet">
           <div><b>已经可交付：</b>可复现代码（MLP结构/训练循环/逐轮日志/从home逐决策p）、真实结果JSON、报告、实况窗口截图、真实MuJoCo闭环GIF、模型实验室、M0→M2.7总览；本地ignored数据/标签/checkpoints保留。</div>
           <div><b>尚未完成：</b>M2.7学习就绪门控7/9仍2失败；ready标签参考点/半空OOD需修；运动门控手写，未实现JEPA端到端自主规划；像素路线仍未达标，无M3/M4/真机/ROS2。</div>
@@ -1060,8 +1088,11 @@ seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 
       c27.results.forEach((run) => {
         const cc = run.choice_counts, tr = document.createElement("tr");
         tr.innerHTML = `<td>${run.readiness_seed}</td><td>${run.target_seed}</td><td class="${run.success?"good":"warn"}">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${cc.hover} / ${cc.descend} / ${cc.close} / ${cc.lift}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td>`;
-        m27closedBody.appendChild(tr);
+      m27closedBody.appendChild(tr);
       });
+      const h28 = D.m28;
+      $("status-limit-title").textContent = "M2.8 把标签改成“整局绝对成功”：LiftReadinessNet验证99.66%，从home真实MuJoCo闭环9/9";
+      $("status-limit").textContent = `M2.8 修正M2.7标签参考点：同一23,040状态真MuJoCo执行lift，标签改为最终方块高度相对该场景初始home高度≥5cm、xy≤5cm、≥1接触 = 整局绝对成功（train正${h28.dataset.train.positives}/${h28.dataset.train.n}=${(h28.dataset.train.positive_rate*100).toFixed(2)}%、val正${h28.dataset.val.positives}/${h28.dataset.val.n}=${(h28.dataset.val.positive_rate*100).toFixed(2)}%）。同LiftReadinessNet 23→64→64→1、5,761参数、BCE、Adam、40epochs×3seeds只换标签重训：val均值acc${(h28.train.mean_val_accuracy*100).toFixed(2)}%、AUC${h28.train.mean_val_roc_auc.toFixed(5)}、TPR${(h28.train.mean_val_tpr_recall*100).toFixed(2)}%、TNR${(h28.train.mean_val_tnr_specificity*100).toFixed(2)}%。从home无时钟/无暖启动/无BC动作：${h28.closed_loop.successes}/${h28.closed_loop.num_runs}真实成功（M2.7旧7/9），平均决策${h28.closed_loop.mean_decisions.toFixed(1)}（旧42.0）、平均真实抬高${h28.closed_loop.mean_final_gain_cm.toFixed(2)}cm（旧4.85），全部8接触；旧失败seed0/t0、seed1/t0这次23/26决策都成功。仍是学习lift就绪+手写运动阶段门控，非JEPA端到端自主规划/真机。`;
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {
         const tr = document.createElement("tr");

@@ -1,0 +1,20 @@
+device=cuda | train=17280 positives=7611 | val=5760 positives=2155 | MLP 23->64->64->1 SiLU BCE | epochs=40 batch=256 seeds=[0, 1, 2]
+seed 0 epoch 01/40: train_loss=0.4646 val_loss=0.2555 val_acc=0.8953 auc=0.9731 recall=0.9564
+seed 0 epoch 10/40: train_loss=0.0212 val_loss=0.0276 val_acc=0.9872 auc=0.9999 recall=1.0000
+seed 0 epoch 20/40: train_loss=0.0112 val_loss=0.0143 val_acc=0.9979 auc=0.9999 recall=0.9968
+seed 0 epoch 30/40: train_loss=0.0101 val_loss=0.0100 val_acc=0.9979 auc=1.0000 recall=0.9977
+seed 0 epoch 40/40: train_loss=0.0080 val_loss=0.0132 val_acc=0.9957 auc=0.9999 recall=0.9921
+seed 0 final: acc=0.9957 balanced_acc=0.9949 auc=0.9999 TPR=0.9921 TNR=0.9978 precision=0.9963 f1=0.9942 confusion={'tp': 2138, 'tn': 3597, 'fp': 8, 'fn': 17} params=5761 train=3.78s
+seed 1 epoch 01/40: train_loss=0.4780 val_loss=0.2709 val_acc=0.8958 auc=0.9692 recall=0.9652
+seed 1 epoch 10/40: train_loss=0.0222 val_loss=0.0283 val_acc=0.9882 auc=0.9998 recall=0.9986
+seed 1 epoch 20/40: train_loss=0.0123 val_loss=0.0130 val_acc=0.9983 auc=1.0000 recall=0.9958
+seed 1 epoch 30/40: train_loss=0.0113 val_loss=0.0142 val_acc=0.9951 auc=1.0000 recall=0.9981
+seed 1 epoch 40/40: train_loss=0.0077 val_loss=0.0082 val_acc=0.9983 auc=1.0000 recall=0.9972
+seed 1 final: acc=0.9983 balanced_acc=0.9981 auc=1.0000 TPR=0.9972 TNR=0.9989 precision=0.9981 f1=0.9977 confusion={'tp': 2149, 'tn': 3601, 'fp': 4, 'fn': 6} params=5761 train=3.64s
+seed 2 epoch 01/40: train_loss=0.4910 val_loss=0.2808 val_acc=0.8972 auc=0.9680 recall=0.9615
+seed 2 epoch 10/40: train_loss=0.0216 val_loss=0.0292 val_acc=0.9863 auc=0.9997 recall=0.9968
+seed 2 epoch 20/40: train_loss=0.0125 val_loss=0.0131 val_acc=0.9969 auc=1.0000 recall=0.9972
+seed 2 epoch 30/40: train_loss=0.0109 val_loss=0.0162 val_acc=0.9925 auc=0.9999 recall=0.9963
+seed 2 epoch 40/40: train_loss=0.0088 val_loss=0.0102 val_acc=0.9958 auc=1.0000 recall=0.9991
+seed 2 final: acc=0.9958 balanced_acc=0.9965 auc=1.0000 TPR=0.9991 TNR=0.9939 precision=0.9899 f1=0.9945 confusion={'tp': 2153, 'tn': 3583, 'fp': 22, 'fn': 2} params=5761 train=3.91s
+wrote reports\m2_8_absolute_readiness_results.json | mean acc=0.9966 balanced=0.9965 auc=1.0000 TPR=0.9961 TNR=0.9969 | wall=13.9s
