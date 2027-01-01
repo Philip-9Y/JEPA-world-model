@@ -3,7 +3,7 @@
 一个从零起步、以仿真闭环为先的机械臂抓取项目：用 JEPA 式的潜空间预测，让机械臂在行动前先预测动作后果，再选择动作、执行、重新观测和重新规划。
 
 > **实时看训练 / 仿真：** 打开 <http://127.0.0.1:8767/>（左：真实训练日志实时更新；右：原生MuJoCo窗口实时物理回放 M2.12 beam MPC 从home抓取）；仅MuJoCo <http://127.0.0.1:8775/>。说明见 [实时训练与仿真可见工作流](reports/实时训练与仿真可见工作流.md)，当前右侧是已保存动作序列的真实物理回放，不是重新规划/新成绩。以后正式训练/仿真前先开实时页确认可见。
-> **当前状态（2027-01-01，M2.15双模式路由完成）：** 不再逼一个共享predictor两头讨好：**depth0一步用M2.5头**（保留一步泛化 rawMSE .000307/.000367/.000367=原1.0×），**depth≥1多步用M2.11头**（h2/3/5/8仍全大降），共享同冻结encoder/target；`plan_m2_12_beam_mpc.py --one-step-dir ...`。真MuJoCo **21/21**但**总536步**（heldout12/12总321/mean26.75，改3/321；seen9/9总215/mean23.889，改5/215），比M2.12全M2.11的486慢50步；只比M2.11 543少7。**结论：双模式能按模式保住两种预测能力，但把M2.5头放进beam首步会削弱规划收益；M2.12仍当前最好486。** 未重训/未覆盖旧权重；仍非单一共享头两全/CEM/RL/纯JEPA/真机。详见 [M2.15报告](reports/M2_15_双模式JEPA预测器报告.md)。
+> **当前状态（2027-01-01，M2.16完成，预写门槛未过）：** 冻结M2.5 encoder/target/predictor，新增零初始化`ResidualAdapter(21→64→64→16)`仅训练它；rollout首步base不变、后续`normalize(base+residual)`。真实M2.2轨迹、h2/3/5/8、20ep×3seed、240.5s。一步严格=原M2.5（ratio1.0×，不再退化）；多步h8 base .395/.450/.601→adapter .0357/.0330/.0280，远胜base；seed2全胜M2.11但seed0/1不及M2.11，故`all_adapter_beats_m2_11_horizons_gt1_all_seeds=False`，未过预写门槛、未做beam复验。仍是统一checkpoint内base+adapter，不是CEM/RL/纯JEPA/真机；**M2.12仍当前最好486**。详见 [M2.16报告](reports/M2_16_多步残差适配器报告.md)。
 
 GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 

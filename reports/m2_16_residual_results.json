@@ -1,0 +1,265 @@
+{
+  "stage": "M2.16a",
+  "protocol": "reports/M2_16_多步残差适配器方案.md",
+  "scope": "frozen M2.5 state JEPA encoder/target/predictor + new trainable residual adapter for future multi-step rollouts; one-step prediction uses base exactly; NOT CEM/RL/real robot",
+  "base": "M2.5 predictor frozen; first step in rollout uses base, later steps normalize(base+residual)",
+  "adapter": "21->64->64->16 zero-init last layer; params=6608",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 20,
+  "one_step_ratio_all_seeds": 1.0,
+  "one_step_threshold_passed": true,
+  "all_adapter_beats_m2_11_horizons_gt1_all_seeds": false,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "train_seconds": 58.919354500001646,
+      "one_step_base_rawMSE": 0.0003070966631639749,
+      "one_step_ratio": 1.0,
+      "rollout_base": {
+        "1": {
+          "mean_nmse": 0.11498632543205328,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.18016705738025418,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.25301642859895684,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.29640634149769157,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.39503701615528797,
+          "windows": 1328
+        }
+      },
+      "rollout_m2_11": {
+        "1": {
+          "mean_nmse": 0.008028753715906431,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.011502429683072008,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.01473710353322779,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.021648299053066335,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.030270836289947697,
+          "windows": 1328
+        }
+      },
+      "rollout_adapter": {
+        "1": {
+          "mean_nmse": 0.11498632543205328,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.01584310527578872,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.02042644858649758,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.02647355759745551,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.03571447268585685,
+          "windows": 1328
+        }
+      },
+      "adapter_beats_m2_11": {
+        "2": false,
+        "3": false,
+        "5": false,
+        "8": false
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_16_residual_adapter_seed0.pt",
+      "checkpoint_sha256": "96b5b4c2108afcf8831361adae30d7149a9b3664e6299b6f7d7016fcb628a058",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "train_seconds": 58.823771499999566,
+      "one_step_base_rawMSE": 0.0003668897843454033,
+      "one_step_ratio": 1.0,
+      "rollout_base": {
+        "1": {
+          "mean_nmse": 0.18517083785370939,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.18171657634732408,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.256339483796265,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.3682798603390544,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.4496044221998463,
+          "windows": 1328
+        }
+      },
+      "rollout_m2_11": {
+        "1": {
+          "mean_nmse": 0.009807464997740883,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.010089885299871487,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.01160462599989387,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.013735023417412713,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.015798237402101133,
+          "windows": 1328
+        }
+      },
+      "rollout_adapter": {
+        "1": {
+          "mean_nmse": 0.18517083785370939,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.017690371358941283,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.01878538268295994,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.02448488253767844,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.03299251343305952,
+          "windows": 1328
+        }
+      },
+      "adapter_beats_m2_11": {
+        "2": false,
+        "3": false,
+        "5": false,
+        "8": false
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_16_residual_adapter_seed1.pt",
+      "checkpoint_sha256": "53cf7332ad2cb605cf4e8913a7af3fd00c62834763da38dda05152eb37b6f3ff",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "train_seconds": 60.22926999999618,
+      "one_step_base_rawMSE": 0.00036707191611640155,
+      "one_step_ratio": 1.0,
+      "rollout_base": {
+        "1": {
+          "mean_nmse": 0.21508780695860172,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.33778123168254814,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.4141248352040996,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.5407240855932942,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.600997823753383,
+          "windows": 1328
+        }
+      },
+      "rollout_m2_11": {
+        "1": {
+          "mean_nmse": 0.014942791128901768,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.017699554702119896,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.022984467161171033,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.036085562400542184,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.058985632607844486,
+          "windows": 1328
+        }
+      },
+      "rollout_adapter": {
+        "1": {
+          "mean_nmse": 0.21508780695860172,
+          "windows": 1440
+        },
+        "2": {
+          "mean_nmse": 0.014408454759667916,
+          "windows": 1424
+        },
+        "3": {
+          "mean_nmse": 0.01582637616048611,
+          "windows": 1408
+        },
+        "5": {
+          "mean_nmse": 0.021027286951848086,
+          "windows": 1376
+        },
+        "8": {
+          "mean_nmse": 0.02795843085947258,
+          "windows": 1328
+        }
+      },
+      "adapter_beats_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_16_residual_adapter_seed2.pt",
+      "checkpoint_sha256": "bfa44cf994be88bdef367e2ba673dd9945f92a9632011096ad56c4fb24213a43",
+      "adapter_params": 6608
+    }
+  ],
+  "wall_seconds_total": 240.45588089999364
+}
