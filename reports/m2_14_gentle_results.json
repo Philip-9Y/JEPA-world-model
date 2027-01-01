@@ -1,0 +1,407 @@
+{
+  "stage": "M2.13a",
+  "protocol": "reports/M2_13_多步保留一步泛化方案.md",
+  "scope": "fine-tune ONLY action-conditioned state-JEPA predictor on real multi-step teacher trajectory rollouts + counterfactual one-step replay; online/target encoders frozen from M2.5; new checkpoints separate; NOT new encoder/world model from scratch or CEM/MPC/RL",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 10,
+  "batch_size": 128,
+  "lr": 1e-05,
+  "traj_weight": 0.15,
+  "anchor_weight": 5.0,
+  "anchor": "original M2.5 predictor on one-step counterfactual train batch, stop-grad; optional distillation anchor",
+  "predictor_params": 4880,
+  "encoders_frozen": true,
+  "train_windows_per_seed": 16608,
+  "val_episodes": 16,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 10,
+      "batch": 128,
+      "lr": 1e-05,
+      "traj_weight": 0.15,
+      "anchor_weight": 5.0,
+      "train_seconds": 22.196697200000926,
+      "one_step_val": {
+        "original_m2_5_nmse": 0.004913546610623598,
+        "finetuned_m2_11_nmse": 0.00761593459174037,
+        "persistence_nmse": 1.4300206899642944,
+        "raw_mse_original": 0.0003070966631639749,
+        "raw_mse_finetuned": 0.0004759959119837731,
+        "ratio_to_original": 1.5499872485739583
+      },
+      "rollout": {
+        "original_m2_5": {
+          "1": {
+            "mean_nmse": 0.11498632543205328,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.18016705738025418,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.25301642859895684,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.29640634149769157,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.39503701615528797,
+            "windows": 1328
+          }
+        },
+        "finetuned_m2_11": {
+          "1": {
+            "mean_nmse": 0.06017492491248251,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.06699092195899385,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.08350478329335105,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.10006547490428243,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.128534855964183,
+            "windows": 1328
+          }
+        }
+      },
+      "improved_horizons_gt1": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "train_windows": 16608,
+      "state_train_episodes": 48,
+      "val_episodes": 16,
+      "history": [
+        {
+          "epoch": 1,
+          "one_step_loss": 0.0034115150064120397,
+          "multistep_loss": 0.10906419668060083
+        },
+        {
+          "epoch": 2,
+          "one_step_loss": 0.005553294849746367,
+          "multistep_loss": 0.10700765343812796
+        },
+        {
+          "epoch": 3,
+          "one_step_loss": 0.004377260074868579,
+          "multistep_loss": 0.09932814309230217
+        },
+        {
+          "epoch": 4,
+          "one_step_loss": 0.004390658406705102,
+          "multistep_loss": 0.09310261721794422
+        },
+        {
+          "epoch": 5,
+          "one_step_loss": 0.00439486959058901,
+          "multistep_loss": 0.08812871297391561
+        },
+        {
+          "epoch": 6,
+          "one_step_loss": 0.00438469835995313,
+          "multistep_loss": 0.0841842115498506
+        },
+        {
+          "epoch": 7,
+          "one_step_loss": 0.0043889365932794615,
+          "multistep_loss": 0.08091818425231255
+        },
+        {
+          "epoch": 8,
+          "one_step_loss": 0.004376306592295056,
+          "multistep_loss": 0.07782647612576302
+        },
+        {
+          "epoch": 9,
+          "one_step_loss": 0.004357134509037304,
+          "multistep_loss": 0.07501128579561527
+        },
+        {
+          "epoch": 10,
+          "one_step_loss": 0.00439135348150397,
+          "multistep_loss": 0.07279283120655096
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_14_gentle_jepa/m2_5_counterfactual_state_jepa_seed0.pt",
+      "checkpoint_sha256": "cb7a82a8406a7c6b731ec714fec524bd3aa926e26a344f44ec3c350acd905eaa",
+      "predictor_params": 4880
+    },
+    {
+      "seed": 1,
+      "epochs": 10,
+      "batch": 128,
+      "lr": 1e-05,
+      "traj_weight": 0.15,
+      "anchor_weight": 5.0,
+      "train_seconds": 22.34589760000017,
+      "one_step_val": {
+        "original_m2_5_nmse": 0.005870236549526453,
+        "finetuned_m2_11_nmse": 0.007197699975222349,
+        "persistence_nmse": 1.368070125579834,
+        "raw_mse_original": 0.0003668897843454033,
+        "raw_mse_finetuned": 0.0004498562484513968,
+        "ratio_to_original": 1.2261345713237026
+      },
+      "rollout": {
+        "original_m2_5": {
+          "1": {
+            "mean_nmse": 0.18517083785370939,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.18171657634732408,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.256339483796265,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.3682798603390544,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.4496044221998463,
+            "windows": 1328
+          }
+        },
+        "finetuned_m2_11": {
+          "1": {
+            "mean_nmse": 0.10708734705745479,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.07918781545721983,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.1010082476702585,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.11649726701893257,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.1660887852933711,
+            "windows": 1328
+          }
+        }
+      },
+      "improved_horizons_gt1": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "train_windows": 16608,
+      "state_train_episodes": 48,
+      "val_episodes": 16,
+      "history": [
+        {
+          "epoch": 1,
+          "one_step_loss": 0.004089003524688237,
+          "multistep_loss": 0.13516111706311887
+        },
+        {
+          "epoch": 2,
+          "one_step_loss": 0.005644371082513209,
+          "multistep_loss": 0.12177683453147228
+        },
+        {
+          "epoch": 3,
+          "one_step_loss": 0.005181413897148827,
+          "multistep_loss": 0.11286857056503112
+        },
+        {
+          "epoch": 4,
+          "one_step_loss": 0.005107990774216459,
+          "multistep_loss": 0.10638276619406847
+        },
+        {
+          "epoch": 5,
+          "one_step_loss": 0.005054772167247446,
+          "multistep_loss": 0.10118411297981555
+        },
+        {
+          "epoch": 6,
+          "one_step_loss": 0.005005206851124325,
+          "multistep_loss": 0.09682626850329913
+        },
+        {
+          "epoch": 7,
+          "one_step_loss": 0.0049758077571716375,
+          "multistep_loss": 0.0932290934312802
+        },
+        {
+          "epoch": 8,
+          "one_step_loss": 0.004944098401157295,
+          "multistep_loss": 0.08994215973294699
+        },
+        {
+          "epoch": 9,
+          "one_step_loss": 0.004925700678380535,
+          "multistep_loss": 0.08716621857423049
+        },
+        {
+          "epoch": 10,
+          "one_step_loss": 0.004910639884388622,
+          "multistep_loss": 0.08451694751588198
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_14_gentle_jepa/m2_5_counterfactual_state_jepa_seed1.pt",
+      "checkpoint_sha256": "c099121da2dcfd8bc04ca485763017ddd5ad639fcb02bb4513d5b882e1a00bc1",
+      "predictor_params": 4880
+    },
+    {
+      "seed": 2,
+      "epochs": 10,
+      "batch": 128,
+      "lr": 1e-05,
+      "traj_weight": 0.15,
+      "anchor_weight": 5.0,
+      "train_seconds": 22.310334099998727,
+      "one_step_val": {
+        "original_m2_5_nmse": 0.005873150657862425,
+        "finetuned_m2_11_nmse": 0.008689133450388908,
+        "persistence_nmse": 1.3106532096862793,
+        "raw_mse_original": 0.00036707191611640155,
+        "raw_mse_finetuned": 0.0005430708406493068,
+        "ratio_to_original": 1.4794671474597214
+      },
+      "rollout": {
+        "original_m2_5": {
+          "1": {
+            "mean_nmse": 0.21508780695860172,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.33778123168254814,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.4141248352040996,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.5407240855932942,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.600997823753383,
+            "windows": 1328
+          }
+        },
+        "finetuned_m2_11": {
+          "1": {
+            "mean_nmse": 0.14524725806679473,
+            "windows": 1440
+          },
+          "2": {
+            "mean_nmse": 0.17109527328742272,
+            "windows": 1424
+          },
+          "3": {
+            "mean_nmse": 0.15917901687531744,
+            "windows": 1408
+          },
+          "5": {
+            "mean_nmse": 0.1804234218158621,
+            "windows": 1376
+          },
+          "8": {
+            "mean_nmse": 0.22896343604216202,
+            "windows": 1328
+          }
+        }
+      },
+      "improved_horizons_gt1": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "train_windows": 16608,
+      "state_train_episodes": 48,
+      "val_episodes": 16,
+      "history": [
+        {
+          "epoch": 1,
+          "one_step_loss": 0.004121041192454012,
+          "multistep_loss": 0.22959738969802856
+        },
+        {
+          "epoch": 2,
+          "one_step_loss": 0.008641564540619798,
+          "multistep_loss": 0.21690461692901758
+        },
+        {
+          "epoch": 3,
+          "one_step_loss": 0.006015667842481942,
+          "multistep_loss": 0.1981217708152074
+        },
+        {
+          "epoch": 4,
+          "one_step_loss": 0.0058739627711474895,
+          "multistep_loss": 0.18191782688865296
+        },
+        {
+          "epoch": 5,
+          "one_step_loss": 0.005808713188504472,
+          "multistep_loss": 0.16858688610104414
+        },
+        {
+          "epoch": 6,
+          "one_step_loss": 0.005718520280959851,
+          "multistep_loss": 0.15837806979051003
+        },
+        {
+          "epoch": 7,
+          "one_step_loss": 0.005666518775636659,
+          "multistep_loss": 0.14956554300509967
+        },
+        {
+          "epoch": 8,
+          "one_step_loss": 0.005618371240630308,
+          "multistep_loss": 0.14212535012226837
+        },
+        {
+          "epoch": 9,
+          "one_step_loss": 0.005574056050082778,
+          "multistep_loss": 0.13586022017093805
+        },
+        {
+          "epoch": 10,
+          "one_step_loss": 0.0055101220016641654,
+          "multistep_loss": 0.12987110454302567
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_14_gentle_jepa/m2_5_counterfactual_state_jepa_seed2.pt",
+      "checkpoint_sha256": "f0ea40c6fa1c332d20099b2f263d025fb8db62b180dc53ab3ec7a21bb13d4583",
+      "predictor_params": 4880
+    }
+  ],
+  "all_horizons_gt1_improved_all_seeds": true,
+  "one_step_not_degraded_gt_1p5x_all_seeds": false,
+  "all_one_step_better_than_persistence": true,
+  "wall_seconds_total": 97.90218679999816
+}
