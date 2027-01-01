@@ -24,3 +24,10 @@ Thumbs.db
 # Static preview build artifact (rebuilt locally/CI; not source)
 _site_preview/
 _site/
+
+# Runtime screen-share artifacts / per-round live demo outputs
+reports/m2_7_agent_live_screen_latest.jpg
+reports/_agent_live_plan.json
+logs/agent_live_console.pid
+logs/stop_agent_live.txt
+experiments/m2_sim/runs/live_console_demo/
