@@ -1,0 +1,20 @@
+device=cuda | train=17280 positives=2860 | val=5760 positives=940 | MLP 23->64->64->1 SiLU BCE | epochs=40 batch=256 seeds=[0, 1, 2]
+seed 0 epoch 01/40: train_loss=0.3990 val_loss=0.1549 val_acc=0.9604 auc=0.9890 recall=0.8489
+seed 0 epoch 10/40: train_loss=0.0106 val_loss=0.0120 val_acc=0.9960 auc=0.9999 recall=1.0000
+seed 0 epoch 20/40: train_loss=0.0065 val_loss=0.0126 val_acc=0.9941 auc=1.0000 recall=1.0000
+seed 0 epoch 30/40: train_loss=0.0057 val_loss=0.0079 val_acc=0.9962 auc=1.0000 recall=1.0000
+seed 0 epoch 40/40: train_loss=0.0061 val_loss=0.0085 val_acc=0.9965 auc=0.9999 recall=1.0000
+seed 0 final: acc=0.9965 balanced_acc=0.9979 auc=0.9999 TPR=1.0000 TNR=0.9959 precision=0.9792 f1=0.9895 confusion={'tp': 940, 'tn': 4800, 'fp': 20, 'fn': 0} params=5761 train=4.12s
+seed 1 epoch 01/40: train_loss=0.4305 val_loss=0.1706 val_acc=0.9635 auc=0.9892 recall=0.8766
+seed 1 epoch 10/40: train_loss=0.0103 val_loss=0.0161 val_acc=0.9922 auc=0.9999 recall=1.0000
+seed 1 epoch 20/40: train_loss=0.0066 val_loss=0.0088 val_acc=0.9969 auc=1.0000 recall=1.0000
+seed 1 epoch 30/40: train_loss=0.0057 val_loss=0.0103 val_acc=0.9981 auc=1.0000 recall=0.9883
+seed 1 epoch 40/40: train_loss=0.0051 val_loss=0.0075 val_acc=0.9993 auc=1.0000 recall=0.9989
+seed 1 final: acc=0.9993 balanced_acc=0.9992 auc=1.0000 TPR=0.9989 TNR=0.9994 precision=0.9968 f1=0.9979 confusion={'tp': 939, 'tn': 4817, 'fp': 3, 'fn': 1} params=5761 train=3.58s
+seed 2 epoch 01/40: train_loss=0.4129 val_loss=0.1667 val_acc=0.9708 auc=0.9911 recall=0.9213
+seed 2 epoch 10/40: train_loss=0.0094 val_loss=0.0130 val_acc=0.9953 auc=0.9998 recall=0.9957
+seed 2 epoch 20/40: train_loss=0.0072 val_loss=0.0136 val_acc=0.9915 auc=0.9999 recall=0.9521
+seed 2 epoch 30/40: train_loss=0.0058 val_loss=0.0084 val_acc=0.9958 auc=1.0000 recall=1.0000
+seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 recall=1.0000
+seed 2 final: acc=0.9979 balanced_acc=0.9988 auc=1.0000 TPR=1.0000 TNR=0.9975 precision=0.9874 f1=0.9937 confusion={'tp': 940, 'tn': 4808, 'fp': 12, 'fn': 0} params=5761 train=3.92s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_7_readiness_results.json | mean acc=0.9979 balanced=0.9986 auc=1.0000 TPR=0.9996 TNR=0.9976 | wall=15.1s

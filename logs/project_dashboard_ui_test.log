@@ -1,8 +1,7 @@
-PASS | status says M2.6 gated JEPA 0/9->2/9 partial; hand gates not learned value | M2.6 安全门控JEPA从home规划：纯JEPA 0/9→手写门控2/9；门控太粗、合爪后无恢复，仍未解决自主规划
-PASS | timeline20 last M2.6 | M0 → M1.1 → M1.2 → M1.3 → M1.4 → M1.5 → M2.0 → M2.1 → M2.2 → M2.2c → M2.2d → M2.2e → M2.2f → M2.2g → M2.2h → M2.2i → M2.3 → M2.4 → M2.5 → M2.6
-PASS | cards2/9,74.3,1.06 | 2/9/74.3/1.06
-PASS | 9-row gate table: two successes at seed1 target1/2 with22/17 decisions and5.10/5.41 | ["1","1","成功","22","5 / 9 / 6 / 2","5.10","4"]
-PASS | closing updated M2.6 partial and boundary | 最新状态：M2.6 安全门控JEPA从home——纯0/9提高到2/9，仍是部分改善
-PASS | links report/protocol/result/old M2.5; evidence21 rows with M2.6 | hrefs=169 evidenceRows=21
-PASS | embedded m26 real:2/9, mean_decisions74.3, mean_gain1.06, success trace22/17
-SUMMARY: 7/7 M2.6-dashboard checks passed
+PASS | status M2.7 99.79% 7/9, 5,761 params,15.1s,validation-high not equal control-correct | M2.7 学习“现在lift能否稳抬”的LiftReadinessNet：验证99.79%，从home学习就绪门控7/9（部分成功，2次失败）
+PASS | timeline21 ending M2.7 | M2.5 → M2.6 → M2.7
+PASS | mean metrics acc99.79 AUC1.0000 TPR99.96 TNR99.76; train3 rows | 99.79% | 1.0000 | 99.96% | 99.76%
+PASS | closed-loop7/9,42.0,4.85; two exact failures | 7/9/42.0/4.85
+PASS | real code + training log shown; links/evidence22 | pre=2 rows=22
+PASS | embedded real data5761/3seeds/7of9/pos2860+940; closing partial
+SUMMARY: 6/6 M2.7-dashboard checks passed

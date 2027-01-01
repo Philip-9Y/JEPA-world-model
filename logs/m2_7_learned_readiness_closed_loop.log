@@ -1,0 +1,11 @@
+M2.7 learned readiness controller from home | no clock/no warm-start/no BC policy | p>=0.5 decides lift, low p recovers
+readiness_seed=0 target_seed=0: success=False decisions=90 gain=2.28cm contacts=8 counts={'hover': 24, 'descend': 28, 'close': 15, 'lift': 23} reason=max_decisions
+readiness_seed=0 target_seed=1: success=True decisions=23 gain=5.11cm contacts=8 counts={'hover': 11, 'descend': 5, 'close': 4, 'lift': 3} reason=actual_success
+readiness_seed=0 target_seed=2: success=True decisions=25 gain=5.08cm contacts=8 counts={'hover': 11, 'descend': 6, 'close': 5, 'lift': 3} reason=actual_success
+readiness_seed=1 target_seed=0: success=False decisions=90 gain=5.66cm contacts=0 counts={'hover': 23, 'descend': 27, 'close': 16, 'lift': 24} reason=max_decisions
+readiness_seed=1 target_seed=1: success=True decisions=23 gain=5.11cm contacts=8 counts={'hover': 11, 'descend': 5, 'close': 4, 'lift': 3} reason=actual_success
+readiness_seed=1 target_seed=2: success=True decisions=25 gain=5.08cm contacts=8 counts={'hover': 11, 'descend': 6, 'close': 5, 'lift': 3} reason=actual_success
+readiness_seed=2 target_seed=0: success=True decisions=32 gain=5.04cm contacts=8 counts={'hover': 13, 'descend': 8, 'close': 7, 'lift': 4} reason=actual_success
+readiness_seed=2 target_seed=1: success=True decisions=23 gain=5.11cm contacts=8 counts={'hover': 11, 'descend': 5, 'close': 4, 'lift': 3} reason=actual_success
+readiness_seed=2 target_seed=2: success=True decisions=47 gain=5.21cm contacts=8 counts={'hover': 15, 'descend': 13, 'close': 9, 'lift': 10} reason=actual_success
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_7_learned_readiness_closed_loop_results.json | 7/9 success | mean decisions=42.0 | mean gain=4.85cm | wall=0.60s

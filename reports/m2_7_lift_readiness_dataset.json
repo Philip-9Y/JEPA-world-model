@@ -1,0 +1,31 @@
+{
+  "stage": "M2.7a",
+  "protocol": "reports/M2_7_学习可抬起价值就绪模型方案.md",
+  "dataset": "experiments/m2_sim/data/m2_7_lift_readiness_labels.npz",
+  "dataset_bytes": 48509,
+  "dataset_sha256": "314bb711864a57e310a594c676d19b309079ae5b85a922f3640057f233f6834b",
+  "inputs": "M2.5 counterfactual next_states (23,040 x 23 qpos+qvel), train/val inherited by source seeds",
+  "label": "1 iff real MuJoCo executing lift candidate from this state reaches gain>=5cm, xy<=5cm, >=1 finger-cube contact within at most 3 lift decisions (75 physics steps); else 0",
+  "n_total": 23040,
+  "train": {
+    "n": 17280,
+    "positives": 2860,
+    "positive_rate": 0.16550925925925927,
+    "mean_max_lift_cm": 1.657644510269165,
+    "max_lift_cm": 6.630190372467041
+  },
+  "val": {
+    "n": 5760,
+    "positives": 940,
+    "positive_rate": 0.16319444444444445,
+    "mean_max_lift_cm": 1.6033848524093628,
+    "max_lift_cm": 6.630190372467041
+  },
+  "positive_by_used_lift_decisions": {
+    "1": 0,
+    "2": 2596,
+    "3": 1204
+  },
+  "wall_seconds": 53.60264719999759,
+  "note": "Real simulator outcome labels, no human labels; short-horizon lift-readiness, not general value."
+}

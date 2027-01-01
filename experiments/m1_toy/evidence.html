@@ -47,7 +47,7 @@
     <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
     <a href="../../README.md">README</a>
   </nav>
-  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.6（20步，最新为安全门控JEPA从home 2/9部分改善）</strong> · 所有数字来自真实运行/报告JSON</div>
+  <div class="small">更新：2026-12-27 · 页面对应项目总览 <strong>M0→M2.7（21步，最新为LiftReadinessNet MLP训练完成、从home7/9部分成功）</strong> · 所有数字来自真实运行/报告JSON</div>
   <h1>实况台账：<span>每一步真的跑了什么</span></h1>
   <p class="lede">这张表区分三件事：①<strong>真实物理仿真</strong>有没有新跑、并有没有可看的真实画面；②<strong>模型/数据实际运行</strong>（训练、评估、探针）用了什么；③<strong>网站是否已更新</strong>。避免把“训练/评估”误当成新仿真，也不把没有新物理画面的步骤伪装成动画。</p>
 
@@ -132,6 +132,7 @@
           <tr><td class="step">M2.4</td><td><span class="badge sim">训练窗口真实回放 + 真实MuJoCo闭环新画面</span></td><td>①--live-window训练时看真实MuJoCo数据回放+epoch/loss；②训练ClockedSkillPolicy（状态23+时钟）200ep×3seed，从home无暖启动每25步选技能</td><td>训练val_acc99.95%；<strong>从home真闭环9/9成功</strong>：平均60.11决策、抬高6.27cm、8接触、xy≈0、暖启动0；跑满90决策9/9最终10.57cm。行为克隆+时钟，非JEPA/像素</td><td><a href="../../reports/training_live_window_screenshot.png">训练窗口截图</a>·<a href="../../reports/m2_4_skill_policy_from_home_seed0.gif">从home GIF</a>·<a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">报告</a>·<a href="index.html#m24">总览</a></td></tr>
           <tr><td class="step">M2.5</td><td><span class="badge sim">真实MuJoCo反事实分支</span><span class="badge no-sim">训练世界模型</span></td><td>64轨迹×90状态×4候选动作真的执行25步=23,040条分支；重训状态JEPA hidden128 3seeds×80ep</td><td><strong>验证动作NMSE.000347 &lt;&lt; persistence.085548/ignore.099142</strong>；但正式简单JEPA从home规划0/9、全部90决策、最终抬高-0.12cm/接触0；预测准≠会规划，尚未实现JEPA从home自主规划</td><td><a href="../../reports/M2_5_反击事实状态世界模型报告.md">报告</a>·<a href="../../reports/m2_5_jepa_greedy_from_home_results.json">0/9结果JSON</a>·<a href="index.html#m25">总览</a></td></tr>
           <tr><td class="step">M2.6</td><td><span class="badge sim">真实MuJoCo新闭环</span><span class="badge no-sim">手写门控+JEPA评分</span></td><td>M2.5纯一步JEPA0/9→加手写安全门控（无时钟/无暖启动/无BC）后，在允许候选里用状态JEPA按预测方块z选并真执行；3模型×3场景</td><td><strong>2/9真实成功</strong>（22/17决策、5.10/5.41cm、4/8接触）；7失败多因门控过早判low/合爪后掉块仍只许lift无恢复；手写门控非学习价值，未解决自主规划</td><td><a href="../../reports/M2_6_安全门控JEPA规划报告.md">报告</a>·<a href="../../reports/m2_6_gated_jepa_results.json">结果JSON</a>·<a href="index.html#m26">总览</a></td></tr>
+          <tr><td class="step">M2.7</td><td><span class="badge no-sim">真实MuJoCo标签+新MLP训练</span><span class="badge no-sim">从home新闭环</span></td><td>23,040个真实状态各执行lift最多3决策生成稳抬标签；训练LiftReadinessNet MLP 23→64→64→1（5,761参数，3seeds×40epochs）</td><td><strong>val acc99.79%/AUC1.0000/正类召回99.96%</strong>；学习就绪门控从home<strong>7/9真实成功</strong>（M2.6手写门控2/9）；2失败因标签按相对当前高度定义，半空误恢复；运动门控仍手写</td><td><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">报告</a>·<a href="../../reports/m2_7_readiness_results.json">训练结果</a>·<a href="../../reports/m2_7_learned_readiness_closed_loop_results.json">7/9闭环</a>·<a href="index.html#m27">总览</a></td></tr>
         </tbody>
       </table>
     </div>

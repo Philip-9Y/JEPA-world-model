@@ -59,6 +59,9 @@ def main() -> int:
     m25_train = _read("m2_5_counterfactual_state_results.json")
     m25_greedy = _read("m2_5_jepa_greedy_from_home_results.json")
     m26_gated = _read("m2_6_gated_jepa_results.json")
+    m27_readiness_data = _read("m2_7_lift_readiness_dataset.json")
+    m27_readiness_train = _read("m2_7_readiness_results.json")
+    m27_readiness_closed = _read("m2_7_learned_readiness_closed_loop_results.json")
     payload = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "m0": {
@@ -135,6 +138,7 @@ def main() -> int:
         "m24": {"train": m24_train, "closed_loop": m24_closed, "full_horizon": m24_full, "replay": m24_replay},
         "m25": {"dataset": m25_data, "train": m25_train, "greedy": m25_greedy},
         "m26": {"gated": m26_gated},
+        "m27": {"dataset": m27_readiness_data, "train": m27_readiness_train, "closed_loop": m27_readiness_closed},
     }
     DATA_JS.write_text(
         "window.PROJECT_DASHBOARD_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -155,6 +159,7 @@ def main() -> int:
     print(f"M2.4 live window training + clocked BC policy: mean val_acc={payload['m24']['train']['mean_val_accuracy']*100:.2f}% | from-home success={payload['m24']['closed_loop']['successes']}/{payload['m24']['closed_loop']['num_runs']} gain={payload['m24']['closed_loop']['mean_final_gain_cm']:.2f}cm decisions={payload['m24']['closed_loop']['mean_decisions']:.1f} | full {payload['m24']['full_horizon']['successes']}/{payload['m24']['full_horizon']['num_runs']}")
     print(f"M2.5 counterfactual state world model: branches={payload['m25']['dataset']['total_transitions']} actionNMSE={payload['m25']['train']['mean_action_nmse']:.6f} vs persistence={payload['m25']['train']['mean_persistence_target_nmse']:.6f}; simple greedy from-home={payload['m25']['greedy']['successes']}/{payload['m25']['greedy']['num_runs']}")
     print(f"M2.6 safety-gated JEPA from-home planner: {payload['m26']['gated']['successes']}/{payload['m26']['gated']['num_runs']} success; mean decisions={payload['m26']['gated']['mean_decisions']:.1f}; mean gain={payload['m26']['gated']['mean_final_gain_cm']:.2f}cm")
+    print(f"M2.7 LiftReadinessNet MLP: train_pos={payload['m27']['dataset']['train']['positives']}/{payload['m27']['dataset']['train']['n']} val_acc={payload['m27']['train']['mean_val_accuracy']*100:.2f}% AUC={payload['m27']['train']['mean_val_roc_auc']:.4f}; from-home learned gate={payload['m27']['closed_loop']['successes']}/{payload['m27']['closed_loop']['num_runs']} decisions={payload['m27']['closed_loop']['mean_decisions']:.1f} gain={payload['m27']['closed_loop']['mean_final_gain_cm']:.2f}cm")
     return 0
 
 

@@ -93,7 +93,7 @@
   <a href="evidence.html">实况台账：真实仿真/训练区分 →</a>
   <a href="viewer.html">M1.1 世界查看器 →</a>
   <a href="model_lab.html">M1.2 模型实验室 →</a>
-  <a href="#m26">↓ 最新 M2.6 安全门控JEPA（2/9，仍非通用）</a>
+  <a href="#m27">↓ 最新 M2.7 学习“现在能不能稳抬”MLP（7/9）</a>
   <a href="https://philip-9y.github.io/JEPA-world-model/" target="_blank" rel="noopener">公网实时版 ↗</a>
   <a class="doc" href="https://github.com/Philip-9Y/JEPA-world-model" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -101,26 +101,26 @@
     <header class="hero">
       <div class="eyebrow"><span class="pulse"></span> JEPA-Grasp · 项目进度总览</div>
       <h1>每一步走完，<span>都在这里留下证据。</span></h1>
-      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.6 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
+      <p class="lede">一个从零开始的机械臂 JEPA 世界模型项目：先用可复现的小世界验证动作条件潜空间预测，再逐步走向仿真抓取与真机。这个页面把 M0→M2.7 每一步的结果、限制、模型文件和下一步集中展示；具体交互预测在 <a href="model_lab.html">模型实验室</a>。</p>
       <div class="hero-meta">数据生成时间：<span id="generated-at">—</span> · 离线页面，读取报告 JSON 自动生成</div>
     </header>
 
     <section class="status-grid" aria-label="当前状态">
       <article class="status-card">
         <div class="kicker">当前正式状态 · 2026-12-26</div>
-        <h2>M1 PASS · M2.6 安全门控JEPA规划</h2>
+        <h2>M1 PASS · M2.7 学习就绪价值模型 LiftReadinessNet</h2>
         <p id="status-pass">正在读取评估结果…</p>
       </article>
       <article class="status-card warn">
         <div class="kicker">必须同时记住的限制</div>
-        <h2 id="status-limit-title">M2.6 安全门控JEPA从home规划：纯0/9→门控2/9；手写门控仍太粗、合爪后无恢复</h2>
+        <h2 id="status-limit-title">M2.7 学习“现在lift能否稳抬”的LiftReadinessNet：验证99.79%，从home学习就绪门控7/9（部分成功，2次失败）</h2>
         <p id="status-limit">正在读取多步结果…</p>
       </article>
     </section>
 
     <main>
       <section class="panel" aria-labelledby="steps-title">
-        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.6</h2><span class="badge">20个里程碑 · 安全门控从home2/9（部分改善）</span></div>
+        <div class="panel-head"><h2 id="steps-title">已完成步骤：M0 → M2.7</h2><span class="badge">21个里程碑 · LiftReadinessNet MLP训练+学习门控从home7/9</span></div>
         <p class="intro">步骤是不可跳过的：先确认 GPU 环境，再建数据，接着训练小模型，再做正式基线与多步诊断。下面的数字都来自真实运行与报告。</p>
         <div class="timeline">
           <article class="step">
@@ -321,6 +321,16 @@
               <div class="step-links"><a href="#m26">看M2.6门控规则/9次结果/失败解释 ↓</a><a href="../../reports/M2_6_安全门控JEPA规划报告.md">M2.6报告</a><a href="../../reports/M2_6_安全门控JEPA规划协议.md">预写协议</a></div>
             </div>
             <span class="pill explore">部分改善 · 2/9</span>
+          </article>
+
+          <article class="step">
+            <div class="step-tag"><strong>M2.7</strong><small>学习“现在lift能否稳抬”的MLP</small></div>
+            <div>
+              <h3>从23,040个真实状态采lift结果标签，训练小MLP判断“可稳抬/不能”：验证99.79%，学习就绪门控从home 7/9</h3>
+              <p><b>真正新训练的模型（不是复用M2.4旧策略）。</b> 对23,040个反事实下一状态各真的执行lift最多3次决策（75步），得到能否稳抬的真实标签（train+2,860/17,280=16.55%，val+940/5,760=16.32%）。训练<code>LiftReadinessNet</code>：23→64→SiLU→64→SiLU→1，<b>5,761参数</b>，BCEWithLogitsLoss，Adam lr1e-3/wd1e-4，batch256，40epochs×3seeds，CUDA共15.1s。val accuracy均值<b>99.79%</b>、ROC-AUC1.0000、正类召回99.96%、负类TNR99.76%。把学习概率接进从home控制器（p≥0.5才lift；p低close或hover恢复；无时钟/无暖启动/无BC策略）：<b>7/9真实成功</b>（M2.6手写门控2/9）；平均决策42.0、平均真实抬高4.85cm。仍有2次失败：标签按“相对当前状态再抬5cm”定义，半空已抬2.37cm且夹着时p会掉到0被误当未就绪→hover放掉；说明高验证分≠控制会用对。</p>
+              <div class="step-links"><a href="#m27">看真实标签/MLP代码/逐轮训练日志/7胜2负表/失败分析 ↓</a><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">M2.7报告（含D2L对照）</a><a href="../../reports/M2_7_学习可抬起价值就绪模型方案.md">预写方案</a></div>
+            </div>
+            <span class="pill explore">学习就绪 · 7/9</span>
           </article>
         </div>
       </section>
@@ -609,6 +619,59 @@
         <div class="doc-links"><a href="../../reports/M2_6_安全门控JEPA规划报告.md">M2.6完整报告</a><a href="../../reports/M2_6_安全门控JEPA规划协议.md">预写协议</a><a href="../../reports/m2_6_gated_jepa_results.json">M2.6结果JSON（含逐决策）</a><a href="../../reports/m2_5_jepa_greedy_from_home_results.json">M2.5纯JEPA 0/9对照</a></div>
       </section>
 
+      <section class="panel" id="m27" aria-labelledby="m27-title">
+        <div class="panel-head"><h2 id="m27-title">M2.7 LiftReadinessNet：从真实MuJoCo结果训练“现在lift能否稳抬”的MLP——验证99.79%，从home 7/9</h2><span class="badge">新模型训练 · 5,761参数MLP · 3seeds×40epochs · 7/9部分成功</span></div>
+        <p class="intro"><b>为什么训练：</b>M2.6手写门控的“低位/已合爪就算ready”太粗，2/9成功且失败后不能恢复。M2.7不再只拍阈值：拿23,040个M2.5反事实下一状态，每个都在真实MuJoCo里真的执行候选 <code>lift</code> 最多3次决策（75步），以真实抬高≥5cm、xy≤5cm、≥1接触判成功，做<b>二分类标签</b>。train正样本 <b id="m27-train-pos">—</b>、val正样本 <b id="m27-val-pos">—</b>（真实约16%），按原轨迹seed划分不放宽。标签原始文件本地ignored。</p>
+        <div class="callout"><b>要回答的问题：</b>“从当前状态开始lift，最多3次决策内能不能真实稳抬？”——这是<strong>短视野可抬起就绪价值</strong>，不是完整长期价值/通用规划器。标签是真MuJoCo结果，不是人手标注。</div>
+        <h3 style="margin:14px 0 6px">模型和训练代码（实际脚本里的核心，可对照《动手学深度学习》MLP/二分类/训练循环章节）</h3>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111827;color:#e5e7eb;padding:12px;border-radius:10px;font-size:13px;line-height:1.55">class LiftReadinessNet(nn.Module):
+    def __init__(self, in_dim=23, hidden=64):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, hidden), nn.SiLU(),
+            nn.Linear(hidden, hidden), nn.SiLU(),
+            nn.Linear(hidden, 1),
+        )
+    def forward(self, x):
+        return self.net(x).squeeze(-1)  # logit
+
+model = LiftReadinessNet(23, 64).to(device)
+opt = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
+lossfn = nn.BCEWithLogitsLoss()
+for epoch in range(40):
+    for batch in shuffled(train_x):
+        logits = model(batch_x)              # 前向
+        loss = lossfn(logits, batch_y)       # 二分类交叉熵
+        opt.zero_grad(); loss.backward(); opt.step()  # 反向+Adam更新
+    model.eval()                             # 验证只看，不反传
+    with torch.no_grad(): va_logits = model(val_x).cpu().numpy()</pre>
+        <p>输入23维真实状态（qpos+qvel，train标准化）；<b>5,761参数</b>；batch256、40epochs、Adam lr1e-3/wd1e-4、seeds0/1/2、CUDA共15.1s。参数数：23×64+64 + 64×64+64 + 64×1+1 = 5761。完整源码<a href="../../experiments/m2_sim/train_m2_7_readiness.py">train_m2_7_readiness.py</a>、标签采集<a href="../../experiments/m2_sim/collect_m2_7_readiness.py">collect_m2_7_readiness.py</a>、闭环<a href="../../experiments/m2_sim/plan_m2_7_learned_readiness.py">plan_m2_7_learned_readiness.py</a>。</p>
+        <h3 style="margin:14px 0 6px">逐轮训练日志摘要（完整在logs/m2_7_readiness_train.log）</h3>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111827;color:#e5e7eb;padding:12px;border-radius:10px;font-size:13px;line-height:1.55">device=cuda | train=17280 positives=2860 | val=5760 positives=940
+seed 0 epoch 01/40: train_loss=0.3990 val_loss=0.1549 val_acc=0.9604 auc=0.9890 recall=0.8489
+seed 0 epoch 10/40: train_loss=0.0106 val_loss=0.0120 val_acc=0.9960 auc=0.9999 recall=1.0000
+seed 0 epoch 40/40: train_loss=0.0061 val_loss=0.0085 val_acc=0.9965 auc=0.9999 recall=1.0000
+seed 1 epoch 01/40: train_loss=0.4305 val_loss=0.1706 val_acc=0.9635 auc=0.9892 recall=0.8766
+seed 1 epoch 40/40: train_loss=0.0051 val_loss=0.0075 val_acc=0.9993 auc=1.0000 recall=0.9989
+seed 2 epoch 40/40: train_loss=0.0055 val_loss=0.0070 val_acc=0.9979 auc=1.0000 recall=1.0000</pre>
+        <h3 style="margin:14px 0 6px">验证集5,760结果（阈值0.5；正类16%，不能只看准确率）</h3>
+        <div class="table-wrap"><table><thead><tr><th>seed</th><th>val accuracy</th><th>balanced acc</th><th>ROC-AUC</th><th>正类召回TPR</th><th>负类TNR</th><th>precision</th><th>F1</th><th>TP/TN/FP/FN</th></tr></thead><tbody id="m27-train-table"></tbody></table></div>
+        <div class="callout"><b>训练指标：</b>均值acc <b id="m27-mean-acc">—</b>、AUC <b id="m27-mean-auc">—</b>、TPR <b id="m27-mean-tpr">—</b>、TNR <b id="m27-mean-tnr">—</b>。它确实学会了给定标签的分类；但验证分高≠控制一定成功——下面闭环证明。</div>
+        <h3 style="margin:14px 0 6px">接进从home控制器：无时钟/无暖启动/无M2.4策略；3seed×3场景=9</h3>
+        <p>简单运动阶段仍手写：未对准→hover；对准高位张爪→descend。关键ready/恢复改用学习的p：双指已闭合时 p≥0.5→lift，否则→hover（张开回上方恢复）；低位张爪时 p≥0.5→lift，否则→close；每25物理步真执行→真实重读→再判。</p>
+        <div class="m20-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px">
+          <div class="callout"><b>真实成功：</b><b id="m27-success">—</b>（M2.6手写门控2/9）</div>
+          <div class="callout"><b>平均决策数：</b><b id="m27-decisions">—</b></div>
+          <div class="callout"><b>平均最终真实抬高：</b><b id="m27-gain">—</b>cm</div>
+          <div class="callout"><b>最终接触（成功例）：</b>8 对</div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>readiness seed</th><th>场景seed</th><th>成功</th><th>决策数</th><th>hover/descend/close/lift</th><th>最终真实抬高cm</th><th>最终接触</th></tr></thead><tbody id="m27-closed-table"></tbody></table></div>
+        <div class="callout warn"><b>7/9成功，仍是部分改善，两次失败很重要：</b>readiness seed0/target0跑90步停在2.28cm/8接触；seed1/target0最终5.66cm但0接触。轨迹显示：lift到2.37cm且8接触时，readiness因标签是“相对当前状态再抬≥5cm”，在这个<strong>半空状态</strong>给的p掉到0；控制器把它误当“没ready”→hover张开→方块掉回→再descend→close→lift→循环。也就是说：<strong>分类验证99.79%只说明“给定问题和数据分得好”，不证明标签参考点问得对、也不证明控制器会用对。</strong>这是标签/闭环目标不一致+半空状态分布覆盖不足；预写测试后没有偷改口径/阈值，7/9就是正式成绩。</div>
+        <div class="callout"><b>和《动手学深度学习》对照：</b>训练循环里的 logits=model(x)→loss→backward→opt.step 对应线性/softmax回归和MLP章节；23→64→SiLU→64→SiLU→1对应多层感知机；BCEWithLogitsLoss是二分类交叉熵；weight_decay=1e-4、验证集只评估不反传对应模型选择/权重衰减；正类16%所以要同时看AUC、TPR/TNR、F1、混淆矩阵。<strong>这一轮最大的学习点：指标高≠问题问得对。</strong></div>
+        <div class="callout"><b>下一步：</b>把标签参考点改为“继续lift能达到整局绝对成功（相对初始方块高度≥5cm）”，并覆盖半空/半夹紧状态；或训练“继续lift vs 需要恢复”的双动作价值/长期Q；闭环加入成功保持、避免半空误恢复，再新场景预写验证。M2.7是学习的就绪门控部分成功，不是JEPA端到端自主规划成功；运动门控仍手写。</div>
+        <div class="doc-links"><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">M2.7完整报告（代码/日志/D2L对照）</a><a href="../../reports/M2_7_学习可抬起价值就绪模型方案.md">预写方案</a><a href="../../reports/m2_7_lift_readiness_dataset.json">标签汇总JSON</a><a href="../../reports/m2_7_readiness_results.json">训练结果JSON（含逐轮history）</a><a href="../../reports/m2_7_learned_readiness_closed_loop_results.json">从home 7/9结果JSON（逐决策p/动作）</a><a href="../../logs/m2_7_readiness_train.log">完整训练日志</a></div>
+      </section>
+
       <section class="panel" aria-labelledby="next-title">
         <div class="panel-head"><h2 id="next-title">现在还没有做什么（别误读）</h2><span class="badge">尚未开始</span></div>
         <div class="notyet">
@@ -619,14 +682,14 @@
         <p class="intro" style="margin-top:12px">M2.2e 证明训练时物理接地确实能让像素潜向量读出关键z/升降/手指，但代价是动作条件JEPA预测变差（不再胜persistence）；两个目标尚未兼顾。<strong>下一步先解耦/平衡两者，不把当前M2.2e直接用于规划；也可先用已探针验证的状态latent做M2.3候选动作评分的受控起点。</strong>自动规划器/真机仍未开始；仍不需要购买硬件。</p>
       </section>
       <section class="panel" id="closing" aria-labelledby="closing-title">
-        <div class="panel-head"><h2 id="closing-title">最新状态：M2.6 安全门控JEPA从home——纯0/9提高到2/9，仍是部分改善</h2><span class="badge">2026-12-27 · 手写门控+JEPA评分，非学会长期价值</span></div>
-        <p class="intro">2026-12-27完成<strong>M2.6</strong>：M2.5纯一步JEPA从home0/9后会乱合爪/抬升；本轮加手写物理门控（只用当前qpos、无时钟）：合爪只许lift、低位张爪许close/lift、对准高位只许descend、否则hover/descend；JEPA世界模型只在允许集合里按预测方块z评分，真MuJoCo执行→重读→再选。9次正式测试<strong>2/9真实成功</strong>：model1/target1 22决策5.10cm/4接触，model1/target2 17决策5.41cm/8接触；7次失败多为粗门控过早判low、选lift后失接触，合爪后只许lift无法重张开/恢复。平均决策74.3、平均最终抬高1.06cm。<strong>0/9→2/9有改善，但手写门控承担大部分阶段控制，不是JEPA学到的长期价值/恢复，也未实现完整从home自主规划；远不如M2.4带时钟BC9/9。</strong></p>
+        <div class="panel-head"><h2 id="closing-title">最新状态：M2.7 学习“lift能否稳抬”的MLP训练完成——验证99.79%，从home 7/9（部分成功）</h2><span class="badge">2027-01-01 · 真正新训练MLP 5,761参数 + 学习就绪/恢复门控</span></div>
+        <p class="intro">2027-01-01完成<strong>M2.7</strong>：新训练LiftReadinessNet二分类MLP（23→64→SiLU→64→SiLU→1，5761参数，BCEWithLogitsLoss，Adam lr1e-3/wd1e-4，batch256，40epochs×3seeds，CUDA15.1s）。标签来自真实MuJoCo：对23040个反事实下一状态各真的执行lift最多3次决策，以真成功判据得能否稳抬（train2860/17280=16.55%，val940/5760=16.32%）。验证均值acc99.79%、AUC1.0000、正类召回99.96%、负类TNR99.76%。把学习p接回从home（无时钟/无暖启动/无M2.4动作）：p≥0.5才lift，p低close或hover恢复，<strong>7/9真实成功</strong>（M2.6手写门控2/9）；平均决策42.0、平均最终真实抬高4.85cm。2次失败：lift到半空2.37cm且8接触时，因标签“相对当前再抬≥5cm”给p=0，被误当未就绪→hover松开→掉回→循环。<strong>高验证分≠控制会用对；标签/闭环目标不一致+半空OOD。7/9是部分成功，运动阶段仍手写，不是JEPA端到端自主规划。</strong></p>
         <div class="notyet">
-          <div><b>已经可交付：</b>可复现代码、真实结果JSON、报告、真实MuJoCo闭环GIF、训练实况窗口截图、模型实验室、M0→M2.6项目总览网页；本地ignored数据/分支/checkpoints保留，不提交二进制。</div>
-          <div><b>尚未完成：</b>从home纯JEPA自主规划仍0/9；手写安全门控只2/9且非学习价值；需学长期价值/恢复策略、像素路线仍未达标、无M3/M4/真机/ROS2。</div>
-          <div><b>接下来建议：</b>把安全门控/价值学习化：学习“低位已夹稳可lift”vs“会掉”，增加张开/回上方恢复动作；新场景预写验证。不要把2/9或M2.4带时钟BC9/9冒充JEPA自主规划。</div>
+          <div><b>已经可交付：</b>可复现代码（MLP结构/训练循环/逐轮日志/从home逐决策p）、真实结果JSON、报告、实况窗口截图、真实MuJoCo闭环GIF、模型实验室、M0→M2.7总览；本地ignored数据/标签/checkpoints保留。</div>
+          <div><b>尚未完成：</b>M2.7学习就绪门控7/9仍2失败；ready标签参考点/半空OOD需修；运动门控手写，未实现JEPA端到端自主规划；像素路线仍未达标，无M3/M4/真机/ROS2。</div>
+          <div><b>接下来建议：</b>把标签改为“继续lift能否达到整局绝对成功（相对初始高度≥5cm）”并覆盖半空/夹持状态；训练“继续lift vs 恢复”或长期Q；闭环加成功保持，避免半空误恢复；新场景预写验证。读报告第6节可按D2L做MLP/BCE练习。</div>
         </div>
-        <div class="doc-links"><a href="../../reports/M2_6_安全门控JEPA规划报告.md">M2.6安全门控JEPA报告（最新）</a><a href="../../reports/M2_6_安全门控JEPA规划协议.md">M2.6预写协议</a><a href="../../reports/M2_5_反击事实状态世界模型报告.md">M2.5反击事实世界模型报告</a><a href="../../reports/M2_4_训练实况窗口与技能策略报告.md">M2.4训练窗口与技能策略报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
+        <div class="doc-links"><a href="../../reports/M2_7_学习可抬起价值就绪模型报告.md">M2.7学习就绪MLP报告（最新，含D2L对照）</a><a href="../../reports/M2_7_学习可抬起价值就绪模型方案.md">M2.7预写方案</a><a href="../../reports/M2_6_安全门控JEPA规划报告.md">M2.6安全门控报告</a><a href="../../README.md">README</a><a href="../../执行日志.md">执行日志</a></div>
       </section>
     </main>
 
@@ -820,6 +883,18 @@
       $("m26-success").textContent = `${m26.successes}/${m26.num_runs}`;
       $("m26-decisions").textContent = m26.mean_decisions.toFixed(1);
       $("m26-gain").textContent = m26.mean_final_gain_cm.toFixed(2);
+      const n27 = D.m27, d27 = n27.dataset, t27 = n27.train, c27 = n27.closed_loop;
+      $("status-limit-title").textContent = "M2.7 学习“现在lift能否稳抬”的LiftReadinessNet：验证99.79%，从home学习就绪门控7/9（部分成功，2次失败）";
+      $("status-limit").textContent = `M2.7 真正新训练LiftReadinessNet小MLP（23→64→SiLU→64→SiLU→1，5,761参数）：对M2.5的23040个真实反事实下一状态各真的执行lift最多3次决策，以真MuJoCo结果做“能否稳抬”标签（train ${d27.train.positives}/${d27.train.n}=16.55%，val ${d27.val.positives}/${d27.val.n}=16.32%）。BCEWithLogitsLoss、Adam lr1e-3/wd1e-4、batch256、40epochs×3seeds、CUDA共15.1s；val accuracy均值${(t27.mean_val_accuracy*100).toFixed(2)}%、ROC-AUC${t27.mean_val_roc_auc.toFixed(4)}、正类召回${(t27.mean_val_tpr_recall*100).toFixed(2)}%、负类TNR${(t27.mean_val_tnr_specificity*100).toFixed(2)}%。把学习概率接进从home控制器（p≥0.5才lift，p低close或hover恢复；无时钟/无暖启动/无M2.4动作）：${c27.successes}/${c27.num_runs} 真实成功（M2.6手写门控2/9），平均决策${c27.mean_decisions.toFixed(1)}、平均最终真实抬高${c27.mean_final_gain_cm.toFixed(2)}cm。仍有2失败：标签是“相对当前状态再抬≥5cm”，lift到半空2.37cm且8接触时p掉0，被误当未就绪→hover松开→掉回→循环；高验证分≠会用对。运动阶段仍手写，未实现JEPA端到端自主规划。`;
+      $("m27-train-pos").textContent = `${d27.train.positives}/${d27.train.n}`;
+      $("m27-val-pos").textContent = `${d27.val.positives}/${d27.val.n}`;
+      $("m27-mean-acc").textContent = `${(t27.mean_val_accuracy*100).toFixed(2)}%`;
+      $("m27-mean-auc").textContent = t27.mean_val_roc_auc.toFixed(4);
+      $("m27-mean-tpr").textContent = `${(t27.mean_val_tpr_recall*100).toFixed(2)}%`;
+      $("m27-mean-tnr").textContent = `${(t27.mean_val_tnr_specificity*100).toFixed(2)}%`;
+      $("m27-success").textContent = `${c27.successes}/${c27.num_runs}`;
+      $("m27-decisions").textContent = c27.mean_decisions.toFixed(1);
+      $("m27-gain").textContent = c27.mean_final_gain_cm.toFixed(2);
 
       const bars = [["动作条件", a13.action.single_step_nmse.mean, ""], ["忽略动作（训练过）", a13.ignore.single_step_nmse.mean, "ignore"], ["状态不变 persistence", a13.action.persistence_single_step_nmse.mean, "persist"]];
       const maxVal = Math.max(...bars.map((b) => b[1]));
@@ -961,6 +1036,18 @@
         const tr = document.createElement("tr"); const cc = run.choice_counts;
         tr.innerHTML = `<td>${run.model_seed}</td><td>${run.target_seed}</td><td class="${run.success?"good":"warn"}">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${cc.hover} / ${cc.descend} / ${cc.close} / ${cc.lift}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td>`;
         m26body.appendChild(tr);
+      });
+      const m27trainBody = $("m27-train-table");
+      t27.results.forEach((row) => {
+        const v = row.val, cf = v.confusion, tr = document.createElement("tr");
+        tr.innerHTML = `<td>${row.seed}</td><td>${(v.accuracy*100).toFixed(2)}%</td><td>${(v.balanced_accuracy*100).toFixed(2)}%</td><td>${v.roc_auc.toFixed(4)}</td><td>${(v.tpr_recall*100).toFixed(2)}%</td><td>${(v.tnr_specificity*100).toFixed(2)}%</td><td>${(v.precision*100).toFixed(2)}%</td><td>${v.f1.toFixed(4)}</td><td>${cf.tp}/${cf.tn}/${cf.fp}/${cf.fn}</td>`;
+        m27trainBody.appendChild(tr);
+      });
+      const m27closedBody = $("m27-closed-table");
+      c27.results.forEach((run) => {
+        const cc = run.choice_counts, tr = document.createElement("tr");
+        tr.innerHTML = `<td>${run.readiness_seed}</td><td>${run.target_seed}</td><td class="${run.success?"good":"warn"}">${run.success?"成功":"失败"}</td><td>${run.decisions}</td><td>${cc.hover} / ${cc.descend} / ${cc.close} / ${cc.lift}</td><td>${(run.final.cube_z_gain_m*100).toFixed(2)}</td><td>${run.final.finger_cube_contacts}</td>`;
+        m27closedBody.appendChild(tr);
       });
       const m23runs = $("m23-runs-table");
       m23.results.forEach((run) => {

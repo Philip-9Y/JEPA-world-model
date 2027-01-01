@@ -1,0 +1,12 @@
+rows 2000/23040 | positive so far=341 | wall=4.6s
+rows 4000/23040 | positive so far=659 | wall=9.8s
+rows 6000/23040 | positive so far=1018 | wall=14.8s
+rows 8000/23040 | positive so far=1317 | wall=19.4s
+rows 10000/23040 | positive so far=1667 | wall=24.1s
+rows 12000/23040 | positive so far=1969 | wall=28.5s
+rows 14000/23040 | positive so far=2325 | wall=33.3s
+rows 16000/23040 | positive so far=2644 | wall=37.6s
+rows 18000/23040 | positive so far=2974 | wall=42.2s
+rows 20000/23040 | positive so far=3311 | wall=46.6s
+rows 22000/23040 | positive so far=3626 | wall=51.1s
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\m2_sim\data\m2_7_lift_readiness_labels.npz | total 23040 | train {'n': 17280, 'positives': 2860, 'positive_rate': 0.16550925925925927, 'mean_max_lift_cm': 1.657644510269165, 'max_lift_cm': 6.630190372467041} | val {'n': 5760, 'positives': 940, 'positive_rate': 0.16319444444444445, 'mean_max_lift_cm': 1.6033848524093628, 'max_lift_cm': 6.630190372467041} | wall 53.6
