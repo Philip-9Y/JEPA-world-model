@@ -19,7 +19,7 @@ def contacts_to_grid(model, data, i):
     return n
 
 
-def build_scene():
+def build_scene(model_title='M2.35 NINE same-scene arm + mass x friction'):
     xml,_=build_grasp_xml(0); blocks=[]; targets=[]
     for r,mass in enumerate(MASSES):
         for c,fric in enumerate(FRICS):
@@ -28,7 +28,7 @@ def build_scene():
     m=re.search(r'<body name="cube".*?</body>',xml,re.S); xml=xml[:m.start()]+'\n'.join(blocks)+xml[m.end():]
     for nm in ['table','finger_left_geom','finger_right_geom']:
         xml=re.sub(r'<geom name="'+nm+r'"[^>]*/>',lambda mm: re.sub(r'friction="[^"]+"','friction="0.05 0.02 0.002"',mm.group(0)),xml,count=1)
-    xml=xml.replace('jepa_m2_1_grasp_seed0','M2.35 NINE same-scene arm + mass x friction')
+    xml=xml.replace('jepa_m2_1_grasp_seed0',model_title)
     model=mujoco.MjModel.from_xml_string(xml); data=mujoco.MjData(model)
     return model,data,targets
 
