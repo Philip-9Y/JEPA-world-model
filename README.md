@@ -11,11 +11,15 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 ## 实时交互软件 + 模型训练软件（2027-01-02，`experiments/studio/`）
 
-桌面快捷方式（已创建）：**`JEPA-Grasp 实时交互软件`**（桌面）与 **`JEPA-Grasp 模型训练软件`**（桌面）；重装/换 path 后改双击 `scripts/create_studio_shortcut.ps1` 重建。图标 `assets/jepa_grasp_icon.ico`（`scripts/make_jepa_icon.py` 可重新生成）。
+桌面快捷方式（已创建/修复）：**`JEPA-Grasp 实时交互软件`** 与 **`JEPA-Grasp 模型训练软件`**。旧快捷方式图标没变的原因：图标路径含中文/空格且被 Explorer 缓存；现把 icon 复制到 `%LOCALAPPDATA%\JepaGrasp\jepa_grasp.ico`（ASCII路径），`SHGetFileInfo` 实测两快捷方式都显示深蓝底机械臂图标。重装后运行 `scripts/create_studio_shortcut.ps1` 重建。图标源 `assets/jepa_grasp_icon.ico`（`scripts/make_jepa_icon.py`）。
 
 - **实时交互软件**：`.\.venv\Scripts\python.exe -m experiments.studio.app`
-  - 三页左侧导航：**实时控制 / 训练监督 / 项目进程**；旧网页的 M0→M2.12 里程碑已做成原生“项目进程”板（可筛选查看、打开对应网页；底部实时执行日志；每2秒自动刷新，可一键重新导出网页数据）。
-  - 模式① **真JEPA在线证据舱**（M2.12单方块：状态23→z16→M2.11 predictor→M2.10 value/先验→beam；每步重新编码/规划/真实MuJoCo执行；非回放；无视觉无篮）；模式② **随机1物体→入篮MVP**（M2.25b视觉分类+规则IK/阶段抓取+手写放置三色篮位；**明确非JEPA**；单物体、固定六类预设、颜色随类别、姿态对齐）。
+  - 左侧三页：**实时控制 / 训练监督 / 项目进程**；旧网页的 M0→M2.12 里程碑已做成原生“项目进程”板（27项、可筛选、打开对应网页；底部按编号实时执行日志；2秒自动刷新，可一键重新导出）。
+  - 三种实时模式（界面带真标签）：
+    1. **[真JEPA·九物体] M2.49 top-2信任域规划**（新增，默认）：九物体127维状态→M2.46 encoder/predictor→M2.41 BC top-2候选→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；布局A–E可选、目标0–8、模型seed0–2；135/135；每步重新规划；同尺寸九物体，无视觉/无篮。
+    2. **[真JEPA·单方块] M2.12 在线beam证据舱**：单方块状态23→z16→M2.11 predictor→M2.10价值/先验；21/21、486步。
+    3. **[视觉+规则·非JEPA] 随机1物体→入篮MVP**：M2.25b视觉分类+规则IK/阶段抓取+手写放三色篮位；单物体、固定六类预设，颜色随类别，姿态对齐。
+  - 界面优化：DPI感知；微软雅黑UI/等宽字体；窗口约1880×1170；实时画面 **896×672**（持久MuJoCo Renderer，实测约2ms/帧；旧版每帧重建Renderer约70ms）；状态/候选/耗时/显存原地刷新。
   - 支持：文字/结构化指令→GoalSpec；随机seed；开始/暂停/继续/终止/强制重规划；改篮/速度；手动接管点动；连续N次；规则vs随机；导出JSON；录GIF；加载训练产出的 latest/best 视觉模型；逐决策 z16/候选/beam/终值/plan_ms/显存/gain/contacts。
 - **模型训练软件**：`.\.venv\Scripts\python.exe -m experiments.studio.train_app`
   - 真 PyTorch；任务：六类视觉（M2.25b）或九物体一步世界模型（M2.42，只预测未接规划）；每 epoch 写 `metrics.jsonl`，保存 `latest.pt/best.pt/manifest.json` 到 `runs/train_visual/`、`runs/train_world/`（ignored）；主软件的“训练监督”页每1秒自动刷曲线/指标/最佳 epoch，可一键加载最新/最佳视觉模型。
@@ -23,8 +27,8 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 - **离线评测**：`.\.venv\Scripts\python.exe -m experiments.studio.eval_worker --mode both --n 12 --seed-start 50001 --visual-ckpt experiments\m2_sim
 uns	rain_visualest.pt --out reports\demo_mvp_eval.json`
 - **测试**：`.\.venv\Scripts\python.exe -m unittest experiments.studio.test_studio -v`
-- 实测：视觉40ep val_acc1.000/macroF1 1.000；world100ep D ΔMSE .03318 vs .09936；MVP scripted 12/12 vs random 0/12；M2.12在线复现target0 13步/heldout8 24步；单测5/5。
-- 边界：**六类随机→世界模型实时规划→分拣入篮未接通**；M2.25b旧切分为图像hash（非轨迹隔离）；MVP是规则兜底；M2.46/M2.47新研究未接本软件。详见 [软件报告](reports/软件_实时交互与训练报告.md)。
+- 实测：视觉40ep val_acc1.000/macroF1 1.000；world100ep D ΔMSE .03318 vs .09936；MVP scripted 12/12 vs random 0/12；M2.12在线复现target0 13步/heldout8 24步；新增M2.49在线布局E目标0 54步成功（首步预热后约4.5ms）；单测7/7。
+- 边界：**六类随机→世界模型实时规划→分拣入篮未接通**；M2.25b旧切分为图像hash（非轨迹隔离）；MVP是规则兜底；M2.50及更晚研究未接其他模式；M2.49已接“九物体真JEPA”模式。详见 [软件报告](reports/软件_实时交互与训练报告.md)。
 
 ## 公网实时预览与本地打开
 

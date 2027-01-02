@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import queue
 import random
@@ -23,7 +24,7 @@ import webbrowser
 from pathlib import Path
 
 import tkinter as tk
-from tkinter import filedialog, messagebox, scrolledtext, ttk
+from tkinter import filedialog, font as tkfont, messagebox, scrolledtext, ttk
 
 import numpy as np
 from PIL import Image, ImageTk
@@ -46,11 +47,16 @@ TRAIN_RUNS = {
 }
 
 MODE_JEPA = "jepa"
+MODE_M249 = "m249"
 MODE_MVP = "mvp"
 MODE_LABELS = {
-    MODE_JEPA: "① 真JEPA证据舱 · M2.12 单方块（在线beam规划）",
-    MODE_MVP: "② 随机1物体→入篮 · 视觉+规则（非JEPA）",
+    MODE_M249: "[真JEPA·九物体] M2.49 top-2信任域规划",
+    MODE_JEPA: "[真JEPA·单方块] M2.12 在线beam证据舱",
+    MODE_MVP: "[视觉+规则·非JEPA] 随机1物体入篮MVP",
 }
+TRUTH_M249 = ("真 JEPA 在环：九物体127维状态 → M2.46编码器z32 → M2.41 BC top-2候选 → M2.47潜动作先验 + "
+              "readiness价值 → H=3/B=8潜空间beam → 选第1动作 → 真实MuJoCo执行 → 重观测/重规划。"
+              "同尺寸九物体；goal xy给定；低层IK手写；非纯JEPA/非视觉/无篮。")
 TRUTH_JEPA = ("真 JEPA 在环：23维状态 → 编码器z16 → M2.11预测器 H=3/B=8 → M2.10价值/先验 → "
               "选第1动作 → 真实MuJoCo执行 → 重新观测/重规划。单方块；非视觉；非分篮。")
 TRUTH_MVP = ("非 JEPA：128×128物体中心图 → M2.25b六类视觉分类；规则IK/阶段抓取；手写放置到三色篮位。"
@@ -72,11 +78,24 @@ def _pythonw() -> str:
     return str(p) if p.exists() else sys.executable
 
 
+def _enable_dpi():
+    """Make Tk sharp on high-DPI Windows before creating the root window."""
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except Exception:
+        try: ctypes.windll.user32.SetProcessDPIAware()
+        except Exception: pass
+
+
 class StudioApp(tk.Tk):
     def __init__(self):
+        _enable_dpi()
         super().__init__()
         self.title("JEPA-Grasp 实时交互软件")
-        self.geometry("1480x950"); self.minsize(1260, 820)
+        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
+        w, h = min(1880, sw - 40), min(1170, sh - 95)
+        self.geometry(f"{w}x{h}+{max(0, (sw - w) // 2)}+{max(0, (sh - h) // 2)}")
+        self.minsize(min(1360, sw - 40), min(880, sh - 95))
         self.configure(bg="#edf3fa")
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         try:
@@ -84,10 +103,22 @@ class StudioApp(tk.Tk):
                 self.iconbitmap(default=str(ICON_ICO))
         except Exception:
             pass
+        try:
+            fam = set(tkfont.families())
+            ui = "Microsoft YaHei UI" if "Microsoft YaHei UI" in fam else "Microsoft YaHei UI"
+            mono = "Cascadia Mono" if "Cascadia Mono" in fam else "Consolas"
+            for nm, sz, wt in [("TkDefaultFont", 10, "normal"), ("TkTextFont", 10, "normal"),
+                               ("TkFixedFont", 10, "normal"), ("TkHeadingFont", 10, "bold"),
+                               ("TkMenuFont", 10, "normal")]:
+                try: tkfont.nametofont(nm).configure(family=ui, size=sz, weight=wt)
+                except Exception: pass
+            self._ui_family = ui; self._mono_family = mono
+        except Exception:
+            self._ui_family = "Microsoft YaHei UI"; self._mono_family = "Cascadia Mono"
         self.q: queue.Queue = queue.Queue()
         self.engine = LiveEngine(self.q)
-        self.mode = tk.StringVar(value=MODE_MVP)
-        self.mode_label_var = tk.StringVar(value=MODE_LABELS[MODE_MVP])
+        self.mode = tk.StringVar(value=MODE_M249)
+        self.mode_label_var = tk.StringVar(value=MODE_LABELS[MODE_M249])
         self.visual_ckpt = (TRAIN_VIS_DIR / "best.pt") if (TRAIN_VIS_DIR / "best.pt").exists() else DEFAULT_VISUAL_CKPT
         self.last_result: dict | None = None
         self._photo = None
@@ -114,12 +145,12 @@ class StudioApp(tk.Tk):
         style = ttk.Style(self)
         try: style.theme_use("clam")
         except Exception: pass
-        style.configure("Title.TLabel", font=("Microsoft YaHei", 16, "bold"), background="#edf3fa")
-        style.configure("Sub.TLabel", font=("Microsoft YaHei", 9), background="#edf3fa", foreground="#51677f")
+        style.configure("Title.TLabel", font=("Microsoft YaHei UI", 16, "bold"), background="#edf3fa")
+        style.configure("Sub.TLabel", font=("Microsoft YaHei UI", 9), background="#edf3fa", foreground="#51677f")
         style.configure("Card.TLabel", background="#ffffff", foreground="#1d334b")
-        style.configure("TruthJ.TLabel", font=("Microsoft YaHei", 9), background="#e7f7ef", foreground="#0b5e3b", padding=5)
-        style.configure("TruthM.TLabel", font=("Microsoft YaHei", 9), background="#fff6dc", foreground="#6d4b00", padding=5)
-        style.configure("Big.TButton", font=("Microsoft YaHei", 10, "bold"), padding=5)
+        style.configure("TruthJ.TLabel", font=("Microsoft YaHei UI", 9), background="#e7f7ef", foreground="#0b5e3b", padding=5)
+        style.configure("TruthM.TLabel", font=("Microsoft YaHei UI", 9), background="#fff6dc", foreground="#6d4b00", padding=5)
+        style.configure("Big.TButton", font=("Microsoft YaHei UI", 10, "bold"), padding=5)
 
         header = tk.Frame(self, bg="#0b1b30", height=72)
         header.grid(row=0, column=0, columnspan=2, sticky="ew")
@@ -132,27 +163,27 @@ class StudioApp(tk.Tk):
             pass
         t = tk.Frame(header, bg="#0b1b30"); t.pack(side="left", pady=8)
         tk.Label(t, text="JEPA-Grasp 实时交互软件", bg="#0b1b30", fg="#f0f7ff",
-                 font=("Microsoft YaHei", 17, "bold")).pack(anchor="w")
+                 font=("Microsoft YaHei UI", 17, "bold")).pack(anchor="w")
         tk.Label(t, text="真实 MuJoCo · 实时闭环 · 训练监督 · 项目进程", bg="#0b1b30", fg="#94b9d8",
-                 font=("Microsoft YaHei", 9)).pack(anchor="w")
-        self.refresh_lbl = tk.Label(header, text="● 自动刷新", bg="#0b1b30", fg="#6ee7a8",
-                                    font=("Microsoft YaHei", 10, "bold"))
+                 font=("Microsoft YaHei UI", 9)).pack(anchor="w")
+        self.refresh_lbl = tk.Label(header, text="自动刷新", bg="#0b1b30", fg="#6ee7a8",
+                                    font=("Microsoft YaHei UI", 10, "bold"))
         self.refresh_lbl.pack(side="right", padx=16)
         tk.Label(header, text="现场更新，不是离线回放", bg="#0b1b30", fg="#8aa6c2",
-                 font=("Microsoft YaHei", 9)).pack(side="right", padx=8)
+                 font=("Microsoft YaHei UI", 9)).pack(side="right", padx=8)
 
         side = tk.Frame(self, bg="#0d2137", width=178)
         side.grid(row=1, column=0, sticky="ns"); side.grid_propagate(False)
         self.nav_buttons = {}
         for key, label in PAGES:
             b = tk.Button(side, text=label, anchor="w", relief="flat", bd=0, padx=22, pady=14,
-                          font=("Microsoft YaHei", 11, "bold"), fg="#cfe2f4", bg="#0d2137",
+                          font=("Microsoft YaHei UI", 11, "bold"), fg="#cfe2f4", bg="#0d2137",
                           activebackground="#1b4268", activeforeground="#ffffff", cursor="hand2",
                           command=lambda k=key: self._show_page(k))
             b.pack(fill="x", padx=8, pady=(10 if key == "live" else 2, 2))
             self.nav_buttons[key] = b
         tk.Label(side, text="\n实时数据\n1s / 2s 自动刷新\n\n数据目录\nruns/train_visual\nruns/train_world\n\n旧网页数据\n生成于下方显示",
-                 justify="left", bg="#0d2137", fg="#6e8eab", font=("Microsoft YaHei", 8)).pack(side="bottom", anchor="w", padx=18, pady=14)
+                 justify="left", bg="#0d2137", fg="#6e8eab", font=("Microsoft YaHei UI", 8)).pack(side="bottom", anchor="w", padx=18, pady=14)
         self.content = tk.Frame(self, bg="#edf3fa")
         self.content.grid(row=1, column=1, sticky="nsew")
         self.grid_rowconfigure(1, weight=1); self.grid_columnconfigure(1, weight=1)
@@ -172,17 +203,31 @@ class StudioApp(tk.Tk):
     def _build_live_page(self):
         page = self.pages["live"]
         left = ttk.Frame(page, padding=(8, 8, 5, 8)); left.pack(side="left", fill="y")
-        left.configure(width=385); left.pack_propagate(False)
+        left.configure(width=405); left.pack_propagate(False)
         self.live_left = left
         right = ttk.Frame(page, padding=(5, 8, 8, 8)); right.pack(side="left", fill="both", expand=True)
 
         # mode
         mf = ttk.LabelFrame(left, text="当前模式（真实标签）", padding=5); mf.pack(fill="x", pady=(0, 5))
-        self.mode_cb = ttk.Combobox(mf, textvariable=self.mode_label_var, state="readonly", width=48,
-                                    values=[MODE_LABELS[MODE_JEPA], MODE_LABELS[MODE_MVP]])
+        self.mode_cb = ttk.Combobox(mf, textvariable=self.mode_label_var, state="readonly", width=44,
+                                    values=[MODE_LABELS[MODE_M249], MODE_LABELS[MODE_JEPA], MODE_LABELS[MODE_MVP]])
         self.mode_cb.pack(fill="x"); self.mode_cb.bind("<<ComboboxSelected>>", self._on_mode_ui)
-        self.truth = ttk.Label(mf, text="", style="TruthM.TLabel", wraplength=350, justify="left")
+        self.truth = ttk.Label(mf, text="", style="TruthM.TLabel", wraplength=385, justify="left")
         self.truth.pack(fill="x", pady=(4, 0))
+
+        # M2.49 multi-object true-JEPA planner options
+        self.m249_frame = ttk.LabelFrame(left, text="M2.49 真JEPA规划选项（九物体 · top-2信任域）", padding=5)
+        r = ttk.Frame(self.m249_frame); r.pack(fill="x")
+        ttk.Label(r, text="布局:").pack(side="left")
+        self.m249_layout_var = tk.StringVar(value="E")
+        ttk.Combobox(r, textvariable=self.m249_layout_var, values=["A", "B", "C", "D", "E"], width=3, state="readonly").pack(side="left", padx=(2, 8))
+        ttk.Label(r, text="目标物:").pack(side="left")
+        self.m249_target_var = tk.StringVar(value="0")
+        ttk.Combobox(r, textvariable=self.m249_target_var, values=[str(i) for i in range(9)], width=3, state="readonly").pack(side="left", padx=(2, 8))
+        ttk.Label(r, text="模型seed:").pack(side="left")
+        self.m249_model_seed_var = tk.StringVar(value="0")
+        ttk.Combobox(r, textvariable=self.m249_model_seed_var, values=["0", "1", "2"], width=3, state="readonly").pack(side="left", padx=(2, 0))
+        ttk.Label(self.m249_frame, text="A/B/C训练；D/E未见布局。135/135总成绩；仅BC top2内重排；无视觉/无篮。", foreground="#666").pack(anchor="w", pady=(3, 0))
 
         # JEPA options
         self.jepa_frame = ttk.LabelFrame(left, text="M2.12 真JEPA选项（单方块）", padding=5)
@@ -223,10 +268,10 @@ class StudioApp(tk.Tk):
         # controls
         cf = ttk.LabelFrame(left, text="运行控制（随时介入）", padding=5); cf.pack(fill="x", pady=(0, 5))
         b1 = ttk.Frame(cf); b1.pack(fill="x")
-        ttk.Button(b1, text="▶ 开始", style="Big.TButton", command=self._start_or_resume).pack(side="left")
-        ttk.Button(b1, text="⏸ 暂停", command=self._pause).pack(side="left", padx=3)
+        ttk.Button(b1, text="开始", style="Big.TButton", command=self._start_or_resume).pack(side="left")
+        ttk.Button(b1, text="暂停", command=self._pause).pack(side="left", padx=3)
         ttk.Button(b1, text="继续", command=self._resume).pack(side="left")
-        ttk.Button(b1, text="⏹ 终止", command=self._terminate).pack(side="left", padx=3)
+        ttk.Button(b1, text="终止", command=self._terminate).pack(side="left", padx=3)
         b2 = ttk.Frame(cf); b2.pack(fill="x", pady=(4, 0))
         ttk.Button(b2, text="强制重规划", command=self._replan).pack(side="left")
         self.record_var = tk.BooleanVar(value=True)
@@ -270,11 +315,11 @@ class StudioApp(tk.Tk):
         # right status/frame/text
         right.grid_rowconfigure(2, weight=1); right.grid_columnconfigure(0, weight=1)
         sf = ttk.Frame(right); sf.grid(row=0, column=0, sticky="ew")
-        self.stage_lbl = tk.Label(sf, text="阶段: 空闲", bg="#edf3fa", fg="#123", font=("Microsoft YaHei", 11, "bold"), anchor="w")
+        self.stage_lbl = tk.Label(sf, text="阶段: 空闲", bg="#edf3fa", fg="#123", font=("Microsoft YaHei UI", 11, "bold"), anchor="w")
         self.stage_lbl.pack(fill="x")
         self.recog_lbl = tk.Label(sf, text="识别: —", bg="#edf3fa", fg="#234", anchor="w"); self.recog_lbl.pack(fill="x")
         self.metrics_lbl = tk.Label(sf, text="决策 — | 单步规划 — ms | VRAM — MB", bg="#edf3fa", fg="#234", anchor="w"); self.metrics_lbl.pack(fill="x")
-        self.result_lbl = tk.Label(sf, text="结果: —", bg="#edf3fa", fg="#123", anchor="w", font=("Microsoft YaHei", 10, "bold")); self.result_lbl.pack(fill="x")
+        self.result_lbl = tk.Label(sf, text="结果: —", bg="#edf3fa", fg="#123", anchor="w", font=("Microsoft YaHei UI", 10, "bold")); self.result_lbl.pack(fill="x")
         # Before the first real frame arrives, keep the placeholder tiny (Tk text
         # units). Once an image is configured, _poll_live sets pixel size 640x480.
         self.frame_lbl = tk.Label(right, text="真实 MuJoCo 画面加载中…", bg="#07101d", fg="#bbb", width=80, height=20)
@@ -283,11 +328,11 @@ class StudioApp(tk.Tk):
         low.grid_columnconfigure(0, weight=3); low.grid_columnconfigure(1, weight=2); low.grid_rowconfigure(0, weight=1)
         tf = ttk.LabelFrame(low, text="逐决策真实信息（每步新算）", padding=3); tf.grid(row=0, column=0, sticky="nsew", padx=(0, 4))
         tf.grid_rowconfigure(0, weight=1); tf.grid_columnconfigure(0, weight=1)
-        self.trace_txt = scrolledtext.ScrolledText(tf, height=8, font=("Consolas", 9), wrap="word", bg="#08111f", fg="#d8ecff")
+        self.trace_txt = scrolledtext.ScrolledText(tf, height=9, font=(self._mono_family, 10), wrap="word", bg="#08111f", fg="#d8ecff")
         self.trace_txt.grid(row=0, column=0, sticky="nsew")
         lf = ttk.LabelFrame(low, text="运行日志", padding=3); lf.grid(row=0, column=1, sticky="nsew")
         lf.grid_rowconfigure(0, weight=1); lf.grid_columnconfigure(0, weight=1)
-        self.log_txt = scrolledtext.ScrolledText(lf, height=8, font=("Consolas", 9), wrap="word", bg="#f6f9fc")
+        self.log_txt = scrolledtext.ScrolledText(lf, height=9, font=(self._ui_family, 10), wrap="word", bg="#f6f9fc")
         self.log_txt.grid(row=0, column=0, sticky="nsew")
         self._log("软件启动：每步重算，不回放；左侧切换 实时控制 / 训练监督 / 项目进程。")
 
@@ -301,15 +346,17 @@ class StudioApp(tk.Tk):
         return 0
 
     def _on_mode_ui(self, *_):
-        label = self.mode_label_var.get(); m = MODE_JEPA if label.startswith("①") else MODE_MVP
+        label = self.mode_label_var.get()
+        m = next((k for k, v in MODE_LABELS.items() if v == label), MODE_M249)
+        if getattr(self, "engine", None) is not None and self.engine.is_running():
+            self.engine.stop()
         self.mode.set(m)
-        self.truth.configure(text=TRUTH_JEPA if m == MODE_JEPA else TRUTH_MVP, style="TruthJ.TLabel" if m == MODE_JEPA else "TruthM.TLabel")
-        if m == MODE_JEPA:
-            self.jepa_frame.pack(fill="x", pady=(0, 5), after=self.truth.master)
-            self.mvp_frame.pack_forget()
-        else:
-            self.jepa_frame.pack_forget()
-            self.mvp_frame.pack(fill="x", pady=(0, 5), after=self.truth.master)
+        truth = TRUTH_M249 if m == MODE_M249 else (TRUTH_JEPA if m == MODE_JEPA else TRUTH_MVP)
+        self.truth.configure(text=truth, style="TruthJ.TLabel" if m != MODE_MVP else "TruthM.TLabel")
+        for f in (self.m249_frame, self.jepa_frame, self.mvp_frame):
+            f.pack_forget()
+        target = {MODE_M249: self.m249_frame, MODE_JEPA: self.jepa_frame, MODE_MVP: self.mvp_frame}[m]
+        target.pack(fill="x", pady=(0, 5), after=self.truth.master)
         self._sync_text_from_controls()
         self._log(f"模式：{label}")
 
@@ -326,7 +373,7 @@ class StudioApp(tk.Tk):
     def _build_training_page(self):
         page = self.pages["train"]
         top = ttk.Frame(page, padding=(14, 12, 14, 5)); top.pack(fill="x")
-        ttk.Label(top, text="训练监督", font=("Microsoft YaHei", 15, "bold"), background="#edf3fa").pack(side="left")
+        ttk.Label(top, text="训练监督", font=("Microsoft YaHei UI", 15, "bold"), background="#edf3fa").pack(side="left")
         ttk.Label(top, text="  自动读取真实训练产物（每1秒刷新）· 不是截图", style="Sub.TLabel").pack(side="left")
         self.train_run_var = tk.StringVar(value=TRAIN_RUNS["visual"][0])
         ttk.Combobox(top, textvariable=self.train_run_var, state="readonly", width=30, values=[v[0] for v in TRAIN_RUNS.values()]).pack(side="right", padx=4)
@@ -337,17 +384,17 @@ class StudioApp(tk.Tk):
         ttk.Button(bar, text="立即刷新", command=lambda: self._load_training(force=True)).pack(side="left", padx=3)
         ttk.Button(bar, text="加载最新视觉", command=lambda: self._load_visual_from_run("latest")).pack(side="left", padx=12)
         ttk.Button(bar, text="加载最佳视觉", command=lambda: self._load_visual_from_run("best")).pack(side="left")
-        self.train_status_lbl = ttk.Label(bar, text="", font=("Microsoft YaHei", 10, "bold"), foreground="#0b5f3b"); self.train_status_lbl.pack(side="left", padx=14)
+        self.train_status_lbl = ttk.Label(bar, text="", font=("Microsoft YaHei UI", 10, "bold"), foreground="#0b5f3b"); self.train_status_lbl.pack(side="left", padx=14)
         cards = ttk.Frame(page, padding=(14, 0, 14, 6)); cards.pack(fill="x")
-        self.train_card1 = tk.Label(cards, text="—", bg="#ffffff", fg="#17324d", font=("Consolas", 10), anchor="w", justify="left", padx=10, pady=7, relief="solid", bd=1)
+        self.train_card1 = tk.Label(cards, text="—", bg="#ffffff", fg="#17324d", font=(self._mono_family, 10), anchor="w", justify="left", padx=10, pady=7, relief="solid", bd=1)
         self.train_card1.pack(side="left", fill="x", expand=True, padx=(0, 4))
-        self.train_card2 = tk.Label(cards, text="—", bg="#ffffff", fg="#17324d", font=("Consolas", 10), anchor="w", justify="left", padx=10, pady=7, relief="solid", bd=1)
+        self.train_card2 = tk.Label(cards, text="—", bg="#ffffff", fg="#17324d", font=(self._mono_family, 10), anchor="w", justify="left", padx=10, pady=7, relief="solid", bd=1)
         self.train_card2.pack(side="left", fill="x", expand=True, padx=(4, 0))
         cf = ttk.LabelFrame(page, text="实时训练曲线（来自 metrics.jsonl）", padding=5); cf.pack(fill="both", expand=True, padx=14, pady=(0, 6))
         self.train_canvas = tk.Canvas(cf, height=300, bg="#08111f", highlightthickness=0); self.train_canvas.pack(fill="both", expand=True)
         self.train_canvas.bind("<Configure>", lambda e: self._draw_training_curve())
         lf = ttk.LabelFrame(page, text="训练产物读数（latest.pt / best.pt / manifest / metrics）", padding=4); lf.pack(fill="both", expand=True, padx=14, pady=(0, 12))
-        self.train_info = scrolledtext.ScrolledText(lf, height=8, font=("Consolas", 9), bg="#f7fafd")
+        self.train_info = scrolledtext.ScrolledText(lf, height=8, font=(self._mono_family, 10), bg="#f7fafd")
         self.train_info.pack(fill="both", expand=True)
 
     def _selected_run(self) -> tuple[str, str, Path]:
@@ -366,7 +413,7 @@ class StudioApp(tk.Tk):
             age = monitor.run_live_age_seconds(run)
             if run["metrics"]:
                 if age is not None and age < 4.0:
-                    self.train_status_lbl.configure(text=f"● 训练中 · 最新指标 {age:.1f}s 前", foreground="#0b7a3f")
+                    self.train_status_lbl.configure(text=f"训练中 · 最新指标 {age:.1f}s 前", foreground="#0b7a3f")
                 else:
                     self.train_status_lbl.configure(text=f"已有训练记录 · 最后更新 {time.strftime('%H:%M:%S', time.localtime(run['mtime']))}", foreground="#36536f")
             else:
@@ -376,7 +423,7 @@ class StudioApp(tk.Tk):
         elif self._train_data is not None and self._train_data.get("metrics"):
             age = monitor.run_live_age_seconds(run)
             if age is not None and age < 4.0:
-                self.train_status_lbl.configure(text=f"● 训练中 · 最新指标 {age:.1f}s 前", foreground="#0b7a3f")
+                self.train_status_lbl.configure(text=f"训练中 · 最新指标 {age:.1f}s 前", foreground="#0b7a3f")
             else:
                 self.train_status_lbl.configure(text=f"已有训练记录 · 最后更新 {time.strftime('%H:%M:%S', time.localtime(run['mtime']))}", foreground="#36536f")
 
@@ -417,7 +464,7 @@ class StudioApp(tk.Tk):
         c.create_rectangle(pad, 24, w - 20, h - 32, outline="#2c4968")
         run = self._train_data or {}; ms = run.get("metrics", []); key = run.get("task", "")
         if not ms:
-            c.create_text(w // 2, h // 2, text="等待训练产物… 打开训练软件，每训练一个 epoch 这里会自动出现真实曲线", fill="#9fb3cc", font=("Microsoft YaHei", 11)); return
+            c.create_text(w // 2, h // 2, text="等待训练产物… 打开训练软件，每训练一个 epoch 这里会自动出现真实曲线", fill="#9fb3cc", font=("Microsoft YaHei UI", 11)); return
         if key == "visual":
             y1, y2 = "train_loss", "val_loss"; l1, l2 = "train_loss", "val_loss"; note = "val_acc/macroF1 见上方卡；旧数据集为图像hash切分（仅识别演示，不是新物体泛化）"
         else:
@@ -434,12 +481,12 @@ class StudioApp(tk.Tk):
             if len(pts) >= 4: c.create_line(*pts, fill=color, width=2)
             for r, v in zip(ms, vals): c.create_oval(X(r["epoch"]) - 2, Y(v) - 2, X(r["epoch"]) + 2, Y(v) + 2, fill=color, outline=color)
         line([r.get(y1, 0) for r in ms], "#4ade80"); line([r.get(y2, 0) for r in ms], "#ffb347")
-        c.create_text(pad, 13, text=l1, fill="#4ade80", anchor="w", font=("Consolas", 9))
-        c.create_text(pad + 150, 13, text=l2, fill="#ffb347", anchor="w", font=("Consolas", 9))
-        c.create_text(w - 20, 13, text=f"epoch {xs[-1]}  y {ymin:.4f}..{ymax:.4f}  auto-refresh 1s", fill="#9fb3cc", anchor="e", font=("Consolas", 9))
-        c.create_text(14, h - 15, text=note, fill="#9fb3cc", anchor="w", font=("Microsoft YaHei", 8))
+        c.create_text(pad, 13, text=l1, fill="#4ade80", anchor="w", font=(self._mono_family, 10))
+        c.create_text(pad + 150, 13, text=l2, fill="#ffb347", anchor="w", font=(self._mono_family, 10))
+        c.create_text(w - 20, 13, text=f"epoch {xs[-1]}  y {ymin:.4f}..{ymax:.4f}  auto-refresh 1s", fill="#9fb3cc", anchor="e", font=(self._mono_family, 10))
+        c.create_text(14, h - 15, text=note, fill="#9fb3cc", anchor="w", font=("Microsoft YaHei UI", 8))
         if key == "world":
-            c.create_text(w - 20, 34, text="研究预测：未接实时规划（M2.43/44 已失败）", fill="#ffb347", anchor="e", font=("Microsoft YaHei", 9))
+            c.create_text(w - 20, 34, text="研究预测：未接实时规划（M2.43/44 已失败）", fill="#ffb347", anchor="e", font=("Microsoft YaHei UI", 9))
 
     def _open_train_app(self):
         try:
@@ -461,7 +508,7 @@ class StudioApp(tk.Tk):
     def _build_project_page(self):
         page = self.pages["project"]
         top = ttk.Frame(page, padding=(14, 12, 14, 5)); top.pack(fill="x")
-        ttk.Label(top, text="项目进程", font=("Microsoft YaHei", 15, "bold"), background="#edf3fa").pack(side="left")
+        ttk.Label(top, text="项目进程", font=("Microsoft YaHei UI", 15, "bold"), background="#edf3fa").pack(side="left")
         ttk.Label(top, text="  旧网页 M0→M2.12 里程碑 + 实时执行日志（每2秒自动刷新）", style="Sub.TLabel").pack(side="left")
         bar = ttk.Frame(page, padding=(14, 0, 14, 6)); bar.pack(fill="x")
         ttk.Button(bar, text="立即刷新", command=lambda: self._load_project(force=True)).pack(side="left")
@@ -483,12 +530,12 @@ class StudioApp(tk.Tk):
         self.project_tree.bind("<<TreeviewSelect>>", self._on_project_select)
         dw = ttk.Frame(mid); dw.grid(row=0, column=1, sticky="nsew")
         dw.grid_rowconfigure(0, weight=1); dw.grid_columnconfigure(0, weight=1)
-        self.project_detail = scrolledtext.ScrolledText(dw, width=60, height=25, font=("Consolas", 9), bg="#f7fafd", wrap="word")
+        self.project_detail = scrolledtext.ScrolledText(dw, width=60, height=25, font=(self._mono_family, 10), bg="#f7fafd", wrap="word")
         self.project_detail.grid(row=0, column=0, sticky="nsew")
         self.project_detail.configure(state="disabled")
         bf = ttk.LabelFrame(page, text="最新执行记录（来自 执行日志.md，实时；包含旧网页之后的新进展）", padding=4)
         bf.pack(fill="x", padx=14, pady=(0, 12))
-        self.project_latest = scrolledtext.ScrolledText(bf, height=8, font=("Microsoft YaHei", 9), bg="#08111f", fg="#d8ecff", wrap="word")
+        self.project_latest = scrolledtext.ScrolledText(bf, height=8, font=(self._ui_family, 9), bg="#08111f", fg="#d8ecff", wrap="word")
         self.project_latest.pack(fill="x")
 
     def _load_project(self, force: bool = False):
@@ -563,7 +610,8 @@ class StudioApp(tk.Tk):
         if self.engine.is_running(): self._log("当前场景还在用旧权重；点【随机生成】或重新开始后使用新权重。")
 
     def _randomize(self):
-        if self.mode.get() == MODE_JEPA: self._log("JEPA 模式用目标/模型 seed；点【开始】。"); return
+        if self.mode.get() != MODE_MVP:
+            self._log("当前是真JEPA模式：用布局/目标 seed 选择；点【开始】。"); return
         try: old_seed = int(self.scene_seed_var.get())
         except Exception: old_seed = 50001
         idx = random.randrange(len(SPECS)); seed = random.randrange(50001, 60000)
@@ -576,7 +624,7 @@ class StudioApp(tk.Tk):
                               visual_ckpt=self.visual_ckpt, recording=self.record_var.get(), autostart=False)
 
     def _goal_from_inputs(self):
-        if self.mode.get() == MODE_JEPA: return None
+        if self.mode.get() != MODE_MVP: return None
         txt = self.text_var.get().strip(); idx = self._class_idx(); n = SPECS[idx][0]
         if txt:
             try: g = parse_instruction(txt, seed=int(self.scene_seed_var.get() or 0), default_bin=self.bin_var.get(), default_class=n)
@@ -601,6 +649,15 @@ class StudioApp(tk.Tk):
         self._log(f"指令 → GoalSpec：{g.raw_text!r} → 类别={g.target_class}, 篮={g.destination_bin}, speed={g.speed_scale:.2f}")
 
     def _start_or_resume(self):
+        if self.mode.get() == MODE_M249:
+            st = self.engine.get_status()
+            if self.engine.is_running() and st.get("stage") in ("ready_paused", "paused", "ready"):
+                self.engine.resume(); self._log("继续九物体真JEPA预览/运行。"); return
+            layout = self.m249_layout_var.get(); target = int(self.m249_target_var.get()); ms = int(self.m249_model_seed_var.get())
+            self.engine.start_m249(layout=layout, target_idx=target, model_seed=ms,
+                                   recording=self.record_var.get(), autostart=True)
+            self._log(f"开始 M2.49 真JEPA：布局{layout} 目标{target} 模型seed{ms}；H3/B8/top2；每步重新规划。")
+            return
         if self.mode.get() == MODE_JEPA:
             try: ts = int(self.target_seed_var.get()); ms = int(self.jepa_model_seed_var.get())
             except Exception: ts = 0; ms = 0
@@ -683,7 +740,11 @@ class StudioApp(tk.Tk):
                         self.recog_lbl.configure(text=f"识别: {rec.get('note','未用视觉分类（状态JEPA）')}")
                 elif typ == "step":
                     tr = ev.get("trace", {})
-                    if tr.get("source") == "jepa_beam" or "best_sequence" in tr:
+                    src = tr.get("source")
+                    if src == "jepa_m249_beam":
+                        z = tr.get("z", []); zs = ",".join(f"{v:+.2f}" for v in z[:8]) + (" …" if len(z) > 8 else "")
+                        self.trace_txt.insert("end", f"决策{tr.get('decision')} | chosen={tr.get('chosen')} BC={tr.get('bc_choice')} changedBC={tr.get('changed_from_bc')} | 候选top2={tr.get('bc_candidates')} | beam={tr.get('best_sequence')} score={tr.get('best_sequence_score',0):.3f} | z32头8={zs} | gain={tr.get('actual_gain_mm',0):.1f}mm xy={tr.get('actual_xy_error_mm',0):.1f}mm contacts={tr.get('actual_contacts')} | plan={tr.get('plan_ms',0):.1f}ms\n")
+                    elif src == "jepa_beam":
                         z = tr.get("z", []); zs = ",".join(f"{v:+.2f}" for v in z[:8]) + (" …" if len(z) > 8 else "")
                         self.trace_txt.insert("end", f"决策{tr.get('decision')} | gate={tr.get('gate_choice')} chosen={tr.get('chosen')} changed={tr.get('changed_from_gate')} | beam={tr.get('best_sequence')} | seq_score={tr.get('best_sequence_score',0):.3f} terminal_V={tr.get('best_terminal_v',0):.3f} | z16头8={zs} | gain={tr.get('actual_gain_mm',0):.1f}mm xy={tr.get('actual_xy_error_mm',0):.1f}mm contacts={tr.get('actual_contacts')} | plan={tr.get('plan_ms',0):.1f}ms\n")
                     else:
@@ -701,8 +762,8 @@ class StudioApp(tk.Tk):
             pass
         if last_frame is not None and self._page == "live":
             try:
-                im = Image.fromarray(last_frame).resize((640, 480)); self._photo = ImageTk.PhotoImage(im)
-                self.frame_lbl.configure(image=self._photo, text="", width=640, height=480)
+                im = Image.fromarray(last_frame).resize((896, 672)); self._photo = ImageTk.PhotoImage(im)
+                self.frame_lbl.configure(image=self._photo, text="", width=896, height=672)
             except Exception as e:
                 self._log(f"frame error: {e}")
         self.after(35, self._poll_live)
@@ -711,7 +772,7 @@ class StudioApp(tk.Tk):
     def _tick_training(self):
         try:
             self._load_training()
-            self.refresh_lbl.configure(text=f"● 实时刷新 · {time.strftime('%H:%M:%S')}")
+            self.refresh_lbl.configure(text=f"实时刷新 · {time.strftime('%H:%M:%S')}")
         except Exception as e:
             self._log(f"训练监督刷新异常: {e}")
         self.after(1000, self._tick_training)
@@ -776,7 +837,13 @@ class StudioApp(tk.Tk):
         threading.Thread(target=job, daemon=True).start()
 
     def _startup(self):
-        self._load_project(force=True); self._load_training(force=True); self._randomize()
+        self._load_project(force=True); self._load_training(force=True)
+        if self.mode.get() == MODE_M249:
+            self.engine.start_m249(layout=self.m249_layout_var.get(), target_idx=int(self.m249_target_var.get()),
+                                   model_seed=int(self.m249_model_seed_var.get()),
+                                   recording=self.record_var.get(), autostart=False)
+        elif self.mode.get() == MODE_MVP:
+            self._randomize()
 
     def _on_close(self):
         try: self.engine.stop()

@@ -54,8 +54,8 @@ class TrainApp(tk.Tk):
         except Exception: pass
         self.configure(bg="#eef4fb")
         top = ttk.Frame(self, padding=(12, 8)); top.pack(fill="x")
-        ttk.Label(top, text="JEPA-Grasp 模型训练软件", font=("Microsoft YaHei", 17, "bold")).pack(side="left")
-        ttk.Label(top, text="   真实训练 / 每 epoch 落盘 / 最新+最佳 checkpoint", foreground="#0b5f3b", font=("Microsoft YaHei", 9, "bold")).pack(side="left")
+        ttk.Label(top, text="JEPA-Grasp 模型训练软件", font=("Microsoft YaHei UI", 17, "bold")).pack(side="left")
+        ttk.Label(top, text="   真实训练 / 每 epoch 落盘 / 最新+最佳 checkpoint", foreground="#0b5f3b", font=("Microsoft YaHei UI", 9, "bold")).pack(side="left")
         ttk.Label(top, text="独立入口：实验训练与实时交互分开", foreground="#666").pack(side="right")
         f = ttk.LabelFrame(self, text="训练任务（真数据、真反向传播、真 checkpoint）", padding=8); f.pack(fill="x", padx=12, pady=(0, 8))
         self.task_var = tk.StringVar(value=TASKS["visual"])
@@ -73,11 +73,11 @@ class TrainApp(tk.Tk):
         self.task_note = ttk.Label(f, text="", foreground="#7a4a00", wraplength=1000, justify="left")
         self.task_note.grid(row=2, column=0, columnspan=6, sticky="w", pady=(6, 0))
         b = ttk.Frame(self, padding=(12, 0, 12, 8)); b.pack(fill="x")
-        self.start_btn = ttk.Button(b, text="▶ 开始真实训练", command=self._start, style="Big.TButton")
+        self.start_btn = ttk.Button(b, text="开始真实训练", command=self._start, style="Big.TButton")
         self.start_btn.pack(side="left")
-        self.stop_btn = ttk.Button(b, text="⏹ 停止（保留best/latest）", command=self._stop, state="disabled")
+        self.stop_btn = ttk.Button(b, text="停止（保留best/latest）", command=self._stop, state="disabled")
         self.stop_btn.pack(side="left", padx=8)
-        self.status_lbl = ttk.Label(b, text="就绪", font=("Microsoft YaHei", 10, "bold"), foreground="#124")
+        self.status_lbl = ttk.Label(b, text="就绪", font=("Microsoft YaHei UI", 10, "bold"), foreground="#124")
         self.status_lbl.pack(side="left", padx=12)
         ttk.Label(b, text="实时交互软件另开：python -m experiments.studio.app", foreground="#666").pack(side="right")
         pframe = ttk.LabelFrame(self, text="实时训练曲线（每 epoch 真实指标）", padding=6); pframe.pack(fill="both", expand=True, padx=12, pady=(0, 8))
@@ -174,7 +174,7 @@ class TrainApp(tk.Tk):
         pad = 50
         c.create_rectangle(pad, 20, w - 20, h - 30, outline="#2c4968")
         if not self.history:
-            c.create_text(w // 2, h // 2, text="开始训练后，这里会显示每个 epoch 的真实曲线", fill="#9fb3cc", font=("Microsoft YaHei", 11))
+            c.create_text(w // 2, h // 2, text="开始训练后，这里会显示每个 epoch 的真实曲线", fill="#9fb3cc", font=("Microsoft YaHei UI", 11))
             return
         is_vis = self.current_task == "visual"
         ykey = "train_loss" if is_vis else "train_delta_mse"
@@ -196,9 +196,9 @@ class TrainApp(tk.Tk):
         c.create_text(pad + 150, 11, text=("val_loss" if is_vis else "val_D_delta_mse"), fill="#ffb347", anchor="w", font=("Consolas", 9))
         c.create_text(w - 20, 11, text=f"epoch {xs[-1]} | y {ymin:.4f}..{ymax:.4f}", fill="#9fb3cc", anchor="e", font=("Consolas", 9))
         if is_vis:
-            c.create_text(14, h - 15, text="val_acc/macroF1见上方；旧数据为图像hash切分，仅识别演示", fill="#9fb3cc", anchor="w", font=("Microsoft YaHei", 8))
+            c.create_text(14, h - 15, text="val_acc/macroF1见上方；旧数据为图像hash切分，仅识别演示", fill="#9fb3cc", anchor="w", font=("Microsoft YaHei UI", 8))
         else:
-            c.create_text(14, h - 15, text="A/B/C训练→D布局验证；一步预测，未接规划", fill="#9fb3cc", anchor="w", font=("Microsoft YaHei", 8))
+            c.create_text(14, h - 15, text="A/B/C训练→D布局验证；一步预测，未接规划", fill="#9fb3cc", anchor="w", font=("Microsoft YaHei UI", 8))
 
     def _on_close(self):
         self.stop_event.set(); self.destroy()

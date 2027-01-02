@@ -26,10 +26,13 @@ from experiments.m2_sim.grasp_baseline import _finger_cube_contacts
 from experiments.m2_sim.reach_baseline import ROOT
 
 from .jepa_live import M212LiveController, evaluate_success
+from .m249_live import M249LiveController, NAMES as M249_NAMES
 from .mvp_policy import MvpRulePolicy, reset_home
 from .perception import DEFAULT_VISUAL_CKPT, VisualClassifier
-from .scenes import BIN_NAMES, LIVE_CAMERA, SceneHandle, build_jepa_scene, build_mvp_scene, render_perception, render_scene
+from .scenes import (BIN_NAMES, FrameRenderer, LIVE_CAMERA, NINE_CAMERA, SceneHandle,
+                     build_jepa_scene, build_mvp_scene, build_nine_scene, render_perception)
 from .schema import FailureCode, GoalSpec
+from scripts.lift_nine_same_scene import contacts_to_grid as nine_contacts_to_grid
 
 
 class LiveEngine:
@@ -49,6 +52,7 @@ class LiveEngine:
         self._record_enabled = True
         self._last_result: dict | None = None
         self._last_scene: SceneHandle | None = None
+        self._frame_renderer: FrameRenderer | None = None
         self._status: dict[str, Any] = {"stage": "idle", "message": "就绪"}
         self._decision_times: list[float] = []
         self._latest_frame: np.ndarray | None = None
@@ -120,6 +124,11 @@ class LiveEngine:
         self._launch("jepa_single_cube", target_seed=target_seed, model_seed=model_seed, recording=recording,
                      autostart=autostart)
 
+    def start_m249(self, layout: str = "E", target_idx: int = 0, model_seed: int = 0,
+                   recording: bool = True, autostart: bool = True) -> None:
+        self._launch("m249_nine", layout=layout, target_idx=target_idx, model_seed=model_seed,
+                     recording=recording, autostart=autostart)
+
     def start_mvp(self, spec_idx: int = 0, scene_seed: int = 50001, bin_name: str = "A",
                   goal_class: str | None = None, visual_ckpt: str | Path | None = None,
                   recording: bool = True, autostart: bool = True) -> None:
@@ -157,6 +166,8 @@ class LiveEngine:
         try:
             if mode == "jepa_single_cube":
                 self._run_jepa(kw)
+            elif mode == "m249_nine":
+                self._run_m249(kw)
             elif mode == "mvp_random1":
                 self._run_mvp(kw)
             else:
@@ -175,10 +186,15 @@ class LiveEngine:
         if not self._record_enabled:
             return
         from PIL import Image
-        im = Image.fromarray(rgb.astype(np.uint8)).resize((320, 240), Image.BILINEAR)
+        im = Image.fromarray(rgb.astype(np.uint8)).resize((448, 336), Image.BILINEAR)
         self._recording.append(im.copy())
         if len(self._recording) > 900:  # ~45s cap
             self._recording = self._recording[-900:]
+
+    def _render(self, sc: SceneHandle) -> np.ndarray:
+        if self._frame_renderer is None:
+            raise RuntimeError("frame renderer not initialised")
+        return self._frame_renderer.render(sc.data)
 
     def _save_recording(self, tag: str) -> str | None:
         if not self._recording:
@@ -198,6 +214,7 @@ class LiveEngine:
         target_seed = int(kw.get("target_seed", 0)); model_seed = int(kw.get("model_seed", 0))
         self._emit({"type": "status", "stage": "loading", "message": f"加载 M2.12 JEPA（model seed {model_seed}）"})
         sc = build_jepa_scene(target_seed); self._last_scene = sc
+        self._frame_renderer = FrameRenderer(sc.model, 896, 672, LIVE_CAMERA)
         with self._lock:
             self._manual_ctrl = [float(v) for v in sc.data.ctrl]
         ctrl = M212LiveController(model_seed=model_seed, device="cuda" if torch.cuda.is_available() else "cpu")
@@ -208,7 +225,7 @@ class LiveEngine:
         self._emit({"type": "scene", "meta": {"mode": "jepa_single_cube", "target_seed": target_seed,
                                               "class_name": "standard", "color_name": "橙色"}})
         self._emit({"type": "recognition", "recognise": {"source": "state23", "note": "M2.12 用状态，不用视觉分类"}})
-        self._emit({"type": "frame", "rgb": render_scene(sc.model, sc.data, 640, 480, LIVE_CAMERA)})
+        self._emit({"type": "frame", "rgb": self._render(sc)})
         while self._paused.is_set() and not self._stop.is_set():
             time.sleep(0.02)
         trace = []
@@ -250,7 +267,7 @@ class LiveEngine:
                    "vram_mb": cuda_mb()}
             trace.append(row); self._decision_times.append(float(info.get("plan_ms") or 0.0))
             self._emit({"type": "step", "trace": row})
-            rgb = render_scene(sc.model, sc.data, 640, 480, LIVE_CAMERA)
+            rgb = self._render(sc)
             self._record_frame(rgb)
             self._emit({"type": "frame", "rgb": rgb})
             self._emit({"type": "status", "stage": stage, "message": f"决策 {t+1} · {chosen} · {info.get('plan_ms', 0):.1f}ms",
@@ -270,6 +287,7 @@ class LiveEngine:
         self._emit({"type": "status", "stage": "loading", "message": "加载六类视觉分类器（M2.25b）"})
         clf = VisualClassifier(kw.get("visual_ckpt") or DEFAULT_VISUAL_CKPT, device="cpu")
         sc = build_mvp_scene(spec_idx, scene_seed); self._last_scene = sc
+        self._frame_renderer = FrameRenderer(sc.model, 896, 672, LIVE_CAMERA)
         with self._lock:
             self._manual_ctrl = [float(v) for v in sc.data.ctrl]
         # perception: real object-centric 128x128 frame -> classifier
@@ -295,7 +313,7 @@ class LiveEngine:
         self._emit({"type": "scene", "meta": {"mode": "mvp_random1", "spec_idx": spec_idx, "scene_seed": scene_seed,
                                               "class_name": actual, "color_name": sc.meta.get("color_name", ""),
                                               "half": sc.meta.get("half"), "bin_name": bin_name}})
-        rgb0 = render_scene(sc.model, sc.data, 640, 480, LIVE_CAMERA)
+        rgb0 = self._render(sc)
         self._record_frame(rgb0)
         self._emit({"type": "frame", "rgb": rgb0})
         if self._paused.is_set():
@@ -343,7 +361,7 @@ class LiveEngine:
                    "failure_code": chk.get("failure_code", ""), "speed_scale": self._speed_scale,
                    "vram_mb": cuda_mb()}
             trace.append(row); self._emit({"type": "step", "trace": row})
-            rgb = render_scene(sc.model, sc.data, 640, 480, LIVE_CAMERA); self._record_frame(rgb)
+            rgb = self._render(sc); self._record_frame(rgb)
             self._emit({"type": "frame", "rgb": rgb})
             self._emit({"type": "status", "stage": stage, "message": f"决策 {t+1} · {stage} · {chk.get('failure_code','')}",
                         "decision": t + 1, "gain_mm": chk.get("gain_mm"), "contacts": chk.get("contacts"),
@@ -358,9 +376,109 @@ class LiveEngine:
             self._pace(t_dec, 0.05)
         self._finish(False, FailureCode.TIMEOUT, policy.n_steps, trace, "mvp_random1", scene_seed, reconcile=rec)
 
+    def _run_m249(self, kw: dict) -> None:
+        """M2.49 top-2 trust-region latent beam planner, live on nine same-size cubes."""
+        layout = str(kw.get("layout", "E")); target_idx = int(kw.get("target_idx", 0)); model_seed = int(kw.get("model_seed", 0))
+        self._emit({"type": "status", "stage": "loading",
+                    "message": f"加载 M2.49 真JEPA（model seed {model_seed}，布局 {layout}，目标 {target_idx}）"})
+        sc = build_nine_scene(layout); self._last_scene = sc
+        self._frame_renderer = FrameRenderer(sc.model, 896, 672, NINE_CAMERA)
+        with self._lock:
+            self._manual_ctrl = [float(v) for v in sc.data.ctrl]
+        ctrl = M249LiveController(model_seed=model_seed, device="cuda" if torch.cuda.is_available() else "cpu")
+        ctrl.set_target(sc.meta, target_idx)
+        try:
+            # warm up kernels so the first displayed decision does not pay a ~300ms spike
+            ctrl.choose_action(np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)); ctrl.reset_history()
+        except Exception:
+            pass
+        goal = np.asarray(ctrl.goal, dtype=np.float64)
+        cid = mujoco.mj_name2id(sc.model, mujoco.mjtObj.mjOBJ_BODY, f"grid_{target_idx}"); z0 = float(sc.data.xpos[cid][2])
+        self._emit({"type": "scene", "meta": {"mode": "m249_nine", "layout": layout, "target_idx": target_idx,
+                                              "target_xy_m": [float(goal[0]), float(goal[1])],
+                                              "class_name": "same-size 7cm cubes"}})
+        self._emit({"type": "recognition", "recognise": {"source": "state127",
+                    "note": "M2.49 用 127 维状态；不是视觉分类；九物体同尺寸橙色方块"}})
+        self._emit({"type": "status", "stage": "ready",
+                    "message": f"M2.49 真JEPA：布局{layout} target{target_idx}；H3/B8/top2；每步重新规划",
+                    "mode": "m249_nine", "layout": layout, "target_idx": target_idx, "model_seed": model_seed})
+        self._emit({"type": "frame", "rgb": self._render(sc)})
+        if self._paused.is_set():
+            self._emit({"type": "status", "stage": "ready_paused",
+                        "message": "九物体场景已加载，点击【开始/继续】让真JEPA开始规划"})
+        while self._paused.is_set() and not self._stop.is_set():
+            time.sleep(0.02)
+        trace = []; t_start = time.perf_counter(); prev_ctrl = None; self._decision_times = []
+        was_manual = False
+        for t in range(90):
+            if self._stop.is_set():
+                self._finish(False, FailureCode.ABORTED, t, trace, "m249_nine", target_idx,
+                             model_seed=model_seed, extra={"layout": layout, "target_idx": target_idx})
+                return
+            while self._paused.is_set() and not self._stop.is_set():
+                time.sleep(0.02)
+            t_dec = time.perf_counter()
+            state = np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)
+            if self._manual:
+                was_manual = True
+                with self._lock:
+                    action = np.asarray(self._manual_ctrl or sc.data.ctrl.tolist(), dtype=np.float32)
+                info = {"source": "manual", "chosen": "manual", "bc_choice": "manual", "changed_from_bc": False,
+                        "best_sequence": [], "best_sequence_score": 0.0, "plan_ms": 0.0, "z": []}
+                stage = "manual"
+            else:
+                if was_manual:
+                    ctrl.reset_history(); was_manual = False
+                    self._emit({"type": "log", "message": "手动接管结束：已清空BC历史并从当前状态重新规划。"})
+                if self._force_replan.is_set():
+                    self._force_replan.clear()
+                    self._emit({"type": "log", "message": "强制重新规划：下一步用当前状态重新编码/展开beam。"})
+                action_idx, info = ctrl.choose_action(state)
+                action = np.asarray(ctrl.cs[M249_NAMES[action_idx]], dtype=np.float32)
+                stage = M249_NAMES[action_idx]
+            if prev_ctrl is None:
+                prev_ctrl = np.asarray(sc.data.ctrl, dtype=np.float32).copy()
+            sc.data.ctrl[:] = prev_ctrl + self._speed_scale * (action - prev_ctrl)
+            prev_ctrl = sc.data.ctrl.copy()
+            for _ in range(25):
+                mujoco.mj_step(sc.model, sc.data)
+            mujoco.mj_forward(sc.model, sc.data)
+            gain_mm = (float(sc.data.xpos[cid][2]) - z0) * 1000.0
+            con = int(nine_contacts_to_grid(sc.model, sc.data, target_idx))
+            xy_mm = float(np.linalg.norm(np.asarray(sc.data.xpos[cid][:2]) - goal)) * 1000.0
+            ok = bool(gain_mm >= 50.0 and con >= 1)
+            row = {**info, "decision": t + 1, "stage": stage,
+                   "actual_gain_mm": gain_mm, "actual_xy_error_mm": xy_mm, "actual_contacts": con,
+                   "success": ok, "speed_scale": self._speed_scale, "vram_mb": cuda_mb(),
+                   "layout": layout, "target_idx": target_idx}
+            trace.append(row)
+            if info.get("plan_ms"):
+                self._decision_times.append(float(info["plan_ms"]))
+            self._emit({"type": "step", "trace": row})
+            rgb = self._render(sc); self._record_frame(rgb); self._emit({"type": "frame", "rgb": rgb})
+            self._emit({"type": "status", "stage": stage,
+                        "message": f"决策 {t+1} · {stage} · 改BC={info.get('changed_from_bc')} · {info.get('plan_ms',0):.1f}ms",
+                        "decision": t + 1, "gain_mm": gain_mm, "contacts": con, "vram_mb": cuda_mb(),
+                        "plan_ms": info.get("plan_ms", 0.0)})
+            if t > 5 and gain_mm >= 80.0 and con >= 1:
+                self._finish(True, FailureCode.OK, t + 1, trace, "m249_nine", target_idx,
+                             model_seed=model_seed,
+                             extra={"layout": layout, "target_idx": target_idx, "final_gain_mm": gain_mm,
+                                    "final_contacts": con, "wall_seconds": time.perf_counter() - t_start})
+                return
+            self._pace(t_dec, 0.05)
+        code = FailureCode.OK if (gain_mm >= 50.0 and con >= 1) else (FailureCode.NOT_GRASPED if con < 1 else FailureCode.NOT_LIFTED)
+        self._finish(code == FailureCode.OK, code, 90, trace, "m249_nine", target_idx, model_seed=model_seed,
+                     extra={"layout": layout, "target_idx": target_idx, "final_gain_mm": gain_mm,
+                            "final_contacts": con, "wall_seconds": time.perf_counter() - t_start})
+
     def _finish(self, success: bool, code: FailureCode, decisions: int, trace: list, mode: str, seed: int,
                 model_seed: int | None = None, reconcile: dict | None = None, extra: dict | None = None) -> None:
         dts = [t for t in self._decision_times if t > 0]
+        if self._frame_renderer is not None:
+            try: self._frame_renderer.close()
+            except Exception: pass
+            self._frame_renderer = None
         rec_path = self._save_recording(f"{mode}_{seed}")
         result = {
             "run_id": datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{mode}",

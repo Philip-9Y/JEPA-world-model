@@ -5,6 +5,7 @@ import unittest
 
 import mujoco
 import numpy as np
+import torch
 
 from experiments.m2_sim.reach_baseline import ROOT
 from .commands import build_structured_goal, parse_instruction
@@ -14,6 +15,7 @@ from .perception import VisualClassifier
 from .scenes import build_jepa_scene, build_mvp_scene, render_perception, render_scene
 from .eval_worker import run_mvp_eval
 from . import monitor
+from .m249_live import M249LiveController, NAMES as M249_NAMES
 
 
 class StudioSmokeTests(unittest.TestCase):
@@ -90,6 +92,25 @@ class StudioSmokeTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets/jepa_grasp_icon.ico").exists())
         self.assertTrue((ROOT / "assets/jepa_grasp_icon.png").exists())
         self.assertTrue((ROOT / "scripts/create_studio_shortcut.ps1").exists())
+
+    def test_m249_live_controller_layout_E_target0(self):
+        """M2.49 top-2 trust-region true-JEPA live controller reproduces one target."""
+        from .scenes import build_nine_scene
+        from scripts.lift_nine_same_scene import contacts_to_grid
+        import mujoco, time
+        sc = build_nine_scene("E"); ctrl = M249LiveController(model_seed=0, device="cuda" if torch.cuda.is_available() else "cpu")
+        ctrl.set_target(sc.meta, 0); cid = mujoco.mj_name2id(sc.model, mujoco.mjtObj.mjOBJ_BODY, "grid_0"); z0 = float(sc.data.xpos[cid][2])
+        ok = False; info = None
+        for t in range(90):
+            s = np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)
+            act, info = ctrl.choose_action(s)
+            self.assertGreater(info["plan_ms"], 0.0)
+            sc.data.ctrl[:] = ctrl.cs[M249_NAMES[act]]
+            for _ in range(25): mujoco.mj_step(sc.model, sc.data)
+            mujoco.mj_forward(sc.model, sc.data)
+            gain = (float(sc.data.xpos[cid][2]) - z0) * 1000; con = contacts_to_grid(sc.model, sc.data, 0)
+            if t > 5 and gain >= 80 and con >= 1: ok = True; break
+        self.assertTrue(ok, f"gain={gain:.1f} contacts={con}")
 
 
 if __name__ == "__main__":

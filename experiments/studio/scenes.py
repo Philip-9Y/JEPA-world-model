@@ -62,6 +62,7 @@ BIN_COLORS = {
 }
 BIN_NAMES = ("A", "B", "C")
 LIVE_CAMERA = {"lookat": (0.42, 0.0, 0.05), "distance": 2.10, "azimuth": 145.0, "elevation": -35.0}
+NINE_CAMERA = {"lookat": (0.60, 0.0, 0.06), "distance": 2.25, "azimuth": 142.0, "elevation": -30.0}
 
 
 @dataclass
@@ -96,6 +97,20 @@ def build_jepa_scene(target_seed: int) -> SceneHandle:
     cid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "cube")
     meta["initial_cube_z"] = float(data.xpos[cid][2])
     return SceneHandle(model, data, meta)
+
+
+def build_nine_scene(layout_name: str = "E", title: str | None = None) -> SceneHandle:
+    """Nine same-size cubes on the original table, same layout used by M2.41–M2.49."""
+    from experiments.m2_sim.m2_41_layouts import LAYOUTS
+    from scripts.lift_nine_same_scene import build_scene as _build_nine, set_home as _set_nine_home
+    layout_name = layout_name if layout_name in LAYOUTS else "E"
+    m, d, targets = _build_nine(title or ("JEPA-Grasp studio · nine objects layout " + layout_name),
+                                positions=LAYOUTS[layout_name])
+    _set_nine_home(m, d)
+    meta = {"scene": "nine_jepa", "layout": layout_name,
+            "targets": [tuple(t) for t in targets], "half": 0.035,
+            "class_name": "same-size 7cm cubes", "color_name": "orange"}
+    return SceneHandle(m, d, meta)
 
 
 def _sample_xy(rng: random.Random) -> tuple[float, float]:
@@ -191,3 +206,42 @@ def render_perception(model: mujoco.MjModel, data: mujoco.MjData) -> np.ndarray:
     return render_scene(model, data, 128, 128, {
         "lookat": lookat, "distance": 0.34, "azimuth": 140.0, "elevation": -27.0,
     })
+
+
+class FrameRenderer:
+    """Persistent offscreen MuJoCo Renderer: one GL context per scene, ~2ms/frame.
+
+    Upgrading from a fresh Renderer per frame (70ms at 640x480) to this
+    persistent 896x672 renderer is the main smoothness improvement.
+    """
+    def __init__(self, model: mujoco.MjModel, width: int = 896, height: int = 672,
+                 camera: dict | None = None):
+        self.width = int(width); self.height = int(height)
+        if model.vis.global_.offwidth < self.width:
+            model.vis.global_.offwidth = self.width
+        if model.vis.global_.offheight < self.height:
+            model.vis.global_.offheight = self.height
+        self.r = mujoco.Renderer(model, height=self.height, width=self.width)
+        self.cfg = dict(camera or LIVE_CAMERA)
+        self.cam = mujoco.MjvCamera()
+        self._apply()
+
+    def _apply(self, camera: dict | None = None):
+        if camera is not None:
+            self.cfg = dict(camera)
+        self.cam.lookat[:] = self.cfg.get("lookat", LIVE_CAMERA["lookat"])
+        self.cam.distance = float(self.cfg.get("distance", LIVE_CAMERA["distance"]))
+        self.cam.azimuth = float(self.cfg.get("azimuth", LIVE_CAMERA["azimuth"]))
+        self.cam.elevation = float(self.cfg.get("elevation", LIVE_CAMERA["elevation"]))
+
+    def render(self, data: mujoco.MjData, camera: dict | None = None) -> np.ndarray:
+        if camera is not None:
+            self._apply(camera)
+        self.r.update_scene(data, camera=self.cam)
+        return self.r.render().copy()
+
+    def close(self):
+        try:
+            self.r.close()
+        except Exception:
+            pass
