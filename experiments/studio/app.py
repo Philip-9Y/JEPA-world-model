@@ -164,7 +164,7 @@ class StudioApp(tk.Tk):
         t = tk.Frame(header, bg="#0b1b30"); t.pack(side="left", pady=8)
         tk.Label(t, text="JEPA-Grasp 实时交互软件", bg="#0b1b30", fg="#f0f7ff",
                  font=("Microsoft YaHei UI", 17, "bold")).pack(anchor="w")
-        tk.Label(t, text="真实 MuJoCo · 实时闭环 · 训练监督 · 项目进程", bg="#0b1b30", fg="#94b9d8",
+        tk.Label(t, text="两大板块：模型训练 / 实时交互 · 真实 MuJoCo · 自动刷新", bg="#0b1b30", fg="#94b9d8",
                  font=("Microsoft YaHei UI", 9)).pack(anchor="w")
         self.refresh_lbl = tk.Label(header, text="自动刷新", bg="#0b1b30", fg="#6ee7a8",
                                     font=("Microsoft YaHei UI", 10, "bold"))
@@ -175,14 +175,18 @@ class StudioApp(tk.Tk):
         side = tk.Frame(self, bg="#0d2137", width=178)
         side.grid(row=1, column=0, sticky="ns"); side.grid_propagate(False)
         self.nav_buttons = {}
-        for key, label in PAGES:
-            b = tk.Button(side, text=label, anchor="w", relief="flat", bd=0, padx=22, pady=14,
-                          font=("Microsoft YaHei UI", 11, "bold"), fg="#cfe2f4", bg="#0d2137",
-                          activebackground="#1b4268", activeforeground="#ffffff", cursor="hand2",
-                          command=lambda k=key: self._show_page(k))
-            b.pack(fill="x", padx=8, pady=(10 if key == "live" else 2, 2))
-            self.nav_buttons[key] = b
-        tk.Label(side, text="\n实时数据\n1s / 2s 自动刷新\n\n数据目录\nruns/train_visual\nruns/train_world\n\n旧网页数据\n生成于下方显示",
+        for group, items in [("模型训练", [("train", "训练监督")]),
+                             ("实时交互", [("live", "实时控制"), ("project", "项目进程")])]:
+            tk.Label(side, text=group, anchor="w", bg="#0d2137", fg="#6fa8d6",
+                     font=("Microsoft YaHei UI", 9, "bold")).pack(fill="x", padx=20, pady=(14, 3))
+            for key, label in items:
+                b = tk.Button(side, text=label, anchor="w", relief="flat", bd=0, padx=22, pady=11,
+                              font=("Microsoft YaHei UI", 11, "bold"), fg="#cfe2f4", bg="#0d2137",
+                              activebackground="#1b4268", activeforeground="#ffffff", cursor="hand2",
+                              command=lambda k=key: self._show_page(k))
+                b.pack(fill="x", padx=8, pady=2)
+                self.nav_buttons[key] = b
+        tk.Label(side, text="\n模型训练 = 训练软件 + 原版PowerShell + 仿真\n实时交互 = 真JEPA/规则MVP + 项目进程\n\n实时数据 1s / 2s 自动刷新\n数据目录: runs/train_visual, runs/train_world\n项目最新: 执行日志.md → 项目进程",
                  justify="left", bg="#0d2137", fg="#6e8eab", font=("Microsoft YaHei UI", 8)).pack(side="bottom", anchor="w", padx=18, pady=14)
         self.content = tk.Frame(self, bg="#edf3fa")
         self.content.grid(row=1, column=1, sticky="nsew")
@@ -373,8 +377,8 @@ class StudioApp(tk.Tk):
     def _build_training_page(self):
         page = self.pages["train"]
         top = ttk.Frame(page, padding=(14, 12, 14, 5)); top.pack(fill="x")
-        ttk.Label(top, text="训练监督", font=("Microsoft YaHei UI", 15, "bold"), background="#edf3fa").pack(side="left")
-        ttk.Label(top, text="  自动读取真实训练产物（每1秒刷新）· 不是截图", style="Sub.TLabel").pack(side="left")
+        ttk.Label(top, text="模型训练 · 训练监督", font=("Microsoft YaHei UI", 15, "bold"), background="#edf3fa").pack(side="left")
+        ttk.Label(top, text="  真实训练产物每1秒自动刷新 · 项目进展同步到 M2.49/M2.50", style="Sub.TLabel").pack(side="left")
         self.train_run_var = tk.StringVar(value=TRAIN_RUNS["visual"][0])
         ttk.Combobox(top, textvariable=self.train_run_var, state="readonly", width=30, values=[v[0] for v in TRAIN_RUNS.values()]).pack(side="right", padx=4)
         self.train_run_var.trace_add("write", lambda *_: self._load_training(force=True))
@@ -385,6 +389,15 @@ class StudioApp(tk.Tk):
         ttk.Button(bar, text="加载最新视觉", command=lambda: self._load_visual_from_run("latest")).pack(side="left", padx=12)
         ttk.Button(bar, text="加载最佳视觉", command=lambda: self._load_visual_from_run("best")).pack(side="left")
         self.train_status_lbl = ttk.Label(bar, text="", font=("Microsoft YaHei UI", 10, "bold"), foreground="#0b5f3b"); self.train_status_lbl.pack(side="left", padx=14)
+        bar2 = ttk.Frame(page, padding=(14, 0, 14, 6)); bar2.pack(fill="x")
+        ttk.Button(bar2, text="打开原版PowerShell训练台", command=self._open_powershell_training).pack(side="left")
+        ttk.Button(bar2, text="打开M2.49原生MuJoCo仿真", command=self._open_m249_viewer).pack(side="left", padx=3)
+        ttk.Button(bar2, text="训练三件套一键开", command=self._open_training_triad).pack(side="left", padx=3)
+        self.train_news_lbl = ttk.Label(bar2, text="项目最新进展读取中…", style="Sub.TLabel"); self.train_news_lbl.pack(side="left", padx=12)
+        self.nine_status_lbl = tk.Label(page,
+            text="九物体抓取/抬升：M2.49 真JEPA 135/135（5布局，均57.64步，plan 6.6ms）  |  九物体入篮：尚未实现（无篮筐/无视觉）  |  单物体入篮：视觉+规则MVP 12/12（非JEPA）",
+            bg="#e8f1fb", fg="#173a5e", font=("Microsoft YaHei UI", 9), anchor="w", padx=10, pady=6)
+        self.nine_status_lbl.pack(fill="x", padx=14, pady=(0, 6))
         cards = ttk.Frame(page, padding=(14, 0, 14, 6)); cards.pack(fill="x")
         self.train_card1 = tk.Label(cards, text="—", bg="#ffffff", fg="#17324d", font=(self._mono_family, 10), anchor="w", justify="left", padx=10, pady=7, relief="solid", bd=1)
         self.train_card1.pack(side="left", fill="x", expand=True, padx=(0, 4))
@@ -406,6 +419,13 @@ class StudioApp(tk.Tk):
     def _load_training(self, force: bool = False):
         key, label, d = self._selected_run()
         run = monitor.load_training_run(d)
+        try:
+            latest = monitor.latest_execution_entries(1)
+            if latest and hasattr(self, "train_news_lbl"):
+                x = latest[0]
+                self.train_news_lbl.configure(text=f"项目最新: {x['num']} {x['title'][:72]}")
+        except Exception:
+            pass
         sig = (run.get("mtime", 0), len(run.get("metrics", [])),
                (run.get("latest") or {}).get("mtime", 0), (run.get("best") or {}).get("mtime", 0))
         if force or sig != self._train_sig:
@@ -488,12 +508,63 @@ class StudioApp(tk.Tk):
         if key == "world":
             c.create_text(w - 20, 34, text="研究预测：未接实时规划（M2.43/44 已失败）", fill="#ffb347", anchor="e", font=("Microsoft YaHei UI", 9))
 
+    def _has_visible_window(self, part: str) -> bool:
+        """Check whether a top-level window title contains part (avoids duplicate launches)."""
+        try:
+            from ctypes import wintypes
+            u = ctypes.windll.user32
+            CB = ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
+            found = []
+            def cb(h, _):
+                n = u.GetWindowTextLengthW(h); b = ctypes.create_unicode_buffer(n + 1); u.GetWindowTextW(h, b, n + 1)
+                if part.lower() in b.value.lower() and u.IsWindowVisible(h): found.append(1)
+                return True
+            u.EnumWindows(CB(cb), 0)
+            return bool(found)
+        except Exception:
+            return False
+
     def _open_train_app(self):
         try:
+            if self._has_visible_window("JEPA-Grasp 模型训练软件"):
+                self._log("训练软件窗口已存在；切到任务栏查看（训练中此页仍会自动刷新）。")
+                return
             subprocess.Popen([_pythonw(), "-m", "experiments.studio.train_app"], cwd=str(ROOT))
             self._log("已启动独立训练软件窗口。训练中此页会自动刷新曲线与 latest/best。")
         except Exception as e:
             self._log(f"启动训练软件失败: {e}")
+
+    def _open_powershell_training(self):
+        """Open the classic visible PowerShell training console for the selected real task."""
+        try:
+            key, _, _ = self._selected_run()
+            script = ROOT / "scripts" / "studio_training_console.ps1"
+            if self._has_visible_window("AGENT_LIVE_TRAIN"):
+                self._log("原版PowerShell训练台已存在；切到任务栏查看。")
+                return
+            subprocess.Popen(["powershell.exe", "-NoLogo", "-NoExit", "-ExecutionPolicy", "Bypass",
+                              "-File", str(script), "-Task", key], cwd=str(ROOT),
+                             creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            self._log(f"已打开原版PowerShell训练台：实时跟随 runs/train_{key} 与项目最新进展；在训练软件点开始真实训练。")
+        except Exception as e:
+            self._log(f"启动原版PowerShell训练台失败: {e}")
+
+    def _open_m249_viewer(self):
+        """Open the native MuJoCo viewer for M2.49 top-2 nine-object JEPA (real online replanning)."""
+        try:
+            script = ROOT / "scripts" / "watch_m2_49_policy.py"
+            if self._has_visible_window("M2.49 TOP2 JEPA live"):
+                self._log("M2.49 原生 MuJoCo 仿真窗口已存在；切到任务栏查看。")
+                return
+            subprocess.Popen([str(ROOT / ".venv/Scripts/python.exe"), "-u", str(script), "--layout", "E"],
+                             cwd=str(ROOT), creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            self._log("已打开 M2.49 原生 MuJoCo 仿真（布局E，9目标连续真JEPA规划；独立窗口）。")
+        except Exception as e:
+            self._log(f"启动M2.49原生仿真失败: {e}")
+
+    def _open_training_triad(self):
+        """One-click training board trio: training software + classic PowerShell + native MuJoCo sim."""
+        self._open_train_app(); self._open_powershell_training(); self._open_m249_viewer()
 
     def _load_visual_from_run(self, which: str):
         key, label, d = self._selected_run(); p = d / f"{which}.pt"
