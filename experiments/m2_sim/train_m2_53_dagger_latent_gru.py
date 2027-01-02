@@ -23,6 +23,8 @@ def main() -> int:
     ap.add_argument('--out', type=Path, default=REPORTS_DIR / 'm2_53_dagger_gru_results.json')
     ap.add_argument('--ckpt-dir', type=Path, default=ROOT / 'experiments/m2_sim/runs/m2_53_dagger_gru')
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--rounds', type=int, default=2); ap.add_argument('--epochs', type=int, default=100)
+    ap.add_argument('--expert', choices=['bc', 'm249'], default='bc')
+    ap.add_argument('--init-ckpt', type=Path, default=None)
     args = ap.parse_args(); torch.set_num_threads(4); device = torch.device('cuda' if torch.cuda.is_available() else 'cpu'); args.ckpt_dir.mkdir(parents=True, exist_ok=True)
     d = np.load(args.data, allow_pickle=False); S = d['states'].astype(np.float32); K = d['skills'].astype(np.int64); P = d['positions'].astype(np.float32); names = [str(x) for x in d['layout_names']]
     trL = [names.index(x) for x in ['A', 'B', 'C']]; teL = names.index('D'); eeL = names.index('E') if 'E' in names else None
@@ -43,6 +45,10 @@ def main() -> int:
     xtr_teacher, ytr_teacher = teacher_xy(trL); xva, yva = teacher_xy([teL]); xve, yve = teacher_xy([eeL]) if eeL is not None else (None, None)
     counts = torch.bincount(ytr_teacher.reshape(-1), minlength=4).float(); wcls = (ytr_teacher.numel() / (4 * counts.clamp(min=1))).to(device)
 
+    m249_ctrl = None
+    if args.expert == 'm249':
+        from experiments.studio.jepa_multi_live import M249LiveController
+        m249_ctrl = M249LiveController(model_seed=args.seed, device=device)
     def collect(net):
         """Run greedy GRU policy on A/B/C; BC labels visited states (BC hidden carried)."""
         Xs = []; Ys = []; meta = []
@@ -50,12 +56,14 @@ def main() -> int:
             m, dd, targets = build_scene('M2.53 DAgger ' + names[li], positions=LAYOUTS[names[li]])
             for oi, t in enumerate(targets):
                 set_home(m, dd); goal = np.array(t[:2], dtype=np.float32); gn = ((torch.tensor(goal).to(device) - torch.tensor(gm).to(device)) / torch.tensor(gs).to(device)); cs = controls(t); hidden = None; bc_hidden = None
+                if m249_ctrl is not None: m249_ctrl.set_target(goal, cs)
                 X = []; Y = []
                 for step in range(90):
                     s = np.concatenate([dd.qpos, dd.qvel]).astype(np.float32); st = torch.tensor(s).to(device); z = enc(((st - sm_t) / ss_t)[None])[0]
                     with torch.no_grad():
                         gl, hidden = net(torch.cat([z, gn])[None, None, :], hidden); act = int(gl[0, 0].argmax())
                         bcin = torch.cat([(st - bsm) / bss, (torch.tensor(goal).to(device) - bgm) / bgs])[None, None, :]; bl, bc_hidden = bc(bcin, bc_hidden); label = int(bl[0, 0].argmax())
+                        if m249_ctrl is not None: label = int(m249_ctrl.choose_action(s)[0])
                     X.append(np.concatenate([z.detach().cpu().numpy(), gn.cpu().numpy()]).astype(np.float32)); Y.append(label); dd.ctrl[:] = cs[NAMES[act]]
                     for _ in range(25): mujoco.mj_step(m, dd)
                 Xs.append(np.asarray(X)); Ys.append(np.asarray(Y, dtype=np.int64)); meta.append({'layout': names[li], 'target': oi, 'labels': [int(x) for x in Y]})
@@ -65,7 +73,8 @@ def main() -> int:
     for rnd in range(args.rounds):
         if rnd == 0:
             net = GoalLatentGRU(34, 64, 4).to(device)
-            init_ck = torch.load(ROOT / f'experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed{args.seed}.pt', map_location='cpu', weights_only=False)
+            init_path = args.init_ckpt if args.init_ckpt is not None else (ROOT / f'experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed{args.seed}.pt')
+            init_ck = torch.load(init_path, map_location='cpu', weights_only=False)
             net.load_state_dict(init_ck['state_dict']); net.eval()
         Xs, Ys, meta = collect(net); print(f'round {rnd}: DAgger visited {len(Xs)}x90 states; BC-label majority {np.bincount(Ys.reshape(-1),minlength=4).tolist()}', flush=True)
         xv = torch.tensor(Xs).float().to(device); yv = torch.tensor(Ys).long().to(device)
@@ -86,7 +95,7 @@ def main() -> int:
         aD = ev(xva, yva); aE = ev(xve, yve) if xve is not None else None
         ck = args.ckpt_dir / f'm2_53_dagger_gru_seed{args.seed}_round{rnd}.pt'; torch.save({'state_dict': net.state_dict(), 'config': {'latent_dim': 32, 'hidden': 64, 'n_actions': 4}, 'jepa_seed': args.seed, 'gm': gm, 'gs': gs, 'round': rnd}, ck)
         row = {'round': rnd, 'agg_sequences': int(len(xagg)), 'D_teacher_acc': aD, 'E_teacher_acc': aE, 'ckpt': str(ck.relative_to(ROOT)).replace('\\', '/')}; rows.append(row); print(f'round{rnd} D_teacher_acc={aD:.3f} E_teacher_acc={aE if aE is None else round(aE,3)} -> {ck.name}', flush=True)
-    payload = {'stage': 'M2.53', 'protocol': 'reports/M2_53_DAgger潜空间策略方案.md', 'scope': 'DAgger for recurrent goal-latent GRU: on-policy visited states labeled by M2.41 BC expert (BC hidden carried); BC not loaded in planner; A/B/C train only, D/E teacher eval; not RL/visual', 'seed': args.seed, 'rounds': args.rounds, 'epochs': args.epochs, 'results': rows, 'wall_seconds_total': time.perf_counter() - t0}
+    payload = {'stage': 'M2.53/M2.54', 'protocol': 'reports/M2_53_DAgger潜空间策略方案.md', 'scope': 'DAgger for recurrent goal-latent GRU: on-policy visited states labeled by ' + ('M2.49 planner' if args.expert == 'm249' else 'M2.41 BC') + ' expert; BC not loaded in planner; A/B/C train only, D/E teacher eval; not RL/visual', 'seed': args.seed, 'rounds': args.rounds, 'epochs': args.epochs, 'expert': args.expert, 'init_ckpt': str(args.init_ckpt) if args.init_ckpt else None, 'results': rows, 'wall_seconds_total': time.perf_counter() - t0}
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'); print('wrote', args.out, flush=True); return 0
 
 

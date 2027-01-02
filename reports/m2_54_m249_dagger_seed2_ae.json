@@ -1,0 +1,567 @@
+{
+  "stage": "M2.52b",
+  "protocol": "reports/M2_52_带记忆潜空间策略与无BC规划方案.md",
+  "scope": "BC-free latent beam: first-step GRU goal-conditioned latent policy with hidden state; future prior M2.47 latent prior; M2.46 predictor; M2.47 readiness value; real MuJoCo replan; train ABC, zero-shot D/E; hand executor; not pure JEPA/RL/CEM/visual",
+  "seeds": [
+    2
+  ],
+  "layouts": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "topk": 2,
+  "horizon": 3,
+  "beam": 8,
+  "results": [
+    {
+      "seed": 2,
+      "layout_results": {
+        "A": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            89.5,
+            84.2,
+            88.2,
+            87.9,
+            80.5,
+            82.0,
+            85.2
+          ],
+          "steps": [
+            57,
+            57,
+            60,
+            58,
+            59,
+            59,
+            64,
+            59,
+            60
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.7182132279779,
+              "xy_mm": 1.316652191318412e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 10.54524035083759,
+              "p95_plan_ms": 11.26591999200172
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43768242925859,
+              "xy_mm": 1.3112867348254073e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 5.62622105185016,
+              "p95_plan_ms": 9.628800002974456
+            },
+            {
+              "success": true,
+              "gain_mm": 89.48967219914262,
+              "xy_mm": 1.3166791992881956e-05,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 8.740788333670935,
+              "p95_plan_ms": 11.31031500553945
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20626118784685,
+              "xy_mm": 2.387257587080525e-05,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 5.231463792934564,
+              "p95_plan_ms": 8.296740005607717
+            },
+            {
+              "success": true,
+              "gain_mm": 88.17518361245388,
+              "xy_mm": 2.3841260805208553e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 5.283306780719135,
+              "p95_plan_ms": 8.877230006328315
+            },
+            {
+              "success": true,
+              "gain_mm": 87.93327376829477,
+              "xy_mm": 2.3839669202761727e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 5.35375932211814,
+              "p95_plan_ms": 9.055049995367881
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47194977363445,
+              "xy_mm": 3.0586240760805106e-05,
+              "contacts": 8,
+              "steps": 64,
+              "mean_plan_ms": 5.902670313616909,
+              "p95_plan_ms": 10.089399995194979
+            },
+            {
+              "success": true,
+              "gain_mm": 82.00163704824845,
+              "xy_mm": 2.9338034456879742e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 6.929681356453684,
+              "p95_plan_ms": 11.3306899977033
+            },
+            {
+              "success": true,
+              "gain_mm": 85.20156011307262,
+              "xy_mm": 2.862450557408294e-05,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 7.879383332813934,
+              "p95_plan_ms": 11.564404993987408
+            }
+          ]
+        },
+        "B": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            89.5,
+            84.3,
+            82.1,
+            87.9,
+            80.5,
+            82.0,
+            85.2
+          ],
+          "steps": [
+            57,
+            57,
+            59,
+            61,
+            57,
+            59,
+            64,
+            59,
+            59
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71821322797798,
+              "xy_mm": 1.30724746425159e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 7.234347368163678,
+              "p95_plan_ms": 10.359419995802453
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43768242924129,
+              "xy_mm": 2.615031954291159e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 7.357494737350447,
+              "p95_plan_ms": 10.798319996683857
+            },
+            {
+              "success": true,
+              "gain_mm": 89.48937553827818,
+              "xy_mm": 1.0423348566168044e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.357615254122875,
+              "p95_plan_ms": 11.491079999541398
+            },
+            {
+              "success": true,
+              "gain_mm": 84.30127654115441,
+              "xy_mm": 7.1560609174900835e-06,
+              "contacts": 8,
+              "steps": 61,
+              "mean_plan_ms": 7.931916394793872,
+              "p95_plan_ms": 12.527200000477023
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08298610660883,
+              "xy_mm": 1.4311784887511746e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 8.218205263817747,
+              "p95_plan_ms": 11.486040000454523
+            },
+            {
+              "success": true,
+              "gain_mm": 87.93327377694412,
+              "xy_mm": 1.0659656843839664e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 8.432318642932795,
+              "p95_plan_ms": 11.991109990049152
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47194950806171,
+              "xy_mm": 8.429990666324231e-06,
+              "contacts": 8,
+              "steps": 64,
+              "mean_plan_ms": 7.187578126377048,
+              "p95_plan_ms": 10.506234995409612
+            },
+            {
+              "success": true,
+              "gain_mm": 82.00163704885782,
+              "xy_mm": 4.824026922324594e-06,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.237691525715182,
+              "p95_plan_ms": 11.767600011080498
+            },
+            {
+              "success": true,
+              "gain_mm": 85.20132435625737,
+              "xy_mm": 2.9887139517275923e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 8.254723729451298,
+              "p95_plan_ms": 12.503520002064759
+            }
+          ]
+        },
+        "C": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            90.0,
+            89.5,
+            84.2,
+            88.2,
+            87.9,
+            80.5,
+            82.0,
+            85.2
+          ],
+          "steps": [
+            57,
+            58,
+            59,
+            58,
+            58,
+            59,
+            64,
+            60,
+            59
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71821322797787,
+              "xy_mm": 1.3327625139250366e-05,
+              "contacts": 8,
+              "steps": 57,
+              "mean_plan_ms": 8.579528070792245,
+              "p95_plan_ms": 12.648760006413795
+            },
+            {
+              "success": true,
+              "gain_mm": 90.00920659633002,
+              "xy_mm": 7.5942194667446895e-06,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 8.187170689654584,
+              "p95_plan_ms": 11.261265007487964
+            },
+            {
+              "success": true,
+              "gain_mm": 89.48937553760946,
+              "xy_mm": 2.8440293931101862e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.341283051912689,
+              "p95_plan_ms": 10.965079999004953
+            },
+            {
+              "success": true,
+              "gain_mm": 84.2062607317195,
+              "xy_mm": 3.6531025054411236e-06,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 7.659024136454059,
+              "p95_plan_ms": 11.20983500368311
+            },
+            {
+              "success": true,
+              "gain_mm": 88.17518361148687,
+              "xy_mm": 1.6743975240995408e-05,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 8.002201725722788,
+              "p95_plan_ms": 11.74676500595524
+            },
+            {
+              "success": true,
+              "gain_mm": 87.9332737788045,
+              "xy_mm": 8.898817859430752e-07,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.934274577133168,
+              "p95_plan_ms": 11.44391999696381
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47194900202793,
+              "xy_mm": 1.62142137029172e-05,
+              "contacts": 8,
+              "steps": 64,
+              "mean_plan_ms": 7.329607812380345,
+              "p95_plan_ms": 12.174205006886034
+            },
+            {
+              "success": true,
+              "gain_mm": 82.00187170206397,
+              "xy_mm": 1.753349243933773e-05,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 7.142804998390299,
+              "p95_plan_ms": 10.683244995743735
+            },
+            {
+              "success": true,
+              "gain_mm": 85.20132435775885,
+              "xy_mm": 8.927457019868685e-06,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.294313558397057,
+              "p95_plan_ms": 11.098709997895636
+            }
+          ]
+        },
+        "D": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            89.5,
+            84.2,
+            88.2,
+            87.9,
+            80.5,
+            82.0,
+            91.3
+          ],
+          "steps": [
+            59,
+            59,
+            61,
+            60,
+            60,
+            60,
+            66,
+            61,
+            59
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.72059538913776,
+              "xy_mm": 8.429122534368655e-06,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 8.602169491804473,
+              "p95_plan_ms": 12.275870000303252
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43916314205829,
+              "xy_mm": 4.77425920148786e-06,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.959088136222987,
+              "p95_plan_ms": 12.501620005059518
+            },
+            {
+              "success": true,
+              "gain_mm": 89.4908975492852,
+              "xy_mm": 2.2871582525055775e-05,
+              "contacts": 8,
+              "steps": 61,
+              "mean_plan_ms": 7.422339344362835,
+              "p95_plan_ms": 10.625299997627735
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20912120595891,
+              "xy_mm": 1.1920837761361057e-05,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 7.823203332858005,
+              "p95_plan_ms": 11.45448000606848
+            },
+            {
+              "success": true,
+              "gain_mm": 88.17711395612865,
+              "xy_mm": 4.813492248776354e-06,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 6.7195599993283395,
+              "p95_plan_ms": 10.413575005804887
+            },
+            {
+              "success": true,
+              "gain_mm": 87.93506979331845,
+              "xy_mm": 2.051447789773176e-05,
+              "contacts": 8,
+              "steps": 60,
+              "mean_plan_ms": 7.845936666126363,
+              "p95_plan_ms": 11.46424499893328
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47380879007122,
+              "xy_mm": 1.2157071415092263e-05,
+              "contacts": 8,
+              "steps": 66,
+              "mean_plan_ms": 8.340666665886106,
+              "p95_plan_ms": 12.18462500401074
+            },
+            {
+              "success": true,
+              "gain_mm": 82.00381622621845,
+              "xy_mm": 1.4291192158197687e-05,
+              "contacts": 8,
+              "steps": 61,
+              "mean_plan_ms": 8.62948688536264,
+              "p95_plan_ms": 12.158800003817305
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28707947736476,
+              "xy_mm": 2.22205172174796e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 6.886832203698281,
+              "p95_plan_ms": 10.45952000422403
+            }
+          ]
+        },
+        "E": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            90.0,
+            89.5,
+            84.3,
+            88.2,
+            87.9,
+            80.5,
+            82.0,
+            85.2
+          ],
+          "steps": [
+            56,
+            58,
+            58,
+            61,
+            58,
+            59,
+            64,
+            59,
+            59
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71821322725279,
+              "xy_mm": 9.83140247842574e-06,
+              "contacts": 8,
+              "steps": 56,
+              "mean_plan_ms": 7.17204464360423,
+              "p95_plan_ms": 10.582500010059448
+            },
+            {
+              "success": true,
+              "gain_mm": 90.00920659632641,
+              "xy_mm": 2.8770374834396365e-05,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 6.554489654733735,
+              "p95_plan_ms": 10.606970002118032
+            },
+            {
+              "success": true,
+              "gain_mm": 89.48937553625757,
+              "xy_mm": 8.849225378803354e-06,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 7.768172412711308,
+              "p95_plan_ms": 12.174589998176089
+            },
+            {
+              "success": true,
+              "gain_mm": 84.30127654115374,
+              "xy_mm": 1.3114927413867458e-05,
+              "contacts": 8,
+              "steps": 61,
+              "mean_plan_ms": 8.785536066155698,
+              "p95_plan_ms": 12.408000009600073
+            },
+            {
+              "success": true,
+              "gain_mm": 88.17518361148683,
+              "xy_mm": 2.6230308559018195e-05,
+              "contacts": 8,
+              "steps": 58,
+              "mean_plan_ms": 7.995127587115537,
+              "p95_plan_ms": 12.267379992408678
+            },
+            {
+              "success": true,
+              "gain_mm": 87.93353916512784,
+              "xy_mm": 1.0178640482667299e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 6.709852542726212,
+              "p95_plan_ms": 10.078649999923071
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47194950806097,
+              "xy_mm": 1.1979708787774566e-05,
+              "contacts": 8,
+              "steps": 64,
+              "mean_plan_ms": 8.429756250052378,
+              "p95_plan_ms": 11.766429994167991
+            },
+            {
+              "success": true,
+              "gain_mm": 82.0018717010584,
+              "xy_mm": 1.6645978361822378e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 7.973255930957779,
+              "p95_plan_ms": 12.890620001417117
+            },
+            {
+              "success": true,
+              "gain_mm": 85.20132435696611,
+              "xy_mm": 1.994262764993965e-05,
+              "contacts": 8,
+              "steps": 59,
+              "mean_plan_ms": 8.987513559493552,
+              "p95_plan_ms": 12.404580003931184
+            }
+          ]
+        }
+      },
+      "total_success": "45/45"
+    }
+  ],
+  "wall_seconds_total": 36.468201199997566
+}
