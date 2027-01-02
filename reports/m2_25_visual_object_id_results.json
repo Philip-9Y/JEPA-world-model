@@ -1,0 +1,458 @@
+{
+  "stage": "M2.25",
+  "protocol": "reports/M2_25_视觉分辨物体方案.md",
+  "scope": "C prerequisite only: visual 6-way object identification + visible size/color readout from real MuJoCo RGB64; image-hash split; NOT dynamics, NOT JEPA action prediction, NOT unseen-object generalization, NOT mass/friction inference",
+  "classes": [
+    "standard",
+    "small_light",
+    "big_heavy",
+    "tall_medium",
+    "unseen_small_slippery",
+    "unseen_large_grippy"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 40,
+      "train_seconds": 3.596511700001429,
+      "train_n": 692,
+      "test_n": 172,
+      "per_spec_unique": {
+        "standard": 185,
+        "small_light": 185,
+        "big_heavy": 185,
+        "tall_medium": 186,
+        "unseen_small_slippery": 62,
+        "unseen_large_grippy": 61
+      },
+      "test_clean": {
+        "accuracy": 0.13953489065170288,
+        "macro_f1": 0.11963614753469827,
+        "per_class_recall": [
+          0.02702702702702703,
+          0.05405405405405406,
+          0.16216216216216217,
+          0.2972972972972973,
+          0.08333333333333333,
+          0.25
+        ],
+        "confusion": [
+          [
+            1,
+            1,
+            12,
+            12,
+            7,
+            4
+          ],
+          [
+            1,
+            2,
+            13,
+            6,
+            6,
+            9
+          ],
+          [
+            2,
+            3,
+            6,
+            18,
+            3,
+            5
+          ],
+          [
+            4,
+            1,
+            12,
+            11,
+            4,
+            5
+          ],
+          [
+            1,
+            1,
+            1,
+            4,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            7,
+            3
+          ]
+        ],
+        "size_mae_mm": 4474.7373046875,
+        "rgb_mae_255": 74.84087371826172
+      },
+      "test_dim_lighting": {
+        "accuracy": 0.14534883201122284,
+        "macro_f1": 0.12074811506156101,
+        "per_class_recall": [
+          0.02702702702702703,
+          0.08108108108108109,
+          0.13513513513513514,
+          0.35135135135135137,
+          0.0,
+          0.25
+        ],
+        "confusion": [
+          [
+            1,
+            1,
+            10,
+            14,
+            7,
+            4
+          ],
+          [
+            0,
+            3,
+            13,
+            7,
+            7,
+            7
+          ],
+          [
+            3,
+            3,
+            5,
+            18,
+            4,
+            4
+          ],
+          [
+            3,
+            2,
+            10,
+            13,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            6,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            7,
+            3
+          ]
+        ],
+        "size_mae_mm": 4896.1689453125,
+        "rgb_mae_255": 73.3153076171875
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_25_visual_object_encoder_seed0.pt",
+      "checkpoint_sha256": "887976b3c4ece72690518357222b047e6e6ca8853d5807846b483b82bd8a045d"
+    },
+    {
+      "seed": 1,
+      "epochs": 40,
+      "train_seconds": 3.1645386000018334,
+      "train_n": 692,
+      "test_n": 172,
+      "per_spec_unique": {
+        "standard": 185,
+        "small_light": 185,
+        "big_heavy": 185,
+        "tall_medium": 186,
+        "unseen_small_slippery": 62,
+        "unseen_large_grippy": 61
+      },
+      "test_clean": {
+        "accuracy": 0.09883721172809601,
+        "macro_f1": 0.08028658972055198,
+        "per_class_recall": [
+          0.0,
+          0.0,
+          0.2702702702702703,
+          0.0,
+          0.16666666666666666,
+          0.4166666666666667
+        ],
+        "confusion": [
+          [
+            0,
+            8,
+            16,
+            2,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            22,
+            2,
+            4,
+            9
+          ],
+          [
+            0,
+            9,
+            10,
+            6,
+            4,
+            8
+          ],
+          [
+            0,
+            7,
+            17,
+            0,
+            6,
+            7
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            6,
+            5
+          ]
+        ],
+        "size_mae_mm": 4985.9931640625,
+        "rgb_mae_255": 75.1828384399414
+      },
+      "test_dim_lighting": {
+        "accuracy": 0.12790697813034058,
+        "macro_f1": 0.09273545483767276,
+        "per_class_recall": [
+          0.0,
+          0.0,
+          0.43243243243243246,
+          0.0,
+          0.25,
+          0.25
+        ],
+        "confusion": [
+          [
+            0,
+            5,
+            21,
+            2,
+            6,
+            3
+          ],
+          [
+            0,
+            0,
+            23,
+            2,
+            7,
+            5
+          ],
+          [
+            0,
+            4,
+            16,
+            6,
+            6,
+            5
+          ],
+          [
+            0,
+            4,
+            21,
+            0,
+            9,
+            3
+          ],
+          [
+            1,
+            1,
+            3,
+            1,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            8,
+            3
+          ]
+        ],
+        "size_mae_mm": 4483.9951171875,
+        "rgb_mae_255": 73.60517120361328
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_25_visual_object_encoder_seed1.pt",
+      "checkpoint_sha256": "e59e7b0587336f83851dab002f5285b643ba1d5614b37dba3607f9ea8cba58fb"
+    },
+    {
+      "seed": 2,
+      "epochs": 40,
+      "train_seconds": 3.2139994999888586,
+      "train_n": 692,
+      "test_n": 172,
+      "per_spec_unique": {
+        "standard": 185,
+        "small_light": 185,
+        "big_heavy": 185,
+        "tall_medium": 186,
+        "unseen_small_slippery": 62,
+        "unseen_large_grippy": 61
+      },
+      "test_clean": {
+        "accuracy": 0.09302325546741486,
+        "macro_f1": 0.09643186617893085,
+        "per_class_recall": [
+          0.0,
+          0.10810810810810811,
+          0.10810810810810811,
+          0.0,
+          0.25,
+          0.4166666666666667
+        ],
+        "confusion": [
+          [
+            0,
+            13,
+            12,
+            3,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            11,
+            0,
+            9,
+            10
+          ],
+          [
+            6,
+            13,
+            4,
+            2,
+            10,
+            2
+          ],
+          [
+            3,
+            15,
+            9,
+            0,
+            7,
+            3
+          ],
+          [
+            0,
+            3,
+            1,
+            3,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            5
+          ]
+        ],
+        "size_mae_mm": 4330.10888671875,
+        "rgb_mae_255": 71.83203125
+      },
+      "test_dim_lighting": {
+        "accuracy": 0.0872092992067337,
+        "macro_f1": 0.08274445035158434,
+        "per_class_recall": [
+          0.0,
+          0.08108108108108109,
+          0.1891891891891892,
+          0.0,
+          0.25,
+          0.16666666666666666
+        ],
+        "confusion": [
+          [
+            0,
+            7,
+            15,
+            5,
+            7,
+            3
+          ],
+          [
+            3,
+            3,
+            15,
+            0,
+            10,
+            6
+          ],
+          [
+            8,
+            9,
+            7,
+            2,
+            10,
+            1
+          ],
+          [
+            3,
+            11,
+            14,
+            0,
+            9,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            3,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10,
+            2
+          ]
+        ],
+        "size_mae_mm": 4549.9853515625,
+        "rgb_mae_255": 70.2309799194336
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_25_visual_object_encoder_seed2.pt",
+      "checkpoint_sha256": "62492ce7fbd93d0a10b22420f16ee884bd6ab990de96c039099c8210dbba2c56"
+    }
+  ],
+  "all_seeds_clean_acc_f1_ge90pct": false,
+  "wall_seconds_total": 12.606265299997176
+}

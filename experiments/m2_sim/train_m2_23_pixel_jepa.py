@@ -56,6 +56,7 @@ def render_dataset(n_train_states=128, n_seen_val=64, n_unseen_val=64):
                     q[:12]=nxt[:12]; q[2]+=delta; dat.qpos[:]=q; mujoco.mj_forward(model,dat); rend.update_scene(dat,camera=cam); img2=rend.render().astype(np.uint8); next_imgs.append(img2)
                     actions.append(A[ii]); specs.append(si); splits.append(1 if mode=='train' else 0)
         print(f"rendered spec {si} {name} seen={seen}; cumulative transitions={len(actions)}",flush=True)
+        rend.close()  # release GL context; without this, subsequent MuJoCo Renderer instances return black images
     return {'cur':np.asarray(state_imgs),'next':np.asarray(next_imgs),'actions':np.asarray(actions),'spec':np.asarray(specs),'split':np.asarray(splits)}
 
 

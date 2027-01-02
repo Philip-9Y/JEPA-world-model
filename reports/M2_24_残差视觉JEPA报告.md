@@ -1,5 +1,7 @@
 # M2.24 报告：残差视觉JEPA仍失败——120epoch×3seed后仍塌缩，动作预测不赢persistence
 
+> **2027-01-02 重要更正（M2.25b 发现）：** 所用缓存RGB数据有渲染bug（Renderer未close，spec1–5全黑）；本报告的失败结论同样作废，需在修复数据上重跑。详见 `M2_25b_视觉分辨物体报告.md`。
+
 **日期：** 2027-01-02
 **方案：** [M2_24_残差视觉JEPA方案.md](M2_24_残差视觉JEPA方案.md)
 **结果：** [m2_24_residual_visual_jepa_results.json](m2_24_residual_visual_jepa_results.json)
