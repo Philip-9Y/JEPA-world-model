@@ -1,0 +1,14 @@
+{
+  "note": "M2.32 friction robustness after table friction lowered to 0.05; 108 episodes = 3 fric x 4 yaw x 3 drop x 3 dt",
+  "zrel_mm_by_fric": {
+    "0.6": -0.01783296838402748,
+    "1.4": -0.2010241150856018,
+    "2.0": -0.5096943378448486
+  },
+  "sd_within_fric": {
+    "0.6": 3.725290298461914e-09,
+    "1.4": 0.0,
+    "2.0": 1.1920928955078125e-07
+  },
+  "old_masking": "table/finger friction 1.4 masks cube friction<1.4 via MuJoCo max combine; .6/1.4 states identical (0 diff)"
+}
