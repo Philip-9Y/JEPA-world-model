@@ -1,0 +1,38 @@
+{
+  "stage": "M2.52a",
+  "protocol": "reports/M2_52_带记忆潜空间策略与无BC规划方案.md",
+  "scope": "recurrent goal-conditioned latent skill policy (GRU) on frozen M2.46 target latents; A/B/C train, D/E zero-shot; for M2.52 BC-free beam first-step proposal/prior; not real-state BC, not RL",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 120,
+  "results": [
+    {
+      "seed": 0,
+      "D_acc": 0.9666666666666667,
+      "D_macro_recall": 0.9695067663817664,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "D_acc": 0.9567901234567902,
+      "D_macro_recall": 0.955003137294804,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "D_acc": 0.9691358024691358,
+      "D_macro_recall": 0.9634017602767603,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 5.339502800008631
+}

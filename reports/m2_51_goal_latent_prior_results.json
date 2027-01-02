@@ -1,0 +1,38 @@
+{
+  "stage": "M2.51a",
+  "protocol": "reports/M2_51_去BC目标条件潜空间策略方案.md",
+  "scope": "goal-conditioned latent skill prior on frozen M2.46 target latents; train ABC, zero-shot D/E; used as action proposal/prior in M2.51 BC-free planner; not a policy on real state; not RL",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 120,
+  "results": [
+    {
+      "seed": 0,
+      "D_acc": 0.9666666666666667,
+      "D_macro_recall": 0.9604414682539683,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_51_goal_latent_prior/m2_51_goal_latent_prior_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "D_acc": 0.9666666666666667,
+      "D_macro_recall": 0.9604414682539683,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_51_goal_latent_prior/m2_51_goal_latent_prior_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "D_acc": 0.9666666666666667,
+      "D_macro_recall": 0.9604414682539683,
+      "E_acc": null,
+      "E_macro_recall": null,
+      "ckpt": "experiments/m2_sim/runs/m2_51_goal_latent_prior/m2_51_goal_latent_prior_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 12.303654300005292
+}
