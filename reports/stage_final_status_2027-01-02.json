@@ -5,15 +5,32 @@
   "planar_arm": {
     "stage": "frozen plateau; next = upright arm M3.0",
     "same_size_nine_objects": true,
-    "layouts": ["A", "B", "C", "D", "E"],
-    "train_layouts": ["A", "B", "C"],
-    "seeds": [0, 1, 2],
+    "layouts": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "train_layouts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
     "best_bc_free": {
       "method": "M2.54 DAgger (M2.49 expert) latent GRU; planner does not load BC",
       "successes": 135,
       "num_runs": 135,
       "mean_steps": 59.62,
-      "steps_range": [56, 66],
+      "steps_range": [
+        56,
+        66
+      ],
       "total_steps": 8049
     },
     "fastest": {
@@ -24,34 +41,81 @@
       "total_steps": 7782,
       "mean_plan_ms": 6.6
     },
-    "m2_53_bc_free_previous": {"successes": 135, "num_runs": 135, "mean_steps": 61.81},
-    "m2_55_extra_round_seed0": {"successes": 45, "num_runs": 45, "mean_steps": 60.04, "improved": false},
-    "m2_41_bc_old": {"successes": 108, "num_runs": 108, "mean_steps": 63.47}
+    "m2_53_bc_free_previous": {
+      "successes": 135,
+      "num_runs": 135,
+      "mean_steps": 61.81
+    },
+    "m2_55_extra_round_seed0": {
+      "successes": 45,
+      "num_runs": 45,
+      "mean_steps": 60.04,
+      "improved": false
+    },
+    "m2_41_bc_old": {
+      "successes": 108,
+      "num_runs": 108,
+      "mean_steps": 63.47
+    }
   },
   "formal_single_cube_best": {
     "method": "M2.12 state JEPA + beam MPC (H=3, B=8)",
     "successes": 21,
     "num_runs": 21,
     "total_decisions": 486,
-    "heldout": {"successes": 12, "num_runs": 12, "total_decisions": 311},
-    "seen": {"successes": 9, "num_runs": 9, "total_decisions": 175}
+    "heldout": {
+      "successes": 12,
+      "num_runs": 12,
+      "total_decisions": 311
+    },
+    "seen": {
+      "successes": 9,
+      "num_runs": 9,
+      "total_decisions": 175
+    }
   },
   "world_model_prediction": {
     "m2_46_multilayout_state_jepa": {
-      "train": "A/B/C", "test": "D/E zero-shot",
-      "one_step_action_nmse_range": [0.0018, 0.0028],
-      "one_step_persistence_range": [0.017, 0.019],
-      "one_step_action_shuffled_range": [0.019, 0.021],
-      "h8_finetuned_range": [0.004, 0.007],
-      "h8_persistence_range": [0.0101, 0.0103]
+      "train": "A/B/C",
+      "test": "D/E zero-shot",
+      "one_step_action_nmse_range": [
+        0.0018,
+        0.0028
+      ],
+      "one_step_persistence_range": [
+        0.017,
+        0.019
+      ],
+      "one_step_action_shuffled_range": [
+        0.019,
+        0.021
+      ],
+      "h8_finetuned_range": [
+        0.004,
+        0.007
+      ],
+      "h8_persistence_range": [
+        0.0101,
+        0.0103
+      ]
     },
-    "m2_42_plain_mlp_state": {"unseenD_delta_mse": 0.0327, "persistence": 0.0994}
+    "m2_42_plain_mlp_state": {
+      "unseenD_delta_mse": 0.0327,
+      "persistence": 0.0994
+    }
   },
   "realtime": {
     "benchmark": "M2.50 on M2.49 BC top2 controller",
-    "seed0_layouts": ["A", "D", "E"],
+    "seed0_layouts": [
+      "A",
+      "D",
+      "E"
+    ],
     "successes": "27/27",
-    "resolution": [640, 480],
+    "resolution": [
+      640,
+      480
+    ],
     "renderer": "cached per scene",
     "fps": 19.82,
     "plan_ms_mean": 6.42,
@@ -62,13 +126,33 @@
   "software": {
     "studio_default_mode": "M2.53 DAgger BC-free",
     "m2_54_connected": false,
-    "studio_options": ["M2.53 BC-free", "M2.49 BC top2", "M2.12 single cube", "random-one-object vision/rule MVP (non-JEPA)"]
+    "studio_options": [
+      "M2.53 BC-free",
+      "M2.49 BC top2",
+      "M2.12 single cube",
+      "random-one-object vision/rule MVP (non-JEPA)"
+    ]
   },
-  "not_done": ["six-class random color/size/pose", "multi-object vision/detection", "nine-object basket sorting", "upright/six-axis arm M3.0", "real robot/sim2real", "unsupervised/pure-JEPA", "CEM/RL"],
+  "not_done": [
+    "six-class random color/size/pose",
+    "multi-object vision/detection",
+    "nine-object basket sorting",
+    "real robot/sim2real",
+    "unsupervised/pure-JEPA",
+    "CEM/RL",
+    "upright arm trained JEPA/policy (M3.0a geometry template already built)"
+  ],
   "next": {
     "blocker": "confirm upright arm spec (simplified upright DOF? 6-axis? URDF/joint limits/gripper/camera/workspace)",
-    "m3_0_steps": ["new MJCF/URDF+scene", "new state/action schema + new IK executor", "collect teacher trajectories + 4-action counterfactual branches", "train new state JEPA + prior/readiness + BC/DAgger GRU", "evaluate A-E five layouts x 3 seeds zero-shot + realtime"],
-    "do_not": "do not transfer planar-arm 23/127-D weights directly to upright arm; keep old results frozen"
+    "m3_0_steps": [
+      "new MJCF/URDF+scene",
+      "new state/action schema + new IK executor",
+      "collect teacher trajectories + 4-action counterfactual branches",
+      "train new state JEPA + prior/readiness + BC/DAgger GRU",
+      "evaluate A-E five layouts x 3 seeds zero-shot + realtime"
+    ],
+    "do_not": "do not transfer planar-arm 23/127-D weights directly to upright arm; keep old results frozen",
+    "m3_0_a_status": "simplified upright 4-DOF arm MJCF built and scripted 45/45; ready for schema/data/training after user accepts geometry"
   },
   "documents": [
     "reports/M2_54_M2_55_M2.49专家DAgger蒸馏报告.md",
@@ -76,6 +160,28 @@
     "reports/M2_46_反事实多布局JEPA报告.md",
     "reports/M2_49_五布局信任域与延迟报告.md",
     "reports/M2_50_实时节拍基准报告.md",
-    "reports/当前项目状态总览_2027-01-02.md"
-  ]
+    "reports/当前项目状态总览_2027-01-02.md",
+    "reports/M3_0_简化直立机械臂建模报告.md",
+    "experiments/m3_upright/README.md"
+  ],
+  "m3_0_upright_model": {
+    "status": "M3.0a simplified upright 4-DOF arm template built; scripted IK sanity check only; no trained model yet",
+    "file": "experiments/m3_upright/upright_arm.py",
+    "standalone_xml": "experiments/m3_upright/upright_arm_scene.xml",
+    "dof": 4,
+    "gripper_slides": 2,
+    "lengths_m": {
+      "shoulder_height": 0.42,
+      "upper_arm": 0.48,
+      "forearm": 0.42,
+      "palm_to_tip": 0.192
+    },
+    "nq": 69,
+    "nv": 60,
+    "nu": 6,
+    "scripted_check": "A-E five layouts x 9 objects = 45/45; gain 81.6-108.3mm; contacts 8; xy<=3.13mm",
+    "preview": "reports/m3_0_upright_preview.png",
+    "report": "reports/M3_0_简化直立机械臂建模报告.md",
+    "caveat": "scripted analytic IK only; not learned; links non-colliding except fingers; no wrist roll/yaw; not 6-axis; old weights not transferable"
+  }
 }
