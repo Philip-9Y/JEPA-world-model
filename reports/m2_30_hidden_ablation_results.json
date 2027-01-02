@@ -1,0 +1,362 @@
+{
+  "stage": "M2.30A",
+  "protocol": "reports/M2_30_严格消融方案.md",
+  "scope": "feature/action-size confounding ablation for hidden mass/friction regression on M2.22 data; full vs no_action vs arm_action_only vs controls; NOT new same-size objects yet",
+  "baseline_constant": {
+    "mass_kg": 0.0637499988079071,
+    "friction": 1.3250000476837158
+  },
+  "modes": [
+    {
+      "mode": "full",
+      "feature_dim": 74,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.017779942601919174,
+            "friction_rmse": 0.21230341494083405,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.022049205377697945,
+            "friction_rmse": 0.5720680952072144,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.017532488331198692,
+            "friction_rmse": 0.21098576486110687,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.022788845002651215,
+            "friction_rmse": 0.5710698366165161,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.017918044701218605,
+            "friction_rmse": 0.21256627142429352,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.023416025564074516,
+            "friction_rmse": 0.5735350847244263,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.017743491878112156,
+      "mean_seen_friction_rmse": 0.21195181707541147,
+      "mean_unseen_mass_rmse": 0.022751358648141224,
+      "mean_unseen_friction_rmse": 0.5722243388493856,
+      "seconds": 9.485335000004852
+    },
+    {
+      "mode": "no_action",
+      "feature_dim": 69,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.01790352538228035,
+            "friction_rmse": 0.2135651409626007,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.019065476953983307,
+            "friction_rmse": 0.6070607304573059,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.017625929787755013,
+            "friction_rmse": 0.21160157024860382,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.01988837867975235,
+            "friction_rmse": 0.6076616048812866,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.017756221815943718,
+            "friction_rmse": 0.21346375346183777,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.019214728847146034,
+            "friction_rmse": 0.6121795773506165,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.017761892328659695,
+      "mean_seen_friction_rmse": 0.21287682155768076,
+      "mean_unseen_mass_rmse": 0.019389528160293896,
+      "mean_unseen_friction_rmse": 0.6089673042297363,
+      "seconds": 8.563710200003698
+    },
+    {
+      "mode": "arm_action_only",
+      "feature_dim": 72,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.01781102456152439,
+            "friction_rmse": 0.21333560347557068,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.019974859431385994,
+            "friction_rmse": 0.5967692732810974,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.017722824588418007,
+            "friction_rmse": 0.21108295023441315,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.019437674432992935,
+            "friction_rmse": 0.6075215339660645,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.017655111849308014,
+            "friction_rmse": 0.2110237330198288,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.020114948973059654,
+            "friction_rmse": 0.6093729138374329,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.017729653666416805,
+      "mean_seen_friction_rmse": 0.21181409557660422,
+      "mean_unseen_mass_rmse": 0.019842494279146194,
+      "mean_unseen_friction_rmse": 0.6045545736948649,
+      "seconds": 7.796273400002974
+    },
+    {
+      "mode": "state_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.022252580150961876,
+            "friction_rmse": 0.2876376807689667,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.011212503537535667,
+            "friction_rmse": 0.7009555101394653,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.022283567115664482,
+            "friction_rmse": 0.2869516909122467,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.010707303881645203,
+            "friction_rmse": 0.7006154656410217,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.022515706717967987,
+            "friction_rmse": 0.28832918405532837,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.012398048304021358,
+            "friction_rmse": 0.7020769119262695,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.02235061799486478,
+      "mean_seen_friction_rmse": 0.28763951857884723,
+      "mean_unseen_mass_rmse": 0.01143928524106741,
+      "mean_unseen_friction_rmse": 0.7012159625689188,
+      "seconds": 7.88086309999926
+    },
+    {
+      "mode": "action_only",
+      "feature_dim": 5,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.018273591995239258,
+            "friction_rmse": 0.22547627985477448,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.021253487095236778,
+            "friction_rmse": 0.591493546962738,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.018444661051034927,
+            "friction_rmse": 0.22356626391410828,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.022696765139698982,
+            "friction_rmse": 0.5890231728553772,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.01805264689028263,
+            "friction_rmse": 0.2243901640176773,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.021570084616541862,
+            "friction_rmse": 0.5861517786979675,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.01825696664551894,
+      "mean_seen_friction_rmse": 0.22447756926218668,
+      "mean_unseen_mass_rmse": 0.021840112283825874,
+      "mean_unseen_friction_rmse": 0.588889499505361,
+      "seconds": 8.326838799999678
+    },
+    {
+      "mode": "delta_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.01966920867562294,
+            "friction_rmse": 0.23821502923965454,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.018558567389845848,
+            "friction_rmse": 0.6223457455635071,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.019774867221713066,
+            "friction_rmse": 0.23951023817062378,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.020408781245350838,
+            "friction_rmse": 0.6252718567848206,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.019711725413799286,
+            "friction_rmse": 0.23962745070457458,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.020334549248218536,
+            "friction_rmse": 0.6263786554336548,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.019718600437045097,
+      "mean_seen_friction_rmse": 0.23911757270495096,
+      "mean_unseen_mass_rmse": 0.01976729929447174,
+      "mean_unseen_friction_rmse": 0.6246654192606608,
+      "seconds": 6.524493699995219
+    },
+    {
+      "mode": "next_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.01878179796040058,
+            "friction_rmse": 0.21991074085235596,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.021357344463467598,
+            "friction_rmse": 0.5829675793647766,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.018339579924941063,
+            "friction_rmse": 0.21986769139766693,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.022908156737685204,
+            "friction_rmse": 0.5847867727279663,
+            "n": 4096
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.018522022292017937,
+            "friction_rmse": 0.22110554575920105,
+            "n": 8192
+          },
+          "unseen": {
+            "mass_rmse": 0.022572699934244156,
+            "friction_rmse": 0.5841483473777771,
+            "n": 4096
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.01854780005911986,
+      "mean_seen_friction_rmse": 0.220294659336408,
+      "mean_unseen_mass_rmse": 0.022279400378465652,
+      "mean_unseen_friction_rmse": 0.5839675664901733,
+      "seconds": 6.644973999995273
+    }
+  ],
+  "wall_seconds_total": 55.455577400003676
+}

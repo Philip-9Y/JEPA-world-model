@@ -1,0 +1,940 @@
+{
+  "stage": "M2.30B",
+  "protocol": "reports/M2_30_严格消融方案.md",
+  "scope": "STRICT same-size same-color 3x3 mass/friction grid; objects differ ONLY in mass/friction; train 7 objects, test 2 held-out combos; features state/action/next/delta ablations; NOT closed-loop/JEPA final",
+  "objects": [
+    {
+      "id": 0,
+      "mass": 0.035,
+      "friction": 0.6,
+      "seen": true
+    },
+    {
+      "id": 1,
+      "mass": 0.035,
+      "friction": 1.4,
+      "seen": true
+    },
+    {
+      "id": 2,
+      "mass": 0.035,
+      "friction": 2.0,
+      "seen": false
+    },
+    {
+      "id": 3,
+      "mass": 0.06,
+      "friction": 0.6,
+      "seen": true
+    },
+    {
+      "id": 4,
+      "mass": 0.06,
+      "friction": 1.4,
+      "seen": true
+    },
+    {
+      "id": 5,
+      "mass": 0.06,
+      "friction": 2.0,
+      "seen": true
+    },
+    {
+      "id": 6,
+      "mass": 0.1,
+      "friction": 0.6,
+      "seen": false
+    },
+    {
+      "id": 7,
+      "mass": 0.1,
+      "friction": 1.4,
+      "seen": true
+    },
+    {
+      "id": 8,
+      "mass": 0.1,
+      "friction": 2.0,
+      "seen": true
+    }
+  ],
+  "holdout_ids": [
+    2,
+    6
+  ],
+  "baseline_constant": {
+    "mass_kg": 0.06428571790456772,
+    "friction": 1.342857003211975
+  },
+  "modes": [
+    {
+      "mode": "full_action",
+      "feature_dim": 74,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.02623394876718521,
+            "friction_rmse": 0.5542788505554199,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.035141658037900925,
+            "friction_rmse": 0.7227702736854553,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.03441387414932251,
+            "friction_rmse": 0.5522338151931763,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.06266085803508759,
+            "friction_rmse": 0.7429503798484802,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.02584916166961193,
+            "friction_rmse": 0.5633100867271423,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.0362030528485775,
+            "friction_rmse": 0.7740347385406494,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.02883232819537322,
+      "mean_seen_friction_rmse": 0.5566075841585795,
+      "mean_unseen_mass_rmse": 0.04466852297385534,
+      "mean_unseen_friction_rmse": 0.7465851306915283,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.030437994748353958,
+          "friction_rmse_lastseed": 0.806590735912323
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.030437994748353958,
+          "friction_rmse_lastseed": 0.18189162015914917
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03733750805258751,
+          "friction_rmse_lastseed": 0.7407990097999573
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.00740955863147974,
+          "friction_rmse_lastseed": 0.7998371124267578
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.00740955863147974,
+          "friction_rmse_lastseed": 0.1765792965888977
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.0163892675191164,
+          "friction_rmse_lastseed": 0.6683361530303955
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03503187745809555,
+          "friction_rmse_lastseed": 0.805901050567627
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03503187745809555,
+          "friction_rmse_lastseed": 0.15408605337142944
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.034909412264823914,
+          "friction_rmse_lastseed": 0.62945955991745
+        }
+      ],
+      "seconds": 7.167425999999978
+    },
+    {
+      "mode": "arm_action_only",
+      "feature_dim": 72,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.031224587932229042,
+            "friction_rmse": 0.5522900223731995,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.05213954672217369,
+            "friction_rmse": 0.7420433759689331,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.025801146402955055,
+            "friction_rmse": 0.5527395606040955,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.035270001739263535,
+            "friction_rmse": 0.74190354347229,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.026091866195201874,
+            "friction_rmse": 0.5736220479011536,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.037040241062641144,
+            "friction_rmse": 0.8284488916397095,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.02770586684346199,
+      "mean_seen_friction_rmse": 0.5595505436261495,
+      "mean_unseen_mass_rmse": 0.04148326317469279,
+      "mean_unseen_friction_rmse": 0.7707986036936442,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03174222633242607,
+          "friction_rmse_lastseed": 0.8015220165252686
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03174222633242607,
+          "friction_rmse_lastseed": 0.1758231520652771
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03968893364071846,
+          "friction_rmse_lastseed": 0.8503352999687195
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.009350700303912163,
+          "friction_rmse_lastseed": 0.796795129776001
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.009350700303912163,
+          "friction_rmse_lastseed": 0.1718723028898239
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.016691798344254494,
+          "friction_rmse_lastseed": 0.7206377983093262
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.034186944365501404,
+          "friction_rmse_lastseed": 0.8059683442115784
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.034186944365501404,
+          "friction_rmse_lastseed": 0.15340366959571838
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03358759358525276,
+          "friction_rmse_lastseed": 0.6501312851905823
+        }
+      ],
+      "seconds": 6.134426500007976
+    },
+    {
+      "mode": "no_action",
+      "feature_dim": 69,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.0266460869461298,
+            "friction_rmse": 0.5503029823303223,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.04037540778517723,
+            "friction_rmse": 0.7334452867507935,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.05811130255460739,
+            "friction_rmse": 0.5537042617797852,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.12849487364292145,
+            "friction_rmse": 0.7645149827003479,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.025861332193017006,
+            "friction_rmse": 0.5610733032226562,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03727227449417114,
+            "friction_rmse": 0.8136252760887146,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.036872907231251396,
+      "mean_seen_friction_rmse": 0.5550268491109213,
+      "mean_unseen_mass_rmse": 0.06871418530742328,
+      "mean_unseen_friction_rmse": 0.770528515179952,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03031989000737667,
+          "friction_rmse_lastseed": 0.7716760039329529
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03031989000737667,
+          "friction_rmse_lastseed": 0.15305614471435547
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03942687064409256,
+          "friction_rmse_lastseed": 0.8463404178619385
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.007200929801911116,
+          "friction_rmse_lastseed": 0.7691371440887451
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.007200929801911116,
+          "friction_rmse_lastseed": 0.14774872362613678
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.016873851418495178,
+          "friction_rmse_lastseed": 0.7230328917503357
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03498523682355881,
+          "friction_rmse_lastseed": 0.7795383930206299
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03498523682355881,
+          "friction_rmse_lastseed": 0.12957994639873505
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03508087992668152,
+          "friction_rmse_lastseed": 0.6570718884468079
+        }
+      ],
+      "seconds": 5.857600899995305
+    },
+    {
+      "mode": "state_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.02518014796078205,
+            "friction_rmse": 0.5389121174812317,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.033273857086896896,
+            "friction_rmse": 0.7097172737121582,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.02626751735806465,
+            "friction_rmse": 0.5353720188140869,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.033885661512613297,
+            "friction_rmse": 0.7058111429214478,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.02518015168607235,
+            "friction_rmse": 0.5322957038879395,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.0329931415617466,
+            "friction_rmse": 0.7013731002807617,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.02554260566830635,
+      "mean_seen_friction_rmse": 0.5355266133944193,
+      "mean_unseen_mass_rmse": 0.033384220053752266,
+      "mean_unseen_friction_rmse": 0.7056338389714559,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.028745556250214577,
+          "friction_rmse_lastseed": 0.7340442538261414
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.028745556250214577,
+          "friction_rmse_lastseed": 0.07228220999240875
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.028745556250214577,
+          "friction_rmse_lastseed": 0.6671038269996643
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005294365342706442,
+          "friction_rmse_lastseed": 0.7340442538261414
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005294365342706442,
+          "friction_rmse_lastseed": 0.07228220999240875
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005294365342706442,
+          "friction_rmse_lastseed": 0.6671038269996643
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03675306215882301,
+          "friction_rmse_lastseed": 0.7340442538261414
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03675306215882301,
+          "friction_rmse_lastseed": 0.07228220999240875
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03675306215882301,
+          "friction_rmse_lastseed": 0.6671038269996643
+        }
+      ],
+      "seconds": 5.775998099998105
+    },
+    {
+      "mode": "action_only",
+      "feature_dim": 5,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.025461794808506966,
+            "friction_rmse": 0.5316892862319946,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03340209275484085,
+            "friction_rmse": 0.7017572522163391,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.026362653821706772,
+            "friction_rmse": 0.5318596959114075,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03385141119360924,
+            "friction_rmse": 0.7013916969299316,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.025350846350193024,
+            "friction_rmse": 0.5332018136978149,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03351272642612457,
+            "friction_rmse": 0.7011502385139465,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.025725098326802254,
+      "mean_seen_friction_rmse": 0.5322502652804056,
+      "mean_unseen_mass_rmse": 0.03358874345819155,
+      "mean_unseen_friction_rmse": 0.7014330625534058,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.024467961862683296,
+          "friction_rmse_lastseed": 0.7194685339927673
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.024467961862683296,
+          "friction_rmse_lastseed": 0.08884876221418381
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.024467961862683296,
+          "friction_rmse_lastseed": 0.6823403835296631
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.0014430199516937137,
+          "friction_rmse_lastseed": 0.7194685339927673
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.0014430199516937137,
+          "friction_rmse_lastseed": 0.08884876221418381
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.0014430199516937137,
+          "friction_rmse_lastseed": 0.6823403835296631
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.04058970510959625,
+          "friction_rmse_lastseed": 0.7194685339927673
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.04058970510959625,
+          "friction_rmse_lastseed": 0.08884876221418381
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.04058970510959625,
+          "friction_rmse_lastseed": 0.6823403835296631
+        }
+      ],
+      "seconds": 4.90095910000673
+    },
+    {
+      "mode": "delta_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.02602490410208702,
+            "friction_rmse": 0.5359849333763123,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03602581471204758,
+            "friction_rmse": 0.7119746804237366,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.02665482647716999,
+            "friction_rmse": 0.5312933921813965,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.04110921546816826,
+            "friction_rmse": 0.7035516500473022,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.02647840790450573,
+            "friction_rmse": 0.5424289703369141,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.037580475211143494,
+            "friction_rmse": 0.7590622901916504,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.026386046161254246,
+      "mean_seen_friction_rmse": 0.5365690986315409,
+      "mean_unseen_mass_rmse": 0.038238501797119774,
+      "mean_unseen_friction_rmse": 0.7248628735542297,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.02964402362704277,
+          "friction_rmse_lastseed": 0.7268787026405334
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.02964402362704277,
+          "friction_rmse_lastseed": 0.11865904182195663
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.039505187422037125,
+          "friction_rmse_lastseed": 0.7877671122550964
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005500126164406538,
+          "friction_rmse_lastseed": 0.7252522110939026
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005500126164406538,
+          "friction_rmse_lastseed": 0.11322034895420074
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.02041694149374962,
+          "friction_rmse_lastseed": 0.7130071520805359
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03555171564221382,
+          "friction_rmse_lastseed": 0.7292284965515137
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03555171564221382,
+          "friction_rmse_lastseed": 0.10150595754384995
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03753567487001419,
+          "friction_rmse_lastseed": 0.6779966354370117
+        }
+      ],
+      "seconds": 4.562657099988428
+    },
+    {
+      "mode": "next_only",
+      "feature_dim": 23,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.027043785899877548,
+            "friction_rmse": 0.5418916940689087,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.04008984565734863,
+            "friction_rmse": 0.7134131193161011,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.027740420773625374,
+            "friction_rmse": 0.5432828664779663,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.0427008718252182,
+            "friction_rmse": 0.7405803203582764,
+            "n": 2048
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.02652156539261341,
+            "friction_rmse": 0.5343677401542664,
+            "n": 7168
+          },
+          "unseen": {
+            "mass_rmse": 0.03935015946626663,
+            "friction_rmse": 0.7036013007164001,
+            "n": 2048
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.027101924022038777,
+      "mean_seen_friction_rmse": 0.5398474335670471,
+      "mean_unseen_mass_rmse": 0.04071362564961115,
+      "mean_unseen_friction_rmse": 0.7191982467969259,
+      "per_object": [
+        {
+          "obj_id": 0,
+          "mass": 0.03500000014901161,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.029654206708073616,
+          "friction_rmse_lastseed": 0.760677695274353
+        },
+        {
+          "obj_id": 1,
+          "mass": 0.03500000014901161,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.029654206708073616,
+          "friction_rmse_lastseed": 0.12221939116716385
+        },
+        {
+          "obj_id": 2,
+          "mass": 0.03500000014901161,
+          "friction": 2.0,
+          "seen": false,
+          "mass_rmse_lastseed": 0.0426630899310112,
+          "friction_rmse_lastseed": 0.6381009817123413
+        },
+        {
+          "obj_id": 3,
+          "mass": 0.05999999865889549,
+          "friction": 0.6000000238418579,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005725039169192314,
+          "friction_rmse_lastseed": 0.7579262256622314
+        },
+        {
+          "obj_id": 4,
+          "mass": 0.05999999865889549,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.005725039169192314,
+          "friction_rmse_lastseed": 0.11857247352600098
+        },
+        {
+          "obj_id": 5,
+          "mass": 0.05999999865889549,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.021262703463435173,
+          "friction_rmse_lastseed": 0.6356611847877502
+        },
+        {
+          "obj_id": 6,
+          "mass": 0.10000000149011612,
+          "friction": 0.6000000238418579,
+          "seen": false,
+          "mass_rmse_lastseed": 0.03573136776685715,
+          "friction_rmse_lastseed": 0.7635028958320618
+        },
+        {
+          "obj_id": 7,
+          "mass": 0.10000000149011612,
+          "friction": 1.399999976158142,
+          "seen": true,
+          "mass_rmse_lastseed": 0.03573136776685715,
+          "friction_rmse_lastseed": 0.10656900703907013
+        },
+        {
+          "obj_id": 8,
+          "mass": 0.10000000149011612,
+          "friction": 2.0,
+          "seen": true,
+          "mass_rmse_lastseed": 0.0370219461619854,
+          "friction_rmse_lastseed": 0.6335142254829407
+        }
+      ],
+      "seconds": 4.68820340000093
+    }
+  ],
+  "wall_seconds_total": 39.257537199999206
+}
