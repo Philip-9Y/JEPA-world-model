@@ -1,0 +1,47 @@
+﻿M2.36b recurrent BC policy | traj train=21 seen_val=7 unseen=8 | input state23 only; GRU hidden64 maintains action history; no explicit time/phase
+recurrent_policy seed 0 epoch 01/60: loss=1.3743
+recurrent_policy seed 0 epoch 20/60: loss=0.1583
+recurrent_policy seed 0 epoch 40/60: loss=0.0596
+recurrent_policy seed 0 epoch 60/60: loss=0.0773
+recurrent_policy seed 0 offline acc seen/unseen=0.956/0.964
+closed obj 0 0.035 0.6 success 4 / 4 gains [81.7, 81.7, 81.7, 81.7] steps [65, 65, 66, 70]
+closed obj 1 0.035 1.4 success 4 / 4 gains [83.4, 83.4, 83.4, 83.4] steps [65, 65, 66, 70]
+closed obj 2 0.035 2.0 success 4 / 4 gains [83.0, 83.0, 83.0, 83.0] steps [65, 65, 66, 70]
+closed obj 3 0.06 0.6 success 4 / 4 gains [84.2, 84.2, 84.2, 84.2] steps [66, 66, 67, 71]
+closed obj 4 0.06 1.4 success 4 / 4 gains [82.1, 82.1, 82.1, 82.1] steps [65, 65, 66, 70]
+closed obj 5 0.06 2.0 success 4 / 4 gains [81.8, 81.8, 81.8, 81.8] steps [65, 65, 66, 70]
+closed obj 6 0.1 0.6 success 4 / 4 gains [80.5, 80.5, 80.5, 80.5] steps [70, 70, 71, 75]
+closed obj 7 0.1 1.4 success 4 / 4 gains [90.2, 90.2, 90.2, 90.2] steps [66, 66, 67, 71]
+closed obj 8 0.1 2.0 success 4 / 4 gains [91.3, 91.3, 91.3, 91.3] steps [66, 66, 67, 71]
+=== seed 0 RECURRENT CLOSEDLOOP: seen 28/28 unseen 8/8 all 36/36 ===
+recurrent_policy seed 1 epoch 01/60: loss=1.3235
+recurrent_policy seed 1 epoch 20/60: loss=0.1605
+recurrent_policy seed 1 epoch 40/60: loss=0.0547
+recurrent_policy seed 1 epoch 60/60: loss=0.0394
+recurrent_policy seed 1 offline acc seen/unseen=0.967/0.988
+closed obj 0 0.035 0.6 success 4 / 4 gains [81.7, 81.7, 81.7, 81.7] steps [62, 62, 62, 65]
+closed obj 1 0.035 1.4 success 4 / 4 gains [83.4, 83.4, 83.4, 83.4] steps [62, 62, 62, 65]
+closed obj 2 0.035 2.0 success 4 / 4 gains [83.0, 83.0, 83.0, 83.0] steps [62, 62, 62, 65]
+closed obj 3 0.06 0.6 success 4 / 4 gains [84.2, 84.2, 84.2, 84.2] steps [63, 63, 63, 66]
+closed obj 4 0.06 1.4 success 4 / 4 gains [82.1, 82.1, 82.1, 82.1] steps [62, 62, 62, 65]
+closed obj 5 0.06 2.0 success 4 / 4 gains [81.8, 81.8, 81.8, 81.8] steps [62, 62, 62, 65]
+closed obj 6 0.1 0.6 success 4 / 4 gains [80.5, 80.5, 80.5, 80.5] steps [67, 67, 67, 70]
+closed obj 7 0.1 1.4 success 4 / 4 gains [90.2, 90.2, 90.2, 90.2] steps [63, 63, 63, 66]
+closed obj 8 0.1 2.0 success 4 / 4 gains [91.3, 91.3, 91.3, 91.3] steps [63, 63, 63, 66]
+=== seed 1 RECURRENT CLOSEDLOOP: seen 28/28 unseen 8/8 all 36/36 ===
+recurrent_policy seed 2 epoch 01/60: loss=1.3381
+recurrent_policy seed 2 epoch 20/60: loss=0.1568
+recurrent_policy seed 2 epoch 40/60: loss=0.0687
+recurrent_policy seed 2 epoch 60/60: loss=0.0378
+recurrent_policy seed 2 offline acc seen/unseen=0.989/0.992
+closed obj 0 0.035 0.6 success 4 / 4 gains [81.7, 81.7, 81.7, 81.7] steps [62, 62, 62, 64]
+closed obj 1 0.035 1.4 success 4 / 4 gains [83.4, 83.4, 83.4, 83.4] steps [62, 62, 62, 64]
+closed obj 2 0.035 2.0 success 4 / 4 gains [83.0, 83.0, 83.0, 83.0] steps [61, 62, 62, 64]
+closed obj 3 0.06 0.6 success 4 / 4 gains [84.2, 84.2, 84.2, 84.2] steps [63, 63, 63, 65]
+closed obj 4 0.06 1.4 success 4 / 4 gains [82.1, 82.1, 82.1, 82.1] steps [62, 62, 62, 64]
+closed obj 5 0.06 2.0 success 4 / 4 gains [81.8, 81.8, 81.8, 81.8] steps [61, 62, 62, 64]
+closed obj 6 0.1 0.6 success 4 / 4 gains [80.5, 80.5, 80.5, 80.5] steps [67, 67, 67, 69]
+closed obj 7 0.1 1.4 success 4 / 4 gains [90.2, 90.2, 90.2, 90.2] steps [63, 63, 63, 65]
+closed obj 8 0.1 2.0 success 4 / 4 gains [91.3, 91.3, 91.3, 91.3] steps [63, 63, 63, 65]
+=== seed 2 RECURRENT CLOSEDLOOP: seen 28/28 unseen 8/8 all 36/36 ===
+wrote reports\m2_36_recurrent_policy_rerun_results.json
