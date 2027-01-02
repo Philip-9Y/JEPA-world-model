@@ -1,0 +1,1254 @@
+{
+  "stage": "M2.47b",
+  "protocol": "reports/M2_47_潜空间beam规划方案.md",
+  "scope": "beam search in M2.46 multi-layout state-JEPA latent space; M2.41 BC first-step prior; M2.47 latent prior future actions; M2.47 goal-conditioned value (readiness); M2.46 multistep predictor; real MuJoCo reobserve/replan; train A/B/C, zero-shot A/B/C/D; hand-coded low-level executor; NOT CEM/RL/pure-JEPA/no-visual",
+  "value_type": "readiness",
+  "bc_topk": 4,
+  "horizon": 3,
+  "beam": 8,
+  "lam_v": 1.0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "layouts": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "layout_results": {
+        "A": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            59,
+            58,
+            59,
+            59,
+            58,
+            58,
+            65,
+            59,
+            60
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.7166671479462,
+              "xy_mm": 1.3166082176124789e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43791427854669,
+              "xy_mm": 1.311288794313951e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99486195718143,
+              "xy_mm": 1.3166803380929553e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20643133422892,
+              "xy_mm": 2.387257873717101e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08319802167443,
+              "xy_mm": 2.3841198167177425e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 81.7975779329522,
+              "xy_mm": 2.3841482053417932e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208595118235,
+              "xy_mm": 3.0577227552467756e-05,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22689670576861,
+              "xy_mm": 2.9328525955663958e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123255892,
+              "xy_mm": 2.8583798376130056e-05,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "B": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            59,
+            59,
+            59,
+            60,
+            59,
+            58,
+            65,
+            60,
+            60
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71860950536202,
+              "xy_mm": 1.3072453065307328e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43813205095222,
+              "xy_mm": 2.6150043958775573e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99486195684142,
+              "xy_mm": 1.0419744637622123e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20659474594669,
+              "xy_mm": 7.156093047747271e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08339899478254,
+              "xy_mm": 1.4311699303077177e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79757793972281,
+              "xy_mm": 1.0641912421750874e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208567009079,
+              "xy_mm": 8.429981801748164e-06,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22710270595877,
+              "xy_mm": 4.820423326458783e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123263154,
+              "xy_mm": 2.984803024264426e-05,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "C": {
+          "success": "8/9",
+          "gains_mm": [
+            -1.0,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            90,
+            59,
+            59,
+            60,
+            59,
+            58,
+            65,
+            60,
+            60
+          ],
+          "xy_mm": [
+            46.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": false,
+              "gain_mm": -1.017831281670066,
+              "xy_mm": 46.10377764636328,
+              "contacts": 0,
+              "steps": 90
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43813205094503,
+              "xy_mm": 7.5287132808560694e-06,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.9948619563202,
+              "xy_mm": 2.845213096527269e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20659474594652,
+              "xy_mm": 3.653121577077719e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08339899483735,
+              "xy_mm": 1.6743232859183557e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79757794117903,
+              "xy_mm": 8.496540470737183e-07,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208517843865,
+              "xy_mm": 1.6214215808239772e-05,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22710270596707,
+              "xy_mm": 1.7533398943513532e-05,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123404427,
+              "xy_mm": 8.962149632678374e-06,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "D": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            47,
+            47,
+            47,
+            49,
+            47,
+            47,
+            56,
+            49,
+            50
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.69824823530355,
+              "xy_mm": 8.760016635764138e-06,
+              "contacts": 8,
+              "steps": 47
+            },
+            {
+              "success": true,
+              "gain_mm": 83.42034598792702,
+              "xy_mm": 5.93559517063081e-05,
+              "contacts": 8,
+              "steps": 47
+            },
+            {
+              "success": true,
+              "gain_mm": 82.98183231193376,
+              "xy_mm": 0.003308434416465254,
+              "contacts": 8,
+              "steps": 47
+            },
+            {
+              "success": true,
+              "gain_mm": 84.1747556234859,
+              "xy_mm": 1.19265661666409e-05,
+              "contacts": 8,
+              "steps": 49
+            },
+            {
+              "success": true,
+              "gain_mm": 82.06216654627535,
+              "xy_mm": 4.243095561947579e-06,
+              "contacts": 8,
+              "steps": 47
+            },
+            {
+              "success": true,
+              "gain_mm": 81.7871604346892,
+              "xy_mm": 0.00026819990702969186,
+              "contacts": 8,
+              "steps": 47
+            },
+            {
+              "success": true,
+              "gain_mm": 80.45614692263156,
+              "xy_mm": 1.2681039502012014e-05,
+              "contacts": 8,
+              "steps": 56
+            },
+            {
+              "success": true,
+              "gain_mm": 90.20155785525132,
+              "xy_mm": 4.075529100043489e-05,
+              "contacts": 8,
+              "steps": 49
+            },
+            {
+              "success": true,
+              "gain_mm": 91.27261387838595,
+              "xy_mm": 0.0007019655869295352,
+              "contacts": 8,
+              "steps": 50
+            }
+          ]
+        }
+      },
+      "total_success": "35/36"
+    },
+    {
+      "seed": 1,
+      "layout_results": {
+        "A": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            59,
+            59,
+            59,
+            60,
+            59,
+            58,
+            65,
+            60,
+            60
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71860950536167,
+              "xy_mm": 1.3166520956217032e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 83.4381320509685,
+              "xy_mm": 1.3112903431004329e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99486195718143,
+              "xy_mm": 1.3166803380929553e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20659516874532,
+              "xy_mm": 2.387257622491436e-05,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08339899483832,
+              "xy_mm": 2.3841218372577153e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 81.7975779329522,
+              "xy_mm": 2.3841482053417932e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208595118235,
+              "xy_mm": 3.0577227552467756e-05,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22710270542375,
+              "xy_mm": 2.931854028392599e-05,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123255892,
+              "xy_mm": 2.8583798376130056e-05,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "B": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            59,
+            59,
+            58,
+            60,
+            59,
+            58,
+            65,
+            60,
+            60
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71860950536202,
+              "xy_mm": 1.3072453065307328e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43813205095222,
+              "xy_mm": 2.6150043958775573e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99463149101852,
+              "xy_mm": 1.042061931326426e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20659474594669,
+              "xy_mm": 7.156093047747271e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08339899478254,
+              "xy_mm": 1.4311699303077177e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79757793972281,
+              "xy_mm": 1.0641912421750874e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208567009079,
+              "xy_mm": 8.429981801748164e-06,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22710270595877,
+              "xy_mm": 4.820423326458783e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123263154,
+              "xy_mm": 2.984803024264426e-05,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "C": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            59,
+            59,
+            58,
+            60,
+            59,
+            59,
+            64,
+            60,
+            60
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71860950536178,
+              "xy_mm": 1.3327686755321877e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43813205094503,
+              "xy_mm": 7.5287132808560694e-06,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99463149048539,
+              "xy_mm": 2.845324632330487e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20659474594652,
+              "xy_mm": 3.653121577077719e-06,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08339899483735,
+              "xy_mm": 1.6743232859183557e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79778568282192,
+              "xy_mm": 8.479607019056203e-07,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47194900202793,
+              "xy_mm": 1.62142137029172e-05,
+              "contacts": 8,
+              "steps": 64
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22710270596707,
+              "xy_mm": 1.7533398943513532e-05,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28552123404427,
+              "xy_mm": 8.962149632678374e-06,
+              "contacts": 8,
+              "steps": 60
+            }
+          ]
+        },
+        "D": {
+          "success": "8/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            -1.5,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            51,
+            51,
+            90,
+            52,
+            52,
+            52,
+            58,
+            53,
+            54
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71461579389467,
+              "xy_mm": 8.430899266093254e-06,
+              "contacts": 8,
+              "steps": 51
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43397321585755,
+              "xy_mm": 4.732334240150815e-06,
+              "contacts": 8,
+              "steps": 51
+            },
+            {
+              "success": false,
+              "gain_mm": -1.5096922737086182,
+              "xy_mm": 0.5133388549513943,
+              "contacts": 0,
+              "steps": 90
+            },
+            {
+              "success": true,
+              "gain_mm": 84.19014723085336,
+              "xy_mm": 1.1920759730818235e-05,
+              "contacts": 8,
+              "steps": 52
+            },
+            {
+              "success": true,
+              "gain_mm": 82.07491481753063,
+              "xy_mm": 4.821725343092519e-06,
+              "contacts": 8,
+              "steps": 52
+            },
+            {
+              "success": true,
+              "gain_mm": 81.78895510755387,
+              "xy_mm": 2.191547295039523e-05,
+              "contacts": 8,
+              "steps": 52
+            },
+            {
+              "success": true,
+              "gain_mm": 80.46239110357234,
+              "xy_mm": 1.2151796398858145e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 90.21673902004116,
+              "xy_mm": 1.4629919126573198e-05,
+              "contacts": 8,
+              "steps": 53
+            },
+            {
+              "success": true,
+              "gain_mm": 91.27586439578378,
+              "xy_mm": 4.329820189012059e-06,
+              "contacts": 8,
+              "steps": 54
+            }
+          ]
+        }
+      },
+      "total_success": "35/36"
+    },
+    {
+      "seed": 2,
+      "layout_results": {
+        "A": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            57,
+            57,
+            57,
+            58,
+            57,
+            57,
+            65,
+            57,
+            59
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.7182132279779,
+              "xy_mm": 1.316652191318412e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43768242925859,
+              "xy_mm": 1.3112867348254073e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99438218164804,
+              "xy_mm": 1.3166799732283366e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 84.20626118784685,
+              "xy_mm": 2.387257587080525e-05,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08298610667073,
+              "xy_mm": 2.38411725217191e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79735756580575,
+              "xy_mm": 2.384109716826729e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208595118235,
+              "xy_mm": 3.0577227552467756e-05,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22645534191307,
+              "xy_mm": 2.935274938732582e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28531182743576,
+              "xy_mm": 2.8596753916338466e-05,
+              "contacts": 8,
+              "steps": 59
+            }
+          ]
+        },
+        "B": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            57,
+            57,
+            57,
+            59,
+            57,
+            57,
+            65,
+            58,
+            58
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71821322797798,
+              "xy_mm": 1.30724746425159e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43768242924129,
+              "xy_mm": 2.615031954291159e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99438218128202,
+              "xy_mm": 1.0421769039993429e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 84.2064308950821,
+              "xy_mm": 7.156098625696523e-06,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08298610660883,
+              "xy_mm": 1.4311784887511746e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79735757298783,
+              "xy_mm": 1.0631286368850188e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47208567009079,
+              "xy_mm": 8.429981801748164e-06,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22668106757776,
+              "xy_mm": 4.822446836050914e-06,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28509234126602,
+              "xy_mm": 2.9882300767203114e-05,
+              "contacts": 8,
+              "steps": 58
+            }
+          ]
+        },
+        "C": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            56,
+            57,
+            57,
+            57,
+            56,
+            56,
+            66,
+            57,
+            58
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.71821322725292,
+              "xy_mm": 1.3327167906995951e-05,
+              "contacts": 8,
+              "steps": 56
+            },
+            {
+              "success": true,
+              "gain_mm": 83.43768242923247,
+              "xy_mm": 7.52852202097067e-06,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 82.99438218073357,
+              "xy_mm": 2.8454360489600812e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 84.1963419187898,
+              "xy_mm": 3.6530355180298146e-06,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 82.08298610587434,
+              "xy_mm": 1.6743950118996722e-05,
+              "contacts": 8,
+              "steps": 56
+            },
+            {
+              "success": true,
+              "gain_mm": 81.79735757352447,
+              "xy_mm": 1.0813748001721423e-06,
+              "contacts": 8,
+              "steps": 56
+            },
+            {
+              "success": true,
+              "gain_mm": 80.47221748534363,
+              "xy_mm": 1.621421751792313e-05,
+              "contacts": 8,
+              "steps": 66
+            },
+            {
+              "success": true,
+              "gain_mm": 90.22668106665618,
+              "xy_mm": 1.7520347109421154e-05,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 91.28509234267152,
+              "xy_mm": 8.935130972617646e-06,
+              "contacts": 8,
+              "steps": 58
+            }
+          ]
+        },
+        "D": {
+          "success": "9/9",
+          "gains_mm": [
+            81.7,
+            83.4,
+            83.0,
+            84.2,
+            82.1,
+            81.8,
+            80.5,
+            90.2,
+            91.3
+          ],
+          "steps": [
+            57,
+            58,
+            60,
+            59,
+            58,
+            59,
+            65,
+            59,
+            61
+          ],
+          "xy_mm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_target": [
+            {
+              "success": true,
+              "gain_mm": 81.68929226003898,
+              "xy_mm": 8.429041611738e-06,
+              "contacts": 8,
+              "steps": 57
+            },
+            {
+              "success": true,
+              "gain_mm": 83.4214213829399,
+              "xy_mm": 4.770321824075308e-06,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 82.97948671968699,
+              "xy_mm": 2.2080476464832055e-05,
+              "contacts": 8,
+              "steps": 60
+            },
+            {
+              "success": true,
+              "gain_mm": 84.16868883947332,
+              "xy_mm": 1.1920786080638158e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 82.0546027967358,
+              "xy_mm": 4.814858047425716e-06,
+              "contacts": 8,
+              "steps": 58
+            },
+            {
+              "success": true,
+              "gain_mm": 81.77039687119128,
+              "xy_mm": 2.1376292423559664e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 80.45396287650627,
+              "xy_mm": 1.2157079079301595e-05,
+              "contacts": 8,
+              "steps": 65
+            },
+            {
+              "success": true,
+              "gain_mm": 90.19386462019888,
+              "xy_mm": 1.4319637284460371e-05,
+              "contacts": 8,
+              "steps": 59
+            },
+            {
+              "success": true,
+              "gain_mm": 91.25421465160888,
+              "xy_mm": 2.5147514258670483e-05,
+              "contacts": 8,
+              "steps": 61
+            }
+          ]
+        }
+      },
+      "total_success": "36/36"
+    }
+  ],
+  "wall_seconds_total": 95.42845330000273
+}

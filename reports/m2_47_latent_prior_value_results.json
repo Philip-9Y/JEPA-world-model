@@ -1,0 +1,44 @@
+{
+  "stage": "M2.47a",
+  "protocol": "reports/M2_47_潜空间beam规划方案.md",
+  "scope": "latent action prior and goal-conditioned progress value on frozen M2.46 target latents; trained A/B/C; D held out; only for M2.47b beam planning; not a policy/RL",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 120,
+  "results": [
+    {
+      "seed": 0,
+      "prior_D_task_acc": 0.9666666666666667,
+      "prior_D_macro_recall": 0.9604414682539683,
+      "value_D_mse": 0.0038962482940405607,
+      "value_D_mean_baseline_mse": 0.21016651391983032,
+      "value_D_corr": 0.9953190350161863,
+      "prior_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_latent_prior_seed0.pt",
+      "value_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_progress_value_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "prior_D_task_acc": 0.9666666666666667,
+      "prior_D_macro_recall": 0.9604414682539683,
+      "value_D_mse": 0.004547660704702139,
+      "value_D_mean_baseline_mse": 0.21016651391983032,
+      "value_D_corr": 0.9960016414824189,
+      "prior_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_latent_prior_seed1.pt",
+      "value_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_progress_value_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "prior_D_task_acc": 0.9666666666666667,
+      "prior_D_macro_recall": 0.9604414682539683,
+      "value_D_mse": 0.006201331038028002,
+      "value_D_mean_baseline_mse": 0.21016651391983032,
+      "value_D_corr": 0.9915664390687315,
+      "prior_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_latent_prior_seed2.pt",
+      "value_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_progress_value_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 19.525876099985908
+}

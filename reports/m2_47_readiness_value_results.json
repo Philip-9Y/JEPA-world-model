@@ -1,0 +1,41 @@
+{
+  "stage": "M2.47a2",
+  "protocol": "reports/M2_47_潜空间beam规划方案.md",
+  "scope": "readiness value head on frozen M2.46 target latents; label from real lift branch absolute success; train ABC, held-out D; only for M2.47b beam planning",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 120,
+  "results": [
+    {
+      "seed": 0,
+      "train_pos": 834,
+      "D_pos": 278,
+      "D_pos_rate": 0.3432098925113678,
+      "D_acc": 1.0,
+      "D_auc": 1.0,
+      "readiness_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_readiness_value_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "train_pos": 834,
+      "D_pos": 278,
+      "D_pos_rate": 0.3432098925113678,
+      "D_acc": 1.0,
+      "D_auc": 1.0,
+      "readiness_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_readiness_value_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "train_pos": 834,
+      "D_pos": 278,
+      "D_pos_rate": 0.3432098925113678,
+      "D_acc": 1.0,
+      "D_auc": 1.0,
+      "readiness_ckpt": "experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_readiness_value_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 13.383236900001066
+}
