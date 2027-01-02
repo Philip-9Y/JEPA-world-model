@@ -1,0 +1,241 @@
+{
+  "stage": "M2.24",
+  "protocol": "reports/M2_24_残差视觉JEPA方案.md",
+  "scope": "C1b small step: residual delta visual JEPA on cached multi-object RGB64; starts at persistence; VICReg-lite; longer training; train 4 seen objects, test 2 unseen; NO object descriptor/attributes; NOT closed-loop/full C",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 120,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 120,
+      "train_seconds": 22.03635769999528,
+      "seen_val": {
+        "action_nmse": 2.2770756913814694e-05,
+        "persistence_nmse": 1.799279016267974e-05,
+        "n": 1024,
+        "latent_std_unseen_proxy": 0.15682104229927063
+      },
+      "unseen_val": {
+        "action_nmse": 3.4507610280343215e-07,
+        "persistence_nmse": 0.0,
+        "n": 512,
+        "latent_std_unseen_proxy": 0.0
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 9.004841558635235e-05,
+          "persistence_nmse": 7.197129161795601e-05,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.015788760036230087
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 3.451169163781742e-07,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 3.451094130468846e-07,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 3.451107204455184e-07,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 3.451158647749253e-07,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 3.451101520113298e-07,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_24_residual_visual_jepa_seed0.pt",
+      "checkpoint_sha256": "5786ccc18fa5c05354884250518f4828b158d7f9d3c730223375ac366a741ded"
+    },
+    {
+      "seed": 1,
+      "epochs": 120,
+      "train_seconds": 24.339635600001202,
+      "seen_val": {
+        "action_nmse": 0.00015284784603863955,
+        "persistence_nmse": 0.000114521048089955,
+        "n": 1024,
+        "latent_std_unseen_proxy": 0.15831543505191803
+      },
+      "unseen_val": {
+        "action_nmse": 1.0727936569310259e-05,
+        "persistence_nmse": 0.0,
+        "n": 512,
+        "latent_std_unseen_proxy": 0.0
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.0005792078445665538,
+          "persistence_nmse": 0.0004580844542942941,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.041780393570661545
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 1.0728048437158577e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 1.0728061170084402e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 1.0728061170084402e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 1.0728051165642682e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 1.0728061170084402e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_24_residual_visual_jepa_seed1.pt",
+      "checkpoint_sha256": "1ecc8602ef992ddf7c9d7a0aff6575734c4438fed6e1572cbad5f8a5c773d32a"
+    },
+    {
+      "seed": 2,
+      "epochs": 120,
+      "train_seconds": 24.801969599997392,
+      "seen_val": {
+        "action_nmse": 5.32168269273825e-05,
+        "persistence_nmse": 3.2489724617335014e-06,
+        "n": 1024,
+        "latent_std_unseen_proxy": 0.15547534823417664
+      },
+      "unseen_val": {
+        "action_nmse": 1.2005171811324544e-05,
+        "persistence_nmse": 0.0,
+        "n": 512,
+        "latent_std_unseen_proxy": 0.0
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.00017685095372144133,
+          "persistence_nmse": 1.299593350267969e-05,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.005884622223675251
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 1.2004856216663029e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 1.2005386452074163e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 1.2005295502603985e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 1.2004945347143803e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 1.2005344615317881e-05,
+          "persistence_nmse": 0.0,
+          "n": 256,
+          "latent_std_unseen_proxy": 0.0
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_24_residual_visual_jepa_seed2.pt",
+      "checkpoint_sha256": "7e98f08a29d3455e49de14d0e1db6c1548207829e1c8cfd9edcd19c80eacde14"
+    }
+  ],
+  "all_seeds_action_beats_persistence_seen": false,
+  "all_seeds_action_beats_persistence_unseen": false,
+  "wall_seconds_total": 73.84376909999992
+}
