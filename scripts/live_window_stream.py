@@ -75,10 +75,6 @@ def capture_loop(shared: SharedFrame, title_substr: str, fps: float, quality: in
             # Put our own console on the right side and keep it above other
             # apps while shared; the left side of the desktop stays available
             # for the user's browser viewing this loopback stream.
-            # Our own viewer windows are sometimes auto-minimized by the
-            # desktop shell; restore only this target window (never a user app).
-            if user32.IsIconic(hwnd):
-                user32.ShowWindow(hwnd, 9)  # SW_RESTORE
             # Configurable position/size lets two loopback streams show a
             # training console on the left and real MuJoCo on the right
             # without one window covering the other (still topmost, still only

@@ -73,8 +73,7 @@ def main() -> int:
     print("REPLAY ONLY: these are the action choices saved in reports/m2_12_beam_mpc_heldout_results.json; physics is newly stepped in MuJoCo and the viewer refreshes in real time.", flush=True)
     loop = 0
     with viewer.launch_passive(model, data, show_left_ui=False, show_right_ui=False) as handle:
-        time.sleep(0.4); _set_title("AGENT_LIVE_DSH - real MuJoCo M2.12 beam MPC replay"); time.sleep(0.2)
-        _place_own_window(1530, 0, 1030, 1000)
+        time.sleep(0.4); _set_title("AGENT_LIVE_DSH - real MuJoCo M2.12 beam MPC replay")
         while handle.is_running():
             loop += 1; mujoco.mj_resetData(model, data); _set_arm_pose(model, data, 0.25, -0.9, LIFT_HIGH, FINGER_OPEN); mujoco.mj_forward(model, data)
             z0 = float(data.xpos[cid][2]); wall_start = time.perf_counter(); steps_done = 0
