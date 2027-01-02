@@ -22,6 +22,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', type=Path, default=REPORTS_DIR / 'm2_52_gru_beam_results.json'); ap.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2]); ap.add_argument('--layouts', nargs='+', default=['A', 'B', 'C', 'D', 'E'])
     ap.add_argument('--horizon', type=int, default=3); ap.add_argument('--beam', type=int, default=8); ap.add_argument('--topk', type=int, default=2); ap.add_argument('--lam-v', type=float, default=1.0); ap.add_argument('--max-decisions', type=int, default=90); ap.add_argument('--trace-out', type=Path, default=None)
+    ap.add_argument('--gru-ckpt', type=Path, default=None)
     args = ap.parse_args(); torch.set_num_threads(4); device = torch.device('cuda' if torch.cuda.is_available() else 'cpu'); rows = []; traces = []; t0 = time.perf_counter()
     for seed in args.seeds:
         wck = torch.load(ROOT / f'experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_multistep_seed{seed}.pt', map_location='cpu', weights_only=False); cfg = wck['config']
@@ -30,7 +31,8 @@ def main() -> int:
         sm = torch.tensor(wck['sm']).float().to(device); ss = torch.tensor(wck['ss']).float().to(device); am = torch.tensor(wck['am']).float().to(device); ast = torch.tensor(wck['ast']).float().to(device)
         vck = torch.load(ROOT / f'experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_readiness_value_seed{seed}.pt', map_location='cpu', weights_only=False); val = ProgressValue(32, 128).to(device); val.load_state_dict(vck['state_dict']); val.eval(); gm = torch.tensor(vck['gm']).float().to(device); gs = torch.tensor(vck['gs']).float().to(device)
         pck = torch.load(ROOT / f'experiments/m2_sim/runs/m2_47_latent_prior_value/m2_47_latent_prior_seed{seed}.pt', map_location='cpu', weights_only=False); lp = LatentActionPriorNet(32, 64, 4).to(device); lp.load_state_dict(pck['state_dict']); lp.eval()
-        gck = torch.load(ROOT / f'experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed{seed}.pt', map_location='cpu', weights_only=False); gru = GoalLatentGRU(34, 64, 4).to(device); gru.load_state_dict(gck['state_dict']); gru.eval()
+        gck_path = args.gru_ckpt if args.gru_ckpt is not None else (ROOT / f'experiments/m2_sim/runs/m2_52_goal_latent_gru/m2_52_goal_latent_gru_seed{seed}.pt')
+        gck = torch.load(gck_path, map_location='cpu', weights_only=False); gru = GoalLatentGRU(34, 64, 4).to(device); gru.load_state_dict(gck['state_dict']); gru.eval()
         print(f'seed{seed}: BC-FREE beam: first prior/candidates=GRU(latent+goal, memory); future=latent prior; dynamics=M2.46; value=readiness; topk={args.topk}', flush=True)
         def choose(s_raw, goal_xy, cs, hidden):
             tpn = time.perf_counter(); st = torch.tensor(s_raw).float().to(device); z0 = enc(((st - sm) / ss)[None])[0]

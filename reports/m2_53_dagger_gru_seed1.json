@@ -1,0 +1,25 @@
+{
+  "stage": "M2.53",
+  "protocol": "reports/M2_53_DAgger潜空间策略方案.md",
+  "scope": "DAgger for recurrent goal-latent GRU: on-policy visited states labeled by M2.41 BC expert (BC hidden carried); BC not loaded in planner; A/B/C train only, D/E teacher eval; not RL/visual",
+  "seed": 1,
+  "rounds": 2,
+  "epochs": 100,
+  "results": [
+    {
+      "round": 0,
+      "agg_sequences": 54,
+      "D_teacher_acc": 0.9530864197530864,
+      "E_teacher_acc": null,
+      "ckpt": "experiments/m2_sim/runs/m2_53_dagger_gru/m2_53_dagger_gru_seed1_round0.pt"
+    },
+    {
+      "round": 1,
+      "agg_sequences": 81,
+      "D_teacher_acc": 0.9567901234567902,
+      "E_teacher_acc": null,
+      "ckpt": "experiments/m2_sim/runs/m2_53_dagger_gru/m2_53_dagger_gru_seed1_round1.pt"
+    }
+  ],
+  "wall_seconds_total": 49.895659000001615
+}
