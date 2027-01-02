@@ -1,0 +1,124 @@
+{
+  "stage": "M2.18H",
+  "protocol": "reports/M2_18_双小步并行训练方案.md",
+  "variant": "hybrid",
+  "scope": "M2.16 residual adapter continued with DAgger/teacher-on-student-state (A) or true target + 0.5 teacher-on-student-state hybrid (B); frozen M2.5 one-step base exact; frozen M2.11 teacher; student-forced multi-step rollout; NOT CEM/RL/pure-JEPA/real robot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 8,
+  "base_adapter": "M2.16 residual adapter (hidden64)",
+  "one_step_ratio": 1.0,
+  "one_step_threshold_passed": true,
+  "all_within_1p10_of_m2_11_horizons_gt1": true,
+  "results": [
+    {
+      "seed": 0,
+      "variant": "hybrid",
+      "epochs": 8,
+      "train_seconds": 15.82530720000068,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "rollout_base": {
+        "2": 0.18016705738025418,
+        "3": 0.25301642859895684,
+        "5": 0.29640634149769157,
+        "8": 0.39503701615528797
+      },
+      "rollout_m2_11": {
+        "2": 0.011502429683072008,
+        "3": 0.01473710353322779,
+        "5": 0.021648299053066335,
+        "8": 0.030270836289947697
+      },
+      "rollout_student": {
+        "2": 0.011421530584653594,
+        "3": 0.014598263507102936,
+        "5": 0.018387043932582243,
+        "8": 0.019165768891235276
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_18b_hybrid_adapter_seed0.pt",
+      "checkpoint_sha256": "9da3140f0014d15db3be80c5fe05cee1d48cffd36e22536b929f96579bb09bca",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 1,
+      "variant": "hybrid",
+      "epochs": 8,
+      "train_seconds": 16.869893000002776,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "rollout_base": {
+        "2": 0.18171657634732408,
+        "3": 0.256339483796265,
+        "5": 0.3682798603390544,
+        "8": 0.4496044221998463
+      },
+      "rollout_m2_11": {
+        "2": 0.010089885299871487,
+        "3": 0.01160462599989387,
+        "5": 0.013735023417412713,
+        "8": 0.015798237402101133
+      },
+      "rollout_student": {
+        "2": 0.010337555508996364,
+        "3": 0.0126764714868221,
+        "5": 0.015062757132750976,
+        "8": 0.016804178879962807
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_18b_hybrid_adapter_seed1.pt",
+      "checkpoint_sha256": "a66578a8acdbb6088e60c1664866e239069f04f483f3a601103ae5387672fb3f",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 2,
+      "variant": "hybrid",
+      "epochs": 8,
+      "train_seconds": 17.519136700000672,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "rollout_base": {
+        "2": 0.33778123168254814,
+        "3": 0.4141248352040996,
+        "5": 0.5407240855932942,
+        "8": 0.600997823753383
+      },
+      "rollout_m2_11": {
+        "2": 0.017699554702119896,
+        "3": 0.022984467161171033,
+        "5": 0.036085562400542184,
+        "8": 0.058985632607844486
+      },
+      "rollout_student": {
+        "2": 0.010681803134584595,
+        "3": 0.01348968845493139,
+        "5": 0.018784096188958987,
+        "8": 0.025895287584936307
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_18b_hybrid_adapter_seed2.pt",
+      "checkpoint_sha256": "361e365e74ce04e5c1bfc3ab356fcc363e2417e4e8786c7c08cc31a131adb8dc",
+      "adapter_params": 6608
+    }
+  ],
+  "wall_seconds_total": 142.88961689999996
+}
