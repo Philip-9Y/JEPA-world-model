@@ -15,7 +15,7 @@
     {
       "seed": 0,
       "epochs": 8,
-      "train_seconds": 10.20316659999662,
+      "train_seconds": 11.977944400001434,
       "one_step_ratio": 1.0,
       "one_step_mode": "base frozen exact",
       "route_rollout_m2_11_first": {
@@ -25,10 +25,10 @@
         "8": 0.3576881016592505
       },
       "route_rollout_adapter_after_first": {
-        "2": 0.0089972199884307,
-        "3": 0.01234083145990119,
-        "5": 0.014933246640706848,
-        "8": 0.013973905563661682
+        "2": 0.009002559704666136,
+        "3": 0.012291459621425556,
+        "5": 0.014885864977428397,
+        "8": 0.014103443205813054
       },
       "within_1p10_m2_11": {
         "2": true,
@@ -37,13 +37,13 @@
         "8": true
       },
       "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed0.pt",
-      "checkpoint_sha256": "ce5196b562f9b1fd893b68b1d033f8477d66156c159bc520d187155203010eb7",
+      "checkpoint_sha256": "87c44a0eb334045c8df481c1458badacb376885fab081017c2b8810595d236fd",
       "adapter_params": 6608
     },
     {
       "seed": 1,
       "epochs": 8,
-      "train_seconds": 9.6915611000004,
+      "train_seconds": 12.66197370000009,
       "one_step_ratio": 1.0,
       "one_step_mode": "base frozen exact",
       "route_rollout_m2_11_first": {
@@ -53,10 +53,10 @@
         "8": 0.4474487950273576
       },
       "route_rollout_adapter_after_first": {
-        "2": 0.008667070072405796,
-        "3": 0.010211743168512881,
-        "5": 0.011943350001544341,
-        "8": 0.012975725089137382
+        "2": 0.008794445885935224,
+        "3": 0.010474223334556014,
+        "5": 0.012700212534788756,
+        "8": 0.014590514916771023
       },
       "within_1p10_m2_11": {
         "2": true,
@@ -65,13 +65,13 @@
         "8": true
       },
       "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed1.pt",
-      "checkpoint_sha256": "e00611b5c3cd328352060b93ec2690fa5e11ea396d39a188b45355d300190a50",
+      "checkpoint_sha256": "610b74bfb7e3baba0771e8a6b852b4da4d3328cb23084fcb02d22d419b152bb3",
       "adapter_params": 6608
     },
     {
       "seed": 2,
       "epochs": 8,
-      "train_seconds": 9.536173699998471,
+      "train_seconds": 9.14942339999834,
       "one_step_ratio": 1.0,
       "one_step_mode": "base frozen exact",
       "route_rollout_m2_11_first": {
@@ -81,10 +81,10 @@
         "8": 0.5995113940750662
       },
       "route_rollout_adapter_after_first": {
-        "2": 0.011586534382719916,
-        "3": 0.014795511524043419,
-        "5": 0.020449519908662867,
-        "8": 0.02821001515251529
+        "2": 0.011562536031306081,
+        "3": 0.014872253711628631,
+        "5": 0.02088329684677372,
+        "8": 0.029698182248411975
       },
       "within_1p10_m2_11": {
         "2": true,
@@ -93,9 +93,9 @@
         "8": true
       },
       "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed2.pt",
-      "checkpoint_sha256": "6e4602947ead4f4dfe01bc9511e564fce8c45a6e2d347ee7eb90348c5070c16b",
+      "checkpoint_sha256": "c55244fae61b227c2a9408d46cfe067dedf2520e90f39fbd747bdf3930848b8d",
       "adapter_params": 6608
     }
   ],
-  "wall_seconds_total": 77.34254849999706
+  "wall_seconds_total": 94.94734070000413
 }

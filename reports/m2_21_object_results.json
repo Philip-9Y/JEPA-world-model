@@ -1,0 +1,262 @@
+{
+  "stage": "M2.21",
+  "protocol": "reports/M2_21_物体随机化世界模型方案.md",
+  "scope": "first object-randomization stage: fixed 7cm box, varied mass/friction/color; frozen M2.5 encoder/target/base; train object-conditioned residual one-step world model; unseen object params held out; NOT full shape/size/multi-object/vision/RL/CEM/real robot",
+  "specs": [
+    {
+      "name": "standard",
+      "mass": 0.06,
+      "friction": 1.4,
+      "rgb": [
+        1.0,
+        0.47,
+        0.1
+      ],
+      "seen": true
+    },
+    {
+      "name": "light_smooth",
+      "mass": 0.035,
+      "friction": 0.8,
+      "rgb": [
+        0.2,
+        0.55,
+        1.0
+      ],
+      "seen": true
+    },
+    {
+      "name": "heavy_rough",
+      "mass": 0.1,
+      "friction": 1.8,
+      "rgb": [
+        0.25,
+        0.85,
+        0.35
+      ],
+      "seen": true
+    },
+    {
+      "name": "unseen_slippery",
+      "mass": 0.08,
+      "friction": 0.55,
+      "rgb": [
+        0.95,
+        0.85,
+        0.2
+      ],
+      "seen": false
+    },
+    {
+      "name": "unseen_grippy_light",
+      "mass": 0.04,
+      "friction": 2.0,
+      "rgb": [
+        0.65,
+        0.35,
+        0.95
+      ],
+      "seen": false
+    }
+  ],
+  "train_states_sampled": 2048,
+  "val_states_sampled": 512,
+  "train_transitions_by_source_split": 40960,
+  "val_transitions": 10240,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 20,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "train_seconds": 5.4453113000054145,
+      "adapter_params": 22032,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.004815027117729187,
+          "adapter_nmse": 0.00393938273191452,
+          "relative_improvement": 0.1818565844812166
+        },
+        {
+          "spec": 1,
+          "name": "light_smooth",
+          "mass": 0.035,
+          "friction": 0.8,
+          "seen": true,
+          "base_nmse": 0.004842192865908146,
+          "adapter_nmse": 0.004079738166183233,
+          "relative_improvement": 0.1574606218378944
+        },
+        {
+          "spec": 2,
+          "name": "heavy_rough",
+          "mass": 0.1,
+          "friction": 1.8,
+          "seen": true,
+          "base_nmse": 0.0053776903077960014,
+          "adapter_nmse": 0.003959996160119772,
+          "relative_improvement": 0.2636251004675758
+        },
+        {
+          "spec": 3,
+          "name": "unseen_slippery",
+          "mass": 0.08,
+          "friction": 0.55,
+          "seen": false,
+          "base_nmse": 0.004916063509881496,
+          "adapter_nmse": 0.0039220526814460754,
+          "relative_improvement": 0.20219649856789218
+        },
+        {
+          "spec": 4,
+          "name": "unseen_grippy_light",
+          "mass": 0.04,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.005887413863092661,
+          "adapter_nmse": 0.004728502593934536,
+          "relative_improvement": 0.19684555835681447
+        }
+      ],
+      "unseen_improve_ge20pct": false,
+      "seen_not_worse": true,
+      "checkpoint": "experiments/m2_sim/runs/m2_21_object_residual_seed0.pt",
+      "checkpoint_sha256": "a519f68db19bad1737ff286eda09940566bd1f00dc53638e21ca538732504db6"
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "train_seconds": 4.774740299995756,
+      "adapter_params": 22032,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.005975917913019657,
+          "adapter_nmse": 0.004119218792766333,
+          "relative_improvement": 0.31069689163704167
+        },
+        {
+          "spec": 1,
+          "name": "light_smooth",
+          "mass": 0.035,
+          "friction": 0.8,
+          "seen": true,
+          "base_nmse": 0.005726697854697704,
+          "adapter_nmse": 0.004234252497553825,
+          "relative_improvement": 0.26061185608379905
+        },
+        {
+          "spec": 2,
+          "name": "heavy_rough",
+          "mass": 0.1,
+          "friction": 1.8,
+          "seen": true,
+          "base_nmse": 0.007070383056998253,
+          "adapter_nmse": 0.004157241899520159,
+          "relative_improvement": 0.41202027301684485
+        },
+        {
+          "spec": 3,
+          "name": "unseen_slippery",
+          "mass": 0.08,
+          "friction": 0.55,
+          "seen": false,
+          "base_nmse": 0.006345088593661785,
+          "adapter_nmse": 0.004172335844486952,
+          "relative_improvement": 0.34243064018762986
+        },
+        {
+          "spec": 4,
+          "name": "unseen_grippy_light",
+          "mass": 0.04,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.006946153938770294,
+          "adapter_nmse": 0.0047912802547216415,
+          "relative_improvement": 0.3102254431795876
+        }
+      ],
+      "unseen_improve_ge20pct": true,
+      "seen_not_worse": true,
+      "checkpoint": "experiments/m2_sim/runs/m2_21_object_residual_seed1.pt",
+      "checkpoint_sha256": "9fb09fd41ba0f4379098f4935e4c4e45896f6266088d77e08cc7534a27451cb3"
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "train_seconds": 4.346267600005376,
+      "adapter_params": 22032,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.006027870811522007,
+          "adapter_nmse": 0.004709558095782995,
+          "relative_improvement": 0.21870288149160655
+        },
+        {
+          "spec": 1,
+          "name": "light_smooth",
+          "mass": 0.035,
+          "friction": 0.8,
+          "seen": true,
+          "base_nmse": 0.006225202698260546,
+          "adapter_nmse": 0.004848118871450424,
+          "relative_improvement": 0.22121108236281337
+        },
+        {
+          "spec": 2,
+          "name": "heavy_rough",
+          "mass": 0.1,
+          "friction": 1.8,
+          "seen": true,
+          "base_nmse": 0.006466294173151255,
+          "adapter_nmse": 0.004851405508816242,
+          "relative_improvement": 0.249739436699339
+        },
+        {
+          "spec": 3,
+          "name": "unseen_slippery",
+          "mass": 0.08,
+          "friction": 0.55,
+          "seen": false,
+          "base_nmse": 0.0060456679202616215,
+          "adapter_nmse": 0.0047245086170732975,
+          "relative_improvement": 0.21852991606776045
+        },
+        {
+          "spec": 4,
+          "name": "unseen_grippy_light",
+          "mass": 0.04,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.007066493388265371,
+          "adapter_nmse": 0.0054236045107245445,
+          "relative_improvement": 0.2324899759007785
+        }
+      ],
+      "unseen_improve_ge20pct": true,
+      "seen_not_worse": true,
+      "checkpoint": "experiments/m2_sim/runs/m2_21_object_residual_seed2.pt",
+      "checkpoint_sha256": "7c1601aa34b46fe2ca9a86211fd0f5ab49174e2b8db11b828815b4984e84da3e"
+    }
+  ],
+  "all_seeds_unseen_improve_ge20pct": false,
+  "wall_seconds_total": 17.60140230000252
+}
