@@ -124,20 +124,19 @@
     "caveat": "planner+MuJoCo+offscreen render only; no Tk events/IPC/video; M2.54 not re-benchmarked"
   },
   "software": {
-    "studio_default_mode": "M2.54 DAgger BC-free (M2.49 expert); planner does not load BC",
+    "studio_default_mode": "M2.54 DAgger GRU (M2.49-expert DAgger, BC-free at planning)",
     "m2_54_connected": true,
+    "studio_default_connected_commit": "dfea5d9",
     "studio_options": [
-      "M2.54 BC-free best (default)",
+      "M2.54 BC-free best",
       "M2.53 BC-free previous",
       "M2.49 BC top2 fastest",
       "M2.12 single cube",
       "random-one-object vision/rule MVP (non-JEPA)"
     ],
-    "m3_0a_upright_preview": true,
-    "m3_0a_note": "scripted IK mechanical preview only, NOT trained policy",
-    "tests": "9/9",
-    "last_software_commit": "dfea5d9",
-    "desktop_display_name": "RuthlessGrasp"
+    "studio_tests": "9/9 OK",
+    "m3_0a_preview_entry": true,
+    "m3_0a_trained": false
   },
   "not_done": [
     "six-class random color/size/pose",
@@ -149,16 +148,14 @@
     "upright arm trained JEPA/policy (M3.0a geometry template already built)"
   ],
   "next": {
-    "blocker": "confirm upright arm spec (simplified upright DOF? 6-axis? URDF/joint limits/gripper/camera/workspace)",
-    "m3_0_steps": [
-      "new MJCF/URDF+scene",
-      "new state/action schema + new IK executor",
-      "collect teacher trajectories + 4-action counterfactual branches",
+    "blocker": "confirm M3.0a simplified upright 4-DOF arm geometry as baseline (or provide real upright model/URDF to align)",
+    "m3_0b_steps": [
+      "new state/action schema for upright 4-DOF + 2 gripper slides",
+      "collect A/B/C scripted teacher trajectories + 4-action counterfactual branches",
       "train new state JEPA + prior/readiness + BC/DAgger GRU",
       "evaluate A-E five layouts x 3 seeds zero-shot + realtime"
     ],
-    "do_not": "do not transfer planar-arm 23/127-D weights directly to upright arm; keep old results frozen",
-    "m3_0_a_status": "simplified upright 4-DOF arm MJCF built and scripted 45/45; ready for schema/data/training after user accepts geometry"
+    "do_not": "do not transfer planar-arm 23/127-D weights directly to upright arm; old planar results frozen"
   },
   "documents": [
     "reports/M2_54_M2_55_M2.49专家DAgger蒸馏报告.md",
@@ -168,10 +165,11 @@
     "reports/M2_50_实时节拍基准报告.md",
     "reports/当前项目状态总览_2027-01-02.md",
     "reports/M3_0_简化直立机械臂建模报告.md",
-    "experiments/m3_upright/README.md"
+    "experiments/m3_upright/README.md",
+    "reports/项目收尾与交接_2027-01-02.md"
   ],
   "m3_0_upright_model": {
-    "status": "M3.0a simplified upright 4-DOF arm template built; scripted IK sanity check only; no trained model yet",
+    "status": "M3.0a simplified upright 4-DOF arm template built; scripted IK 45/45; no trained model yet",
     "file": "experiments/m3_upright/upright_arm.py",
     "standalone_xml": "experiments/m3_upright/upright_arm_scene.xml",
     "dof": 4,
