@@ -33,9 +33,10 @@ class M253LiveController:
 
     def __init__(self, model_seed: int = 0, device: str | None = None,
                  horizon: int = 3, beam: int = 8, lam_v: float = 1.0, topk: int = 2,
-                 round_no: int = 1):
+                 round_no: int = 1, ckpt_dir: str = "m2_53_dagger_gru"):
         self.model_seed = int(model_seed); self.horizon = int(horizon); self.beam = int(beam)
         self.lam_v = float(lam_v); self.topk = int(topk); self.round_no = int(round_no)
+        self.ckpt_dir = str(ckpt_dir)
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         runs = ROOT / "experiments/m2_sim/runs"
         wck = torch.load(runs / f"m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_multistep_seed{self.model_seed}.pt",
@@ -53,7 +54,7 @@ class M253LiveController:
         pck = torch.load(runs / f"m2_47_latent_prior_value/m2_47_latent_prior_seed{self.model_seed}.pt",
                          map_location="cpu", weights_only=False)
         self.prior = LatentActionPriorNet(32, 64, 4).to(self.device); self.prior.load_state_dict(pck["state_dict"]); self.prior.eval()
-        gck = torch.load(runs / f"m2_53_dagger_gru/m2_53_dagger_gru_seed{self.model_seed}_round{self.round_no}.pt",
+        gck = torch.load(runs / f"{self.ckpt_dir}/m2_53_dagger_gru_seed{self.model_seed}_round{self.round_no}.pt",
                          map_location="cpu", weights_only=False)
         self.gru = GoalLatentGRU(34, 64, 4).to(self.device); self.gru.load_state_dict(gck["state_dict"]); self.gru.eval()
         self.ggm = torch.tensor(gck["gm"]).float().to(self.device); self.ggs = torch.tensor(gck["gs"]).float().to(self.device)
@@ -106,7 +107,7 @@ class M253LiveController:
         best = beams[0]
         chosen = int(best[1][0]); prior_choice = int(gl.argmax())
         info = {
-            "source": "jepa_m253_beam", "chosen": NAMES[chosen], "chosen_idx": chosen,
+            "source": self.source, "chosen": NAMES[chosen], "chosen_idx": chosen,
             "prior_choice": NAMES[prior_choice], "prior_choice_idx": prior_choice,
             "candidates": [NAMES[i] for i in cand], "candidate_logp": [round(float(gl[i]), 3) for i in cand],
             "changed_from_prior": bool(chosen != prior_choice),
@@ -117,3 +118,12 @@ class M253LiveController:
             "bc_loaded_at_planning": False,
         }
         return chosen, info
+
+
+class M254LiveController(M253LiveController):
+    """M2.54: same DAgger GRU architecture; expert=M2.49 top-2 planner; 59.62 steps avg."""
+    source = "jepa_m254_beam"
+
+    def __init__(self, model_seed: int = 0, device: str | None = None, **kw):
+        kw.setdefault("round_no", 0)
+        super().__init__(model_seed=model_seed, device=device, ckpt_dir="m2_54_m249_dagger_gru", **kw)

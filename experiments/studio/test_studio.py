@@ -16,7 +16,7 @@ from .scenes import build_jepa_scene, build_mvp_scene, render_perception, render
 from .eval_worker import run_mvp_eval
 from . import monitor
 from .m249_live import M249LiveController, NAMES as M249_NAMES
-from .m253_live import M253LiveController, NAMES as M253_NAMES
+from .m253_live import M253LiveController, M254LiveController, NAMES as M253_NAMES
 
 
 class StudioSmokeTests(unittest.TestCase):
@@ -73,6 +73,25 @@ class StudioSmokeTests(unittest.TestCase):
         # 2 fresh seeds only; full N=12 is run separately in the report.
         res = run_mvp_eval(n=2, mode="scripted", seed_start=50001, write=False)
         self.assertEqual(res["n_success"], 2, res)
+
+    def test_m254_expert_dagger_bc_free_layout_E_target0(self):
+        """M2.54 M2.49-expert DAgger GRU (no BC at planning) reproduces 59-step E/target0."""
+        from .scenes import build_nine_scene
+        from scripts.lift_nine_same_scene import contacts_to_grid
+        import mujoco
+        sc = build_nine_scene("E"); ctrl = M254LiveController(model_seed=0, device="cuda" if torch.cuda.is_available() else "cpu")
+        ctrl.set_target(sc.meta, 0); cid = mujoco.mj_name2id(sc.model, mujoco.mjtObj.mjOBJ_BODY, "grid_0"); z0 = float(sc.data.xpos[cid][2])
+        ok = False
+        for t in range(90):
+            s = np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)
+            act, info = ctrl.choose_action(s)
+            self.assertFalse(info["bc_loaded_at_planning"]); self.assertEqual(info["source"], "jepa_m254_beam")
+            sc.data.ctrl[:] = ctrl.cs[M253_NAMES[act]]
+            for _ in range(25): mujoco.mj_step(sc.model, sc.data)
+            mujoco.mj_forward(sc.model, sc.data)
+            gain = (float(sc.data.xpos[cid][2]) - z0) * 1000; con = contacts_to_grid(sc.model, sc.data, 0)
+            if t > 5 and gain >= 80 and con >= 1: ok = True; break
+        self.assertTrue(ok, f"gain={gain:.1f} contacts={con}"); self.assertEqual(t + 1, 59)
 
     def test_live_monitor_loaders_and_assets(self):
         # Old webpage milestones + newest execution entry (must sort by #, not file order)

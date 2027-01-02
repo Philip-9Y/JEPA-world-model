@@ -28,6 +28,7 @@ from experiments.m2_sim.reach_baseline import ROOT
 from .jepa_live import M212LiveController, evaluate_success
 from .m249_live import M249LiveController, NAMES as M249_NAMES
 from .m253_live import M253LiveController, NAMES as M253_NAMES
+from .m253_live import M254LiveController
 from .mvp_policy import MvpRulePolicy, reset_home
 from .perception import DEFAULT_VISUAL_CKPT, VisualClassifier
 from .scenes import (BIN_NAMES, FrameRenderer, LIVE_CAMERA, NINE_CAMERA, SceneHandle,
@@ -135,6 +136,11 @@ class LiveEngine:
         self._launch("m253_nine", layout=layout, target_idx=target_idx, model_seed=model_seed,
                      recording=recording, autostart=autostart)
 
+    def start_m254(self, layout: str = "E", target_idx: int = 0, model_seed: int = 0,
+                   recording: bool = True, autostart: bool = True) -> None:
+        self._launch("m254_nine", layout=layout, target_idx=target_idx, model_seed=model_seed,
+                     recording=recording, autostart=autostart)
+
     def start_mvp(self, spec_idx: int = 0, scene_seed: int = 50001, bin_name: str = "A",
                   goal_class: str | None = None, visual_ckpt: str | Path | None = None,
                   recording: bool = True, autostart: bool = True) -> None:
@@ -176,6 +182,8 @@ class LiveEngine:
                 self._run_m249(kw)
             elif mode == "m253_nine":
                 self._run_m253(kw)
+            elif mode == "m254_nine":
+                self._run_m254(kw)
             elif mode == "mvp_random1":
                 self._run_mvp(kw)
             else:
@@ -583,6 +591,111 @@ class LiveEngine:
         self._finish(code == FailureCode.OK, code, 90, trace, "m253_nine", target_idx, model_seed=model_seed,
                      extra={"layout": layout, "target_idx": target_idx, "final_gain_mm": gain_mm,
                             "final_contacts": con, "bc_loaded_at_planning": False, "gru_round": 1,
+                            "wall_seconds": time.perf_counter() - t_start})
+
+    def _run_m254(self, kw: dict) -> None:
+        """M2.54 DAgger BC-free GRU latent beam, live on nine same-size cubes.
+
+        Planner loads NO M2.41 BC: first-step top-2 candidates/prior come from
+        the DAgger-trained GoalLatentGRU (hidden carried across decisions);
+        future prior=M2.47 latent prior, dynamics=M2.46 predictor, value=M2.47
+        readiness. Training still used BC expert labels. Not pure JEPA/no-vision.
+        """
+        layout = str(kw.get("layout", "E")); target_idx = int(kw.get("target_idx", 0)); model_seed = int(kw.get("model_seed", 0))
+        self._emit({"type": "status", "stage": "loading",
+                    "message": f"加载 M2.54 DAgger 去BC（model seed {model_seed}，GRU round0 (M2.49 expert)，布局 {layout}，目标 {target_idx}）"})
+        sc = build_nine_scene(layout); self._last_scene = sc
+        self._frame_renderer = FrameRenderer(sc.model, 896, 672, NINE_CAMERA)
+        with self._lock:
+            self._manual_ctrl = [float(v) for v in sc.data.ctrl]
+        ctrl = M254LiveController(model_seed=model_seed, round_no=0, device="cuda" if torch.cuda.is_available() else "cpu")
+        ctrl.set_target(sc.meta, target_idx)
+        try:
+            ctrl.choose_action(np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)); ctrl.reset_history()
+        except Exception:
+            pass
+        goal = np.asarray(ctrl.goal, dtype=np.float64)
+        cid = mujoco.mj_name2id(sc.model, mujoco.mjtObj.mjOBJ_BODY, f"grid_{target_idx}"); z0 = float(sc.data.xpos[cid][2])
+        self._emit({"type": "scene", "meta": {"mode": "m254_nine", "layout": layout, "target_idx": target_idx,
+                                              "target_xy_m": [float(goal[0]), float(goal[1])],
+                                              "class_name": "same-size 7cm cubes", "planner": "M2.54 DAgger GRU (BC-free inference)"}})
+        self._emit({"type": "recognition", "recognise": {"source": "state127",
+                    "note": "M2.54 用127维状态；不是视觉；规划不加载M2.41 BC；训练用BC专家DAgger标签"}})
+        self._emit({"type": "status", "stage": "ready",
+                    "message": f"M2.54 去BC真JEPA：布局{layout} target{target_idx}；GRU记忆先验+top2/H3/B8；每步重新规划",
+                    "mode": "m254_nine", "layout": layout, "target_idx": target_idx, "model_seed": model_seed,
+                    "bc_loaded_at_planning": False})
+        self._emit({"type": "frame", "rgb": self._render(sc)})
+        if self._paused.is_set():
+            self._emit({"type": "status", "stage": "ready_paused",
+                        "message": "M2.54 九物体场景已加载（规划无BC），点击【开始/继续】让GRU潜空间规划开始"})
+        while self._paused.is_set() and not self._stop.is_set():
+            time.sleep(0.02)
+        trace = []; t_start = time.perf_counter(); prev_ctrl = None; self._decision_times = []
+        was_manual = False; gain_mm = 0.0; con = 0
+        for t in range(90):
+            if self._stop.is_set():
+                self._finish(False, FailureCode.ABORTED, t, trace, "m254_nine", target_idx,
+                             model_seed=model_seed, extra={"layout": layout, "target_idx": target_idx})
+                return
+            while self._paused.is_set() and not self._stop.is_set():
+                time.sleep(0.02)
+            t_dec = time.perf_counter()
+            state = np.concatenate([sc.data.qpos, sc.data.qvel]).astype(np.float32)
+            if self._manual:
+                was_manual = True
+                with self._lock:
+                    action = np.asarray(self._manual_ctrl or sc.data.ctrl.tolist(), dtype=np.float32)
+                info = {"source": "manual", "chosen": "manual", "prior_choice": "manual", "changed_from_prior": False,
+                        "candidates": [], "best_sequence": [], "best_sequence_score": 0.0, "plan_ms": 0.0, "z": [],
+                        "bc_loaded_at_planning": False}
+                stage = "manual"
+            else:
+                if was_manual:
+                    ctrl.reset_history(); was_manual = False
+                    self._emit({"type": "log", "message": "手动接管结束：已清空GRU隐状态，从当前状态重新规划（仍不加载BC）。"})
+                if self._force_replan.is_set():
+                    self._force_replan.clear()
+                    self._emit({"type": "log", "message": "强制重新规划：下一步用当前状态重新编码/GRU先验/展开beam。"})
+                action_idx, info = ctrl.choose_action(state)
+                action = np.asarray(ctrl.cs[M253_NAMES[action_idx]], dtype=np.float32)
+                stage = M253_NAMES[action_idx]
+            if prev_ctrl is None:
+                prev_ctrl = np.asarray(sc.data.ctrl, dtype=np.float32).copy()
+            sc.data.ctrl[:] = prev_ctrl + self._speed_scale * (action - prev_ctrl)
+            prev_ctrl = sc.data.ctrl.copy()
+            for _ in range(25):
+                mujoco.mj_step(sc.model, sc.data)
+            mujoco.mj_forward(sc.model, sc.data)
+            gain_mm = (float(sc.data.xpos[cid][2]) - z0) * 1000.0
+            con = int(nine_contacts_to_grid(sc.model, sc.data, target_idx))
+            xy_mm = float(np.linalg.norm(np.asarray(sc.data.xpos[cid][:2]) - goal)) * 1000.0
+            ok = bool(gain_mm >= 50.0 and con >= 1)
+            row = {**info, "decision": t + 1, "stage": stage,
+                   "actual_gain_mm": gain_mm, "actual_xy_error_mm": xy_mm, "actual_contacts": con,
+                   "success": ok, "speed_scale": self._speed_scale, "vram_mb": cuda_mb(),
+                   "layout": layout, "target_idx": target_idx}
+            trace.append(row)
+            if info.get("plan_ms"):
+                self._decision_times.append(float(info["plan_ms"]))
+            self._emit({"type": "step", "trace": row})
+            rgb = self._render(sc); self._record_frame(rgb); self._emit({"type": "frame", "rgb": rgb})
+            self._emit({"type": "status", "stage": stage,
+                        "message": f"决策 {t+1} · {stage} · GRU先验={info.get('prior_choice')} · {info.get('plan_ms',0):.1f}ms",
+                        "decision": t + 1, "gain_mm": gain_mm, "contacts": con, "vram_mb": cuda_mb(),
+                        "plan_ms": info.get("plan_ms", 0.0)})
+            if t > 5 and gain_mm >= 80.0 and con >= 1:
+                self._finish(True, FailureCode.OK, t + 1, trace, "m254_nine", target_idx,
+                             model_seed=model_seed,
+                             extra={"layout": layout, "target_idx": target_idx, "final_gain_mm": gain_mm,
+                                    "final_contacts": con, "bc_loaded_at_planning": False, "gru_round": 0,
+                                    "wall_seconds": time.perf_counter() - t_start})
+                return
+            self._pace(t_dec, 0.05)
+        code = FailureCode.OK if (gain_mm >= 50.0 and con >= 1) else (FailureCode.NOT_GRASPED if con < 1 else FailureCode.NOT_LIFTED)
+        self._finish(code == FailureCode.OK, code, 90, trace, "m254_nine", target_idx, model_seed=model_seed,
+                     extra={"layout": layout, "target_idx": target_idx, "final_gain_mm": gain_mm,
+                            "final_contacts": con, "bc_loaded_at_planning": False, "gru_round": 0,
                             "wall_seconds": time.perf_counter() - t_start})
 
     def _finish(self, success: bool, code: FailureCode, decisions: int, trace: list, mode: str, seed: int,

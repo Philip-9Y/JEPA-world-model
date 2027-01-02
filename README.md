@@ -4,7 +4,7 @@
 
 一个从零起步、以仿真闭环为先的机械臂抓取项目：用 JEPA 式的潜空间预测，让机械臂在行动前先预测动作后果，再选择动作、执行、重新观测和重新规划。
 
-> **当前状态（2027-01-02 晚，最新）：** 平面臂九物体已到平台：**M2.54（去BC DAgger，规划不加载BC）A–E×3seed 135/135、均59.62步**；**M2.49（BC top2）仍最快135/135、57.64步**；M2.55再加一轮DAgger无提升（60.04），已冻结。M2.12单方块21/21、486步仍为正式最佳；M2.50实时节拍（M2.49控制器）缓存Renderer后19.82fps。M2.54尚未接入studio默认（默认仍M2.53）；M2.51/M2.52去BC负结果（0/27、5/27）。**M3.0a简化直立4自由度臂MJCF已建模**（A–E五布局脚本IK抓取45/45、抬升81.6–108.3mm、8接触；**仅机械/IK验证，尚未训练**，见[M3.0a报告](reports/M3_0_简化直立机械臂建模报告.md)）；九物体入篮/六类视觉/真机尚未做。完整现状与下一步：[当前项目状态总览_2027-01-02](reports/当前项目状态总览_2027-01-02.md)。
+> **当前状态（2027-01-02 晚，最新）：** 平面臂九物体已到平台：**M2.54（去BC DAgger，规划不加载BC）A–E×3seed 135/135、均59.62步**；**M2.49（BC top2）仍最快135/135、57.64步**；M2.55再加一轮DAgger无提升（60.04），已冻结。M2.12单方块21/21、486步仍为正式最佳；M2.50实时节拍（M2.49控制器）缓存Renderer后19.82fps。**M2.54已接入studio新默认**（M2.53/M2.49保留可选）；M2.51/M2.52去BC负结果（0/27、5/27）。**M3.0a简化直立4自由度臂MJCF已建模**（A–E五布局脚本IK抓取45/45、抬升81.6–108.3mm、8接触；**仅机械/IK验证，尚未训练**，见[M3.0a报告](reports/M3_0_简化直立机械臂建模报告.md)）；九物体入篮/六类视觉/真机尚未做。完整现状与下一步：[当前项目状态总览_2027-01-02](reports/当前项目状态总览_2027-01-02.md)。
 
 GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
@@ -16,11 +16,11 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 | 板块 | 文件夹 | 用途 |
 |---|---|---|
-| **模型训练** | [模型训练/README.md](模型训练/README.md) | 训练软件 + 原版PowerShell训练监控 + M2.49原生MuJoCo仿真；启动器 `.lnk/.bat` 都在文件夹里 |
-| **实时交互** | [实时交互/README.md](实时交互/README.md) | 默认 **M2.53 去BC九物体真JEPA**；可选M2.49/M2.12/随机1物体规则MVP；M2.54已训练验证但尚未接默认；训练监督；项目进程 |
+| **模型训练** | [模型训练/README.md](模型训练/README.md) | 训练软件 + 原版PowerShell训练监控 + M2.54/M2.49/M2.53原生MuJoCo仿真 + M3.0a直立臂预览；启动器 `.lnk/.bat` 都在文件夹里 |
+| **实时交互** | [实时交互/README.md](实时交互/README.md) | 默认 **M2.54 去BC最佳九物体真JEPA**；可选M2.53/M2.49/M2.12/随机1物体规则MVP；训练监督；项目进程；M3.0a直立臂预览 |
 | **完整指南** | [reports/模型训练与实时交互指南.md](reports/模型训练与实时交互指南.md) | 两板块怎么用、怎么联动、当前九物体抓取/入篮到哪一步、边界 |
 
-> 代码共享 `experiments/studio/`；桌面快捷方式为 **`RuthlessGrasp`** / **`RuthlessGrasp 训练`**（窗口显示 RuthlessGrasp）；项目、仓库、Python包名/目录仍为 JEPA-Grasp / experiments.studio（内部名不改，历史报告保留旧称）。训练时在主软件“模型训练”页可一键打开三件套：训练软件 + 原版PowerShell训练台 + M2.49原生MuJoCo仿真；训练/研究写出的 metrics 与 `执行日志.md` 会自动驱动主软件更新（1s/2s）。
+> 代码共享 `experiments/studio/`；桌面快捷方式为 **`RuthlessGrasp`** / **`RuthlessGrasp 训练`**（窗口显示 RuthlessGrasp）；项目、仓库、Python包名/目录仍为 JEPA-Grasp / experiments.studio（内部名不改，历史报告保留旧称）。训练时在主软件“模型训练”页可一键打开三件套：训练软件 + 原版PowerShell训练台 + M2.54原生MuJoCo仿真，并可单独打开M3.0a直立臂预览；训练/研究写出的 metrics 与 `执行日志.md` 会自动驱动主软件更新（1s/2s）。
 
 ## 实时交互软件 + 模型训练软件（2027-01-02，`experiments/studio/`）
 
@@ -28,11 +28,12 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 - **实时交互软件**：`.\.venv\Scripts\python.exe -m experiments.studio.app`
   - 左侧三页：**实时控制 / 训练监督 / 项目进程**；旧网页的 M0→M2.12 里程碑已做成原生“项目进程”板（27项、可筛选、打开对应网页；底部按编号实时执行日志；2秒自动刷新，可一键重新导出）。
-  - 三种实时模式（界面带真标签）：
-    1. **[真JEPA·九物体·去BC] M2.53 DAgger GRU**（最新，默认）：九物体127维状态→M2.46 encoder/predictor→M2.53 DAgger GRU（隐状态跨步，给首步top2候选/先验）→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；**规划器不加载M2.41 BC**（训练用BC专家标签）；A–E×3seed 135/135、均61.81步；布局/目标/seed可选；无视觉/无篮。
-    2. **[真JEPA·九物体·BC top2] M2.49 信任域规划**：九物体127维状态→M2.46 encoder/predictor→M2.41 BC top-2候选→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；布局A–E可选、目标0–8、模型seed0–2；135/135；每步重新规划；同尺寸九物体，无视觉/无篮。
-    3. **[真JEPA·单方块] M2.12 在线beam证据舱**：单方块状态23→z16→M2.11 predictor→M2.10价值/先验；21/21、486步。
-    4. **[视觉+规则·非JEPA] 随机1物体→入篮MVP**：M2.25b视觉分类+规则IK/阶段抓取+手写放三色篮位；单物体、固定六类预设，颜色随类别，姿态对齐。
+  - 五种实时模式（界面带真标签）：
+    1. **[真JEPA·九物体·去BC最佳] M2.54 DAgger GRU**（最新，默认）：九物体127维状态→M2.46 encoder/predictor→M2.54 DAgger GRU（M2.49专家蒸馏，隐状态跨步，给首步top2候选/先验）→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；**规划器不加载M2.41 BC**（训练用M2.49专家标签）；A–E×3seed 135/135、均59.62步；布局/目标/seed可选；无视觉/无篮。
+    2. **[真JEPA·九物体·去BC旧] M2.53 DAgger GRU**（可选）：九物体127维状态→M2.46 encoder/predictor→M2.53 DAgger GRU（隐状态跨步，给首步top2候选/先验）→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；**规划器不加载M2.41 BC**（训练用BC专家标签）；A–E×3seed 135/135、均61.81步；布局/目标/seed可选；无视觉/无篮。
+    3. **[真JEPA·九物体·BC top2] M2.49 信任域规划**：九物体127维状态→M2.46 encoder/predictor→M2.41 BC top-2候选→M2.47先验+readiness价值→H3/B8 beam→真实MuJoCo；布局A–E可选、目标0–8、模型seed0–2；135/135；每步重新规划；同尺寸九物体，无视觉/无篮。
+    4. **[真JEPA·单方块] M2.12 在线beam证据舱**：单方块状态23→z16→M2.11 predictor→M2.10价值/先验；21/21、486步。
+    5. **[视觉+规则·非JEPA] 随机1物体→入篮MVP**：M2.25b视觉分类+规则IK/阶段抓取+手写放三色篮位；单物体、固定六类预设，颜色随类别，姿态对齐。
   - 界面优化：DPI感知；微软雅黑UI/等宽字体；窗口约1880×1170；实时画面 **896×672**（持久MuJoCo Renderer，实测约2ms/帧；旧版每帧重建Renderer约70ms）；状态/候选/耗时/显存原地刷新。
   - 支持：文字/结构化指令→GoalSpec；随机seed；开始/暂停/继续/终止/强制重规划；改篮/速度；手动接管点动；连续N次；规则vs随机；导出JSON；录GIF；加载训练产出的 latest/best 视觉模型；逐决策 z16/候选/beam/终值/plan_ms/显存/gain/contacts。
 - **模型训练软件**：`.\.venv\Scripts\python.exe -m experiments.studio.train_app`
@@ -41,8 +42,8 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 - **离线评测**：`.\.venv\Scripts\python.exe -m experiments.studio.eval_worker --mode both --n 12 --seed-start 50001 --visual-ckpt experiments\m2_sim
 uns	rain_visualest.pt --out reports\demo_mvp_eval.json`
 - **测试**：`.\.venv\Scripts\python.exe -m unittest experiments.studio.test_studio -v`
-- 实测：视觉40ep val_acc1.000/macroF1 1.000；world100ep D ΔMSE .03318 vs .09936；MVP scripted 12/12 vs random 0/12；M2.12在线复现target0 13步/heldout8 24步；M2.49在线布局E目标0 54步成功（首步预热后约4.5ms）；**M2.53 DAgger在线布局E目标0 62步成功、gain81.7mm、8接触、plan均6.89ms、不加载BC**；单测8/8。
-- 边界：**六类随机→世界模型实时规划→分拣入篮未接通**；M2.25b旧切分为图像hash（非轨迹隔离）；MVP是规则兜底；M2.53/M2.49已接“九物体真JEPA”两种模式；更晚研究未接。详见 [软件报告](reports/软件_实时交互与训练报告.md)。
+- 实测：视觉40ep val_acc1.000/macroF1 1.000；world100ep D ΔMSE .03318 vs .09936；MVP scripted 12/12 vs random 0/12；M2.12在线复现target0 13步/heldout8 24步；M2.49在线布局E目标0 54步成功（首步预热后约4.5ms）；**M2.53 DAgger在线布局E目标0 62步成功、gain81.7mm、8接触、plan均6.89ms、不加载BC**；**M2.54在线布局E目标0 59步成功、gain81.7mm、8接触、plan均5.10ms/p959.27ms、不加载BC**；单测9/9。
+- 边界：**六类随机→世界模型实时规划→分拣入篮未接通**；M2.25b旧切分为图像hash（非轨迹隔离）；MVP是规则兜底；M2.54/M2.53/M2.49已接“九物体真JEPA”三种模式；M3.0a仅脚本IK预览未训练；九物体入篮未做。详见 [软件报告](reports/软件_实时交互与训练报告.md)。
 
 ## 公网实时预览与本地打开
 
