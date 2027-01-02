@@ -48,12 +48,17 @@ TRAIN_RUNS = {
 
 MODE_JEPA = "jepa"
 MODE_M249 = "m249"
+MODE_M253 = "m253"
 MODE_MVP = "mvp"
 MODE_LABELS = {
-    MODE_M249: "[真JEPA·九物体] M2.49 top-2信任域规划",
+    MODE_M253: "[真JEPA·九物体·去BC] M2.53 DAgger GRU",
+    MODE_M249: "[真JEPA·九物体·BC top2] M2.49 信任域",
     MODE_JEPA: "[真JEPA·单方块] M2.12 在线beam证据舱",
     MODE_MVP: "[视觉+规则·非JEPA] 随机1物体入篮MVP",
 }
+TRUTH_M253 = ("真 JEPA 在环（规划去BC）：九物体127维状态 → M2.46编码器z32 → M2.53 DAgger GRU（z32+goal→隐状态跨步）"
+              "给 top-2 候选/先验 → M2.47潜动作先验 + readiness价值 → H=3/B=8潜空间beam → 真实MuJoCo执行 → 重规划。"
+              "规划器不加载M2.41 BC；训练用BC专家标签DAgger；低层IK手写；同尺寸九物体；无视觉/无篮；非纯JEPA。")
 TRUTH_M249 = ("真 JEPA 在环：九物体127维状态 → M2.46编码器z32 → M2.41 BC top-2候选 → M2.47潜动作先验 + "
               "readiness价值 → H=3/B=8潜空间beam → 选第1动作 → 真实MuJoCo执行 → 重观测/重规划。"
               "同尺寸九物体；goal xy给定；低层IK手写；非纯JEPA/非视觉/无篮。")
@@ -117,8 +122,8 @@ class StudioApp(tk.Tk):
             self._ui_family = "Microsoft YaHei UI"; self._mono_family = "Cascadia Mono"
         self.q: queue.Queue = queue.Queue()
         self.engine = LiveEngine(self.q)
-        self.mode = tk.StringVar(value=MODE_M249)
-        self.mode_label_var = tk.StringVar(value=MODE_LABELS[MODE_M249])
+        self.mode = tk.StringVar(value=MODE_M253)
+        self.mode_label_var = tk.StringVar(value=MODE_LABELS[MODE_M253])
         self.visual_ckpt = (TRAIN_VIS_DIR / "best.pt") if (TRAIN_VIS_DIR / "best.pt").exists() else DEFAULT_VISUAL_CKPT
         self.last_result: dict | None = None
         self._photo = None
@@ -214,13 +219,13 @@ class StudioApp(tk.Tk):
         # mode
         mf = ttk.LabelFrame(left, text="当前模式（真实标签）", padding=5); mf.pack(fill="x", pady=(0, 5))
         self.mode_cb = ttk.Combobox(mf, textvariable=self.mode_label_var, state="readonly", width=44,
-                                    values=[MODE_LABELS[MODE_M249], MODE_LABELS[MODE_JEPA], MODE_LABELS[MODE_MVP]])
+                                    values=[MODE_LABELS[MODE_M253], MODE_LABELS[MODE_M249], MODE_LABELS[MODE_JEPA], MODE_LABELS[MODE_MVP]])
         self.mode_cb.pack(fill="x"); self.mode_cb.bind("<<ComboboxSelected>>", self._on_mode_ui)
         self.truth = ttk.Label(mf, text="", style="TruthM.TLabel", wraplength=385, justify="left")
         self.truth.pack(fill="x", pady=(4, 0))
 
         # M2.49 multi-object true-JEPA planner options
-        self.m249_frame = ttk.LabelFrame(left, text="M2.49 真JEPA规划选项（九物体 · top-2信任域）", padding=5)
+        self.m249_frame = ttk.LabelFrame(left, text="九物体真JEPA规划选项（M2.53 去BC / M2.49 BC top2）", padding=5)
         r = ttk.Frame(self.m249_frame); r.pack(fill="x")
         ttk.Label(r, text="布局:").pack(side="left")
         self.m249_layout_var = tk.StringVar(value="E")
@@ -231,7 +236,7 @@ class StudioApp(tk.Tk):
         ttk.Label(r, text="模型seed:").pack(side="left")
         self.m249_model_seed_var = tk.StringVar(value="0")
         ttk.Combobox(r, textvariable=self.m249_model_seed_var, values=["0", "1", "2"], width=3, state="readonly").pack(side="left", padx=(2, 0))
-        ttk.Label(self.m249_frame, text="A/B/C训练；D/E未见布局。135/135总成绩；仅BC top2内重排；无视觉/无篮。", foreground="#666").pack(anchor="w", pady=(3, 0))
+        ttk.Label(self.m249_frame, text="A/B/C训练，D/E未见布局；两者均135/135。M2.53=GRU记忆先验、规划不加载BC（61.81步）；M2.49=BC top2（57.64步）。无视觉/无篮。", foreground="#666").pack(anchor="w", pady=(3, 0))
 
         # JEPA options
         self.jepa_frame = ttk.LabelFrame(left, text="M2.12 真JEPA选项（单方块）", padding=5)
@@ -351,15 +356,15 @@ class StudioApp(tk.Tk):
 
     def _on_mode_ui(self, *_):
         label = self.mode_label_var.get()
-        m = next((k for k, v in MODE_LABELS.items() if v == label), MODE_M249)
+        m = next((k for k, v in MODE_LABELS.items() if v == label), MODE_M253)
         if getattr(self, "engine", None) is not None and self.engine.is_running():
             self.engine.stop()
         self.mode.set(m)
-        truth = TRUTH_M249 if m == MODE_M249 else (TRUTH_JEPA if m == MODE_JEPA else TRUTH_MVP)
+        truth = TRUTH_M253 if m == MODE_M253 else (TRUTH_M249 if m == MODE_M249 else (TRUTH_JEPA if m == MODE_JEPA else TRUTH_MVP))
         self.truth.configure(text=truth, style="TruthJ.TLabel" if m != MODE_MVP else "TruthM.TLabel")
         for f in (self.m249_frame, self.jepa_frame, self.mvp_frame):
             f.pack_forget()
-        target = {MODE_M249: self.m249_frame, MODE_JEPA: self.jepa_frame, MODE_MVP: self.mvp_frame}[m]
+        target = {MODE_M253: self.m249_frame, MODE_M249: self.m249_frame, MODE_JEPA: self.jepa_frame, MODE_MVP: self.mvp_frame}[m]
         target.pack(fill="x", pady=(0, 5), after=self.truth.master)
         self._sync_text_from_controls()
         self._log(f"模式：{label}")
@@ -391,11 +396,11 @@ class StudioApp(tk.Tk):
         self.train_status_lbl = ttk.Label(bar, text="", font=("Microsoft YaHei UI", 10, "bold"), foreground="#0b5f3b"); self.train_status_lbl.pack(side="left", padx=14)
         bar2 = ttk.Frame(page, padding=(14, 0, 14, 6)); bar2.pack(fill="x")
         ttk.Button(bar2, text="打开原版PowerShell训练台", command=self._open_powershell_training).pack(side="left")
-        ttk.Button(bar2, text="打开M2.49原生MuJoCo仿真", command=self._open_m249_viewer).pack(side="left", padx=3)
+        ttk.Button(bar2, text="打开M2.53原生MuJoCo仿真", command=self._open_m253_viewer).pack(side="left", padx=3)
         ttk.Button(bar2, text="训练三件套一键开", command=self._open_training_triad).pack(side="left", padx=3)
         self.train_news_lbl = ttk.Label(bar2, text="项目最新进展读取中…", style="Sub.TLabel"); self.train_news_lbl.pack(side="left", padx=12)
         self.nine_status_lbl = tk.Label(page,
-            text="九物体抓取/抬升：M2.49 真JEPA 135/135（5布局，均57.64步，plan 6.6ms）  |  九物体入篮：尚未实现（无篮筐/无视觉）  |  单物体入篮：视觉+规则MVP 12/12（非JEPA）",
+            text="九物体抓取/抬升：M2.53 去BC 135/135（61.81步）· M2.49 BC top2 135/135（57.64步）  |  九物体入篮：尚未实现  |  单物体入篮：视觉+规则MVP 12/12（非JEPA）",
             bg="#e8f1fb", fg="#173a5e", font=("Microsoft YaHei UI", 9), anchor="w", padx=10, pady=6)
         self.nine_status_lbl.pack(fill="x", padx=14, pady=(0, 6))
         cards = ttk.Frame(page, padding=(14, 0, 14, 6)); cards.pack(fill="x")
@@ -562,9 +567,22 @@ class StudioApp(tk.Tk):
         except Exception as e:
             self._log(f"启动M2.49原生仿真失败: {e}")
 
+    def _open_m253_viewer(self):
+        """Open the native MuJoCo viewer for the latest M2.53 DAgger BC-free planner."""
+        try:
+            script = ROOT / "scripts" / "watch_m2_53_policy.py"
+            if self._has_visible_window("M2.53 DAgger BC-free live"):
+                self._log("M2.53 原生 MuJoCo 仿真窗口已存在；切到任务栏查看。")
+                return
+            subprocess.Popen([str(ROOT / ".venv/Scripts/python.exe"), "-u", str(script), "--layout", "E"],
+                             cwd=str(ROOT), creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            self._log("已打开 M2.53 DAgger 去BC 原生 MuJoCo 仿真（布局E，9目标连续，规划不加载BC；独立窗口）。")
+        except Exception as e:
+            self._log(f"启动M2.53原生仿真失败: {e}")
+
     def _open_training_triad(self):
         """One-click training board trio: training software + classic PowerShell + native MuJoCo sim."""
-        self._open_train_app(); self._open_powershell_training(); self._open_m249_viewer()
+        self._open_train_app(); self._open_powershell_training(); self._open_m253_viewer()
 
     def _load_visual_from_run(self, which: str):
         key, label, d = self._selected_run(); p = d / f"{which}.pt"
@@ -720,6 +738,15 @@ class StudioApp(tk.Tk):
         self._log(f"指令 → GoalSpec：{g.raw_text!r} → 类别={g.target_class}, 篮={g.destination_bin}, speed={g.speed_scale:.2f}")
 
     def _start_or_resume(self):
+        if self.mode.get() == MODE_M253:
+            st = self.engine.get_status()
+            if self.engine.is_running() and st.get("stage") in ("ready_paused", "paused", "ready"):
+                self.engine.resume(); self._log("继续 M2.53 去BC九物体真JEPA预览/运行。"); return
+            layout = self.m249_layout_var.get(); target = int(self.m249_target_var.get()); ms = int(self.m249_model_seed_var.get())
+            self.engine.start_m253(layout=layout, target_idx=target, model_seed=ms,
+                                   recording=self.record_var.get(), autostart=True)
+            self._log(f"开始 M2.53 DAgger 去BC：布局{layout} 目标{target} 模型seed{ms}；GRU记忆先验+top2/H3/B8；规划不加载BC。")
+            return
         if self.mode.get() == MODE_M249:
             st = self.engine.get_status()
             if self.engine.is_running() and st.get("stage") in ("ready_paused", "paused", "ready"):
@@ -812,7 +839,10 @@ class StudioApp(tk.Tk):
                 elif typ == "step":
                     tr = ev.get("trace", {})
                     src = tr.get("source")
-                    if src == "jepa_m249_beam":
+                    if src == "jepa_m253_beam":
+                        z = tr.get("z", []); zs = ",".join(f"{v:+.2f}" for v in z[:8]) + (" …" if len(z) > 8 else "")
+                        self.trace_txt.insert("end", f"决策{tr.get('decision')} | chosen={tr.get('chosen')} GRU先验={tr.get('prior_choice')} changed={tr.get('changed_from_prior')} | 候选top2={tr.get('candidates')} logp={tr.get('candidate_logp')} | beam={tr.get('best_sequence')} score={tr.get('best_sequence_score',0):.3f} | z32头8={zs} | gain={tr.get('actual_gain_mm',0):.1f}mm xy={tr.get('actual_xy_error_mm',0):.1f}mm contacts={tr.get('actual_contacts')} | plan={tr.get('plan_ms',0):.1f}ms | BC_loaded={tr.get('bc_loaded_at_planning')}\n")
+                    elif src == "jepa_m249_beam":
                         z = tr.get("z", []); zs = ",".join(f"{v:+.2f}" for v in z[:8]) + (" …" if len(z) > 8 else "")
                         self.trace_txt.insert("end", f"决策{tr.get('decision')} | chosen={tr.get('chosen')} BC={tr.get('bc_choice')} changedBC={tr.get('changed_from_bc')} | 候选top2={tr.get('bc_candidates')} | beam={tr.get('best_sequence')} score={tr.get('best_sequence_score',0):.3f} | z32头8={zs} | gain={tr.get('actual_gain_mm',0):.1f}mm xy={tr.get('actual_xy_error_mm',0):.1f}mm contacts={tr.get('actual_contacts')} | plan={tr.get('plan_ms',0):.1f}ms\n")
                     elif src == "jepa_beam":
@@ -909,7 +939,11 @@ class StudioApp(tk.Tk):
 
     def _startup(self):
         self._load_project(force=True); self._load_training(force=True)
-        if self.mode.get() == MODE_M249:
+        if self.mode.get() == MODE_M253:
+            self.engine.start_m253(layout=self.m249_layout_var.get(), target_idx=int(self.m249_target_var.get()),
+                                   model_seed=int(self.m249_model_seed_var.get()),
+                                   recording=self.record_var.get(), autostart=False)
+        elif self.mode.get() == MODE_M249:
             self.engine.start_m249(layout=self.m249_layout_var.get(), target_idx=int(self.m249_target_var.get()),
                                    model_seed=int(self.m249_model_seed_var.get()),
                                    recording=self.record_var.get(), autostart=False)
