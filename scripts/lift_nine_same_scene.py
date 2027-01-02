@@ -19,11 +19,11 @@ def contacts_to_grid(model, data, i):
     return n
 
 
-def build_scene(model_title='M2.35 NINE same-scene arm + mass x friction'):
+def build_scene(model_title='M2.35 NINE same-scene arm + mass x friction', positions=None):
     xml,_=build_grasp_xml(0); blocks=[]; targets=[]
     for r,mass in enumerate(MASSES):
         for c,fric in enumerate(FRICS):
-            i=r*3+c; x=XS[r]; y=YS[c]; q1,q2=inverse_kinematics(x,y); yaw=q1+q2; targets.append((x,y,q1,q2,mass,fric))
+            i=r*3+c; x,y=(positions[i] if positions is not None else (XS[r],YS[c])); q1,q2=inverse_kinematics(x,y); yaw=q1+q2; targets.append((x,y,q1,q2,mass,fric))
             blocks.append(f'''<body name="grid_{i}" pos="{x:.6f} {y:.6f} {TABLE_Z+HALF+.001:.6f}" quat="{math.cos(yaw/2):.9f} 0 0 {math.sin(yaw/2):.9f}"><freejoint name="grid_{i}_free"/><geom name="grid_{i}_geom" type="box" size="{HALF} {HALF} {HALF}" rgba="{RGB[0]} {RGB[1]} {RGB[2]} 1" mass="{mass}" friction="{fric} 0.02 0.002" condim="4"/></body>''')
     m=re.search(r'<body name="cube".*?</body>',xml,re.S); xml=xml[:m.start()]+'\n'.join(blocks)+xml[m.end():]
     for nm in ['table','finger_left_geom','finger_right_geom']:
