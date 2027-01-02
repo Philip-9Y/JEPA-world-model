@@ -1,0 +1,48 @@
+{
+  "stage": "M2.33",
+  "protocol": "reports/M2_33_低摩擦修正_readout报告.md",
+  "scope": "hidden mass/friction readout from 2 trajectory snapshots (t10 early settling + t89 hold) on corrected table/finger friction=0.05 grid; model=ridge; train 7 objs seeds0,1,3; seen_val seed4; unseen holdout2 all seeds; not closed-loop/JEPA final",
+  "lam": 0.1,
+  "baseline_constant": {
+    "seen": {
+      "mass_rmse": 0.024846467329894407,
+      "friction_rmse": 0.5314592925068078
+    },
+    "unseen": {
+      "mass_rmse": 0.032658561399012374,
+      "friction_rmse": 0.701310726207633
+    }
+  },
+  "features": {
+    "t10": {
+      "mass": {
+        "seen": 0.021590907975602498,
+        "unseen": 0.048852148679694375
+      },
+      "friction": {
+        "seen": 0.0069776917472913185,
+        "unseen": 0.005457096185528382
+      }
+    },
+    "t89": {
+      "mass": {
+        "seen": 0.0038480757978981294,
+        "unseen": 0.004443661640446354
+      },
+      "friction": {
+        "seen": 0.059655820262677926,
+        "unseen": 0.4075867971491615
+      }
+    },
+    "t10+t89": {
+      "mass": {
+        "seen": 0.004762996082124243,
+        "unseen": 0.006847877305733076
+      },
+      "friction": {
+        "seen": 0.03042739133059136,
+        "unseen": 0.1542760915485069
+      }
+    }
+  }
+}
