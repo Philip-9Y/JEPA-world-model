@@ -1,0 +1,27 @@
+﻿M2.27 grouped transitions: total groups(any)->4-action groups=832 dropped=32
+M2.27 groups: train=474 val_seen=240 val_unseen=118 | EMA=0.996 InfoNCE scale=10.0 epochs=60
+contrastive_pixel_jepa seed 0 epoch 01/60: loss=1.7324 ce=1.386 train_choice_acc=0.251
+contrastive_pixel_jepa seed 0 epoch 10/60: loss=0.7409 ce=1.386 train_choice_acc=0.248
+contrastive_pixel_jepa seed 0 epoch 20/60: loss=0.7395 ce=1.386 train_choice_acc=0.257
+contrastive_pixel_jepa seed 0 epoch 30/60: loss=0.7405 ce=1.382 train_choice_acc=0.319
+contrastive_pixel_jepa seed 0 epoch 40/60: loss=0.7250 ce=1.330 train_choice_acc=0.541
+contrastive_pixel_jepa seed 0 epoch 50/60: loss=0.7260 ce=1.329 train_choice_acc=0.506
+contrastive_pixel_jepa seed 0 epoch 60/60: loss=0.7210 ce=1.320 train_choice_acc=0.491
+seed 0: seen action/persist=0.03678/0.04819 choiceacc=0.45 | unseen action/persist=0.03719/0.04955 choiceacc=0.45
+contrastive_pixel_jepa seed 1 epoch 01/60: loss=1.6930 ce=1.386 train_choice_acc=0.252
+contrastive_pixel_jepa seed 1 epoch 10/60: loss=0.7444 ce=1.386 train_choice_acc=0.259
+contrastive_pixel_jepa seed 1 epoch 20/60: loss=0.7371 ce=1.386 train_choice_acc=0.266
+contrastive_pixel_jepa seed 1 epoch 30/60: loss=0.7393 ce=1.385 train_choice_acc=0.287
+contrastive_pixel_jepa seed 1 epoch 40/60: loss=0.7259 ce=1.336 train_choice_acc=0.524
+contrastive_pixel_jepa seed 1 epoch 50/60: loss=0.7218 ce=1.327 train_choice_acc=0.531
+contrastive_pixel_jepa seed 1 epoch 60/60: loss=0.7223 ce=1.326 train_choice_acc=0.517
+seed 1: seen action/persist=0.03948/0.03409 choiceacc=0.51 | unseen action/persist=0.03961/0.03443 choiceacc=0.51
+contrastive_pixel_jepa seed 2 epoch 01/60: loss=2.0644 ce=1.386 train_choice_acc=0.251
+contrastive_pixel_jepa seed 2 epoch 10/60: loss=0.7439 ce=1.386 train_choice_acc=0.254
+contrastive_pixel_jepa seed 2 epoch 20/60: loss=0.7367 ce=1.386 train_choice_acc=0.259
+contrastive_pixel_jepa seed 2 epoch 30/60: loss=0.7391 ce=1.386 train_choice_acc=0.290
+contrastive_pixel_jepa seed 2 epoch 40/60: loss=0.7307 ce=1.349 train_choice_acc=0.521
+contrastive_pixel_jepa seed 2 epoch 50/60: loss=0.7208 ce=1.328 train_choice_acc=0.567
+contrastive_pixel_jepa seed 2 epoch 60/60: loss=0.7200 ce=1.325 train_choice_acc=0.565
+seed 2: seen action/persist=0.03334/0.03170 choiceacc=0.51 | unseen action/persist=0.03432/0.03192 choiceacc=0.50
+wrote reports\m2_34_sixobj_rerun_results.json | seen_beats=False unseen_beats=False | wall=19.9s

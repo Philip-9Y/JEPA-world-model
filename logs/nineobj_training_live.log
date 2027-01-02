@@ -1,0 +1,29 @@
+﻿M2.34 causal readout + world model | traj train=21 seen_val=7 unseen=8 | T=90; causal features use state_t + state_0 only (no future)
+readout t= 0: mass seen/unseen 0.0248/0.0327 kg | fric 0.531/0.701
+readout t=10: mass seen/unseen 0.0216/0.0488 kg | fric 0.003/0.003
+readout t=20: mass seen/unseen 0.0217/0.0481 kg | fric 0.136/0.119
+readout t=26: mass seen/unseen 0.0217/0.0481 kg | fric 0.136/0.119
+readout t=44: mass seen/unseen 0.0241/0.0486 kg | fric 0.135/0.119
+readout t=50: mass seen/unseen 0.0270/0.0231 kg | fric 0.252/0.361
+readout t=58: mass seen/unseen 0.0481/0.0200 kg | fric 0.203/0.101
+readout t=60: mass seen/unseen 0.0021/0.0449 kg | fric 0.024/0.396
+readout t=65: mass seen/unseen 0.0041/0.0212 kg | fric 0.086/1.386
+readout t=70: mass seen/unseen 0.0025/0.0081 kg | fric 0.156/1.376
+readout t=80: mass seen/unseen 0.0029/0.0040 kg | fric 0.080/0.383
+readout t=89: mass seen/unseen 0.0037/0.0045 kg | fric 0.062/0.379
+dyn base seed0 ep1: loss=0.6371
+dyn base seed0 ep10: loss=0.1322
+dyn base seed0 ep20: loss=0.0211
+dyn base seed0 ep30: loss=0.0083
+dyn base   dim=28 seenMSE=0.34379 unseenMSE=0.10875 persist seen/unseen=0.33914/0.32691
+dyn oracle seed0 ep1: loss=0.6156
+dyn oracle seed0 ep10: loss=0.1384
+dyn oracle seed0 ep20: loss=0.0319
+dyn oracle seed0 ep30: loss=0.0075
+dyn oracle dim=30 seenMSE=0.31488 unseenMSE=0.09847 persist seen/unseen=0.33914/0.32691
+dyn causal seed0 ep1: loss=0.6156
+dyn causal seed0 ep10: loss=0.1382
+dyn causal seed0 ep20: loss=0.0312
+dyn causal seed0 ep30: loss=0.0073
+dyn causal dim=30 seenMSE=0.31677 unseenMSE=0.10064 persist seen/unseen=0.33914/0.32691
+wrote D:\deepseek harness workplace\usually\涓栫晫妯″瀷JEPA-Grasp\reports\m2_34_causal_world_results.json

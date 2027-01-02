@@ -1,0 +1,179 @@
+{
+  "stage": "M2.34",
+  "protocol": "reports/M2_34_因果读头接世界模型方案.md",
+  "scope": "causal readout (state_t+state_0 only) for mass/friction; condition into one-step state-MLP world model; compare base/oracle/causal; train7 objs seeds0,1,3; seen_val seed4; unseen holdout2; NOT visual JEPA/closedloop",
+  "baseline_constant": {
+    "mass": 0.06428571790456772,
+    "fric": 1.3428571224212646
+  },
+  "readout": [
+    {
+      "t": 0,
+      "mass_seen": 0.024846518781668256,
+      "mass_unseen": 0.03266354585991125,
+      "fric_seen": 0.5314603180084516,
+      "fric_unseen": 0.7012473537103348
+    },
+    {
+      "t": 10,
+      "mass_seen": 0.02158887424749282,
+      "mass_unseen": 0.04883338715080924,
+      "fric_seen": 0.003218478347868226,
+      "fric_unseen": 0.002796903575362314
+    },
+    {
+      "t": 20,
+      "mass_seen": 0.021748418674376244,
+      "mass_unseen": 0.04812866047814312,
+      "fric_seen": 0.13579210920499646,
+      "fric_unseen": 0.11878343084217788
+    },
+    {
+      "t": 26,
+      "mass_seen": 0.02174799649491898,
+      "mass_unseen": 0.04812950025881047,
+      "fric_seen": 0.13561108600956115,
+      "fric_unseen": 0.11862402193273149
+    },
+    {
+      "t": 44,
+      "mass_seen": 0.024070145860205727,
+      "mass_unseen": 0.04862208986626074,
+      "fric_seen": 0.13549118976487412,
+      "fric_unseen": 0.11868818155858053
+    },
+    {
+      "t": 50,
+      "mass_seen": 0.026955332787149157,
+      "mass_unseen": 0.023136575820270525,
+      "fric_seen": 0.25163949139407266,
+      "fric_unseen": 0.36144631941523353
+    },
+    {
+      "t": 58,
+      "mass_seen": 0.04813993034969811,
+      "mass_unseen": 0.02001106512570708,
+      "fric_seen": 0.2027752501164602,
+      "fric_unseen": 0.10091012963881037
+    },
+    {
+      "t": 60,
+      "mass_seen": 0.002086936762848777,
+      "mass_unseen": 0.04491134405263347,
+      "fric_seen": 0.023931570597416348,
+      "fric_unseen": 0.3961877344038231
+    },
+    {
+      "t": 65,
+      "mass_seen": 0.004064024313445257,
+      "mass_unseen": 0.021248780187244343,
+      "fric_seen": 0.0864569189424307,
+      "fric_unseen": 1.3855073159898597
+    },
+    {
+      "t": 70,
+      "mass_seen": 0.0025481779682369693,
+      "mass_unseen": 0.008114127793919115,
+      "fric_seen": 0.15561884421751176,
+      "fric_unseen": 1.376444499617564
+    },
+    {
+      "t": 80,
+      "mass_seen": 0.0028549098107521847,
+      "mass_unseen": 0.003982681269335643,
+      "fric_seen": 0.07963991168382417,
+      "fric_unseen": 0.3827555753333615
+    },
+    {
+      "t": 89,
+      "mass_seen": 0.003680208094006941,
+      "mass_unseen": 0.004519436771971421,
+      "fric_seen": 0.06196938021744955,
+      "fric_unseen": 0.3791212803994443
+    }
+  ],
+  "readout_baseline": {
+    "mass_seen": 0.024846467990821172,
+    "mass_unseen": 0.03265856179080048,
+    "fric_seen": 0.5314592818866254,
+    "fric_unseen": 0.701310712331658
+  },
+  "dynamics": [
+    {
+      "mode": "base",
+      "input_dim": 28,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen_mse_norm": 0.44759875535964966,
+          "unseen_mse_norm": 0.13464508950710297
+        },
+        {
+          "seed": 1,
+          "seen_mse_norm": 0.3424864411354065,
+          "unseen_mse_norm": 0.10921704769134521
+        },
+        {
+          "seed": 2,
+          "seen_mse_norm": 0.2412720024585724,
+          "unseen_mse_norm": 0.08239065110683441
+        }
+      ],
+      "mean_seen_mse_norm": 0.34378573298454285,
+      "mean_unseen_mse_norm": 0.10875092943509419,
+      "persistence_seen_mse_norm": 0.3391402065753937,
+      "persistence_unseen_mse_norm": 0.3269117772579193
+    },
+    {
+      "mode": "oracle",
+      "input_dim": 30,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen_mse_norm": 0.26212039589881897,
+          "unseen_mse_norm": 0.08756034076213837
+        },
+        {
+          "seed": 1,
+          "seen_mse_norm": 0.31273752450942993,
+          "unseen_mse_norm": 0.09848762303590775
+        },
+        {
+          "seed": 2,
+          "seen_mse_norm": 0.3697925806045532,
+          "unseen_mse_norm": 0.10936620086431503
+        }
+      ],
+      "mean_seen_mse_norm": 0.3148835003376007,
+      "mean_unseen_mse_norm": 0.09847138822078705,
+      "persistence_seen_mse_norm": 0.3391402065753937,
+      "persistence_unseen_mse_norm": 0.3269117772579193
+    },
+    {
+      "mode": "causal",
+      "input_dim": 30,
+      "seeds": [
+        {
+          "seed": 0,
+          "seen_mse_norm": 0.25911760330200195,
+          "unseen_mse_norm": 0.08764149248600006
+        },
+        {
+          "seed": 1,
+          "seen_mse_norm": 0.32009896636009216,
+          "unseen_mse_norm": 0.10351254791021347
+        },
+        {
+          "seed": 2,
+          "seen_mse_norm": 0.3711039125919342,
+          "unseen_mse_norm": 0.11075624078512192
+        }
+      ],
+      "mean_seen_mse_norm": 0.3167734940846761,
+      "mean_unseen_mse_norm": 0.10063676039377849,
+      "persistence_seen_mse_norm": 0.3391402065753937,
+      "persistence_unseen_mse_norm": 0.3269117772579193
+    }
+  ],
+  "wall_seconds_total": 5.832569899997907
+}
