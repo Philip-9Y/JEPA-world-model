@@ -1,0 +1,264 @@
+{
+  "stage": "M2.29",
+  "protocol": "reports/M2_29_隐藏物理量交互探针方案.md",
+  "scope": "diagnostic one-step interaction probe predicting hidden mass/friction from state/action/next-state only; no RGB/size/id; NOT multi-step history, NOT JEPA world model, NOT closed-loop",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 30,
+  "baseline_constant": {
+    "mass_kg": 0.0637499988079071,
+    "friction": 1.3249998092651367
+  },
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 30,
+      "train_seconds": 2.957252600011998,
+      "seen_val": {
+        "mass_rmse": 0.017522728070616722,
+        "friction_rmse": 0.2107483595609665,
+        "mass_mae": 0.013468289747834206,
+        "friction_mae": 0.1636105477809906,
+        "n": 8192
+      },
+      "unseen_val": {
+        "mass_rmse": 0.02195541374385357,
+        "friction_rmse": 0.570581316947937,
+        "mass_mae": 0.019946448504924774,
+        "friction_mae": 0.5565452575683594,
+        "n": 4096
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "mass_rmse": 0.0032492263708263636,
+          "friction_rmse": 0.11418312788009644,
+          "mass_mae": 0.0026473128236830235,
+          "friction_mae": 0.1063668429851532,
+          "n": 18873344
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "mass_rmse": 0.014548911713063717,
+          "friction_rmse": 0.27831539511680603,
+          "mass_mae": 0.011527551338076591,
+          "friction_mae": 0.21214669942855835,
+          "n": 39844864
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "mass_rmse": 0.027884548529982567,
+          "friction_rmse": 0.2542986571788788,
+          "mass_mae": 0.025978131219744682,
+          "friction_mae": 0.2128688395023346,
+          "n": 60816384
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "mass_rmse": 0.01511316280812025,
+          "friction_rmse": 0.14998143911361694,
+          "mass_mae": 0.013720162212848663,
+          "friction_mae": 0.12305983901023865,
+          "n": 81787904
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "mass_rmse": 0.02095184661448002,
+          "friction_rmse": 0.5796957612037659,
+          "mass_mae": 0.018810275942087173,
+          "friction_mae": 0.5642551779747009,
+          "n": 102759424
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "mass_rmse": 0.02291507087647915,
+          "friction_rmse": 0.5613188743591309,
+          "mass_mae": 0.021082621067762375,
+          "friction_mae": 0.5488353967666626,
+          "n": 123730944
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_29_hidden_probe_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "epochs": 30,
+      "train_seconds": 2.7061880999972345,
+      "seen_val": {
+        "mass_rmse": 0.01778065599501133,
+        "friction_rmse": 0.21192310750484467,
+        "mass_mae": 0.014702601358294487,
+        "friction_mae": 0.16611319780349731,
+        "n": 8192
+      },
+      "unseen_val": {
+        "mass_rmse": 0.023060135543346405,
+        "friction_rmse": 0.5724416375160217,
+        "mass_mae": 0.02019396983087063,
+        "friction_mae": 0.5566964149475098,
+        "n": 4096
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "mass_rmse": 0.005661203060299158,
+          "friction_rmse": 0.12581376731395721,
+          "mass_mae": 0.004892016761004925,
+          "friction_mae": 0.11565542966127396,
+          "n": 18873344
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "mass_rmse": 0.017412543296813965,
+          "friction_rmse": 0.28630074858665466,
+          "mass_mae": 0.014354309998452663,
+          "friction_mae": 0.21445082128047943,
+          "n": 39844864
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "mass_rmse": 0.026351703330874443,
+          "friction_rmse": 0.25223198533058167,
+          "mass_mae": 0.025036783888936043,
+          "friction_mae": 0.220131516456604,
+          "n": 60816384
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "mass_rmse": 0.01532803475856781,
+          "friction_rmse": 0.13500896096229553,
+          "mass_mae": 0.014527296647429466,
+          "friction_mae": 0.11421501636505127,
+          "n": 81787904
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "mass_rmse": 0.022095654159784317,
+          "friction_rmse": 0.5750322937965393,
+          "mass_mae": 0.018512330949306488,
+          "friction_mae": 0.5532225966453552,
+          "n": 102759424
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "mass_rmse": 0.02398586831986904,
+          "friction_rmse": 0.5698391795158386,
+          "mass_mae": 0.02187560871243477,
+          "friction_mae": 0.5601701736450195,
+          "n": 123730944
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_29_hidden_probe_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "epochs": 30,
+      "train_seconds": 2.720631100004539,
+      "seen_val": {
+        "mass_rmse": 0.017796747386455536,
+        "friction_rmse": 0.2118007093667984,
+        "mass_mae": 0.014549371786415577,
+        "friction_mae": 0.16464266180992126,
+        "n": 8192
+      },
+      "unseen_val": {
+        "mass_rmse": 0.022832823917269707,
+        "friction_rmse": 0.5722260475158691,
+        "mass_mae": 0.020150773227214813,
+        "friction_mae": 0.5581762790679932,
+        "n": 4096
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "mass_rmse": 0.005760344211012125,
+          "friction_rmse": 0.11470603197813034,
+          "mass_mae": 0.004574629478156567,
+          "friction_mae": 0.1061301976442337,
+          "n": 18873344
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "mass_rmse": 0.018558558076620102,
+          "friction_rmse": 0.2800786793231964,
+          "mass_mae": 0.014231951907277107,
+          "friction_mae": 0.21416591107845306,
+          "n": 39844864
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "mass_rmse": 0.02394171990454197,
+          "friction_rmse": 0.25283828377723694,
+          "mass_mae": 0.022401627153158188,
+          "friction_mae": 0.21166729927062988,
+          "n": 60816384
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "mass_rmse": 0.017778905108571053,
+          "friction_rmse": 0.15462671220302582,
+          "mass_mae": 0.01698927953839302,
+          "friction_mae": 0.1266072690486908,
+          "n": 81787904
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "mass_rmse": 0.019487405195832253,
+          "friction_rmse": 0.5843684077262878,
+          "mass_mae": 0.01585112139582634,
+          "friction_mae": 0.569196343421936,
+          "n": 102759424
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "mass_rmse": 0.02574716880917549,
+          "friction_rmse": 0.5598203539848328,
+          "mass_mae": 0.024450423195958138,
+          "friction_mae": 0.5471562743186951,
+          "n": 123730944
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_29_hidden_probe_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 11.052183599997079
+}
