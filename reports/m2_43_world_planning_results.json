@@ -1,0 +1,111 @@
+{
+  "stage": "M2.43",
+  "protocol": "reports/M2_43_世界模型规划方案.md",
+  "scope": "goal-conditioned value + learned M2.42 dynamics; greedy 1-step lookahead over 4 skills; train A/B/C, zero-shot planning D; hand-coded low-level executor; not RL/visual/real robot",
+  "world_checkpoint": "D:\\deepseek harness workplace\\usually\\世界模型JEPA-Grasp\\experiments\\m2_sim\\runs\\m2_42_multilayout_world\\m2_42_multilayout_world_seed0.pt",
+  "seed": 0,
+  "epochs": 120,
+  "planning": {
+    "A": {
+      "success": "0/9",
+      "gains_mm": [
+        -1.0,
+        -4.0,
+        -1.5,
+        -1.3,
+        -2.8,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.7
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    "B": {
+      "success": "1/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        -8.9,
+        -1.3,
+        -1.2,
+        -6.2,
+        -1.0,
+        -1.2,
+        85.7
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        55
+      ]
+    },
+    "C": {
+      "success": "2/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        -2.9,
+        -1.3,
+        -1.2,
+        83.7,
+        -1.0,
+        -1.2,
+        81.0
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        28,
+        90,
+        90,
+        48
+      ]
+    },
+    "D": {
+      "success": "2/9",
+      "gains_mm": [
+        -1.0,
+        80.7,
+        53.1,
+        -1.3,
+        -2.8,
+        -1.6,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        16,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    }
+  },
+  "wall_seconds_total": 23.712602199986577
+}

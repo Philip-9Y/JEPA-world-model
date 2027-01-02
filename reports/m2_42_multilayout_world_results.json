@@ -1,0 +1,39 @@
+{
+  "stage": "M2.42",
+  "protocol": "reports/M2_42_多布局动作条件世界模型方案.md",
+  "scope": "MLP action-conditioned one-step world model on multi-layout nine-object trajectories; train A/B/C, unseen D; delta-state prediction; not planning yet; not visual",
+  "baseline_persistence": {
+    "train": 0.0993279367685318,
+    "unseenD": 0.0993611216545105
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "results": [
+    {
+      "seed": 0,
+      "train_delta_mse": 0.03178717568516731,
+      "unseenD_delta_mse": 0.03317683935165405,
+      "unseenD_action_shuffled_mse": 0.582991361618042,
+      "checkpoint": "experiments/m2_sim/runs/m2_42_multilayout_world/m2_42_multilayout_world_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "train_delta_mse": 0.03216865286231041,
+      "unseenD_delta_mse": 0.032675910741090775,
+      "unseenD_action_shuffled_mse": 0.5320029854774475,
+      "checkpoint": "experiments/m2_sim/runs/m2_42_multilayout_world/m2_42_multilayout_world_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "train_delta_mse": 0.03201926127076149,
+      "unseenD_delta_mse": 0.032852448523044586,
+      "unseenD_action_shuffled_mse": 0.5329610109329224,
+      "checkpoint": "experiments/m2_sim/runs/m2_42_multilayout_world/m2_42_multilayout_world_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 8.711547700004303
+}
