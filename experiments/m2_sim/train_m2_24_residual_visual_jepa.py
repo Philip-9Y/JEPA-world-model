@@ -27,7 +27,7 @@ def covariance_regularizer(z):
 
 def main() -> int:
     ap=argparse.ArgumentParser(); ap.add_argument('--epochs',type=int,default=80); ap.add_argument('--seeds',type=int,nargs='+',default=[0,1,2]); ap.add_argument('--out',type=Path,default=REPORTS_DIR/'m2_24_residual_visual_jepa_results.json'); ap.add_argument('--ckpt-dir',type=Path,default=ROOT/'experiments/m2_sim/runs'); ap.add_argument('--data',type=Path,default=ROOT/'experiments/m2_sim/data/m2_23_pixel_multiobject.npz')
-    args=ap.parse_args(); torch.set_num_threads(4); device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    args=ap.parse_args(); args.ckpt_dir.mkdir(parents=True, exist_ok=True); torch.set_num_threads(4); device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     z=np.load(args.data,allow_pickle=False); data={k:z[k] for k in z.files}
     cur=torch.tensor(data['cur'],dtype=torch.float32).permute(0,3,1,2)/255.; nxt=torch.tensor(data['next'],dtype=torch.float32).permute(0,3,1,2)/255.; actions=torch.tensor(data['actions'],dtype=torch.float32); specs=torch.tensor(data['spec'],dtype=torch.long); split=torch.tensor(data['split'],dtype=torch.bool)
     seenflag=torch.tensor([SPECS[int(i)][5] for i in data['spec']],dtype=torch.bool); train_idx=torch.nonzero(split).squeeze(1); val_seen=torch.nonzero((~split)&seenflag).squeeze(1); val_unseen=torch.nonzero((~split)&~seenflag).squeeze(1)
