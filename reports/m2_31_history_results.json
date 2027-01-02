@@ -1,0 +1,246 @@
+{
+  "stage": "M2.31",
+  "protocol": "reports/M2_31_多步历史隐藏物理方案.md",
+  "scope": "multi-step GRU history on same-size same-color 9-object mass/friction grid; train7 objects (seeds0,1,3), seen_val seed4, unseen heldout2 all seeds; controls static last state; NOT JEPA final/closed-loop",
+  "holdout_ids": [
+    2,
+    6
+  ],
+  "train_traj": 21,
+  "seen_val_traj": 7,
+  "unseen_traj": 8,
+  "baseline_constant": {
+    "mass_kg": 0.06428571790456772,
+    "friction": 1.3428571224212646,
+    "seen": {
+      "mass_rmse": 0.02484646812081337,
+      "friction_rmse": 0.5314592719078064
+    },
+    "unseen": {
+      "mass_rmse": 0.03265856206417084,
+      "friction_rmse": 0.7013106942176819
+    }
+  },
+  "variants": [
+    {
+      "variant": "history_state_action",
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.1346329232376224,
+            "friction_rmse": 0.9205096216878108
+          },
+          "unseen": {
+            "mass_rmse": 0.07532778917706315,
+            "friction_rmse": 0.7909641511303621
+          },
+          "seconds": 0.4702634000132093
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.030580986360296988,
+            "friction_rmse": 0.661886053783677
+          },
+          "unseen": {
+            "mass_rmse": 0.03382640032293894,
+            "friction_rmse": 0.7231864366505043
+          },
+          "seconds": 0.22232390000135638
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.025121307111180075,
+            "friction_rmse": 0.6746634208440855
+          },
+          "unseen": {
+            "mass_rmse": 0.03317228709094202,
+            "friction_rmse": 0.7262287742046389
+          },
+          "seconds": 0.21572170000581536
+        }
+      ],
+      "mean_seen_mass_rmse": 0.06344507223636649,
+      "mean_seen_friction_rmse": 0.7523530321051911,
+      "mean_unseen_mass_rmse": 0.04744215886364803,
+      "mean_unseen_friction_rmse": 0.7467931206618351
+    },
+    {
+      "variant": "history_state_only",
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.10970181140034924,
+            "friction_rmse": 0.781146360243284
+          },
+          "unseen": {
+            "mass_rmse": 0.06387979452203206,
+            "friction_rmse": 0.7521320353786753
+          },
+          "seconds": 0.20062260000850074
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.12894347479817328,
+            "friction_rmse": 0.7261147815840648
+          },
+          "unseen": {
+            "mass_rmse": 0.07293457236805631,
+            "friction_rmse": 0.738275656645364
+          },
+          "seconds": 0.18504810000013094
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.027449170648218085,
+            "friction_rmse": 0.7432795819732682
+          },
+          "unseen": {
+            "mass_rmse": 0.0314120911981476,
+            "friction_rmse": 0.7418066960137789
+          },
+          "seconds": 0.20418479999352712
+        }
+      ],
+      "mean_seen_mass_rmse": 0.08869815228224687,
+      "mean_seen_friction_rmse": 0.7501802412668722,
+      "mean_unseen_mass_rmse": 0.05607548602941198,
+      "mean_unseen_friction_rmse": 0.7440714626792727
+    },
+    {
+      "variant": "history_action_only",
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.03181759319905303,
+            "friction_rmse": 0.5400243511901751
+          },
+          "unseen": {
+            "mass_rmse": 0.03469115153315778,
+            "friction_rmse": 0.7020335847714156
+          },
+          "seconds": 0.19619029999012128
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.0280154082496956,
+            "friction_rmse": 0.5419373891433306
+          },
+          "unseen": {
+            "mass_rmse": 0.03375330815561808,
+            "friction_rmse": 0.7017699025228059
+          },
+          "seconds": 0.18240430000878405
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.027689330431522927,
+            "friction_rmse": 0.5386843005548352
+          },
+          "unseen": {
+            "mass_rmse": 0.033593910371255455,
+            "friction_rmse": 0.7009204638779861
+          },
+          "seconds": 0.21843209999497049
+        }
+      ],
+      "mean_seen_mass_rmse": 0.029174110626757187,
+      "mean_seen_friction_rmse": 0.5402153469627803,
+      "mean_unseen_mass_rmse": 0.03401279002001043,
+      "mean_unseen_friction_rmse": 0.7015746503907359
+    },
+    {
+      "variant": "static_last_state",
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.5408470630645752,
+            "friction_rmse": 1.007766604423523
+          },
+          "unseen": {
+            "mass_rmse": 0.27987319231033325,
+            "friction_rmse": 0.7869701385498047
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.12661625444889069,
+            "friction_rmse": 0.7846450805664062
+          },
+          "unseen": {
+            "mass_rmse": 0.06990263611078262,
+            "friction_rmse": 0.7217958569526672
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.058858998119831085,
+            "friction_rmse": 1.4696890115737915
+          },
+          "unseen": {
+            "mass_rmse": 0.04307210445404053,
+            "friction_rmse": 0.9542941451072693
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.2421074385444323,
+      "mean_seen_friction_rmse": 1.0873668988545735,
+      "mean_unseen_mass_rmse": 0.13094931095838547,
+      "mean_unseen_friction_rmse": 0.8210200468699137
+    },
+    {
+      "variant": "static_last_state_action",
+      "seeds": [
+        {
+          "seed": 0,
+          "seen": {
+            "mass_rmse": 0.2596282958984375,
+            "friction_rmse": 0.57990962266922
+          },
+          "unseen": {
+            "mass_rmse": 0.13992135226726532,
+            "friction_rmse": 0.6844207048416138
+          }
+        },
+        {
+          "seed": 1,
+          "seen": {
+            "mass_rmse": 0.16882957518100739,
+            "friction_rmse": 0.6582764983177185
+          },
+          "unseen": {
+            "mass_rmse": 0.09553097933530807,
+            "friction_rmse": 0.6958220601081848
+          }
+        },
+        {
+          "seed": 2,
+          "seen": {
+            "mass_rmse": 0.03007461130619049,
+            "friction_rmse": 0.8474062085151672
+          },
+          "unseen": {
+            "mass_rmse": 0.03381945565342903,
+            "friction_rmse": 0.75286865234375
+          }
+        }
+      ],
+      "mean_seen_mass_rmse": 0.1528441607952118,
+      "mean_seen_friction_rmse": 0.6951974431673685,
+      "mean_unseen_mass_rmse": 0.08975726241866748,
+      "mean_unseen_friction_rmse": 0.7110371390978495
+    }
+  ],
+  "wall_seconds_total": 5.095749799991609
+}

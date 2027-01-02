@@ -1,0 +1,117 @@
+{
+  "note": "ridge lambda=.1 on state at time t; train seen7 objs seeds0,1,3; seen_val seed4; unseen holdout objs all seeds",
+  "rows": [
+    {
+      "t": 0,
+      "mass_seen": 0.02484833522750899,
+      "mass_unseen": 0.03268995351484561,
+      "friction_seen": 0.5314973972594769,
+      "friction_unseen": 0.7009505910498913
+    },
+    {
+      "t": 10,
+      "mass_seen": 0.02277425017723384,
+      "mass_unseen": 0.04346370851678052,
+      "friction_seen": 0.3312984572206582,
+      "friction_unseen": 0.3358586450361472
+    },
+    {
+      "t": 20,
+      "mass_seen": 0.022774250198587427,
+      "mass_unseen": 0.04346369841372953,
+      "friction_seen": 0.33129845946595665,
+      "friction_unseen": 0.3358588222576049
+    },
+    {
+      "t": 26,
+      "mass_seen": 0.022774250629726593,
+      "mass_unseen": 0.04346369612374775,
+      "friction_seen": 0.3312984593226536,
+      "friction_unseen": 0.33585881080863417
+    },
+    {
+      "t": 30,
+      "mass_seen": 0.02277427759672374,
+      "mass_unseen": 0.04346357556569435,
+      "friction_seen": 0.3312984594420969,
+      "friction_unseen": 0.3358588148270322
+    },
+    {
+      "t": 40,
+      "mass_seen": 0.022797874097483475,
+      "mass_unseen": 0.0432798551528005,
+      "friction_seen": 0.3312987656076044,
+      "friction_unseen": 0.3358582852409465
+    },
+    {
+      "t": 44,
+      "mass_seen": 0.02500073297199743,
+      "mass_unseen": 0.0439487168252357,
+      "friction_seen": 0.3312977136677031,
+      "friction_unseen": 0.33586095757819184
+    },
+    {
+      "t": 50,
+      "mass_seen": 0.010096339006498343,
+      "mass_unseen": 0.022879861947426763,
+      "friction_seen": 0.361304844855777,
+      "friction_unseen": 0.5023902194178207
+    },
+    {
+      "t": 58,
+      "mass_seen": 0.004910424599436137,
+      "mass_unseen": 0.009092726689866161,
+      "friction_seen": 0.3220306978646422,
+      "friction_unseen": 0.7954731099003839
+    },
+    {
+      "t": 60,
+      "mass_seen": 0.0014062568078347605,
+      "mass_unseen": 0.0028164999615788474,
+      "friction_seen": 0.3183734597698698,
+      "friction_unseen": 0.6585296287185011
+    },
+    {
+      "t": 65,
+      "mass_seen": 0.002398819982920367,
+      "mass_unseen": 0.0024850689595550153,
+      "friction_seen": 0.3706577848989456,
+      "friction_unseen": 0.6704569707749319
+    },
+    {
+      "t": 70,
+      "mass_seen": 0.002626800518997441,
+      "mass_unseen": 0.0011967318057808421,
+      "friction_seen": 0.3206696022497477,
+      "friction_unseen": 0.6322170785714306
+    },
+    {
+      "t": 75,
+      "mass_seen": 0.0019248587897670879,
+      "mass_unseen": 0.000859120439991684,
+      "friction_seen": 0.3135552003506635,
+      "friction_unseen": 0.634761487110277
+    },
+    {
+      "t": 80,
+      "mass_seen": 0.0029505768159650368,
+      "mass_unseen": 0.0015013388319985272,
+      "friction_seen": 0.3249902382346888,
+      "friction_unseen": 0.6240207367504019
+    },
+    {
+      "t": 85,
+      "mass_seen": 0.0030633105918317226,
+      "mass_unseen": 0.0015799950366592803,
+      "friction_seen": 0.3236736760365782,
+      "friction_unseen": 0.625341273424461
+    },
+    {
+      "t": 89,
+      "mass_seen": 0.003588542659193874,
+      "mass_unseen": 0.001883997265817824,
+      "friction_seen": 0.3271683948116601,
+      "friction_unseen": 0.6240747507912353
+    }
+  ]
+}
