@@ -1,0 +1,67 @@
+{
+  "stage": "M2.39b",
+  "protocol": "reports/M2_39_goal_skip连续策略方案.md",
+  "scope": "DAgger continuous goal-skip policy, expert=M2.37 skill policy + hand executor on visited states; seed0 only; same scene nine targets; BC/DAgger not RL; goal given",
+  "seed": 0,
+  "rounds": 2,
+  "epochs": 300,
+  "results": [
+    {
+      "round": 0,
+      "agg_trajectories": 18,
+      "mse": 0.06682997196912766,
+      "closedloop_success": "1/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        87.0,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        49,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    {
+      "round": 1,
+      "agg_trajectories": 18,
+      "mse": 0.08713244646787643,
+      "closedloop_success": "1/9",
+      "gains_mm": [
+        2.3,
+        -1.2,
+        81.3,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        50,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    }
+  ],
+  "wall_seconds_total": 25.57459889999882
+}

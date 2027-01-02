@@ -1,0 +1,52 @@
+{
+  "stage": "M2.39",
+  "protocol": "reports/M2_39_goal_skip连续策略方案.md",
+  "scope": "goal-skip continuous 5D actuator policy, same-table nine-object scene, state127+goal one-hot, no hand-coded IK/close/skill; goal given; BC teacher; not visual/RL/full autonomy",
+  "seeds": [
+    0
+  ],
+  "epochs": 300,
+  "results": [
+    {
+      "seed": 0,
+      "offline_mse_norm": 0.03075663559138775,
+      "offline_mse_raw": 0.0008162406738847494,
+      "checkpoint": "experiments/m2_sim/runs/m2_39_goal_skip_policy/m2_39_goal_skip_policy_seed0.pt",
+      "closedloop_success": "2/9",
+      "gains_mm": [
+        -1.0,
+        63.7,
+        85.5,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        47,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "contacts": [
+        0,
+        8,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "wall_seconds_total": 7.939154499996221
+}
