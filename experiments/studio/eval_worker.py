@@ -99,13 +99,13 @@ def run_mvp_eval(n: int = 5, mode: str = "scripted", seed_start: int = 50001,
     from collections import Counter
     failures = dict(Counter(str(r.get("failure_code", "?")) for r in rows))
     mean_wall = float(np.mean([r.get("wall_seconds", 0.0) for r in rows])) if rows else 0.0
-    payload = {"stage": "demo_mvp_eval", "mode": mode, "n": len(rows), "n_success": n_ok,
+    payload = {"stage": "studio_mvp_eval", "mode": mode, "n": len(rows), "n_success": n_ok,
                "success_rate": n_ok / max(1, len(rows)), "seed_start": int(seed_start),
                "failure_counts": failures, "mean_wall_seconds": mean_wall,
                "note": "random-one-object MVP; scripted=vision+rule, NOT JEPA multi-object",
                "rows": rows}
     if write:
-        outp = Path(out) if out else (ROOT / "reports" / f"demo_mvp_eval_{mode}_{len(rows)}.json")
+        outp = Path(out) if out else (ROOT / "reports" / f"studio_mvp_eval_{mode}_{len(rows)}.json")
         outp.parent.mkdir(parents=True, exist_ok=True)
         outp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         payload["out"] = str(outp)

@@ -1,7 +1,7 @@
 """Rule-based low-level grasp + basket placement for the one-object MVP.
 
 IMPORTANT: this is NOT a learned world model or JEPA planner. It is the
-traditional/scripted fallback allowed by the demo requirements; the UI labels
+traditional/scripted fallback allowed by the application requirements; the UI labels
 it as "规则/传统控制兜底". M2.12's true JEPA beam is a separate mode.
 """
 from __future__ import annotations

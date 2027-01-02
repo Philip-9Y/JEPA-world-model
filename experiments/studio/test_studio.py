@@ -1,4 +1,4 @@
-"""Focused smoke tests for the interactive demo (run: python -m unittest experiments.demo.test_demo -v)."""
+"""Focused smoke tests for the interactive studio software (run: python -m unittest experiments.studio.test_studio -v)."""
 from __future__ import annotations
 
 import unittest
@@ -13,9 +13,10 @@ from .mvp_policy import MvpRulePolicy
 from .perception import VisualClassifier
 from .scenes import build_jepa_scene, build_mvp_scene, render_perception, render_scene
 from .eval_worker import run_mvp_eval
+from . import monitor
 
 
-class DemoSmokeTests(unittest.TestCase):
+class StudioSmokeTests(unittest.TestCase):
     def test_text_and_structured_goal(self):
         g = parse_instruction("把红色方块放进B篮，速度0.05", default_bin="A")
         self.assertEqual(g.target_class, "tall_medium")
@@ -32,7 +33,7 @@ class DemoSmokeTests(unittest.TestCase):
         self.assertEqual(sc.meta["class_name"], "standard")
         rgb = render_scene(sc.model, sc.data, 640, 480)
         self.assertEqual(rgb.shape, (480, 640, 3)); self.assertEqual(rgb.dtype, np.uint8)
-        ckpt = ROOT / "experiments/m2_sim/runs/demo_train_visual/best.pt"
+        ckpt = ROOT / "experiments/m2_sim/runs/train_visual/best.pt"
         if not ckpt.exists():
             self.skipTest("run train_worker visual first")
         rec = VisualClassifier(ckpt, device="cpu").predict(render_perception(sc.model, sc.data))
@@ -69,6 +70,26 @@ class DemoSmokeTests(unittest.TestCase):
         # 2 fresh seeds only; full N=12 is run separately in the report.
         res = run_mvp_eval(n=2, mode="scripted", seed_start=50001, write=False)
         self.assertEqual(res["n_success"], 2, res)
+
+    def test_live_monitor_loaders_and_assets(self):
+        # Old webpage milestones + newest execution entry (must sort by #, not file order)
+        proj = monitor.load_project_progress()
+        self.assertGreaterEqual(len(proj["entries"]), 20)
+        self.assertTrue(proj["latest_log"])
+        nums = [int(r["num"].lstrip("#")) for r in proj["latest_log"]]
+        self.assertEqual(nums, sorted(nums, reverse=True))
+        self.assertGreaterEqual(nums[0], 86)
+        # Training supervision reads real metrics from train_visual
+        run = monitor.load_training_run(monitor.RUNS / "train_visual")
+        self.assertTrue(run["exists"])
+        self.assertEqual(len(run["metrics"]), 40)
+        self.assertEqual(run["task"], "visual")
+        self.assertGreaterEqual(run["best_metric"]["val_acc"], 0.99)
+        self.assertTrue((monitor.RUNS / "train_visual" / "best.pt").exists())
+        # Icon + shortcut builder exist
+        self.assertTrue((ROOT / "assets/jepa_grasp_icon.ico").exists())
+        self.assertTrue((ROOT / "assets/jepa_grasp_icon.png").exists())
+        self.assertTrue((ROOT / "scripts/create_studio_shortcut.ps1").exists())
 
 
 if __name__ == "__main__":

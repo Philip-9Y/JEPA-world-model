@@ -1,4 +1,4 @@
-"""Independent real training entry for the demo software.
+"""Independent real training entry for the studio software.
 
 Tasks:
   visual : train M2.25b six-class ObjectEncoder on the 128x128 object-centric
@@ -10,8 +10,8 @@ Tasks:
 Writes: latest.pt, best.pt, metrics.jsonl, manifest.json.
 
 Commands:
-  python -m experiments.demo.train_worker --task visual --epochs 40 --seed 0
-  python -m experiments.demo.train_worker --task world --epochs 100 --seed 0
+  python -m experiments.studio.train_worker --task visual --epochs 40 --seed 0
+  python -m experiments.studio.train_worker --task world --epochs 100 --seed 0
 """
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ from experiments.m2_sim.train_m2_25_visual_object_id import ObjectEncoder
 from experiments.m2_sim.train_m2_42_multilayout_world import World
 
 ROOT_RUNS = ROOT / "experiments/m2_sim/runs"
-DEFAULT_VIS_OUT = ROOT_RUNS / "demo_train_visual"
-DEFAULT_WORLD_OUT = ROOT_RUNS / "demo_train_world"
+DEFAULT_VIS_OUT = ROOT_RUNS / "train_visual"
+DEFAULT_WORLD_OUT = ROOT_RUNS / "train_world"
 
 
 def _sha256(p: Path) -> str:
@@ -142,13 +142,13 @@ def train_visual(epochs: int = 40, seed: int = 0, out: Path | None = None,
         torch.save({"encoder": model.encoder.state_dict(), "cls_head": model.cls.state_dict(),
                     "attr_head": model.attr.state_dict(), "classes": [s[0] for s in SPECS],
                     "config": {"latent": 32}, "epoch": ep, "val_acc": v_acc, "val_macro_f1": v_f1,
-                    "task": "visual_m2_25b_demo", "seed": seed}, out / "latest.pt")
+                    "task": "visual_m2_25b_studio", "seed": seed}, out / "latest.pt")
         if v_acc > best["val_acc"]:
             best = {"val_acc": v_acc, "val_macro_f1": v_f1, "epoch": ep, "val_loss": vloss_mean}
             torch.save({"encoder": model.encoder.state_dict(), "cls_head": model.cls.state_dict(),
                         "attr_head": model.attr.state_dict(), "classes": [s[0] for s in SPECS],
                         "config": {"latent": 32}, "epoch": ep, "val_acc": v_acc, "val_macro_f1": v_f1,
-                        "task": "visual_m2_25b_demo", "seed": seed}, out / "best.pt")
+                        "task": "visual_m2_25b_studio", "seed": seed}, out / "best.pt")
         if callback: callback(rec)
         if ep == 1 or ep % 10 == 0 or ep == epochs:
             print(f"[visual] epoch {ep:02d}/{epochs}: train_loss={rec['train_loss']:.4f} train_acc={rec['train_acc']:.3f} val_acc={v_acc:.3f} macroF1={v_f1:.3f} best={best['val_acc']:.3f}@{best['epoch']}", flush=True)
@@ -195,7 +195,7 @@ def train_world(epochs: int = 100, seed: int = 0, out: Path | None = None,
                "persistence_D": pers, "elapsed_s": time.perf_counter() - t0, "task": "world", "seed": seed}
         _append_metric(metrics_path, rec); hist.append(rec)
         ck = {"model": model.state_dict(), "sm": sm, "ss": ss, "am": am, "ast": ast,
-              "epoch": ep, "val_D_delta_mse": vmse, "task": "world_m2_42_demo", "seed": seed}
+              "epoch": ep, "val_D_delta_mse": vmse, "task": "world_m2_42_studio", "seed": seed}
         torch.save(ck, out / "latest.pt")
         if vmse < best["val_mse"]:
             best = {"val_mse": vmse, "epoch": ep}; torch.save(ck, out / "best.pt")
@@ -212,7 +212,7 @@ def train_world(epochs: int = 100, seed: int = 0, out: Path | None = None,
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Independent training worker for demo software")
+    ap = argparse.ArgumentParser(description="Independent training worker for studio software")
     ap.add_argument("--task", choices=["visual", "world"], default="visual")
     ap.add_argument("--epochs", type=int, default=None); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=None); ap.add_argument("--device", default=None)

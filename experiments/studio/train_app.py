@@ -1,10 +1,10 @@
 """JEPA-Grasp model training software (Tkinter desktop app, separate entry).
 
-Entry:  .\.venv\Scripts\python.exe -m experiments.demo.train_app
+Entry:  .\.venv\Scripts\python.exe -m experiments.studio.train_app
 
 It runs REAL PyTorch training in a background thread and updates a live curve
 from each epoch's metrics. It writes latest.pt / best.pt / metrics.jsonl /
-manifest.json under experiments/m2_sim/runs/demo_train_*; the live interactive
+manifest.json under experiments/m2_sim/runs/train_*; the live interactive
 app can load the visual checkpoint (latest/best).
 """
 from __future__ import annotations
@@ -30,7 +30,13 @@ TASKS = {
 class TrainApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("JEPA-Grasp · 模型训练软件（真实PyTorch训练，不是回放）")
+        try:
+            from pathlib import Path as _P
+            _ico = _P(__file__).resolve().parent.parent.parent / "assets" / "jepa_grasp_icon.ico"
+            if _ico.exists(): self.iconbitmap(default=str(_ico))
+        except Exception:
+            pass
+        self.title("JEPA-Grasp 模型训练软件（真实PyTorch训练）")
         self.geometry("1120x820"); self.minsize(960, 700)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.q: queue.Queue = queue.Queue()
@@ -73,7 +79,7 @@ class TrainApp(tk.Tk):
         self.stop_btn.pack(side="left", padx=8)
         self.status_lbl = ttk.Label(b, text="就绪", font=("Microsoft YaHei", 10, "bold"), foreground="#124")
         self.status_lbl.pack(side="left", padx=12)
-        ttk.Label(b, text="实时交互软件另开：python -m experiments.demo.app", foreground="#666").pack(side="right")
+        ttk.Label(b, text="实时交互软件另开：python -m experiments.studio.app", foreground="#666").pack(side="right")
         pframe = ttk.LabelFrame(self, text="实时训练曲线（每 epoch 真实指标）", padding=6); pframe.pack(fill="both", expand=True, padx=12, pady=(0, 8))
         self.canvas = tk.Canvas(pframe, height=260, bg="#08111f", highlightthickness=0); self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda e: self._redraw())

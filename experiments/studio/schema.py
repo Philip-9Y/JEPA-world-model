@@ -1,4 +1,4 @@
-"""Small, shared schemas for the interactive demo.
+"""Small, shared schemas for the interactive studio software.
 
 These are the interfaces that the live app, eval worker and (future) real-robot
 adapter use. They intentionally avoid MuJoCo-internal names so that a real-robot

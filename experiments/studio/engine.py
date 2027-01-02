@@ -184,7 +184,7 @@ class LiveEngine:
         if not self._recording:
             return None
         from PIL import Image
-        outdir = ROOT / "reports" / "demo_live_recordings"
+        outdir = ROOT / "reports" / "studio_live_recordings"
         outdir.mkdir(parents=True, exist_ok=True)
         p = outdir / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{tag}.gif"
         try:
@@ -371,7 +371,7 @@ class LiveEngine:
             "recognise": reconcile or {}, "extra": extra or {},
         }
         self._last_result = result
-        outdir = ROOT / "reports" / "demo_live_results"; outdir.mkdir(parents=True, exist_ok=True)
+        outdir = ROOT / "reports" / "studio_live_results"; outdir.mkdir(parents=True, exist_ok=True)
         out = outdir / f"{result['run_id']}.json"
         try: out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         except Exception: pass

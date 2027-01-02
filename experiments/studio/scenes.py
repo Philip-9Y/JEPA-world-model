@@ -1,4 +1,4 @@
-"""Real MuJoCo scene factories for the interactive demo.
+"""Real MuJoCo scene factories for the interactive studio software.
 
 Two families:
   * M2.12 JEPA scene: the original single 7cm cube + planar arm, target from seed.
@@ -138,7 +138,7 @@ def build_mvp_scene(spec_idx: int, scene_seed: int, xy: tuple[float, float] | No
         if n != 1:
             raise RuntimeError("could not place random cube in XML")
     xml2 = xml2.replace("</worldbody>", _bin_xml() + "\n  </worldbody>", 1)
-    xml2 = xml2.replace('model="jepa_m2_1_grasp_seed0"', f'model="demo_mvp_seed{scene_seed}"')
+    xml2 = xml2.replace('model="jepa_m2_1_grasp_seed0"', f'model="studio_mvp_seed{scene_seed}"')
     model = mujoco.MjModel.from_xml_string(xml2)
     data = mujoco.MjData(model)
     _set_arm_pose(model, data, 0.25, -0.9, LIFT_HIGH, FINGER_OPEN)
