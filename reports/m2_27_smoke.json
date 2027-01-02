@@ -1,0 +1,90 @@
+{
+  "stage": "M2.27",
+  "protocol": "reports/M2_27_动作对比视觉JEPA方案.md",
+  "scope": "small step: action-contrastive InfoNCE + slower EMA target on fixed RGB64; still only pixel action-consequence representation, NOT hidden mass/friction, NOT closed-loop/full C world model",
+  "seeds": [
+    0
+  ],
+  "epochs": 1,
+  "ema": 0.996,
+  "scale": 10.0,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 1,
+      "train_seconds": 0.5862268999917433,
+      "seen_val": {
+        "action_nmse": 0.19476182758808136,
+        "persistence_nmse": 1.002512544800993e-05,
+        "action_choice_acc": 0.25208336114883423,
+        "n_groups": 240
+      },
+      "unseen_val": {
+        "action_nmse": 0.1950252205133438,
+        "persistence_nmse": 1.0145329724764451e-05,
+        "action_choice_acc": 0.25211864709854126,
+        "n_groups": 118
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.19475339353084564,
+          "persistence_nmse": 1.0012607162934728e-05,
+          "action_choice_acc": 0.2458333522081375,
+          "n_groups": 60
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 0.19492276012897491,
+          "persistence_nmse": 1.0095021025335882e-05,
+          "action_choice_acc": 0.25416669249534607,
+          "n_groups": 60
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 0.19467194378376007,
+          "persistence_nmse": 1.0059030500997324e-05,
+          "action_choice_acc": 0.25833335518836975,
+          "n_groups": 60
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 0.19469919800758362,
+          "persistence_nmse": 9.934852641890757e-06,
+          "action_choice_acc": 0.25,
+          "n_groups": 60
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 0.19479818642139435,
+          "persistence_nmse": 1.004495243250858e-05,
+          "action_choice_acc": 0.25,
+          "n_groups": 60
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 0.19526010751724243,
+          "persistence_nmse": 1.024952234729426e-05,
+          "action_choice_acc": 0.25431033968925476,
+          "n_groups": 58
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_27_smoke/m2_27_contrastive_pixel_jepa_seed0.pt"
+    }
+  ],
+  "all_seeds_action_beats_persistence_seen": false,
+  "all_seeds_action_beats_persistence_unseen": false,
+  "wall_seconds_total": 3.111516799996025
+}

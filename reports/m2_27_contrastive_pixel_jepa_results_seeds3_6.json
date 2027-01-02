@@ -1,0 +1,315 @@
+{
+  "stage": "M2.27",
+  "protocol": "reports/M2_27_动作对比视觉JEPA方案.md",
+  "scope": "small step: action-contrastive InfoNCE + slower EMA target on fixed RGB64; still only pixel action-consequence representation, NOT hidden mass/friction, NOT closed-loop/full C world model",
+  "seeds": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "epochs": 60,
+  "ema": 0.996,
+  "scale": 10.0,
+  "results": [
+    {
+      "seed": 3,
+      "epochs": 60,
+      "train_seconds": 6.4940609999903245,
+      "seen_val": {
+        "action_nmse": 0.031410038471221924,
+        "persistence_nmse": 0.03564052656292915,
+        "action_choice_acc": 0.5864583849906921,
+        "n_groups": 240
+      },
+      "unseen_val": {
+        "action_nmse": 0.03176022693514824,
+        "persistence_nmse": 0.03574575111269951,
+        "action_choice_acc": 0.5466101765632629,
+        "n_groups": 118
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.031213510781526566,
+          "persistence_nmse": 0.03556078299880028,
+          "action_choice_acc": 0.5833333730697632,
+          "n_groups": 60
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 0.03154754638671875,
+          "persistence_nmse": 0.03636538237333298,
+          "action_choice_acc": 0.5833333730697632,
+          "n_groups": 60
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 0.03137349337339401,
+          "persistence_nmse": 0.0350567102432251,
+          "action_choice_acc": 0.5791667103767395,
+          "n_groups": 60
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 0.03150591254234314,
+          "persistence_nmse": 0.035583920776844025,
+          "action_choice_acc": 0.6000000238418579,
+          "n_groups": 60
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 0.03140094503760338,
+          "persistence_nmse": 0.036166124045848846,
+          "action_choice_acc": 0.550000011920929,
+          "n_groups": 60
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 0.03213110193610191,
+          "persistence_nmse": 0.03531325235962868,
+          "action_choice_acc": 0.5431034564971924,
+          "n_groups": 58
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_27_contrastive_pixel_jepa_seed3.pt"
+    },
+    {
+      "seed": 4,
+      "epochs": 60,
+      "train_seconds": 6.432251899997937,
+      "seen_val": {
+        "action_nmse": 0.06304958462715149,
+        "persistence_nmse": 0.057018499821424484,
+        "action_choice_acc": 0.37916669249534607,
+        "n_groups": 240
+      },
+      "unseen_val": {
+        "action_nmse": 0.06532341986894608,
+        "persistence_nmse": 0.05771815404295921,
+        "action_choice_acc": 0.37711864709854126,
+        "n_groups": 118
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.0635116845369339,
+          "persistence_nmse": 0.05732386186718941,
+          "action_choice_acc": 0.3750000298023224,
+          "n_groups": 60
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 0.06299054622650146,
+          "persistence_nmse": 0.05843529477715492,
+          "action_choice_acc": 0.37916669249534607,
+          "n_groups": 60
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 0.06244956701993942,
+          "persistence_nmse": 0.055471040308475494,
+          "action_choice_acc": 0.37916669249534607,
+          "n_groups": 60
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 0.06324895471334457,
+          "persistence_nmse": 0.05684284120798111,
+          "action_choice_acc": 0.38333335518836975,
+          "n_groups": 60
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 0.06463853269815445,
+          "persistence_nmse": 0.058008983731269836,
+          "action_choice_acc": 0.37916669249534607,
+          "n_groups": 60
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 0.0660349652171135,
+          "persistence_nmse": 0.057416725903749466,
+          "action_choice_acc": 0.375,
+          "n_groups": 58
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_27_contrastive_pixel_jepa_seed4.pt"
+    },
+    {
+      "seed": 5,
+      "epochs": 60,
+      "train_seconds": 6.371150999999372,
+      "seen_val": {
+        "action_nmse": 0.04662240669131279,
+        "persistence_nmse": 0.056394707411527634,
+        "action_choice_acc": 0.47083336114883423,
+        "n_groups": 240
+      },
+      "unseen_val": {
+        "action_nmse": 0.04681975021958351,
+        "persistence_nmse": 0.056634314358234406,
+        "action_choice_acc": 0.4449152648448944,
+        "n_groups": 118
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.04633171856403351,
+          "persistence_nmse": 0.056151363998651505,
+          "action_choice_acc": 0.46250003576278687,
+          "n_groups": 60
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 0.04726076126098633,
+          "persistence_nmse": 0.057834066450595856,
+          "action_choice_acc": 0.46666669845581055,
+          "n_groups": 60
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 0.04669439420104027,
+          "persistence_nmse": 0.05598898231983185,
+          "action_choice_acc": 0.4750000238418579,
+          "n_groups": 60
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 0.04619000852108002,
+          "persistence_nmse": 0.055609364062547684,
+          "action_choice_acc": 0.4833333492279053,
+          "n_groups": 60
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 0.04667716845870018,
+          "persistence_nmse": 0.05671395733952522,
+          "action_choice_acc": 0.4583333432674408,
+          "n_groups": 60
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 0.046961069107055664,
+          "persistence_nmse": 0.056552838534116745,
+          "action_choice_acc": 0.43103447556495667,
+          "n_groups": 58
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_27_contrastive_pixel_jepa_seed5.pt"
+    },
+    {
+      "seed": 6,
+      "epochs": 60,
+      "train_seconds": 6.334040900008404,
+      "seen_val": {
+        "action_nmse": 0.040601521730422974,
+        "persistence_nmse": 0.03788694366812706,
+        "action_choice_acc": 0.5614583492279053,
+        "n_groups": 240
+      },
+      "unseen_val": {
+        "action_nmse": 0.041113968938589096,
+        "persistence_nmse": 0.03868948295712471,
+        "action_choice_acc": 0.5529661178588867,
+        "n_groups": 118
+      },
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "seen": true,
+          "action_nmse": 0.040534086525440216,
+          "persistence_nmse": 0.03803135082125664,
+          "action_choice_acc": 0.550000011920929,
+          "n_groups": 60
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "seen": true,
+          "action_nmse": 0.04066581279039383,
+          "persistence_nmse": 0.03838440403342247,
+          "action_choice_acc": 0.5458333492279053,
+          "n_groups": 60
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "seen": true,
+          "action_nmse": 0.04058893769979477,
+          "persistence_nmse": 0.03731402009725571,
+          "action_choice_acc": 0.5666667222976685,
+          "n_groups": 60
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "seen": true,
+          "action_nmse": 0.040608663111925125,
+          "persistence_nmse": 0.03781141713261604,
+          "action_choice_acc": 0.5833333730697632,
+          "n_groups": 60
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "seen": false,
+          "action_nmse": 0.04055812954902649,
+          "persistence_nmse": 0.038322072476148605,
+          "action_choice_acc": 0.5625,
+          "n_groups": 60
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "seen": false,
+          "action_nmse": 0.04168488085269928,
+          "persistence_nmse": 0.03906679525971413,
+          "action_choice_acc": 0.5387930870056152,
+          "n_groups": 58
+        }
+      ],
+      "checkpoint": "experiments/m2_sim/runs/m2_27_contrastive_pixel_jepa_seed6.pt"
+    }
+  ],
+  "all_seeds_action_beats_persistence_seen": false,
+  "all_seeds_action_beats_persistence_unseen": false,
+  "wall_seconds_total": 28.310398100002203
+}
