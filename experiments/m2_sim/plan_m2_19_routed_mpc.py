@@ -16,14 +16,14 @@ from .plan_m2_18_residual_mpc import ResidualAdaptedPredictor
 
 def main() -> int:
     ap=argparse.ArgumentParser(); ap.add_argument("--model-seeds",type=int,nargs="+",default=[0,1,2]); ap.add_argument("--target-seeds",type=int,nargs="+",default=[8,9,10,11]); ap.add_argument("--horizon",type=int,default=3); ap.add_argument("--beam",type=int,default=8); ap.add_argument("--lam-v",type=float,default=1.0)
-    ap.add_argument("--adapter-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--value-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--prior-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--policy-dir",type=Path,default=ROOT/"experiments/m2_sim/runs/m2_9_skill_policy"); ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--adapter-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--adapter-prefix",default="m2_18b_hybrid_adapter"); ap.add_argument("--value-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--prior-dir",type=Path,default=ROOT/"experiments/m2_sim/runs"); ap.add_argument("--policy-dir",type=Path,default=ROOT/"experiments/m2_sim/runs/m2_9_skill_policy"); ap.add_argument("--out",type=Path,required=True)
     args=ap.parse_args(); torch.set_num_threads(4); device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"M2.19 ROUTED beam MPC: depth0=M2.11 head; depth>=1=M2.5 base + M2.18B adapter | H={args.horizon} B={args.beam} lam_v={args.lam_v} | same gates/prior/value as M2.12 | no hand-written phase/clock/warm-start",flush=True)
     rows=[]; t0=time.perf_counter(); tchg=0; tdec=0; tnodes=0
     for s in args.model_seeds:
         gate,gm,gs=load_policy(s,device,args.policy_dir); prior=load_prior(s,device,args.prior_dir)
         bjm=load_jepa_and_value(s,device,ROOT/"experiments/m2_sim/runs",args.value_dir)  # M2.5 base + M2.10 value
-        ck=torch.load(args.adapter_dir/f"m2_18b_hybrid_adapter_seed{s}.pt",map_location="cpu",weights_only=False); ad=ResidualAdapter(64).to(device); ad.load_state_dict(ck["adapter"]); ad.eval(); bjm["pred"]=ResidualAdaptedPredictor(bjm["pred"],ad)
+        ck=torch.load(args.adapter_dir/f"{args.adapter_prefix}_seed{s}.pt",map_location="cpu",weights_only=False); ad=ResidualAdapter(64).to(device); ad.load_state_dict(ck["adapter"]); ad.eval(); bjm["pred"]=ResidualAdaptedPredictor(bjm["pred"],ad)
         m11=load_jepa_and_value(s,device,ROOT/"experiments/m2_sim/runs/m2_11_multistep_jepa",args.value_dir)  # depth0 M2.11 head + M2.10 value
         for ts in args.target_seeds:
             r=run_episode(s,ts,gate,gm,gs,prior,bjm,None,device,args.horizon,args.beam,args.lam_v,jm_one=m11); rows.append(r); tchg+=r["changed_from_gate"]; tdec+=r["decisions"]; tnodes+=r["expand_nodes"]

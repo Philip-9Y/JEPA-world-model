@@ -1,0 +1,101 @@
+{
+  "stage": "M2.20a",
+  "protocol": "reports/M2_20_首步教师路由适配器方案.md",
+  "scope": "train residual adapter for routed rollout: depth0 M2.11 frozen teacher, depth>=1 normalize(M2.5 base+adapter); init M2.18B; true future + 0.5 teacher-on-student-state; NOT CEM/RL/pure-JEPA/real robot",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 8,
+  "one_step_ratio": 1.0,
+  "one_step_threshold_passed": true,
+  "all_within_1p10_of_m2_11_horizons_gt1": true,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 8,
+      "train_seconds": 10.20316659999662,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "route_rollout_m2_11_first": {
+        "2": 0.11585436625576355,
+        "3": 0.18190536054498807,
+        "5": 0.27776333730316555,
+        "8": 0.3576881016592505
+      },
+      "route_rollout_adapter_after_first": {
+        "2": 0.0089972199884307,
+        "3": 0.01234083145990119,
+        "5": 0.014933246640706848,
+        "8": 0.013973905563661682
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed0.pt",
+      "checkpoint_sha256": "ce5196b562f9b1fd893b68b1d033f8477d66156c159bc520d187155203010eb7",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 1,
+      "epochs": 8,
+      "train_seconds": 9.6915611000004,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "route_rollout_m2_11_first": {
+        "2": 0.18805513580910077,
+        "3": 0.18426793856418622,
+        "5": 0.29004234934709955,
+        "8": 0.4474487950273576
+      },
+      "route_rollout_adapter_after_first": {
+        "2": 0.008667070072405796,
+        "3": 0.010211743168512881,
+        "5": 0.011943350001544341,
+        "8": 0.012975725089137382
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed1.pt",
+      "checkpoint_sha256": "e00611b5c3cd328352060b93ec2690fa5e11ea396d39a188b45355d300190a50",
+      "adapter_params": 6608
+    },
+    {
+      "seed": 2,
+      "epochs": 8,
+      "train_seconds": 9.536173699998471,
+      "one_step_ratio": 1.0,
+      "one_step_mode": "base frozen exact",
+      "route_rollout_m2_11_first": {
+        "2": 0.2137350785393782,
+        "3": 0.3354531440562906,
+        "5": 0.4881626237364016,
+        "8": 0.5995113940750662
+      },
+      "route_rollout_adapter_after_first": {
+        "2": 0.011586534382719916,
+        "3": 0.014795511524043419,
+        "5": 0.020449519908662867,
+        "8": 0.02821001515251529
+      },
+      "within_1p10_m2_11": {
+        "2": true,
+        "3": true,
+        "5": true,
+        "8": true
+      },
+      "checkpoint": "experiments/m2_sim/runs/m2_20_routed_adapter_seed2.pt",
+      "checkpoint_sha256": "6e4602947ead4f4dfe01bc9511e564fce8c45a6e2d347ee7eb90348c5070c16b",
+      "adapter_params": 6608
+    }
+  ],
+  "wall_seconds_total": 77.34254849999706
+}
