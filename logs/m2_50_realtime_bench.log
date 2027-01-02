@@ -1,0 +1,44 @@
+M2.50 realtime benchmark | controller=M2.49 top2 latent beam | render=True 640x480 cache=True | pace=50.0ms | device=cuda
+python.exe : D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\experiments\studio\jepa_multi_live.py:84: UserWarning
+: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single nu
+mpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at C:\actions-runner\_work\pytorch\
+pytorch\torch\csrc\utils\tensor_new.cpp:252.)
+所在位置 行:1 字符: 292
++ ... H=$project; & $py -u -m experiments.m2_sim.bench_m2_50_realtime --see ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\deepseek har...r_new.cpp:252.):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  self.acts_norm = torch.tensor([(self.ctr[n] - self.am.cpu().numpy()) / self.ast.cpu().numpy() for n in MULTI_NAMES],
+  seed0 A target0: OK gain=81.7mm steps=59 plan_mean=10.03ms work_mean=16.39ms period_mean=54.06ms render_mean=1.55ms overrun_work=1 fps=18.5
+  seed0 A target1: OK gain=83.4mm steps=58 plan_mean=5.01ms work_mean=10.67ms period_mean=50.27ms render_mean=1.44ms overrun_work=0 fps=19.9
+  seed0 A target2: OK gain=83.0mm steps=59 plan_mean=6.34ms work_mean=12.36ms period_mean=50.31ms render_mean=1.50ms overrun_work=0 fps=19.9
+  seed0 A target3: OK gain=84.2mm steps=59 plan_mean=7.01ms work_mean=13.33ms period_mean=50.28ms render_mean=1.73ms overrun_work=0 fps=19.9
+  seed0 A target4: OK gain=82.1mm steps=58 plan_mean=5.60ms work_mean=11.45ms period_mean=50.33ms render_mean=1.45ms overrun_work=0 fps=19.9
+  seed0 A target5: OK gain=81.8mm steps=58 plan_mean=5.13ms work_mean=10.50ms period_mean=50.32ms render_mean=1.38ms overrun_work=0 fps=19.9
+  seed0 A target6: OK gain=80.5mm steps=65 plan_mean=6.34ms work_mean=12.01ms period_mean=50.29ms render_mean=1.41ms overrun_work=0 fps=19.9
+  seed0 A target7: OK gain=90.2mm steps=59 plan_mean=5.99ms work_mean=12.17ms period_mean=50.26ms render_mean=1.51ms overrun_work=0 fps=19.9
+  seed0 A target8: OK gain=91.3mm steps=60 plan_mean=6.39ms work_mean=12.10ms period_mean=50.30ms render_mean=1.54ms overrun_work=0 fps=19.9
+seed0 layout A: 9/9
+  seed0 D target0: OK gain=81.7mm steps=47 plan_mean=6.83ms work_mean=12.82ms period_mean=50.32ms render_mean=1.56ms overrun_work=0 fps=19.9
+  seed0 D target1: OK gain=83.4mm steps=47 plan_mean=6.10ms work_mean=12.36ms period_mean=50.28ms render_mean=1.53ms overrun_work=0 fps=19.9
+  seed0 D target2: OK gain=83.0mm steps=47 plan_mean=5.95ms work_mean=11.98ms period_mean=50.41ms render_mean=1.49ms overrun_work=0 fps=19.8
+  seed0 D target3: OK gain=84.2mm steps=49 plan_mean=6.71ms work_mean=13.30ms period_mean=50.29ms render_mean=1.66ms overrun_work=0 fps=19.9
+  seed0 D target4: OK gain=82.1mm steps=47 plan_mean=6.29ms work_mean=12.30ms period_mean=50.28ms render_mean=1.52ms overrun_work=0 fps=19.9
+  seed0 D target5: OK gain=81.8mm steps=47 plan_mean=6.61ms work_mean=12.85ms period_mean=50.27ms render_mean=1.62ms overrun_work=0 fps=19.9
+  seed0 D target6: OK gain=80.5mm steps=56 plan_mean=6.47ms work_mean=12.72ms period_mean=50.33ms render_mean=1.56ms overrun_work=0 fps=19.9
+  seed0 D target7: OK gain=90.2mm steps=49 plan_mean=6.15ms work_mean=12.44ms period_mean=50.31ms render_mean=1.67ms overrun_work=0 fps=19.9
+  seed0 D target8: OK gain=91.3mm steps=50 plan_mean=6.03ms work_mean=12.33ms period_mean=50.31ms render_mean=1.62ms overrun_work=0 fps=19.9
+seed0 layout D: 9/9
+  seed0 E target0: OK gain=81.7mm steps=54 plan_mean=6.97ms work_mean=13.47ms period_mean=50.29ms render_mean=1.67ms overrun_work=0 fps=19.9
+  seed0 E target1: OK gain=83.4mm steps=53 plan_mean=6.73ms work_mean=14.10ms period_mean=50.33ms render_mean=1.85ms overrun_work=0 fps=19.9
+  seed0 E target2: OK gain=83.0mm steps=53 plan_mean=5.67ms work_mean=11.83ms period_mean=50.30ms render_mean=1.67ms overrun_work=0 fps=19.9
+  seed0 E target3: OK gain=84.2mm steps=56 plan_mean=6.47ms work_mean=12.60ms period_mean=50.32ms render_mean=1.53ms overrun_work=0 fps=19.9
+  seed0 E target4: OK gain=82.1mm steps=54 plan_mean=6.51ms work_mean=12.31ms period_mean=50.30ms render_mean=1.57ms overrun_work=0 fps=19.9
+  seed0 E target5: OK gain=81.8mm steps=53 plan_mean=6.46ms work_mean=12.61ms period_mean=50.27ms render_mean=1.59ms overrun_work=0 fps=19.9
+  seed0 E target6: OK gain=80.5mm steps=60 plan_mean=6.54ms work_mean=13.21ms period_mean=50.34ms render_mean=1.71ms overrun_work=0 fps=19.9
+  seed0 E target7: OK gain=90.2mm steps=55 plan_mean=5.94ms work_mean=11.71ms period_mean=50.30ms render_mean=1.62ms overrun_work=0 fps=19.9
+  seed0 E target8: OK gain=91.3mm steps=55 plan_mean=7.05ms work_mean=12.99ms period_mean=50.30ms render_mean=1.59ms overrun_work=0 fps=19.9
+seed0 layout E: 9/9
+seed0 model load=125ms peak_cuda_tensor=9.1328125MB
+wrote reports\m2_50_realtime_bench_results.json wall 74.6 success 27/27
