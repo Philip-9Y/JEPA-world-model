@@ -1,0 +1,325 @@
+{
+  "stage": "M2.22",
+  "protocol": "reports/M2_22_尺寸随机化物体世界模型方案.md",
+  "scope": "object randomization stage2: 6 box objects, vary size + mass + friction + color; warm-start M2.21 object adapter; frozen M2.5; one-step object-conditioned residual; NOT shape/vision/multi-object/closed-loop/RL/CEM/real robot",
+  "specs": [
+    {
+      "name": "standard",
+      "half": 0.035,
+      "mass": 0.06,
+      "friction": 1.4,
+      "rgb": [
+        1.0,
+        0.47,
+        0.1
+      ],
+      "seen": true
+    },
+    {
+      "name": "small_light",
+      "half": 0.029,
+      "mass": 0.04,
+      "friction": 0.9,
+      "rgb": [
+        0.2,
+        0.55,
+        1.0
+      ],
+      "seen": true
+    },
+    {
+      "name": "big_heavy",
+      "half": 0.041,
+      "mass": 0.1,
+      "friction": 1.7,
+      "rgb": [
+        0.25,
+        0.85,
+        0.35
+      ],
+      "seen": true
+    },
+    {
+      "name": "tall_medium",
+      "half": 0.039,
+      "mass": 0.055,
+      "friction": 1.3,
+      "rgb": [
+        0.9,
+        0.2,
+        0.2
+      ],
+      "seen": true
+    },
+    {
+      "name": "unseen_small_slippery",
+      "half": 0.031,
+      "mass": 0.07,
+      "friction": 0.6,
+      "rgb": [
+        0.95,
+        0.85,
+        0.2
+      ],
+      "seen": false
+    },
+    {
+      "name": "unseen_large_grippy",
+      "half": 0.04,
+      "mass": 0.05,
+      "friction": 2.0,
+      "rgb": [
+        0.65,
+        0.35,
+        0.95
+      ],
+      "seen": false
+    }
+  ],
+  "train_transitions": 49152,
+  "val_transitions": 12288,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 20,
+  "results": [
+    {
+      "seed": 0,
+      "epochs": 20,
+      "train_seconds": 6.410042800009251,
+      "adapter_params": 22160,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "half": 0.035,
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.004959749057888985,
+          "adapter_nmse": 0.013406624086201191,
+          "relative_improvement": -1.7030851621165377
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "half": 0.029,
+          "mass": 0.04,
+          "friction": 0.9,
+          "seen": true,
+          "base_nmse": 0.17249345779418945,
+          "adapter_nmse": 0.04018981382250786,
+          "relative_improvement": 0.7670067355803121
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "half": 0.041,
+          "mass": 0.1,
+          "friction": 1.7,
+          "seen": true,
+          "base_nmse": 0.12517523765563965,
+          "adapter_nmse": 0.03996540606021881,
+          "relative_improvement": 0.6807243444572905
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "half": 0.039,
+          "mass": 0.055,
+          "friction": 1.3,
+          "seen": true,
+          "base_nmse": 0.08182163536548615,
+          "adapter_nmse": 0.031165476888418198,
+          "relative_improvement": 0.6191046934077248
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "half": 0.031,
+          "mass": 0.07,
+          "friction": 0.6,
+          "seen": false,
+          "base_nmse": 0.030052844434976578,
+          "adapter_nmse": 0.04072689265012741,
+          "relative_improvement": -0.3551759713875201
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "half": 0.04,
+          "mass": 0.05,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.09709449857473373,
+          "adapter_nmse": 0.1639043390750885,
+          "relative_improvement": -0.6880908957877893
+        }
+      ],
+      "unseen_improve_ge20pct": false,
+      "seen_not_worse": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_22_size_adapter_seed0.pt",
+      "checkpoint_sha256": "06b4a28b7ecb6c844e15edfa09e1ffd287479b4415bf597a259be38840b1e547"
+    },
+    {
+      "seed": 1,
+      "epochs": 20,
+      "train_seconds": 6.310784100001911,
+      "adapter_params": 22160,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "half": 0.035,
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.006035292986780405,
+          "adapter_nmse": 0.012826550751924515,
+          "relative_improvement": -1.1252573454212673
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "half": 0.029,
+          "mass": 0.04,
+          "friction": 0.9,
+          "seen": true,
+          "base_nmse": 0.20624126493930817,
+          "adapter_nmse": 0.03682545945048332,
+          "relative_improvement": 0.8214447556781609
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "half": 0.041,
+          "mass": 0.1,
+          "friction": 1.7,
+          "seen": true,
+          "base_nmse": 0.13238051533699036,
+          "adapter_nmse": 0.037976138293743134,
+          "relative_improvement": 0.7131289435075068
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "half": 0.039,
+          "mass": 0.055,
+          "friction": 1.3,
+          "seen": true,
+          "base_nmse": 0.08362461626529694,
+          "adapter_nmse": 0.030338305979967117,
+          "relative_improvement": 0.637208428153265
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "half": 0.031,
+          "mass": 0.07,
+          "friction": 0.6,
+          "seen": false,
+          "base_nmse": 0.05662870407104492,
+          "adapter_nmse": 0.032496608793735504,
+          "relative_improvement": 0.42614599209323084
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "half": 0.04,
+          "mass": 0.05,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.10400621592998505,
+          "adapter_nmse": 0.1847211718559265,
+          "relative_improvement": -0.7760589615170423
+        }
+      ],
+      "unseen_improve_ge20pct": false,
+      "seen_not_worse": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_22_size_adapter_seed1.pt",
+      "checkpoint_sha256": "3e248976a243a4ec2e5e9f91b25c8cd909af4dda3e44e8be9df5530c2943de67"
+    },
+    {
+      "seed": 2,
+      "epochs": 20,
+      "train_seconds": 6.244153899999219,
+      "adapter_params": 22160,
+      "per_spec": [
+        {
+          "spec": 0,
+          "name": "standard",
+          "half": 0.035,
+          "mass": 0.06,
+          "friction": 1.4,
+          "seen": true,
+          "base_nmse": 0.006029704585671425,
+          "adapter_nmse": 0.020471181720495224,
+          "relative_improvement": -2.3950555005864684
+        },
+        {
+          "spec": 1,
+          "name": "small_light",
+          "half": 0.029,
+          "mass": 0.04,
+          "friction": 0.9,
+          "seen": true,
+          "base_nmse": 0.18403837084770203,
+          "adapter_nmse": 0.0373104102909565,
+          "relative_improvement": 0.7972683081299816
+        },
+        {
+          "spec": 2,
+          "name": "big_heavy",
+          "half": 0.041,
+          "mass": 0.1,
+          "friction": 1.7,
+          "seen": true,
+          "base_nmse": 0.17671054601669312,
+          "adapter_nmse": 0.04347100853919983,
+          "relative_improvement": 0.7539987877401878
+        },
+        {
+          "spec": 3,
+          "name": "tall_medium",
+          "half": 0.039,
+          "mass": 0.055,
+          "friction": 1.3,
+          "seen": true,
+          "base_nmse": 0.1134071797132492,
+          "adapter_nmse": 0.037683598697185516,
+          "relative_improvement": 0.6677141712502794
+        },
+        {
+          "spec": 4,
+          "name": "unseen_small_slippery",
+          "half": 0.031,
+          "mass": 0.07,
+          "friction": 0.6,
+          "seen": false,
+          "base_nmse": 0.06300307810306549,
+          "adapter_nmse": 0.03928530961275101,
+          "relative_improvement": 0.37645412263056505
+        },
+        {
+          "spec": 5,
+          "name": "unseen_large_grippy",
+          "half": 0.04,
+          "mass": 0.05,
+          "friction": 2.0,
+          "seen": false,
+          "base_nmse": 0.14456263184547424,
+          "adapter_nmse": 0.16880735754966736,
+          "relative_improvement": -0.16771087655701208
+        }
+      ],
+      "unseen_improve_ge20pct": false,
+      "seen_not_worse": false,
+      "checkpoint": "experiments/m2_sim/runs/m2_22_size_adapter_seed2.pt",
+      "checkpoint_sha256": "c6047764b59327e9f3b717094bc53e668b03355bd02413ae73a1463827bece61"
+    }
+  ],
+  "all_seeds_unseen_improve_ge20pct": false,
+  "wall_seconds_total": 22.41674729999795
+}
