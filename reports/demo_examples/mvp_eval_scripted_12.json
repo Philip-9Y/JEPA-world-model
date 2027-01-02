@@ -1,0 +1,459 @@
+{
+  "stage": "demo_mvp_eval",
+  "mode": "scripted",
+  "n": 12,
+  "n_success": 12,
+  "success_rate": 1.0,
+  "seed_start": 50001,
+  "failure_counts": {
+    "OK": 12
+  },
+  "mean_wall_seconds": 0.277142800000244,
+  "note": "random-one-object MVP; scripted=vision+rule, NOT JEPA multi-object",
+  "rows": [
+    {
+      "mode": "scripted",
+      "spec": 0,
+      "class_name": "standard",
+      "seed": 50001,
+      "bin": "A",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "standard",
+        "class_idx": 0,
+        "confidence": 0.9910257458686829,
+        "probs": [
+          0.9910257458686829,
+          2.320278301090606e-12,
+          5.395817473385911e-12,
+          0.008487826213240623,
+          0.0004864334187004715,
+          4.343149839769467e-09
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.201025654292573,
+        "xy_error_mm": null,
+        "bin_error_mm": 0.034424125347242485,
+        "contacts": 0,
+        "cube_z_mm": 34.79897434570742,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.5173307999939425
+    },
+    {
+      "mode": "scripted",
+      "spec": 1,
+      "class_name": "small_light",
+      "seed": 50002,
+      "bin": "B",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "small_light",
+        "class_idx": 1,
+        "confidence": 0.9981935620307922,
+        "probs": [
+          6.912677028014791e-12,
+          0.9981935620307922,
+          0.0017815922619774938,
+          5.924248179696445e-13,
+          2.0460230132357538e-07,
+          2.4625864170957357e-05
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.20102565427924,
+        "xy_error_mm": null,
+        "bin_error_mm": 0.9078256822181567,
+        "contacts": 0,
+        "cube_z_mm": 28.798974345720758,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.240464400005294
+    },
+    {
+      "mode": "scripted",
+      "spec": 2,
+      "class_name": "big_heavy",
+      "seed": 50003,
+      "bin": "C",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "big_heavy",
+        "class_idx": 2,
+        "confidence": 0.9999982118606567,
+        "probs": [
+          1.4269018773624062e-14,
+          1.1156262189615518e-06,
+          0.9999982118606567,
+          9.795151867775283e-18,
+          6.65477500660927e-07,
+          4.484578507157888e-12
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.3498753037175169,
+        "xy_error_mm": null,
+        "bin_error_mm": 2.5367021761452633,
+        "contacts": 0,
+        "cube_z_mm": 40.65012469628249,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.23754210000333842
+    },
+    {
+      "mode": "scripted",
+      "spec": 3,
+      "class_name": "tall_medium",
+      "seed": 50004,
+      "bin": "A",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "tall_medium",
+        "class_idx": 3,
+        "confidence": 0.9995375871658325,
+        "probs": [
+          0.00046238157665356994,
+          7.172148248735342e-17,
+          2.1011762746615272e-19,
+          0.9995375871658325,
+          1.3325975045663796e-10,
+          4.522456367728189e-11
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.2010256542688904,
+        "xy_error_mm": null,
+        "bin_error_mm": 0.0926893845175942,
+        "contacts": 0,
+        "cube_z_mm": 38.79897434573111,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.240221299987752
+    },
+    {
+      "mode": "scripted",
+      "spec": 4,
+      "class_name": "unseen_small_slippery",
+      "seed": 50005,
+      "bin": "B",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "unseen_small_slippery",
+        "class_idx": 4,
+        "confidence": 0.9963468909263611,
+        "probs": [
+          0.00219498248770833,
+          6.929118399057188e-07,
+          0.0014567106263712049,
+          1.9115292460014643e-08,
+          0.9963468909263611,
+          7.59361114432977e-07
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.201025654256515,
+        "xy_error_mm": null,
+        "bin_error_mm": 4.692225273914635,
+        "contacts": 0,
+        "cube_z_mm": 30.798974345743485,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.2666274999937741
+    },
+    {
+      "mode": "scripted",
+      "spec": 5,
+      "class_name": "unseen_large_grippy",
+      "seed": 50006,
+      "bin": "C",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "unseen_large_grippy",
+        "class_idx": 5,
+        "confidence": 0.9998553991317749,
+        "probs": [
+          9.273953196498042e-07,
+          0.00012675761536229402,
+          4.036714074118208e-09,
+          1.3191149264457636e-05,
+          3.7100444387760945e-06,
+          0.9998553991317749
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.5096922737090623,
+        "xy_error_mm": null,
+        "bin_error_mm": 4.26878702032009,
+        "contacts": 0,
+        "cube_z_mm": 39.490307726290936,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.2658889000013005
+    },
+    {
+      "mode": "scripted",
+      "spec": 0,
+      "class_name": "standard",
+      "seed": 50007,
+      "bin": "A",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "standard",
+        "class_idx": 0,
+        "confidence": 0.9544351696968079,
+        "probs": [
+          0.9544351696968079,
+          1.3370887730346226e-10,
+          4.321136337637199e-09,
+          5.027150473324582e-05,
+          0.045514579862356186,
+          3.1334614902789326e-08
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.2010256542924826,
+        "xy_error_mm": null,
+        "bin_error_mm": 0.3443768269397734,
+        "contacts": 0,
+        "cube_z_mm": 34.798974345707514,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.25676959998963866
+    },
+    {
+      "mode": "scripted",
+      "spec": 1,
+      "class_name": "small_light",
+      "seed": 50008,
+      "bin": "B",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "small_light",
+        "class_idx": 1,
+        "confidence": 0.9980687499046326,
+        "probs": [
+          3.714581160024766e-12,
+          0.9980687499046326,
+          0.0019100772915408015,
+          2.297127332101523e-13,
+          1.865707446313536e-07,
+          2.0955238142050803e-05
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.2010256542425644,
+        "xy_error_mm": null,
+        "bin_error_mm": 1.346185287416517,
+        "contacts": 0,
+        "cube_z_mm": 28.798974345757436,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.2575525000138441
+    },
+    {
+      "mode": "scripted",
+      "spec": 2,
+      "class_name": "big_heavy",
+      "seed": 50009,
+      "bin": "C",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "big_heavy",
+        "class_idx": 2,
+        "confidence": 0.9999966621398926,
+        "probs": [
+          1.8089933576711376e-14,
+          2.355762035222142e-06,
+          0.9999966621398926,
+          9.376725036457172e-18,
+          1.006174215945066e-06,
+          1.0236661344975584e-11
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.349875303900863,
+        "xy_error_mm": null,
+        "bin_error_mm": 1.1871989939816852,
+        "contacts": 0,
+        "cube_z_mm": 40.65012469609914,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.26052540000819135
+    },
+    {
+      "mode": "scripted",
+      "spec": 3,
+      "class_name": "tall_medium",
+      "seed": 50010,
+      "bin": "A",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "tall_medium",
+        "class_idx": 3,
+        "confidence": 0.9999182224273682,
+        "probs": [
+          8.17322070361115e-05,
+          2.9554112767141736e-18,
+          4.0072090267503026e-21,
+          0.9999182224273682,
+          4.880003085655504e-12,
+          2.8180869096616767e-12
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.2010256542688698,
+        "xy_error_mm": null,
+        "bin_error_mm": 0.17057786692793558,
+        "contacts": 0,
+        "cube_z_mm": 38.79897434573113,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.25999720000254456
+    },
+    {
+      "mode": "scripted",
+      "spec": 4,
+      "class_name": "unseen_small_slippery",
+      "seed": 50011,
+      "bin": "B",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "unseen_small_slippery",
+        "class_idx": 4,
+        "confidence": 0.9981259703636169,
+        "probs": [
+          0.0007893529837019742,
+          4.014351304704178e-07,
+          0.0010839147726073861,
+          1.988593956170348e-09,
+          0.9981259703636169,
+          3.046632741643407e-07
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.2010256543505542,
+        "xy_error_mm": null,
+        "bin_error_mm": 1.4763049807438233,
+        "contacts": 0,
+        "cube_z_mm": 30.798974345649448,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.26473760000953916
+    },
+    {
+      "mode": "scripted",
+      "spec": 5,
+      "class_name": "unseen_large_grippy",
+      "seed": 50012,
+      "bin": "C",
+      "success": true,
+      "failure_code": "OK",
+      "decisions": 146,
+      "recognise": {
+        "class_name": "unseen_large_grippy",
+        "class_idx": 5,
+        "confidence": 0.9998904466629028,
+        "probs": [
+          1.411926859873347e-06,
+          9.133778075920418e-05,
+          3.932533854111853e-09,
+          7.97575557953678e-06,
+          8.829846592561807e-06,
+          0.9998904466629028
+        ],
+        "source": "M2.25b_objectcentric_classifier",
+        "checkpoint": "experiments\\m2_sim\\runs\\demo_train_visual\\best.pt"
+      },
+      "final": {
+        "success": true,
+        "failure_code": "OK",
+        "stage": "retreat",
+        "gain_mm": -1.509692273708292,
+        "xy_error_mm": null,
+        "bin_error_mm": 1.0483739811807427,
+        "contacts": 0,
+        "cube_z_mm": 39.49030772629171,
+        "stage_index": 145
+      },
+      "wall_seconds": 0.25805629999376833
+    }
+  ]
+}

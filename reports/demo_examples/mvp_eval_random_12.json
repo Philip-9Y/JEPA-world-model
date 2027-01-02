@@ -1,0 +1,231 @@
+{
+  "stage": "demo_mvp_eval",
+  "mode": "random",
+  "n": 12,
+  "n_success": 0,
+  "success_rate": 0.0,
+  "seed_start": 50001,
+  "failure_counts": {
+    "WRONG_BIN": 12
+  },
+  "mean_wall_seconds": 0.1380598666643588,
+  "note": "random-one-object MVP; scripted=vision+rule, NOT JEPA multi-object",
+  "rows": [
+    {
+      "mode": "random",
+      "spec": 0,
+      "class_name": "standard",
+      "seed": 50001,
+      "bin": "A",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 375.60629144453304,
+        "contacts": 0,
+        "cube_z_mm": 34.79897434564577,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.10300940000161063
+    },
+    {
+      "mode": "random",
+      "spec": 1,
+      "class_name": "small_light",
+      "seed": 50002,
+      "bin": "B",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 217.48272601328577,
+        "contacts": 0,
+        "cube_z_mm": 28.798973735190383,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.12302139999519568
+    },
+    {
+      "mode": "random",
+      "spec": 2,
+      "class_name": "big_heavy",
+      "seed": 50003,
+      "bin": "C",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 523.2469251452486,
+        "contacts": 0,
+        "cube_z_mm": 40.65012469622408,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.1216118999873288
+    },
+    {
+      "mode": "random",
+      "spec": 3,
+      "class_name": "tall_medium",
+      "seed": 50004,
+      "bin": "A",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 370.51072492142316,
+        "contacts": 8,
+        "cube_z_mm": 46.66279981975841,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.16145400000095833
+    },
+    {
+      "mode": "random",
+      "spec": 4,
+      "class_name": "unseen_small_slippery",
+      "seed": 50005,
+      "bin": "B",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 613.8681857560655,
+        "contacts": 0,
+        "cube_z_mm": 30.798974345688134,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.13274149999779183
+    },
+    {
+      "mode": "random",
+      "spec": 5,
+      "class_name": "unseen_large_grippy",
+      "seed": 50006,
+      "bin": "C",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 693.1746348037378,
+        "contacts": 0,
+        "cube_z_mm": 39.49030772628633,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.11768500000471249
+    },
+    {
+      "mode": "random",
+      "spec": 0,
+      "class_name": "standard",
+      "seed": 50007,
+      "bin": "A",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 600.8794294887567,
+        "contacts": 8,
+        "cube_z_mm": 40.94431406979981,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.1580105999892112
+    },
+    {
+      "mode": "random",
+      "spec": 1,
+      "class_name": "small_light",
+      "seed": 50008,
+      "bin": "B",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 255.6082491520424,
+        "contacts": 0,
+        "cube_z_mm": 28.79894507189992,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.13107899999886286
+    },
+    {
+      "mode": "random",
+      "spec": 2,
+      "class_name": "big_heavy",
+      "seed": 50009,
+      "bin": "C",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 351.4842723824717,
+        "contacts": 0,
+        "cube_z_mm": 40.649818254951946,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.13037939999776427
+    },
+    {
+      "mode": "random",
+      "spec": 3,
+      "class_name": "tall_medium",
+      "seed": 50010,
+      "bin": "A",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 367.86037739951837,
+        "contacts": 8,
+        "cube_z_mm": 91.27154076632551,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.16630460000305902
+    },
+    {
+      "mode": "random",
+      "spec": 4,
+      "class_name": "unseen_small_slippery",
+      "seed": 50011,
+      "bin": "B",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 270.8555375708711,
+        "contacts": 0,
+        "cube_z_mm": 24.387065270886225,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.1341649999958463
+    },
+    {
+      "mode": "random",
+      "spec": 5,
+      "class_name": "unseen_large_grippy",
+      "seed": 50012,
+      "bin": "C",
+      "success": false,
+      "failure_code": "WRONG_BIN",
+      "decisions": 146,
+      "final": {
+        "success": false,
+        "bin_error_mm": 302.03673799132287,
+        "contacts": 0,
+        "cube_z_mm": 39.3587473248511,
+        "failure_code": "WRONG_BIN"
+      },
+      "wall_seconds": 0.17725659999996424
+    }
+  ]
+}

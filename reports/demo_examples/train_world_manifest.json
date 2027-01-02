@@ -1,0 +1,17 @@
+{
+  "run_id": "demo_train_world",
+  "task": "world_m2_42",
+  "created_at": "2027-01-02T20:04:03",
+  "git_commit": "e183d8ffd8baf227b3ec3689c2a154c85907a07c",
+  "args": {
+    "epochs": 100,
+    "seed": 0
+  },
+  "train_seeds": [],
+  "val_seeds": [],
+  "test_seeds": [],
+  "checkpoint_latest": "experiments/m2_sim/runs/demo_train_world/latest.pt",
+  "checkpoint_best": "experiments/m2_sim/runs/demo_train_world/best.pt",
+  "checkpoint_sha256": "c081c0fbded168f8cf71b1932271e3cb058a72d23ab2fdb44ffaa3be51a99226",
+  "notes": "train layouts A/B/C; val layout D; states/actions from m2_41_multilayout_teacher.npz. One-step research predictor only; NOT wired into live planning (M2.43/44 failed)."
+}

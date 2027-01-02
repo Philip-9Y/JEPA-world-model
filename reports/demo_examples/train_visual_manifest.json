@@ -1,0 +1,17 @@
+{
+  "run_id": "demo_train_visual",
+  "task": "visual_m2_25b",
+  "created_at": "2027-01-02T20:03:50",
+  "git_commit": "e183d8ffd8baf227b3ec3689c2a154c85907a07c",
+  "args": {
+    "epochs": 40,
+    "seed": 0
+  },
+  "train_seeds": [],
+  "val_seeds": [],
+  "test_seeds": [],
+  "checkpoint_latest": "experiments/m2_sim/runs/demo_train_visual/latest.pt",
+  "checkpoint_best": "experiments/m2_sim/runs/demo_train_visual/best.pt",
+  "checkpoint_sha256": "c29b81dd43e8ed9df7aba283e01d6a8586458d832b65f39550e2f5ac027e9624",
+  "notes": "m2_25_objectcentric_rgb.npz provided train_mask (image-hash 80/20 split). This is NOT trajectory-isolated and all six classes are seen; do not use as new-object generalization evidence."
+}

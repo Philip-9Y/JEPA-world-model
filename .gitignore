@@ -43,3 +43,9 @@ logs/mujoco_live_replay.*
 logs/live_training_tk.pid
 logs/live_demo_train_console.pid
 logs/live_m*_train.pid
+
+# DEMO software runtime output (selected examples are committed in reports/demo_examples/)
+reports/demo_live_results/
+reports/demo_live_recordings/
+logs/demo_live_app.log
+logs/demo_train_app.log

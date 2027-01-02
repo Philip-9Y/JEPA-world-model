@@ -1,0 +1,28 @@
+{
+  "note": "M2.12 live controller (fresh state each decision, no recorded trace)",
+  "model_seed": 0,
+  "rows": [
+    {
+      "target_seed": 0,
+      "success": true,
+      "decisions": 13,
+      "gain_cm": 6.46,
+      "xy_cm": 0.86,
+      "contacts": 8,
+      "mean_plan_ms": 21.27,
+      "p95_plan_ms": 68.22,
+      "wall_s": 0.3
+    },
+    {
+      "target_seed": 8,
+      "success": true,
+      "decisions": 24,
+      "gain_cm": 6.6,
+      "xy_cm": 0.55,
+      "contacts": 8,
+      "mean_plan_ms": 10.17,
+      "p95_plan_ms": 13.26,
+      "wall_s": 0.27
+    }
+  ]
+}

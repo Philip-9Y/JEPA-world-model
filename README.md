@@ -9,6 +9,24 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 
 > **2027-01-01 完整项目总盘点（逐项回答/证据/命令/JEPA现状/差距/路线/真机风险）：** [reports/项目完整总盘点_2027-01-01.md](reports/项目完整总盘点_2027-01-01.md) · **大白话版（面向只会Python的小白）：** [reports/项目完整总盘点_大白话版_2027-01-01.md](reports/项目完整总盘点_大白话版_2027-01-01.md)
 
+## DEMO：独立模型训练软件 + 实时交互控制软件（2027-01-02）
+
+两个独立入口，均在本项目虚拟环境运行；第一版使用 Python 自带 Tkinter（无新增第三方依赖），真实 MuJoCo 物理/渲染在后台线程，UI 不卡；**不是回放**。
+
+- **模型训练软件**：`.\.venv\Scripts\python.exe -m experiments.demo.train_app`
+  - 任务可选：六类视觉识别（M2.25b，128×128，视觉分类器供实时MVP用）；九物体一步世界模型（M2.42，A/B/C→D，仅研究预测，未接规划）。
+  - 真 PyTorch 训练、实时曲线、逐 epoch `metrics.jsonl`、`latest.pt`/`best.pt`/`manifest.json`；默认写到 `experiments/m2_sim/runs/demo_train_visual/`、`.../demo_train_world/`（ignored，不覆盖正式 M2.x 权重）。
+  - 命令行版：`.\.venv\Scripts\python.exe -m experiments.demo.train_worker --task visual --epochs 40 --seed 0`（或 `--task world`）。
+- **实时交互控制软件**：`.\.venv\Scripts\python.exe -m experiments.demo.app`
+  - 模式① **真JEPA证据舱**：M2.12单方块状态JEPA beam（M2.11预测器+M2.10价值+先验），每个决策重新编码/规划/真MuJoCo执行；单方块、非视觉、非分篮。
+  - 模式② **随机1物体入篮MVP**：M2.25b视觉分类+规则IK/阶段抓取+手写放置三色篮位；**明确非JEPA**。随机类别/位置/目标篮；颜色由类别固定、姿态对齐夹爪、单物体。
+  - 支持：文字/结构化指令→GoalSpec；随机种子复现；开始/暂停/继续/终止/强制重规划；改目标篮/速度；手动接管点动；连续N次；规则vs随机对比；导出JSON；录GIF；加载视觉 latest/best。
+  - 逐决策 trace：候选动作/beam/终值/潜向量/规划耗时/显存/真实gain/contacts；M2.12 不显示“预测距离”（未训练读头，不伪造）。
+- **离线评测**：`.\.venv\Scripts\python.exe -m experiments.demo.eval_worker --mode both --n 12 --seed-start 50001 --visual-ckpt experiments\m2_sim\runs\demo_train_visual\best.pt --out reports\demo_mvp_eval.json`
+- **冒烟测试**：`.\.venv\Scripts\python.exe -m unittest experiments.demo.test_demo -v`
+- 实测：视觉训练40ep val_acc=1.000/macroF1=1.000；M2.42 world 100ep D MSE .03318 vs persistence .09936；MVP scripted 12/12（新seed 50001–50012，六类、A/B/C篮），random动作0/12；M2.12在线复现target0 13步/heldout8 24步均成功（官方21/21、486步不变）。GIF/JSON样例在 `reports/demo_examples/`。
+- 边界：**六类随机→世界模型实时规划→分拣入篮尚未接通**；M2.25b切分是旧图像hash（非轨迹隔离）；MVP是规则兜底，不能称世界模型成果。详见 [DEMO报告](reports/DEMO_实时交互软件与训练软件报告.md)。
+
 ## 公网实时预览与本地打开
 
 - **公网实时网站（任何人可访问）：** <https://philip-9y.github.io/JEPA-world-model/> · [直接看最新 M2.10 面板](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/index.html#m210) · [实况台账](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/evidence.html)
