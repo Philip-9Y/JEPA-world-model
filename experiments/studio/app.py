@@ -1,4 +1,4 @@
-"""JEPA-Grasp 实时交互软件（主入口）。
+"""RuthlessGrasp 实时交互软件（主入口；内部项目/包名仍 JEPA-Grasp / experiments.studio）。
 
     .\.venv\Scripts\python.exe -m experiments.studio.app
 
@@ -96,7 +96,7 @@ class StudioApp(tk.Tk):
     def __init__(self):
         _enable_dpi()
         super().__init__()
-        self.title("JEPA-Grasp 实时交互软件")
+        self.title("RuthlessGrasp 实时交互软件")
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         w, h = min(1880, sw - 40), min(1170, sh - 95)
         self.geometry(f"{w}x{h}+{max(0, (sw - w) // 2)}+{max(0, (sh - h) // 2)}")
@@ -167,7 +167,7 @@ class StudioApp(tk.Tk):
         except Exception:
             pass
         t = tk.Frame(header, bg="#0b1b30"); t.pack(side="left", pady=8)
-        tk.Label(t, text="JEPA-Grasp 实时交互软件", bg="#0b1b30", fg="#f0f7ff",
+        tk.Label(t, text="RuthlessGrasp 实时交互软件", bg="#0b1b30", fg="#f0f7ff",
                  font=("Microsoft YaHei UI", 17, "bold")).pack(anchor="w")
         tk.Label(t, text="两大板块：模型训练 / 实时交互 · 真实 MuJoCo · 自动刷新", bg="#0b1b30", fg="#94b9d8",
                  font=("Microsoft YaHei UI", 9)).pack(anchor="w")
@@ -531,7 +531,7 @@ class StudioApp(tk.Tk):
 
     def _open_train_app(self):
         try:
-            if self._has_visible_window("JEPA-Grasp 模型训练软件"):
+            if self._has_visible_window("RuthlessGrasp 模型训练软件"):
                 self._log("训练软件窗口已存在；切到任务栏查看（训练中此页仍会自动刷新）。")
                 return
             subprocess.Popen([_pythonw(), "-m", "experiments.studio.train_app"], cwd=str(ROOT))

@@ -1,4 +1,6 @@
-# 世界模型 JEPA-Grasp
+# 世界模型 JEPA-Grasp（产品显示名：RuthlessGrasp）
+
+> **桌面/窗口改名（2027-01-02）：** 实时交互软件窗口与桌面快捷方式 **`RuthlessGrasp`**；训练软件 **`RuthlessGrasp 训练`**（窗口标题 `RuthlessGrasp 模型训练软件`）。内部项目/仓库/包仍为 JEPA-Grasp / experiments.studio；不影响实验权重和报告链接。
 
 一个从零起步、以仿真闭环为先的机械臂抓取项目：用 JEPA 式的潜空间预测，让机械臂在行动前先预测动作后果，再选择动作、执行、重新观测和重新规划。
 
@@ -16,11 +18,11 @@ GitHub 仓库：<https://github.com/Philip-9Y/JEPA-world-model>
 | **实时交互** | [实时交互/README.md](实时交互/README.md) | 默认 **M2.53 去BC九物体真JEPA**；可选M2.49/M2.12/随机1物体规则MVP；训练监督；项目进程 |
 | **完整指南** | [reports/模型训练与实时交互指南.md](reports/模型训练与实时交互指南.md) | 两板块怎么用、怎么联动、当前九物体抓取/入篮到哪一步、边界 |
 
-> 代码共享 `experiments/studio/`；桌面快捷方式仍为 `JEPA-Grasp 实时交互软件` / `JEPA-Grasp 模型训练软件`。训练时在主软件“模型训练”页可一键打开三件套：训练软件 + 原版PowerShell训练台 + M2.49原生MuJoCo仿真；训练/研究写出的 metrics 与 `执行日志.md` 会自动驱动主软件更新（1s/2s）。
+> 代码共享 `experiments/studio/`；桌面快捷方式为 **`RuthlessGrasp`** / **`RuthlessGrasp 训练`**（窗口显示 RuthlessGrasp）；项目、仓库、Python包名/目录仍为 JEPA-Grasp / experiments.studio（内部名不改，历史报告保留旧称）。训练时在主软件“模型训练”页可一键打开三件套：训练软件 + 原版PowerShell训练台 + M2.49原生MuJoCo仿真；训练/研究写出的 metrics 与 `执行日志.md` 会自动驱动主软件更新（1s/2s）。
 
 ## 实时交互软件 + 模型训练软件（2027-01-02，`experiments/studio/`）
 
-桌面快捷方式（已创建/修复）：**`JEPA-Grasp 实时交互软件`** 与 **`JEPA-Grasp 模型训练软件`**。旧快捷方式图标没变的原因：图标路径含中文/空格且被 Explorer 缓存；现把 icon 复制到 `%LOCALAPPDATA%\JepaGrasp\jepa_grasp.ico`（ASCII路径），`SHGetFileInfo` 实测两快捷方式都显示深蓝底机械臂图标。重装后运行 `scripts/create_studio_shortcut.ps1` 重建。图标源 `assets/jepa_grasp_icon.ico`（`scripts/make_jepa_icon.py`）。
+桌面快捷方式（已创建/修复）：**`RuthlessGrasp 实时交互软件`** 与 **`RuthlessGrasp 模型训练软件`**。旧快捷方式图标没变的原因：图标路径含中文/空格且被 Explorer 缓存；现把 icon 复制到 `%LOCALAPPDATA%\JepaGrasp\jepa_grasp.ico`（ASCII路径），`SHGetFileInfo` 实测两快捷方式都显示深蓝底机械臂图标。重装后运行 `scripts/create_studio_shortcut.ps1` 重建。图标源 `assets/jepa_grasp_icon.ico`（`scripts/make_jepa_icon.py`）。
 
 - **实时交互软件**：`.\.venv\Scripts\python.exe -m experiments.studio.app`
   - 左侧三页：**实时控制 / 训练监督 / 项目进程**；旧网页的 M0→M2.12 里程碑已做成原生“项目进程”板（27项、可筛选、打开对应网页；底部按编号实时执行日志；2秒自动刷新，可一键重新导出）。

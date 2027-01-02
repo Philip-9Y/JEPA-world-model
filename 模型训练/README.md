@@ -5,7 +5,7 @@
 
 ## 快速打开
 
-- 双击 **`启动模型训练软件.lnk`** → 真 PyTorch 训练软件（曲线、metrics、latest/best）
+- 双击 **`RuthlessGrasp 训练.lnk`** → 真 PyTorch 训练软件（曲线、metrics、latest/best）
 - 双击 **`启动原版PowerShell训练台.bat`** → 经典 PowerShell 训练监控窗口，实时跟随 `runs/train_visual|train_world` 与项目最新里程碑
 - 双击 **`启动M2.53原生MuJoCo仿真.bat`** → 最新 M2.53 DAgger 去BC 九物体真JEPA原生 MuJoCo 窗口（布局E，9目标循环；每步重新规划；另保留M2.49 bat）
 - 也可在**实时交互软件 → 模型训练**页里：`打开训练软件` / `打开原版PowerShell训练台` / `打开M2.49原生MuJoCo仿真` / `训练三件套一键开`

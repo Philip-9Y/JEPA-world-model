@@ -1,4 +1,4 @@
-﻿﻿# Create/refresh the two desktop shortcuts for JEPA-Grasp studio.
+﻿# Create/refresh the two desktop shortcuts for RuthlessGrasp (internal project JEPA-Grasp).
 # Uses pythonw (no console) and an ASCII-path copy of the robot-arm icon.
 # The icon copy at %LOCALAPPDATA%\JepaGrasp\jepa_grasp.ico makes Explorer show
 # our icon reliably (project path contains Chinese/spaces, which caused the old
@@ -16,6 +16,7 @@ Copy-Item -LiteralPath $iconSrc -Destination $icon -Force
 $ws = New-Object -ComObject WScript.Shell
 # Remove any previous/test shortcuts created by this script (our own names only).
 Get-ChildItem -LiteralPath $desk -Filter 'JEPA-Grasp*.lnk' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem -LiteralPath $desk -Filter 'RuthlessGrasp*.lnk' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
 function New-Lnk($name, $module, $desc) {
     $lnk = Join-Path $desk $name
@@ -30,8 +31,8 @@ function New-Lnk($name, $module, $desc) {
     return $lnk
 }
 
-$l1 = New-Lnk 'JEPA-Grasp 实时交互软件.lnk' 'experiments.studio.app' 'JEPA-Grasp 实时交互软件：真JEPA在线证据舱 + 随机1物体视觉/规则入篮；训练监督；项目进程'
-$l2 = New-Lnk 'JEPA-Grasp 模型训练软件.lnk' 'experiments.studio.train_app' 'JEPA-Grasp 模型训练软件：真实PyTorch训练，实时曲线，latest/best'
+$l1 = New-Lnk 'RuthlessGrasp.lnk' 'experiments.studio.app' 'RuthlessGrasp 实时交互软件：真JEPA九物体规划 + 随机1物体视觉/规则入篮；训练监督；项目进程'
+$l2 = New-Lnk 'RuthlessGrasp 训练.lnk' 'experiments.studio.train_app' 'RuthlessGrasp 模型训练软件：真实PyTorch训练，实时曲线，latest/best'
 
 foreach ($l in @($l1, $l2)) {
     $s = $ws.CreateShortcut($l)

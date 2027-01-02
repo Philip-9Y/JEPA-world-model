@@ -1,4 +1,4 @@
-"""JEPA-Grasp model training software (Tkinter desktop app, separate entry).
+"""RuthlessGrasp model training software (Tkinter desktop app, separate entry).
 
 Entry:  .\.venv\Scripts\python.exe -m experiments.studio.train_app
 
@@ -36,7 +36,7 @@ class TrainApp(tk.Tk):
             if _ico.exists(): self.iconbitmap(default=str(_ico))
         except Exception:
             pass
-        self.title("JEPA-Grasp 模型训练软件（真实PyTorch训练）")
+        self.title("RuthlessGrasp 模型训练软件（真实PyTorch训练）")
         self.geometry("1120x820"); self.minsize(960, 700)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.q: queue.Queue = queue.Queue()
@@ -54,7 +54,7 @@ class TrainApp(tk.Tk):
         except Exception: pass
         self.configure(bg="#eef4fb")
         top = ttk.Frame(self, padding=(12, 8)); top.pack(fill="x")
-        ttk.Label(top, text="JEPA-Grasp 模型训练软件", font=("Microsoft YaHei UI", 17, "bold")).pack(side="left")
+        ttk.Label(top, text="RuthlessGrasp 模型训练软件", font=("Microsoft YaHei UI", 17, "bold")).pack(side="left")
         ttk.Label(top, text="   真实训练 / 每 epoch 落盘 / 最新+最佳 checkpoint", foreground="#0b5f3b", font=("Microsoft YaHei UI", 9, "bold")).pack(side="left")
         ttk.Label(top, text="独立入口：实验训练与实时交互分开", foreground="#666").pack(side="right")
         f = ttk.LabelFrame(self, text="训练任务（真数据、真反向传播、真 checkpoint）", padding=8); f.pack(fill="x", padx=12, pady=(0, 8))

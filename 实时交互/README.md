@@ -5,7 +5,7 @@
 
 ## 快速打开
 
-- 双击 **`启动实时交互软件.lnk`** → `JEPA-Grasp 实时交互软件`（默认 **M2.53 DAgger 去BC 九物体真JEPA规划**）
+- 双击 **`RuthlessGrasp.lnk`** → `RuthlessGrasp 实时交互软件`（默认 **M2.53 DAgger 去BC 九物体真JEPA规划**）
 - 桌面同款快捷方式；训练时另开模型训练板块的软件/PowerShell/仿真即可，主软件会自动更新。
 - 支持 4 种实时模式（标签写清真实范围）：
   1. **`[真JEPA·九物体·去BC] M2.53 DAgger GRU`**（最新，默认）
