@@ -26,7 +26,7 @@ LANDING = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JEPA-Grasp · 实时项目预览</title>
+<title>RuthlessGrasp · JEPA 世界模型机械臂抓取</title>
 <style>
 :root {{ color-scheme: dark; --bg:#06111d; --panel:#0c2134; --line:#23425b; --text:#e6f3ff; --muted:#9bb8d0; --accent:#5eead4; }}
 * {{ box-sizing:border-box; }}
@@ -53,20 +53,20 @@ footer {{ margin-top:28px; color:var(--muted); font-size:12px; }}
 </head>
 <body>
 <div class="wrap">
-  <div class="tag">JEPA-GRASP · PUBLIC LIVE PREVIEW</div>
-  <h1>每一步走完，<span>网站上马上能看到。</span></h1>
-  <p class="lede">这是 JEPA-Grasp 机械臂世界模型的公网实时预览入口。每次推送代码/报告到 main，GitHub Actions 会重新生成仪表盘数据并发布这个静态站点。网页是真实项目产物，不是录屏；真实MuJoCo画面与训练/探针的区分请看“实况台账”。</p>
+  <div class="tag">RUTHLESSGRASP · JEPA WORLD-MODEL GRASPING · PUBLIC PREVIEW</div>
+  <h1>先预测动作后果，<span>再抓取。</span></h1>
+  <p class="lede"><b>RuthlessGrasp（仓库名 JEPA-Grasp）</b> 是用 JEPA 潜空间预测动作后果、再用 beam/value/DAgger 策略在环决策的机械臂抓取项目。最新平面臂九物体 <b>A–E×3seed 135/135</b>：studio默认 <b>M2.54 去BC</b>（均59.62步，规划不加载BC）、最快 <b>M2.49 BC top2</b>（均57.64步）、正式单方块最佳 <b>M2.12</b> 21/21、486步；<b>M3.0a 简化直立4自由度臂模型已建</b>（脚本IK 45/45，未训练）。软件默认与训练演示/正式结果分开标注；完整状态见 README 与报告。</p>
   <div class="btns">
-    <a class="btn primary" href="experiments/m1_toy/index.html">进入项目进度总览 M0→M2.2f →</a>
-    <a class="btn" href="experiments/m1_toy/evidence.html">实况台账：哪一步是真仿真 →</a>
-    <a class="btn" href="experiments/m1_toy/model_lab.html">M1.2 模型实验室 →</a>
+    <a class="btn primary" href="https://github.com/Philip-9Y/JEPA-world-model#readme">最新项目总览（README）→</a>
+    <a class="btn" href="https://github.com/Philip-9Y/JEPA-world-model/blob/main/reports/项目收尾与交接_2027-01-02.md">收尾与交接 →</a>
+    <a class="btn" href="https://github.com/Philip-9Y/JEPA-world-model/blob/main/reports/M3_0_简化直立机械臂建模报告.md">M3.0a 直立臂报告 →</a>
     <a class="btn" href="https://github.com/Philip-9Y/JEPA-world-model" rel="noopener">GitHub 源码 ↗</a>
   </div>
   <div class="grid">
-    <a class="card" href="experiments/m1_toy/index.html#m22f"><b>最新：M2.2f 解耦折中</b><small>像素探针R²仍.885，但动作JEPA .003331仍差于persistence→未达标</small></a>
-    <a class="card" href="experiments/m1_toy/index.html#m22d"><b>M2.2d 物理探针</b><small>状态latent R².959；像素latent只.348，关键高度/夹爪读不出</small></a>
-    <a class="card" href="experiments/m1_toy/index.html#m22c"><b>M2.2c 像素JEPA基线</b><small>仅64×64 RGB，潜NMSE胜基线但物理可读性弱</small></a>
-    <a class="card" href="experiments/m1_toy/index.html#m21"><b>M2.1 真实MuJoCo抓取</b><small>脚本基线10/10；有真实GIF（不是学习控制）</small></a>
+    <a class="card" href="https://github.com/Philip-9Y/JEPA-world-model/blob/main/reports/M2_54_M2_55_M2.49专家DAgger蒸馏报告.md"><b>最新：M2.54 去BC最佳</b><small>A–E×3seed 135/135、均59.62步；M2.49专家DAgger，规划不加载BC；studio默认</small></a>
+    <a class="card" href="https://github.com/Philip-9Y/JEPA-world-model/blob/main/reports/M2_46_反事实多布局JEPA报告.md"><b>M2.46 JEPA世界模型</b><small>D/E未见布局一步动作NMSE .0018–.0028（persistence .017–.019）；H8 .0040–.0070</small></a>
+    <a class="card" href="https://github.com/Philip-9Y/JEPA-world-model#readme"><b>软件：实时交互 + 模型训练</b><small>RuthlessGrasp 默认M2.54；RuthlessGrasp 训练真PyTorch；训练监督曲线M2.42是研究demo，不等于正式M2.46/M2.54</small></a>
+    <a class="card" href="https://github.com/Philip-9Y/JEPA-world-model/blob/main/reports/M3_0_简化直立机械臂建模报告.md"><b>M3.0a 简化直立4自由度臂</b><small>MJCF已建；脚本IK抓取A–E 45/45、8接触；未训练，不能当已会抓的世界模型</small></a>
   </div>
   <div class="box">
     <div class="live"><span class="dot"></span> 自动发布状态</div>
@@ -76,9 +76,9 @@ footer {{ margin-top:28px; color:var(--muted); font-size:12px; }}
   </div>
   <div class="box">
     <b>现在还没做到（别误读）</b>
-    <p>项目仍停在研究阶段：没有学习控制抓取成功率，没有M2.3规划闭环，没有真机/ROS2。最新M2.2f按预写双标准仍未达标。真实新物理仿真主要是M2.0/M2.1和M2.2a采集；M2.2b–f只是用已保存真实数据做训练/评估/探针。</p>
+    <p>当前成果只限<b>同尺寸同色九物体、A–E五套手设布局、goal xy给定</b>；不是无监督/纯JEPA（M2.54训练用M2.49专家标签），没有六类随机视觉、九物体入篮、直立臂训练策略、真机适配/安全急停。M3.0a只是几何/IK/脚本抓取；旧M2.54权重不能直接迁直立臂。</p>
   </div>
-  <footer>JEPA-Grasp · public preview · source &amp; history at github.com/Philip-9Y/JEPA-world-model</footer>
+  <footer>RuthlessGrasp · JEPA-Grasp · public preview · source &amp; history at github.com/Philip-9Y/JEPA-world-model</footer>
 </div>
 </body>
 </html>

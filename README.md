@@ -2,7 +2,7 @@
 
 > **桌面/窗口改名（2027-01-02）：** 实时交互软件窗口与桌面快捷方式 **`RuthlessGrasp`**；训练软件 **`RuthlessGrasp 训练`**（窗口标题 `RuthlessGrasp 模型训练软件`）。内部项目/仓库/包仍为 JEPA-Grasp / experiments.studio；不影响实验权重和报告链接。
 
-一个从零起步、以仿真闭环为先的机械臂抓取项目：用 JEPA 式的潜空间预测，让机械臂在行动前先预测动作后果，再选择动作、执行、重新观测和重新规划。
+**RuthlessGrasp（仓库名 JEPA-Grasp）** 是一个从零起步、以 MuJoCo 仿真闭环为先的机械臂世界模型抓取项目：用 JEPA 潜空间预测动作后果，再用 beam/value/DAgger 策略在环决策。当前平面臂九物体在 A–E 五布局 × 3 seed 达到 **135/135**：默认 **M2.54 去BC 135/135、均59.62步**，最快 **M2.49 BC top2 135/135、均57.64步**；M2.12 单方块 **21/21、486步**。项目包含 **实时交互软件 RuthlessGrasp** 与 **模型训练软件 RuthlessGrasp 训练**（训练演示曲线与正式M2.46/M2.54结果分开标注）；**M3.0a 简化直立4自由度臂模型已建**（脚本IK 45/45，未训练）。边界：同尺寸九物体/五套布局/状态输入，非无监督纯JEPA；六类随机视觉、分篮、直立臂训练与真机尚未做。
 
 > **当前状态（2027-01-02 晚，最新）：** 平面臂九物体已到平台：**M2.54（去BC DAgger，规划不加载BC）A–E×3seed 135/135、均59.62步**；**M2.49（BC top2）仍最快135/135、57.64步**；M2.55再加一轮DAgger无提升（60.04），已冻结。M2.12单方块21/21、486步仍为正式最佳；M2.50实时节拍（M2.49控制器）缓存Renderer后19.82fps。**M2.54已接入studio新默认**（M2.53/M2.49保留可选）；M2.51/M2.52去BC负结果（0/27、5/27）。**M3.0a简化直立4自由度臂MJCF已建模**（A–E五布局脚本IK抓取45/45、抬升81.6–108.3mm、8接触；**仅机械/IK验证，尚未训练**，见[M3.0a报告](reports/M3_0_简化直立机械臂建模报告.md)）；九物体入篮/六类视觉/真机尚未做。完整现状与下一步：[当前项目状态总览_2027-01-02](reports/当前项目状态总览_2027-01-02.md) · **收尾交接：**[项目收尾与交接_2027-01-02](reports/项目收尾与交接_2027-01-02.md)。
 
@@ -47,7 +47,7 @@ uns	rain_visualest.pt --out reports\demo_mvp_eval.json`
 
 ## 公网实时预览与本地打开
 
-- **公网实时网站（任何人可访问）：** <https://philip-9y.github.io/JEPA-world-model/> · [直接看最新 M2.10 面板](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/index.html#m210) · [实况台账](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/evidence.html)
+- **公网实时网站（任何人可访问）：** <https://philip-9y.github.io/JEPA-world-model/>（首页已更新到 M2.54/M3.0a） · [历史里程碑总览（M0→M2.12，旧页面）](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/index.html) · [实况台账](https://philip-9y.github.io/JEPA-world-model/experiments/m1_toy/evidence.html)
 - **自动更新：** 每次推送到 `main`，GitHub Actions（`.github/workflows/pages.yml`）运行 `export_project_dashboard` → `scripts/build_preview_site.py` → 部署 GitHub Pages。部署通常几十秒到约2分钟；首页显示本次构建的 `commit`/`built_at (UTC)`。运行记录：[Actions](https://github.com/Philip-9Y/JEPA-world-model/actions)。
 - **本机实时预览：** 双击 [打开实时预览.bat](打开实时预览.bat)，或运行 `.\.venv\Scripts\python.exe scripts\serve_preview.py --open`。打开后修改报告/网页，自动重新导出仪表盘数据并刷新浏览器；详见 [本地实时预览与仿真启动指南](reports/本地实时预览与仿真启动指南.md)。
 - **自己打开真实 MuJoCo 仿真：** 双击 [打开M2.1仿真.bat](打开M2.1仿真.bat)，或运行 `.\.venv\Scripts\python.exe -m experiments.m2_sim.watch_m2_1 --seed 0 --speed 0.75`。出现真实桌面窗口，关窗/Ctrl+Q退出；这是脚本基线不是学习控制。完整键位/排错见 [本地实时预览与仿真启动指南](reports/本地实时预览与仿真启动指南.md) 与 [M2.1查看器操作指南](reports/M2_1_查看器操作指南.md)。

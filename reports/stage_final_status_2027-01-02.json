@@ -188,5 +188,25 @@
     "report": "reports/M3_0_简化直立机械臂建模报告.md",
     "caveat": "scripted analytic IK only; not learned; links non-colliding except fingers; no wrist roll/yaw; not 6-axis; old weights not transferable"
   },
-  "software_updated": "2027-01-02 22:35 +08:00 (M2.54 default, M3.0a preview)"
+  "software_updated": "2027-01-02 22:35 +08:00 (M2.54 default, M3.0a preview)",
+  "github": {
+    "repo": "https://github.com/Philip-9Y/JEPA-world-model",
+    "about_description_updated": "2027-01-02 late: RuthlessGrasp | JEPA world-model robot grasping | M2.54 BC-free 135/135 59.62 steps; M2.49 fastest 57.64; M2.12 single-cube 21/21; interactive/training software; M3.0a upright arm model scripted IK only (not trained)",
+    "homepage": "https://philip-9y.github.io/JEPA-world-model/",
+    "topics": [
+      "dagger",
+      "imitation-learning",
+      "jepa",
+      "mujoco",
+      "pytorch",
+      "robot-manipulation",
+      "robotic-grasping",
+      "robotics",
+      "simulation",
+      "world-model",
+      "world-models"
+    ],
+    "pages_landing": "scripts/build_preview_site.py LANDING updated from M2.2f-era text to M2.54/M3.0a",
+    "record": "reports/GitHub项目简介_2027-01-02.md"
+  }
 }
