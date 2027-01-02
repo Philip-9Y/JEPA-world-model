@@ -1,0 +1,302 @@
+{
+  "stage": "M2.38",
+  "protocol": "reports/M2_38_连续控制同场景策略方案.md",
+  "scope": "continuous 5D actuator policy from state127+goal one-hot in same-table nine-object scene; no IK/skill/close executor; goal target given; BC teacher; not visual/RL/full autonomy",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 300,
+  "results": [
+    {
+      "seed": 0,
+      "offline_mse_norm": 0.028980616480112076,
+      "offline_mse_raw": 0.0008057077066041529,
+      "checkpoint": "experiments/m2_sim/runs/m2_38_continuous_policy/m2_38_continuous_policy_seed0.pt",
+      "closedloop_success": "0/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "contacts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "closed_per_target": [
+        {
+          "success": false,
+          "gain_mm": -1.0178312816688657,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256543032727,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737086114,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.0178312816738546,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256543028772,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737085559,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.0178312816657986,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256542920108,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.509692273708528,
+          "contacts": 0,
+          "steps": 90
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "offline_mse_norm": 0.029453136026859283,
+      "offline_mse_raw": 0.0007908378029242158,
+      "checkpoint": "experiments/m2_sim/runs/m2_38_continuous_policy/m2_38_continuous_policy_seed1.pt",
+      "closedloop_success": "0/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "contacts": [
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "closed_per_target": [
+        {
+          "success": false,
+          "gain_mm": -1.017831281677886,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.169805561440307,
+          "contacts": 8,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737086529,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.0178312816796624,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256543616844,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737085765,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.0178312816741322,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256542991233,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737086114,
+          "contacts": 0,
+          "steps": 90
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "offline_mse_norm": 0.03057948872447014,
+      "offline_mse_raw": 0.0008878056542016566,
+      "checkpoint": "experiments/m2_sim/runs/m2_38_continuous_policy/m2_38_continuous_policy_seed2.pt",
+      "closedloop_success": "0/9",
+      "gains_mm": [
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5,
+        -1.0,
+        -1.2,
+        -1.5
+      ],
+      "steps": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "contacts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "closed_per_target": [
+        {
+          "success": false,
+          "gain_mm": -1.0178312816790727,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256543028008,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737086114,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.017831281679038,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.2010256543058053,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.509692273708549,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.0178312816740698,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.201025654303113,
+          "contacts": 0,
+          "steps": 90
+        },
+        {
+          "success": false,
+          "gain_mm": -1.5096922737086391,
+          "contacts": 0,
+          "steps": 90
+        }
+      ]
+    }
+  ],
+  "wall_seconds_total": 14.115894499991555
+}
