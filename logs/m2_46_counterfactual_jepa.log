@@ -1,0 +1,38 @@
+M2.46 counterfactual multi-layout JEPA | state127 -> latent32 | train branches=9720 (ABC), unseenD branches=3240 | teacher D paths=810 | EMA 0.996 H=8
+seed 0 one-step ep001/100: loss=0.57939
+seed 0 one-step ep025/100: loss=0.14811
+seed 0 one-step ep050/100: loss=0.14075
+seed 0 one-step ep075/100: loss=0.13207
+seed 0 one-step ep100/100: loss=0.12057
+seed 0 one-step unseenD branches: action=0.00212 persistence=0.01698 shuffle=0.01900 | teacher-subset action=0.00135 persist=0.00114 effrank=18.01
+seed 0 one-step-model multi-step D: h1=0.0014 h2=0.0031 h4=0.0082 h8=0.0183 | persist h8=0.0103
+seed 0 multistep FT ep01/30: mse=0.00452
+seed 0 multistep FT ep10/30: mse=0.00129
+seed 0 multistep FT ep20/30: mse=0.00110
+seed 0 multistep FT ep30/30: mse=0.00094
+seed 0 FT multi-step D: h1=0.0013 h2=0.0020 h4=0.0031 h8=0.0049 | FT one-step branches action=0.00262 (was 0.00212)
+seed 1 one-step ep001/100: loss=0.61565
+seed 1 one-step ep025/100: loss=0.14826
+seed 1 one-step ep050/100: loss=0.13538
+seed 1 one-step ep075/100: loss=0.12763
+seed 1 one-step ep100/100: loss=0.11842
+seed 1 one-step unseenD branches: action=0.00180 persistence=0.01870 shuffle=0.02059 | teacher-subset action=0.00116 persist=0.00115 effrank=19.23
+seed 1 one-step-model multi-step D: h1=0.0012 h2=0.0026 h4=0.0067 h8=0.0156 | persist h8=0.0102
+seed 1 multistep FT ep01/30: mse=0.00443
+seed 1 multistep FT ep10/30: mse=0.00126
+seed 1 multistep FT ep20/30: mse=0.00104
+seed 1 multistep FT ep30/30: mse=0.00098
+seed 1 FT multi-step D: h1=0.0011 h2=0.0016 h4=0.0025 h8=0.0040 | FT one-step branches action=0.00215 (was 0.00180)
+seed 2 one-step ep001/100: loss=0.56160
+seed 2 one-step ep025/100: loss=0.14361
+seed 2 one-step ep050/100: loss=0.13685
+seed 2 one-step ep075/100: loss=0.13290
+seed 2 one-step ep100/100: loss=0.11910
+seed 2 one-step unseenD branches: action=0.00278 persistence=0.01711 shuffle=0.01954 | teacher-subset action=0.00198 persist=0.00119 effrank=20.17
+seed 2 one-step-model multi-step D: h1=0.0020 h2=0.0040 h4=0.0085 h8=0.0153 | persist h8=0.0101
+seed 2 multistep FT ep01/30: mse=0.00413
+seed 2 multistep FT ep10/30: mse=0.00121
+seed 2 multistep FT ep20/30: mse=0.00099
+seed 2 multistep FT ep30/30: mse=0.00088
+seed 2 FT multi-step D: h1=0.0019 h2=0.0030 h4=0.0045 h8=0.0070 | FT one-step branches action=0.00307 (was 0.00278)
+wrote D:\deepseek harness workplace\usually\世界模型JEPA-Grasp\reports\m2_46_counterfactual_jepa_results.json

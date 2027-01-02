@@ -1,0 +1,188 @@
+{
+  "stage": "M2.46",
+  "protocol": "reports/M2_46_反事实多布局JEPA方案.md",
+  "scope": "true state JEPA with real 4-action counterfactual branches on multi-layout nine-object scene; online encoder + EMA target + action-conditioned predictor + latent MSE; train A/B/C, unseen D; H=8 predictor fine-tune on teacher rollouts; NOT planner/policy/visual/real robot",
+  "data": "experiments/m2_sim/data/m2_46_multilayout_counterfactual.npz",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "ft_epochs": 30,
+  "horizon": 8,
+  "latent": 32,
+  "hidden": 256,
+  "ema": 0.996,
+  "results": [
+    {
+      "seed": 0,
+      "one_step_unseenD_branches": {
+        "action_nmse": 0.0021162943448871374,
+        "persistence_nmse": 0.016984418034553528,
+        "action_shuffled_nmse": 0.018996385857462883,
+        "teacher_action_nmse": 0.0013549173017963767,
+        "teacher_action_persistence_nmse": 0.001142182038165629
+      },
+      "effective_rank_train": 18.01206398010254,
+      "multistep_one_step_model_unseenD": {
+        "1": {
+          "action_nmse": 0.0013541925000026822,
+          "persistence_nmse": 0.002059733495116234
+        },
+        "2": {
+          "action_nmse": 0.0031318399123847485,
+          "persistence_nmse": 0.0034337237011641264
+        },
+        "4": {
+          "action_nmse": 0.00817941129207611,
+          "persistence_nmse": 0.005903579760342836
+        },
+        "8": {
+          "action_nmse": 0.01834947243332863,
+          "persistence_nmse": 0.01028432697057724
+        }
+      },
+      "multistep_finetuned_unseenD": {
+        "1": {
+          "action_nmse": 0.0013453752035275102,
+          "persistence_nmse": 0.002059733495116234
+        },
+        "2": {
+          "action_nmse": 0.0020015323534607887,
+          "persistence_nmse": 0.0034337237011641264
+        },
+        "4": {
+          "action_nmse": 0.0031002855394035578,
+          "persistence_nmse": 0.005903579760342836
+        },
+        "8": {
+          "action_nmse": 0.00491571519523859,
+          "persistence_nmse": 0.01028432697057724
+        }
+      },
+      "one_step_after_ft_unseenD_branches": {
+        "action_nmse": 0.0026235487312078476,
+        "persistence_nmse": 0.016984418034553528,
+        "action_shuffled_nmse": 0.019554533064365387,
+        "teacher_action_nmse": 0.0013435311848297715,
+        "teacher_action_persistence_nmse": 0.001142182038165629
+      },
+      "ckpt_onestep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_onestep_seed0.pt",
+      "ckpt_multistep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_multistep_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "one_step_unseenD_branches": {
+        "action_nmse": 0.0017989202169701457,
+        "persistence_nmse": 0.0186983123421669,
+        "action_shuffled_nmse": 0.020589778199791908,
+        "teacher_action_nmse": 0.0011573098599910736,
+        "teacher_action_persistence_nmse": 0.0011471172329038382
+      },
+      "effective_rank_train": 19.230466842651367,
+      "multistep_one_step_model_unseenD": {
+        "1": {
+          "action_nmse": 0.0011552751529961824,
+          "persistence_nmse": 0.0019410105887800455
+        },
+        "2": {
+          "action_nmse": 0.0026065828278660774,
+          "persistence_nmse": 0.003352097235620022
+        },
+        "4": {
+          "action_nmse": 0.006692534778267145,
+          "persistence_nmse": 0.005846608895808458
+        },
+        "8": {
+          "action_nmse": 0.015606692060828209,
+          "persistence_nmse": 0.010153427720069885
+        }
+      },
+      "multistep_finetuned_unseenD": {
+        "1": {
+          "action_nmse": 0.0010779567528516054,
+          "persistence_nmse": 0.0019410105887800455
+        },
+        "2": {
+          "action_nmse": 0.001620391383767128,
+          "persistence_nmse": 0.003352097235620022
+        },
+        "4": {
+          "action_nmse": 0.0025036167353391647,
+          "persistence_nmse": 0.005846608895808458
+        },
+        "8": {
+          "action_nmse": 0.004006403964012861,
+          "persistence_nmse": 0.010153427720069885
+        }
+      },
+      "one_step_after_ft_unseenD_branches": {
+        "action_nmse": 0.0021546499338001013,
+        "persistence_nmse": 0.0186983123421669,
+        "action_shuffled_nmse": 0.020008420571684837,
+        "teacher_action_nmse": 0.0010764767648652196,
+        "teacher_action_persistence_nmse": 0.0011471172329038382
+      },
+      "ckpt_onestep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_onestep_seed1.pt",
+      "ckpt_multistep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_multistep_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "one_step_unseenD_branches": {
+        "action_nmse": 0.002781636780127883,
+        "persistence_nmse": 0.017114488407969475,
+        "action_shuffled_nmse": 0.019543839618563652,
+        "teacher_action_nmse": 0.0019781182054430246,
+        "teacher_action_persistence_nmse": 0.0011907486477866769
+      },
+      "effective_rank_train": 20.16533088684082,
+      "multistep_one_step_model_unseenD": {
+        "1": {
+          "action_nmse": 0.0019776911940425634,
+          "persistence_nmse": 0.0017425824189558625
+        },
+        "2": {
+          "action_nmse": 0.0040151989087462425,
+          "persistence_nmse": 0.0032329100649803877
+        },
+        "4": {
+          "action_nmse": 0.008470557630062103,
+          "persistence_nmse": 0.005772910080850124
+        },
+        "8": {
+          "action_nmse": 0.015334946103394032,
+          "persistence_nmse": 0.0101013770326972
+        }
+      },
+      "multistep_finetuned_unseenD": {
+        "1": {
+          "action_nmse": 0.001852326444350183,
+          "persistence_nmse": 0.0017425824189558625
+        },
+        "2": {
+          "action_nmse": 0.0029719399753957987,
+          "persistence_nmse": 0.0032329100649803877
+        },
+        "4": {
+          "action_nmse": 0.004531672224402428,
+          "persistence_nmse": 0.005772910080850124
+        },
+        "8": {
+          "action_nmse": 0.006961083505302668,
+          "persistence_nmse": 0.0101013770326972
+        }
+      },
+      "one_step_after_ft_unseenD_branches": {
+        "action_nmse": 0.0030654408037662506,
+        "persistence_nmse": 0.017114488407969475,
+        "action_shuffled_nmse": 0.01909978687763214,
+        "teacher_action_nmse": 0.001849621650762856,
+        "teacher_action_persistence_nmse": 0.0011907486477866769
+      },
+      "ckpt_onestep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_onestep_seed2.pt",
+      "ckpt_multistep": "experiments/m2_sim/runs/m2_46_counterfactual_jepa/m2_46_counterfactual_jepa_multistep_seed2.pt"
+    }
+  ],
+  "wall_seconds_total": 92.65056510000431
+}

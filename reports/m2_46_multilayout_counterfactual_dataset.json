@@ -1,0 +1,26 @@
+{
+  "stage": "M2.46a",
+  "data": "experiments/m2_sim/data/m2_46_multilayout_counterfactual.npz",
+  "source": "experiments/m2_sim/data/m2_41_multilayout_teacher.npz",
+  "layouts": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "step": 1,
+  "branches_per_state": 4,
+  "total_transitions": 12960,
+  "train_transitions": 9720,
+  "unseenD_transitions": 3240,
+  "teacher_action_fraction": 0.25,
+  "action_counts_train": {
+    "approach": 2430,
+    "descend": 2430,
+    "close": 2430,
+    "lift": 2430
+  },
+  "observation_definition": "state127 = current qpos68+qvel59; true next state after 25 mj_step with teacher-target candidate controls",
+  "wall_seconds": 95.47949610000069,
+  "note": "Real MuJoCo branch executions; raw local ignored; no training yet."
+}
